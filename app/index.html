@@ -1,0 +1,2213 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ídolos 2026-27</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ídolos">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#0e3b2e">
+<meta name="robots" content="noindex, nofollow">
+
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e1311);--ink:light-dark(#121714,#eef2ef);--soft:light-dark(#5b665f,#9fada5);
+  --band:#0e3b2e;--bandink:#ffffff;--own:#c8102e;--ownink:#ffffff;--have:#6fd897;--have2:#4cc47e;--haveink:#0b3a22;--gold:#f2b705;--ok:#1f8f4e;
+  --line:light-dark(#cfd6d1,#2f3a34);--panel:light-dark(#f3f5f3,#151c18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:16px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:var(--bandink)}
+header.band{padding-block:clamp(12px,2.2vw,28px)}
+h1,h2,.big{font-family:"Barlow Condensed","Roboto Condensed","sans-serif-condensed","Avenir Next Condensed","Arial Narrow",Barlow,system-ui,sans-serif}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.05;margin:0}
+header p{margin:6px 0 0;color:#cfe3da}
+.top{display:flex;flex-wrap:nowrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.top>div:first-child{min-width:0}
+.big{white-space:nowrap;flex:none;font-size:clamp(36px,7vw,60px);font-weight:700;line-height:1}
+.big small{font-size:.45em;font-weight:600;color:#cfe3da}
+.bar{height:10px;border-radius:5px;background:rgba(255,255,255,.18);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:#3ccf7a;border-radius:5px}
+.goals{display:flex;gap:8px;margin:14px 0 0;border:0;padding:0 0 4px;overflow-x:auto;scrollbar-width:none}
+.goals legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.goals label{position:relative;flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;white-space:nowrap;border-radius:22px;border:1px solid rgba(255,255,255,.35);cursor:pointer;font-weight:500}
+.goals input{position:absolute;opacity:0;pointer-events:none}
+.goals label:has(input:checked){background:#fff;color:var(--band);border-color:#fff;font-weight:700}
+.goals label:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.stats div{background:rgba(255,255,255,.08);border-radius:10px;padding:8px 10px}
+.stats b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:26px;line-height:1.1}
+.stats span{display:block;font-size:13px;line-height:1.25;color:#cfe3da}
+.dock{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));background:var(--band);box-shadow:0 -4px 16px rgba(0,0,0,.18)}
+.dock a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:24px;background:#fff;color:var(--band);font:700 17px Barlow,sans-serif;text-decoration:none;text-align:center;line-height:1.1;padding:0 8px}
+.dock a.main{background:var(--gold);color:#1b1400}
+.dock a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+#live:empty{display:none}
+#live{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:8;max-width:min(92vw,520px);margin:0;padding:9px 16px;border-radius:20px;background:#121714;color:#fff!important;font:600 15px Barlow,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3);text-align:center;pointer-events:none}
+#sections>.sechead:first-child{margin-top:0}
+footer.foot{padding-block:14px 90px!important}
+footer.foot p{margin:2px 0;font-size:12px;line-height:1.35}
+#privacy:empty{display:none}
+.viewbar{background:#fff7da;border:1.5px solid var(--gold);border-radius:12px;padding:10px 14px;margin:6px 0 10px}
+.viewbar p{margin:0 0 6px}
+.viewbar{color:#1b1400}.viewbar .vname{color:#5d4a00}.follows button{color:#1b1400}
+.vname{display:flex;flex-direction:column;font-size:13px;color:var(--soft);flex:1 1 180px}
+.vname input{min-height:38px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;font:16px Barlow,sans-serif}
+.follows{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 8px;font-size:14px;color:var(--soft)}
+.follows button.unfollow{min-width:36px;padding:0;margin-left:-4px;border-style:dashed}
+.follows button{min-height:36px;border-radius:18px;border:1.5px solid var(--gold);background:#fff7da;padding:0 12px;font:600 14px Barlow,sans-serif;cursor:pointer}
+body.viewing #tapbar,body.viewing #modebtns,body.viewing #nag,body.viewing #toolgrid,body.viewing .toolsh,body.viewing .dock,body.viewing .slot .minus{display:none!important}
+.subline{position:relative;margin:10px 0 0;color:#d7e6dd;font:500 16px Barlow,sans-serif}
+#sparebtn{background:none;border:0;padding:6px 0;color:#fff;font:600 16px Barlow,sans-serif;text-decoration:underline dotted;text-underline-offset:4px;cursor:pointer}
+#sparepop{display:none;position:absolute;left:0;top:100%;z-index:5;flex-wrap:wrap;gap:6px;max-width:min(92vw,520px);padding:10px;border-radius:10px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#sparepop b{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:12px;background:#f4ead0;color:#1b1400;font:700 15px Barlow,sans-serif}
+#sparepop i{font-style:normal;font-weight:600;color:#7a5b00;font-size:13px}
+.subline.open #sparepop{display:flex}
+@media (hover:hover){.subline:hover #sparepop,.subline:focus-within #sparepop{display:flex}}
+.tool{background:var(--panel);border-radius:12px;padding:14px 16px;margin-bottom:18px}
+.tool>label{display:block;font-weight:700;margin-bottom:6px;font-size:17px}
+input.q{width:100%;min-height:48px;font:16px Barlow,sans-serif;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;background:var(--bg);color:var(--ink)}
+input.q:focus-visible,textarea:focus-visible,.panel input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{display:inline-flex;align-items:baseline;gap:6px;padding:4px 11px;border-radius:16px;border:1.5px solid var(--line);font-weight:600;background:var(--bg);color:var(--ink);font-family:Barlow,sans-serif;font-size:15px}
+.chip b{font:700 19px "Barlow Condensed",sans-serif}
+.chip.need{background:var(--gold);border-color:var(--gold);color:#1b1400}
+.chip.have{background:var(--have);border-color:var(--have2);color:var(--haveink)}
+.chip.unk{border-style:dashed;color:var(--soft)}
+.chip.warn{border:2px solid var(--gold)}
+.chip.bad{border:2px dashed var(--own);color:var(--own)}
+button.chip{cursor:pointer;min-height:40px}
+button.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sum{margin:8px 0 0;font-weight:600}
+.err{color:var(--own);font-weight:600}
+nav.show{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+nav.show button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Barlow,sans-serif;cursor:pointer}
+nav.show button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,summary:focus-visible,label.btn:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+h2{font-size:26px;line-height:1.1;margin:24px 0 10px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h2 small{font:500 15px Barlow,sans-serif;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:5px}
+@media (min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:7px}}
+.slot{position:relative;aspect-ratio:.716;border-radius:6px;border:1.5px solid var(--line);background:linear-gradient(160deg,var(--panel),var(--bg));color:var(--soft);opacity:.45;font:700 15px "Barlow Condensed",sans-serif;cursor:pointer;padding:0}
+.slot.have{background:linear-gradient(160deg,var(--have),var(--have2));border:2px solid var(--have2);color:var(--haveink);opacity:1;box-shadow:0 2px 6px rgba(40,140,80,.3)}
+
+.slot.new::after{content:"";position:absolute;left:5px;top:5px;width:8px;height:8px;border-radius:50%;background:#fff}
+
+.slot b{position:absolute;top:-6px;right:-6px;min-width:22px;height:18px;border-radius:9px;font-size:11px!important;background:var(--gold);color:#1b1400;font:700 13px Barlow,sans-serif;display:grid;place-items:center;padding:0 5px}
+.slot.check{outline:2px solid var(--gold);outline-offset:1px}
+#sections[data-view=missing] .slot{border:2px solid var(--gold);color:var(--ink);opacity:1}
+.sechead{display:flex;align-items:center;gap:12px;margin:26px 0 12px}
+.sechead .ring{flex:none;width:46px;height:46px}
+.sechead .ring text{font:700 13px Barlow,sans-serif;fill:var(--ink)}
+.sechead h2{margin:0;font-size:21px}
+.xtra{display:inline-block;margin-left:6px;padding:0 6px;border:1.5px solid #e07b00;border-radius:8px;color:#c25e00;background:#fff3e3;font:700 11px/16px Barlow,sans-serif}
+.sechead small{display:block;color:var(--soft);font:500 15px Barlow,sans-serif}
+.sechead button.fold{margin-left:auto;width:44px;height:44px;border-radius:22px;border:0;background:transparent;color:var(--ink);font:700 20px Barlow,sans-serif;cursor:pointer;padding:0;transition:transform .2s}
+.sechead button.fold i{display:inline-block;width:10px;height:10px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+.sechead button.fold[aria-expanded=false]{transform:rotate(-90deg)}
+.hand{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.hand h4{margin:0 0 6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.tile{position:relative;aspect-ratio:.716;border-radius:8px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:700 22px "Barlow Condensed",sans-serif;cursor:pointer;padding:0;overflow:hidden}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .no{position:absolute;left:3px;bottom:3px;padding:0 4px;border-radius:4px;background:rgba(0,0,0,.75);color:#fff;font:700 13px/18px Barlow,sans-serif}
+.tile[aria-pressed=true]{border:3px solid var(--ok)}
+.tile[aria-pressed=true]::after{content:"\2713";position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:12px;background:var(--ok);color:#fff;font:700 16px/24px Barlow,sans-serif;text-align:center}
+.give .tile{border-color:var(--gold)}
+@media (max-width:480px){.hand{grid-template-columns:minmax(0,1fr)}}
+#sections[data-view=mine] .grid,#sections[data-view=new] .grid,#sections[data-view=dups] .grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+#sections[data-view=mine] .slot,#sections[data-view=new] .slot,#sections[data-view=dups] .slot{font-size:26px}
+.slot.pic{border:2px solid #fff;background:#222;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px;display:block}
+.slot .cam{position:absolute;right:4px;bottom:4px;font:600 11px Barlow,sans-serif;opacity:.85}
+.slot .no{position:absolute;left:3px;bottom:3px;min-width:20px;padding:0 4px;border-radius:4px;background:rgba(0,0,0,.75);color:#fff;font:700 13px/18px Barlow,sans-serif}
+.slot b,.slot.new::after{z-index:1}
+.slot.pic.new::after{box-shadow:0 0 0 2px var(--have)}
+#viewer{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}
+#viewer[hidden]{display:none}
+#viewer{touch-action:pinch-zoom;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#viewer img{max-width:min(60vw,260px);max-height:40vh;border-radius:10px;object-fit:contain}
+#viewer p{color:#fff;margin:0;font-weight:600;text-align:center}
+#viewer img[hidden],#vnone[hidden]{display:none}
+#vnone{width:min(60vw,260px);aspect-ratio:.716;border-radius:10px;border:2px dashed #888;color:#bbb;display:grid;place-items:center;font:600 16px Barlow,sans-serif}
+.vcount{display:flex;align-items:center;gap:18px}
+#viewer .vcount button{width:60px;height:60px;border-radius:30px;font:700 34px/1 Barlow,sans-serif;padding:0}
+#viewer .vcount button:disabled{opacity:.35}
+#viewer .row{justify-content:center}
+.vcount b{color:#fff;font:700 34px "Barlow Condensed",sans-serif;min-width:70px;text-align:center}
+#viewer label.btn.soft{background:transparent;color:#fff;border:1.5px solid #888}
+#viewer label.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;cursor:pointer}
+#viewer button{min-height:44px;padding:0 22px;border-radius:22px;border:0;background:#fff;color:#121714;font:600 16px Barlow,sans-serif;cursor:pointer}
+.viewsum{background:var(--gold);color:#1b1400;border-radius:10px;padding:10px 14px;margin:0 0 6px;font-weight:600}
+.viewsum span{display:block;font-weight:500;overflow-wrap:anywhere}
+#detail{min-height:28px;margin:0 0 6px;font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tapbar{position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0;margin-bottom:4px}
+button,.slot,.dock a,label.btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.slot{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.slot:active .front-media{transform:scale(.96)}
+.quickprev{margin:0 0 6px;max-height:112px;overflow-y:auto;overscroll-behavior:contain}
+.quickprev:empty{display:none}
+.chip.newc{border:1.5px solid #1f8f4e;background:#e6f7ec;color:#0b3a22}
+.slot.preview{outline:3px solid var(--gold);outline-offset:1px;opacity:1}
+.quick{display:flex;gap:6px;margin-bottom:6px}
+.quick input{flex:1;min-width:0;min-height:40px!important;border-radius:20px!important}
+.quick button{min-height:40px!important;padding:0 14px!important;font-size:15px!important}
+.tapbar{padding:4px 0!important}
+#modebtns{gap:8px;align-items:center;flex-wrap:nowrap}
+.taphint{font-size:13px!important;line-height:1.25}
+#sections>.sechead:first-child{margin-top:6px!important}
+.taphint{margin:0;flex:1 1 200px;color:var(--soft);font:500 15px Barlow,sans-serif}
+.taphint b{color:var(--ink)}
+.taphelp{margin:0 0 6px;font-weight:600}
+.slot .minus{position:absolute;left:-6px;top:-7px;z-index:2;width:28px;height:28px;border-radius:14px;background:#121714;color:#fff;font:700 20px/26px Barlow,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff}
+.swapping .slot{opacity:.5}
+.swapping .slot.have{opacity:.35}
+.swapping .slot.spare{opacity:1;border:3px solid var(--gold);box-shadow:0 0 0 3px rgba(242,183,5,.35),0 3px 10px rgba(0,0,0,.2)}
+.swapping .slot.ingive,.swapping .slot.inget{opacity:1}
+.swapping .slot.ingive::before,.swapping .slot.inget::before{content:"\2713";position:absolute;z-index:2;left:-6px;top:-7px;width:26px;height:26px;border-radius:13px;font:700 16px/26px Barlow,sans-serif;text-align:center;color:#fff;box-shadow:0 0 0 2px #fff}
+.swapping .slot.ingive::before{background:#b8860b}
+.swapping .slot.inget::before{background:#1f8f4e}
+.swapping .slot.inget{border:3px solid #1f8f4e}
+.swapping .slot.new::after{display:none}
+.tapping .slot{opacity:1}
+.tapping .slot:not(.have){opacity:.6}
+.tapping .slot.new::after{display:none}
+#sections:not(.swapping) .slot.have.new::after{display:none}
+.slot .minus{width:15px!important;height:15px!important;line-height:14px!important;font-size:12px!important;left:-3px!important;top:-3px!important;background:#3b4a42!important;box-shadow:0 0 0 1.5px #fff!important}
+.slot .minus::after{content:"";position:absolute;inset:-8px}
+.panel{background:var(--panel);border-radius:12px;padding:16px 18px;margin-top:16px;scroll-margin-top:12px}
+.panel.hero{border:2px solid var(--band)}
+:root[data-theme=dark] .panel.hero{border-color:#2e6b55}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .panel.hero{border-color:#2e6b55}}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:44px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary h3{margin:0!important;flex:1}
+details.fold>summary::after{content:"";width:10px;height:10px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);margin:0 8px 4px 0;transition:transform .2s}
+details.fold[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+details.fold[open]>summary{margin-bottom:8px}
+.toolsh{margin:26px 0 6px!important;font-size:16px!important;color:var(--soft)}
+details.panel.fold{padding:0 12px!important;margin-top:4px!important;border-radius:8px!important}
+details.fold>summary{min-height:36px!important}
+details.fold>summary h3{font-size:15px!important}
+details.panel.fold[open]{padding-bottom:12px!important}
+@media (min-width:700px){#toolgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px;align-items:start}#toolgrid>details[open],#toolgrid>#check{grid-column:1/-1}#toolgrid>details{margin-top:0!important}}
+details.panel.fold{padding:0 14px;margin-top:6px;border-radius:10px}
+details.panel.fold[open]{padding-bottom:14px}
+details.fold>summary h3{font-size:17px!important;font-family:Barlow,sans-serif!important;font-weight:600!important}
+details.fold>summary::after{width:8px;height:8px;border-width:2px}
+.panel h3{margin:0 0 6px;font:700 24px/1.1 "Barlow Condensed",sans-serif}
+.panel h4{margin:16px 0 4px;font-size:17px}
+.panel p{margin:4px 0}
+.copy,.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px}
+.copy textarea{width:100%;min-height:110px;font:16px/1.45 Barlow,sans-serif;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.btn,.copy button,.row button,.copy select{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:600 16px Barlow,sans-serif;cursor:pointer;text-decoration:none}
+.btn.big{min-height:52px;padding:0 22px;font-size:18px}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1b1400}
+.copy select,.copy button.alt,.row button.alt,.btn.alt{background:var(--bg);color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+a.wa{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:var(--ok);color:#fff;font:600 16px Barlow,sans-serif;text-decoration:none}
+a.wa:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.seg label{position:relative;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;cursor:pointer;font-weight:600}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--ink);color:var(--bg)}
+.seg label:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:-3px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.two>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.two .n{display:block;font:700 34px/1.05 "Barlow Condensed",sans-serif}
+.two .get .n{color:#1f8f4e}
+.two p{margin:4px 0 0;overflow-wrap:anywhere}
+.deal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.deal>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.deal label{display:block;font:700 20px "Barlow Condensed",sans-serif}
+@media (max-width:560px){.deal{grid-template-columns:minmax(0,1fr)}}
+.confirm{margin-top:12px;background:var(--bg);border:2px solid var(--ink);border-radius:12px;padding:12px 14px}
+.done{margin-top:12px;background:var(--bg);border:2px solid var(--ok);border-radius:12px;padding:12px 14px}
+.qr{display:none;margin-top:12px;background:#fff;border-radius:12px;padding:12px;max-width:380px}
+.qr.on{display:block}
+.qr svg{display:block;width:100%;height:auto}
+.qr p{color:#121714;margin:8px 0 0;font-size:14px}
+ul.log{list-style:none;padding:0;margin:0}
+ul.log li{padding:10px 0;border-top:1px solid var(--line)}
+ul.log li:first-child{border-top:0}
+ul.log li.undone{opacity:.55}
+ul.log li.undone b{text-decoration:line-through}
+.small{min-height:36px!important;padding:0 12px!important;font-size:14px!important}
+.found{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.found li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.found li.skip{opacity:.5}
+.found li.ask{border:2px solid var(--gold)}
+.found img{width:100%;aspect-ratio:.716;object-fit:cover;border-radius:6px;background:#222}
+.found .nophoto{display:grid;place-items:center;aspect-ratio:2.2;border-radius:6px;background:var(--panel);color:var(--soft);font-size:14px}
+.found input.num{width:100%;min-height:44px;font:700 22px "Barlow Condensed",sans-serif;text-align:center;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.found .hint{font-size:14px;line-height:1.3}
+.found label.inc{display:flex;gap:8px;align-items:center;min-height:36px;font-weight:600}
+.found label.inc input{width:22px;height:22px}
+.status{font-weight:600;min-height:24px}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+form.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+form.ev label{display:flex;flex-direction:column;font-weight:600;font-size:15px}
+form.ev label.wide{grid-column:1/-1}
+form.ev input{min-height:44px;font:16px Barlow,sans-serif;border:1.5px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);color:var(--ink)}
+@media (max-width:560px){form.ev{grid-template-columns:minmax(0,1fr)}}
+.evdate{font:700 22px/1 "Barlow Condensed",sans-serif;color:var(--own)}
+.muted{color:var(--soft)}
+a{color:inherit}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding-bottom:90px}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .4s}html{scroll-behavior:smooth}}
+
+/* Catalogue-front presentation. Counts, IDs and saved movements are unchanged. */
+#sections .grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;align-items:stretch}
+.fronts-help{margin:12px 0;color:var(--soft);font:500 14px/1.45 Barlow,system-ui,sans-serif}
+.slot.front-card{aspect-ratio:auto;min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:5px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:#202b24;opacity:1;text-align:left;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.slot.front-card.have{background:#fff;border:2px solid #27834b;padding:4.5px;box-shadow:0 2px 6px rgba(40,140,80,.15)}
+.front-media{position:relative;display:block;width:100%;aspect-ratio:.716;overflow:hidden;border-radius:6px;flex:none;background:#eef0e9}
+.slot.front-card img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;border-radius:6px}
+.slot.front-card:not(.have) .front-media img{filter:grayscale(1);opacity:.35}
+.slot.front-card.have .front-media img{filter:none;opacity:1}
+.slot.front-card img[hidden],.front-fallback[hidden]{display:none}
+.front-fallback{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 8px;color:#4b574e;font:500 12px/1.45 Barlow,system-ui,sans-serif}
+.front-caption{display:flex;flex-direction:column;flex:1;gap:3px;min-width:0;padding:7px 2px}
+.front-code{font:700 12px/1.2 Barlow,system-ui,sans-serif;color:#465248;font-variant-numeric:tabular-nums}
+.front-player{font:700 14px/1.3 Barlow,system-ui,sans-serif;overflow-wrap:anywhere;color:#19251c}
+.front-club{font:500 12px/1.3 Barlow,system-ui,sans-serif;overflow-wrap:anywhere;color:#47564b}
+.front-state{display:block;border-radius:4px;background:#f0ede5;color:#4a4b41;text-align:center;padding:4px;font:700 14px/1.2 Barlow,system-ui,sans-serif}
+.have .front-state{background:#e2f2e7;color:#195a31}
+.slot.front-card .minus{width:28px!important;height:28px!important;line-height:26px!important;font-size:20px!important;left:-4px!important;top:-4px!important}
+.slot.front-card .minus::after{inset:-8px}
+.slot.front-card b{min-width:28px;height:23px;font-size:14px!important;z-index:3}
+.swapping .slot.front-card{opacity:.5}
+.swapping .slot.front-card.have{opacity:.35}
+.swapping .slot.front-card.spare,.swapping .slot.front-card.ingive,.swapping .slot.front-card.inget{opacity:1}
+#viewer img{max-width:min(68vw,300px);max-height:48vh;object-fit:contain}
+#viewer:not(.front-owned) #vimg{filter:grayscale(1);opacity:.35}
+#viewer.front-owned #vimg{filter:none;opacity:1}
+#vnone{width:min(68vw,300px);padding:20px;text-align:center;line-height:1.4}
+#vcap{max-width:min(88vw,440px);line-height:1.4}
+@media(max-width:355px){#sections .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.front-drawn{padding:0;color:#fff;background:linear-gradient(var(--club),var(--club)) 0 0/100% 84% no-repeat,var(--trim);position:relative}
+.front-drawn{box-shadow:inset 0 0 0 1px rgba(20,37,29,.14);border-radius:6px}
+.front-drawn i[data-long]{font-size:clamp(14px,5.2vw,30px)!important;white-space:nowrap}
+.front-drawn i{font:800 clamp(20px,8.4vw,44px)/1 "Barlow Condensed",Barlow,system-ui,sans-serif;letter-spacing:-.02em;padding-bottom:12%}
+#vnone.front-drawn:not([hidden]){width:min(62vw,280px);aspect-ratio:.716;display:flex;align-items:center;justify-content:center;border-radius:14px;overflow:hidden;font-size:0}
+#vnone.front-drawn i{font-size:min(26vw,118px);padding-bottom:12%}
+.slot.front-card:not(.have) .front-drawn{color:#7b857d;background:#eef0e9}
+#sections.compact .front-drawn i{font-size:clamp(14px,5vw,24px)}
+@media(prefers-reduced-motion:no-preference){.slot.front-card img,#vimg{transition:filter .2s ease,opacity .2s ease}}
+@media(max-width:699px){
+#sections:not(.compact) .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#sections:not(.compact) .slot.front-card{padding:3px;border-radius:8px}
+#sections:not(.compact) .slot.front-card.have{padding:2.5px}
+#sections:not(.compact) .front-caption{padding:4px 1px;gap:1px}
+#sections:not(.compact) .front-player{font-size:clamp(8.5px,calc(((90vw - 24px) / 4 - 12px) / (var(--len) * .66)),11.5px);line-height:1.2;overflow-wrap:break-word;hyphens:manual}
+#sections:not(.compact) .front-club{display:none}
+#sections:not(.compact) .front-state{font-size:11px;padding:2px 0}
+#sections:not(.compact) .slot.front-card .minus{width:24px!important;height:24px!important;line-height:22px!important;font-size:17px!important}
+#sections:not(.compact) .slot.front-card .minus::after{inset:-4px -8px -8px -4px}
+}
+@media(max-width:339px){#sections:not(.compact) .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#sections.compact .grid{grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+#sections.compact .slot.front-card{padding:2px;border-radius:7px;border-width:1.5px}
+#sections.compact .slot.front-card.have{padding:1.5px;border-width:2px}
+#sections.compact .front-media{border-radius:5px}
+#sections.compact .front-caption{position:absolute;left:3px;bottom:3px;padding:0;flex:none;pointer-events:none}
+#sections.compact .front-player,#sections.compact .front-club,#sections.compact .front-state,#sections.compact .fronts-help{display:none}
+#sections.compact .front-code{background:rgba(0,0,0,.72);color:#fff;border-radius:4px;padding:0 4px;font-size:11px;line-height:16px}
+#sections.compact .front-fallback{font-size:9px;padding:2px}
+#sections.compact .slot.front-card .minus{width:20px!important;height:20px!important;line-height:19px!important;font-size:15px!important}
+#sections.compact .slot.front-card b{min-width:22px;height:18px;font-size:11px!important}
+#sections.compact .slot.front-card .minus{left:0!important;top:0!important}
+#sections.compact .slot.front-card .minus::after{inset:0 -4px -4px 0}
+.nag{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:4px 4px 4px 12px;border-radius:12px;background:#e2f2e7;color:#195a31;font-size:14px;line-height:1.25}
+.nag[hidden]{display:none}
+/* opened from the bar at the bottom; closed, they do not take a line in the list */
+#toolgrid>#needit:not([open]),#toolgrid>#add:not([open]),#toolgrid>#swapper:not([open]){display:none}
+#mylist{margin-top:14px}
+/* the top of the page keeps its height while the album grows, so the cards never move under a finger */
+#count{flex:none;white-space:nowrap}
+#count span{display:inline-block;min-width:3ch;text-align:right;font-variant-numeric:tabular-nums}
+#sparebtn{margin-block:-6px;line-height:1.2;vertical-align:baseline}
+.subline{line-height:20px;min-height:20px}
+@media(max-width:350px){h1{font-size:19px;white-space:nowrap}}
+.foot summary{min-height:44px;display:flex;align-items:center;cursor:pointer;list-style:none;text-decoration:underline dotted;text-underline-offset:3px}
+.foot summary::-webkit-details-marker{display:none}
+#modebtns>button{white-space:nowrap;flex:none}
+#modebtns>.taphint{flex:1 1 0;min-width:0}
+footer.foot{padding-block:6px calc(10px + env(safe-area-inset-bottom,0px))!important;margin-block:0!important}
+footer.foot .wrap{padding-block:0!important;margin-block:0!important}
+.nag span{flex:1;min-width:0}
+.nag a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:#195a31;font-weight:700}
+.nag button{min-width:44px;min-height:44px;padding:0;border:0;background:none;color:#195a31;font-size:20px;line-height:1}
+#gridbtn{min-height:40px;padding:0 12px;font-size:14px}
+/* End catalogue-front presentation. */
+@media(max-width:400px){h1{font-size:22px!important;white-space:nowrap}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Ídolos 2026-27</h1>
+        <p><span id="who">A minha coleção</span> · <span id="updated">atualizado</span></p>
+      </div>
+      <div class="big" id="count"><span>0</span> <small>de 314</small></div>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="fill" style="width:0"></i></div>
+    <fieldset class="goals" id="goals" hidden><legend>O que conta para o progresso</legend></fieldset>
+    <div class="stats" id="stats" hidden></div><p class="subline" id="subline"></p>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <p id="live" class="status muted" aria-live="polite"></p>
+    <div id="viewbar" class="viewbar" hidden>
+      <p><b>Estás a ver uma coleção partilhada.</b> Atualiza-se sozinha. <span id="viewwhen"></span></p>
+      <div class="row"><label class="vname">Nome (só neste telemóvel)<input id="viewname" type="text" maxlength="30"></label><button type="button" id="viewback" class="alt">Voltar ao meu álbum</button><button type="button" id="viewcopy" class="alt">Copiar cópia de segurança</button><span id="viewcopied" class="muted" aria-live="polite"></span></div>
+    </div>
+    <div id="follows" class="follows" hidden></div>
+    <nav class="show" aria-label="Mostrar" hidden>
+      <button id="f-all" type="button" aria-pressed="true">Todas</button>
+      <button id="f-mine" type="button" aria-pressed="false">As minhas</button>
+      <button id="f-missing" type="button" aria-pressed="false">Em falta</button>
+      <button id="f-dups" type="button" aria-pressed="false">Repetidas</button>
+      <button id="f-new" type="button" aria-pressed="false">Novas</button>
+    </nav>
+    <p id="detail" aria-live="polite" class="sr"></p>
+    <div id="viewsum" aria-live="polite"></div>
+    <div class="tapbar" id="tapbar">
+      <form class="quick" id="quickform"><input class="q" id="quickadd" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Escreve números: 5 10 26x2" aria-label="Números das cartas a juntar" aria-describedby="quickprev"><button type="submit" class="btn gold" id="quickgo">Juntar</button></form>
+      <div class="chips quickprev" id="quickprev" aria-live="polite"></div>
+      <div id="swapmode" hidden>
+        <p class="taphelp">As tuas repetidas estão a amarelo. Toca numa para a pôr em <b>Dou</b>. Toca numa carta em falta para a pôr em <b>Recebo</b>.</p>
+        <p class="sum" id="swapcount"></p>
+        <div class="row"><button type="button" id="swapgo" class="btn gold big">Ver a troca</button><button type="button" id="swapoff" class="alt">Sair</button></div>
+      </div>
+      <div id="tapping" hidden>
+        <p class="taphelp">Toca numa carta uma vez por cada exemplar que tens. Tocaste a mais? Toca em <b>−</b> para tirar uma.</p>
+        <div class="row"><button type="button" id="tapsave" class="btn gold big" disabled>Guardar</button><button type="button" id="tapcancel" class="alt">Cancelar</button></div>
+      </div>
+    </div>
+    <div class="row" id="modebtns"><p class="taphint"></p><button type="button" id="tapon" class="btn" hidden>Tocar para adicionar</button><button type="button" id="gridbtn" class="alt">Grelha compacta</button></div>
+    <p id="nag" class="nag" hidden><span id="nagtext"></span><a id="nagwa" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Enviar</a><button type="button" id="nagx" aria-label="Agora não">×</button></p>
+    <div id="sections"></div>
+    <h2 class="toolsh">Ferramentas</h2>
+    <div id="toolgrid">
+    <details class="panel fold" id="needit"><summary><h3>Preciso desta?</h3></summary>
+    <div class="tool">
+      <label for="q" class="sr">Números das cartas a verificar</label>
+      <input class="q" id="q" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="Escreve números: 12 45 77-80 S3 AU-2">
+      <div id="qout" aria-live="polite"></div>
+    </div>
+    </details>
+
+    <details class="panel fold" id="add"><summary><h3 id="add-h">Adicionar cartas</h3></summary>
+      <p class="muted" id="add-how">Fotografa o verso das tuas cartas, até 4 de cada vez numa superfície escura. A página lê cada número no teu telemóvel e confirmas antes de se adicionar alguma coisa. Também podes fotografar a frente de uma carta: escreve o número.</p>
+      <div class="row">
+        <label class="btn gold big" for="photos">Tirar ou escolher fotografias<input type="file" id="photos" accept="image/*" multiple></label>
+      </div>
+      <div class="row">
+        <input class="q" id="addtype" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ou escreve números: 5 10 26" aria-label="Números das cartas a adicionar" style="flex:1 1 220px">
+        <button type="button" id="addtypebtn" class="alt">Adicionar</button>
+      </div>
+      <p id="readstatus" class="status" aria-live="polite"></p>
+      <ul class="found" id="found"></ul>
+      <div class="row" id="addbar" hidden>
+        <button type="button" id="addgo" class="btn gold big">Adicionar</button>
+        <button type="button" id="addcancel" class="alt">Cancelar</button>
+      </div>
+      <div id="addout" aria-live="polite"></div>
+    </details>
+
+    <details class="panel fold" id="swapper"><summary><h3 id="swap-h">Trocar</h3></summary>
+      <p class="muted">Cara a cara: lê o código QR da outra pessoa ou mostra-lhe o teu. Ou escreve só as cartas que combinaram. Confirma e o teu álbum fica atualizado.</p>
+      <div class="row">
+        <label class="btn big" for="qrfile">Ler o código QR do outro<input type="file" id="qrfile" accept="image/*"></label>
+        <button type="button" id="showmine" class="alt" aria-expanded="false" aria-controls="qr2">Mostrar o meu código QR</button>
+      </div>
+      <p id="qrstatus" class="status" aria-live="polite"></p>
+      <div class="qr" id="qr2" role="img" aria-label="Código QR da tua lista de trocas"></div>
+      <details id="pastebox">
+        <summary>Colar a lista do outro</summary>
+        <div class="copy"><textarea id="friend" aria-label="A lista do outro" placeholder="Repetidas: 12, 45, 77-80&#10;Faltam: 1-4, 132"></textarea></div>
+        <div class="row">
+          <span id="fm-l">Números sem etiqueta são as</span>
+          <div class="seg" role="radiogroup" aria-labelledby="fm-l">
+            <label for="fm-spares"><input type="radio" name="fm" id="fm-spares" value="spares">repetidas</label>
+            <label for="fm-needs"><input type="radio" name="fm" id="fm-needs" value="needs">em falta</label>
+          </div>
+        </div>
+      </details>
+      <div id="tout" aria-live="polite"></div>
+      <div class="deal">
+        <div><label for="dget">Recebo</label><input class="q" id="dget" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="As cartas dele: 5 10 26"><div id="dgetout"></div></div>
+        <div><label for="dgive">Dou</label><input class="q" id="dgive" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="As tuas repetidas: 11 13 17"><div id="dgiveout"></div></div>
+      </div>
+      <p id="dealsum" class="sum" aria-live="polite"></p>
+      <div class="row">
+        <button type="button" id="doswap" class="btn gold big">Fazer a troca</button>
+        <button type="button" id="clearswap" class="alt">Limpar</button>
+      </div>
+      <div id="swapout" aria-live="polite"></div>
+    <details id="mylist">
+        <summary>A minha lista de trocas</summary>
+      <p class="muted">As tuas repetidas e as cartas que ainda te faltam. Copia, envia para uma conversa ou grupo do WhatsApp, ou mostra o código QR para um amigo ler.</p>
+      <div class="copy">
+        <textarea id="swap" readonly aria-label="Lista de trocas"></textarea>
+        <select id="lang" aria-label="Língua das mensagens"><option value="pt">Português</option><option value="en">English</option></select>
+        <button id="copy" type="button">Copiar</button>
+        <a id="wa" class="wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>
+        <button id="qrbtn" type="button" class="alt" aria-expanded="false" aria-controls="qr">Mostrar código QR</button>
+        <span id="copied" class="muted" aria-live="polite"></span>
+      </div>
+      <div class="qr" id="qr" role="img" aria-label="Código QR da tua lista de trocas"></div>
+    </details>
+    </details>
+
+
+    <div class="panel" id="check"></div>
+
+    <details class="panel fold" id="events"><summary><h3 id="ev-h">Encontros de trocas</h3></summary>
+      <ul class="log" id="evlist"></ul>
+      <details id="evadd">
+        <summary>Adicionar um encontro</summary>
+        <form class="ev" id="evform">
+          <label>Data<input id="ev-date" type="date" required></label>
+          <label>Hora<input id="ev-time" type="text" placeholder="10:00–13:00"></label>
+          <label>Local<input id="ev-place" type="text" required placeholder="Centro comercial, loja, clube"></label>
+          <label>Localidade<input id="ev-town" type="text" required></label>
+          <label>Organizador<input id="ev-org" type="text"></label>
+          <label>Link<input id="ev-link" type="url" placeholder="https://"></label>
+          <label class="wide">Notas<input id="ev-note" type="text"></label>
+          <div class="row wide" style="grid-column:1/-1"><button type="submit" class="btn">Guardar encontro</button><span id="evsaved" class="muted" aria-live="polite"></span></div>
+        </form>
+      </details>
+      <p id="evstatic" class="muted" hidden>Sabes de um encontro? Envia a data, o local e o organizador para ser acrescentado.</p>
+      <h4>Onde são anunciados os encontros de trocas</h4>
+      <ul class="log" id="sources"></ul>
+      <details>
+        <summary>Pedir a um organizador que te avise dos encontros</summary>
+        <div class="copy"><textarea id="askmsg" readonly aria-label="Mensagem para um organizador">Olá! Coleciono os cards Ídolos 2026-27 da Panini. Vão organizar algum encontro de trocas? Se sim, podem dizer-me a data, a hora e o local? Obrigado!</textarea>
+          <button type="button" id="askcopy">Copiar</button><a id="askwa" class="wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a><span id="askcopied" class="muted" aria-live="polite"></span></div>
+      </details>
+    </details>
+
+    <details class="panel fold" id="share" hidden><summary><h3>Partilhar com a família</h3></summary>
+      <p class="muted">Quem tiver o link vê a tua coleção sempre atualizada, mas não a pode mudar. Só ficam guardados os números das cartas, sem nomes nem fotografias.</p>
+      <div class="row"><button type="button" id="sharebtn" class="btn gold">Criar o link</button></div>
+      <div id="shareout"></div>
+    </details>
+    <details class="panel fold" id="history"><summary><h3>Cópia de segurança e histórico</h3></summary>
+      <div id="backup" hidden>
+        <h4>Cópia de segurança</h4>
+        <p class="muted">O teu álbum fica guardado neste telemóvel. De vez em quando, envia esta cópia a alguém de confiança. Para a repor, cola-a em <b>Repor uma cópia</b>, aqui em baixo.</p>
+        <div class="copy"><textarea id="bktext" readonly aria-label="Cópia do teu álbum"></textarea><button type="button" id="bkcopy">Copiar</button><a id="bkwa" class="wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a><span id="bkcopied" class="muted" aria-live="polite"></span></div>
+        <h4>Repor uma cópia</h4>
+        <p class="muted">Cola aqui uma cópia. O álbum fica exatamente igual à cópia, sem somar nada. Primeiro vês as diferenças; depois confirmas. Podes desfazer no Histórico.</p>
+        <div class="copy"><textarea id="rsttext" aria-label="Cópia a repor" placeholder="Ídolos 2026-27 · cópia: 5x2 12 77"></textarea></div>
+        <div class="row"><button type="button" id="rstcheck" class="btn">Ver diferenças</button></div>
+        <div id="rstout" aria-live="polite"></div>
+        <h4>O que mudou no álbum</h4>
+      </div>
+      <ul class="log" id="log"></ul>
+    </details>
+    <details class="panel fold" id="install"><summary><h3>Instalar e enviar a app</h3></summary>
+      <div class="row"><button type="button" id="installgo" class="btn" hidden>Pôr no ecrã principal</button></div>
+      <p id="insinapp" class="err" hidden>Estás a ver a página dentro de outra aplicação. Abre-a primeiro no navegador (menu <b>⋮</b> ou <b>•••</b>, abrir no navegador), senão o álbum fica só aqui dentro.</p>
+      <p><b>Android (Chrome):</b> toca em <b>⋮</b>, em cima à direita, e em <b>Adicionar ao ecrã principal</b> ou <b>Instalar app</b>.</p>
+      <p><b>iPhone (Safari):</b> toca em <b>Partilhar</b> (o quadrado com a seta) e em <b>Adicionar ao ecrã principal</b>. Faz isto antes de juntar cartas: o álbum aberto pelo ícone é separado do álbum do Safari.</p>
+      <h4>Enviar a app a outra pessoa</h4>
+      <p class="muted">Cada pessoa começa com um álbum vazio, só dela. Não vê o teu.</p>
+      <div class="copy"><button type="button" id="appcopy">Copiar link</button><a id="appwa" class="wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a><span id="appcopied" class="muted" aria-live="polite"></span></div>
+    </details>
+    </div>
+  </div>
+</main>
+
+<nav class="dock" aria-label="Ações rápidas">
+  <a href="#add" class="main">Adicionar</a>
+  <a href="#swapper" class="main">Trocar</a>
+  <a href="#needit">Preciso?</a>
+</nav>
+
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-label="Fotografia da carta"><img id="vimg" alt=""><div id="vnone">Ainda sem fotografia</div><p id="vcap"></p><div class="vcount"><button type="button" id="vminus" aria-label="Tirar uma">−</button><b id="vn" aria-live="polite"></b><button type="button" id="vplus" aria-label="Juntar uma">+</button></div><p id="vstat" aria-live="polite"></p><div class="row"><label class="btn soft" id="vpicwrap" hidden><span id="vpictext">Adicionar fotografia</span><input type="file" id="vpic" accept="image/*" hidden></label><button id="vclose" type="button">Fechar</button></div></div>
+
+<footer class="band foot">
+  <div class="wrap">
+    <details><summary>Não oficial · Privacidade e licenças</summary>
+    <p>Não oficial · sem ligação à Panini, à Liga Portugal, ao Sindicato dos Jogadores, a clubes ou a jogadores.</p>
+    <p id="privacy">O teu álbum fica guardado só neste telemóvel. Se o partilhares com a família, só os números das cartas e as quantidades vão para o servidor desta página. Não há contas, nomes nem anúncios.</p>
+    <p>Licenças: tesseract.js (Apache-2.0), qrcode-generator (MIT), jsQR (Apache-2.0) — nos ficheiros da página.</p>
+    </details>
+  </div>
+</footer>
+
+<script>
+{
+// ---- Your collection (updated each time you send photos) ----
+const DATA = {
+  "updated": "2026-12-30T10:41:28Z",
+  "name": null,
+  "storeKey": "idolos-album",
+  "local": true,
+  "sync": true,
+  "owned": {},
+  "photos": {},
+  "toCheck": [],
+  "batches": [],
+  "events": [
+    {
+      "id": "coimbra-card-show-2027",
+      "date": "2027-05-08",
+      "end": "2027-05-09",
+      "time": "",
+      "place": "Caves de Coimbra",
+      "town": "Trouxemil, Coimbra",
+      "organiser": "Coimbra Card Show",
+      "what": "Feira de cartas colecionáveis e cromos de desporto, com zona de trocas. Dois dias.",
+      "checked": "2026-12-30",
+      "note": "Informação de uma notícia de 2026. Confirma a data com o organizador antes de ires.",
+      "source": "https://echoboomer.pt/coimbra-card-show-regressa-dois-dias-feira-2027/",
+      "link": ""
+    }
+  ],
+  "sources": [
+    {
+      "name": "Panini Portugal",
+      "link": "https://www.paniniportugal.com",
+      "what": "O site oficial. Segue só as redes sociais indicadas nesse site: há páginas falsas da Panini."
+    },
+    {
+      "name": "Centros comerciais",
+      "link": "",
+      "what": "Durante o Mundial 2026 houve pontos de troca em centros comerciais (ArrábidaShopping em Gaia, Nova Arcada em Braga, Parque Atlântico em Ponta Delgada, Albufeira Terrace). Fica atento às páginas deles."
+    },
+    {
+      "name": "Feiras de cartas",
+      "link": "",
+      "what": "O Coimbra Card Show e o Portugal Card Show (Ovar) são feiras de colecionadores onde se fazem trocas."
+    }
+  ]
+};
+
+// ---- The set: 314 cards, every code its own card ----
+const range = (a, b, f) => Array.from({ length: b - a + 1 }, (_, i) => f(a + i));
+const SECTIONS = [
+  { id: "cards", name: "Cartas numeradas", codes: range(1, 252, String) },
+  { id: "special", name: "Cartas especiais", codes: ["F1", ...range(1, 9, (n) => "S" + n), ...range(1, 3, (n) => "BV" + n)] },
+  { id: "power", name: "Power", codes: [...range(1, 18, (n) => n + "P"), ...range(208, 225, (n) => n + "P")] },
+  { id: "auto", name: "Autógrafos", codes: range(1, 13, (n) => "AU-" + n), apart: true }
+];
+const GOALS = [
+  { id: "252", label: "252 numeradas", count: ["cards"] },
+  { id: "265", label: "265 com especiais", count: ["cards", "special"] },
+  { id: "301", label: "301 com Power", count: ["cards", "special", "power"] },
+  { id: "314", label: "314 com autógrafos", count: ["cards", "special", "power", "auto"] }
+];
+const ALL = SECTIONS.flatMap((s) => s.codes);
+const ORDER = new Map(ALL.map((c, i) => [c, i]));
+const SECTION_OF = new Map(SECTIONS.flatMap((s) => s.codes.map((c) => [c, s.id])));
+const MARK = "IDOLOS-TROCA";
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const isAuto = (c) => c.startsWith("AU-");
+const byOrder = (a, b) => ORDER.get(a) - ORDER.get(b);
+const plural = (n, one, many) => n + " " + (n === 1 ? one : many);
+
+// ---- What you hold. From the page's copy, or, where the page can save, from every saved add and swap ----
+let OWNED = { ...DATA.owned };
+let PHOTOS = { ...(DATA.photos || {}) };
+let newest = new Set((DATA.batches[DATA.batches.length - 1] || {}).codes || []);
+let MOVES = null;      // saved adds and swaps, when the page can save
+let EXTRA_EVENTS = []; // events saved on this page
+let db = null, assets = null, canSave = false;
+let vcode = null;          // card open in the card window
+let SWAP = false;         // swap mode: spares highlighted in the album
+let TAP = {};            // taps in the album not yet saved (saved a moment after the last tap)
+const held = (c) => (OWNED[c] || 0) + (TAP ? TAP[c] || 0 : 0);
+const photo = (c) => (held(c) && PHOTOS[c]) || "";
+const checking = new Set(DATA.toCheck.map((x) => String(x.code)));
+
+// ---- Catalogue fronts: presentation only; never saved in MOVES or PHOTOS ----
+const CARD_FRONTS = Object.freeze({"1":{"name":"André Clóvis","club":"Académico Viseu"},"2":{"name":"Fredrik Aursnes","club":"Benfica"},"3":{"name":"Yanis Begraoui","club":"Estoril"},"4":{"name":"Diogo Costa","club":"Porto"},"5":{"name":"Eduardo Quaresma","club":"Sporting CP"},"6":{"name":"Victor Froholdt","club":"Porto"},"7":{"name":"Gabri Veiga","club":"Porto"},"8":{"name":"Gonçalo Inácio","club":"Sporting CP"},"9":{"name":"João Moutinho","club":"Braga"},"10":{"name":"Jakub Kiwior","club":"Porto"},"11":{"name":"Luis Suárez","club":"Sporting CP"},"12":{"name":"Maxi Araújo","club":"Sporting CP"},"13":{"name":"Vangélis Pavlídis","club":"Benfica"},"14":{"name":"Gianluca Prestianni","club":"Benfica"},"15":{"name":"Ricardo Esgaio","club":"Gil Vicente"},"16":{"name":"Ricardo Horta","club":"Braga"},"17":{"name":"Samu Silva","club":"Vitória Guimarães"},"18":{"name":"Tomás Araújo","club":"Benfica"},"1P":{"name":"André Clóvis","club":"Académico Viseu"},"2P":{"name":"Fredrik Aursnes","club":"Benfica"},"3P":{"name":"Yanis Begraoui","club":"Estoril"},"4P":{"name":"Diogo Costa","club":"Porto"},"5P":{"name":"Eduardo Quaresma","club":"Sporting CP"},"6P":{"name":"Victor Froholdt","club":"Porto"},"7P":{"name":"Gabri Veiga","club":"Porto"},"8P":{"name":"Gonçalo Inácio","club":"Sporting CP"},"9P":{"name":"João Moutinho","club":"Braga"},"10P":{"name":"Jakub Kiwior","club":"Porto"},"11P":{"name":"Luis Suárez","club":"Sporting CP"},"12P":{"name":"Maxi Araújo","club":"Sporting CP"},"13P":{"name":"Vangélis Pavlídis","club":"Benfica"},"14P":{"name":"Gianluca Prestianni","club":"Benfica"},"15P":{"name":"Ricardo Esgaio","club":"Gil Vicente"},"16P":{"name":"Ricardo Horta","club":"Braga"},"17P":{"name":"Samu Silva","club":"Vitória Guimarães"},"18P":{"name":"Tomás Araújo","club":"Benfica"},"19":{"name":"Emblema","club":"Porto"},"20":{"name":"Diogo Costa","club":"Porto"},"21":{"name":"Jan Bednarek","club":"Porto"},"22":{"name":"Jakub Kiwior","club":"Porto"},"23":{"name":"Martim Fernandes","club":"Porto"},"24":{"name":"Alberto Costa","club":"Porto"},"25":{"name":"Nehuén Pérez","club":"Porto"},"26":{"name":"Pablo Rosario","club":"Porto"},"27":{"name":"Victor Froholdt","club":"Porto"},"28":{"name":"Alan Varela","club":"Porto"},"29":{"name":"Gabri Veiga","club":"Porto"},"30":{"name":"Hwang In-beom","club":"Porto"},"31":{"name":"Pepê","club":"Porto"},"32":{"name":"William Gomes","club":"Porto"},"33":{"name":"Borja Sainz","club":"Porto"},"34":{"name":"Santiago Giménez","club":"Porto"},"35":{"name":"Samu Aghehowa","club":"Porto"},"36":{"name":"André Silva","club":"Porto"},"37":{"name":"Emblema","club":"Sporting CP"},"38":{"name":"Rui Silva","club":"Sporting CP"},"39":{"name":"Iván Fresneda","club":"Sporting CP"},"40":{"name":"Zeno Debast","club":"Sporting CP"},"41":{"name":"Gonçalo Inácio","club":"Sporting CP"},"42":{"name":"Eduardo Quaresma","club":"Sporting CP"},"43":{"name":"Ibrahima Ba","club":"Sporting CP"},"44":{"name":"Maxi Araújo","club":"Sporting CP"},"45":{"name":"Issa Doumbia","club":"Sporting CP"},"46":{"name":"Rodrigo Zalazar","club":"Sporting CP"},"47":{"name":"Sergi Altimira","club":"Sporting CP"},"48":{"name":"Silas Andersen","club":"Sporting CP"},"49":{"name":"Flávio Gonçalves","club":"Sporting CP"},"50":{"name":"Jesse Derry","club":"Sporting CP"},"51":{"name":"Luís Guilherme","club":"Sporting CP"},"52":{"name":"Geny Catamo","club":"Sporting CP"},"53":{"name":"Fótis Ioannídis","club":"Sporting CP"},"54":{"name":"Luis Suárez","club":"Sporting CP"},"55":{"name":"Emblema","club":"Benfica"},"56":{"name":"Samuel Soares","club":"Benfica"},"57":{"name":"Souffian El Karouani","club":"Benfica"},"58":{"name":"Clément Lenglet","club":"Benfica"},"59":{"name":"Alexander Bah","club":"Benfica"},"60":{"name":"Tomás Araújo","club":"Benfica"},"61":{"name":"Samuel Dahl","club":"Benfica"},"62":{"name":"Leandro Barreiro","club":"Benfica"},"63":{"name":"Fredrik Aursnes","club":"Benfica"},"64":{"name":"Claudio Echeverri","club":"Benfica"},"65":{"name":"Georgiy Sudakov","club":"Benfica"},"66":{"name":"João Palhinha","club":"Benfica"},"67":{"name":"Dodi Lukébakio","club":"Benfica"},"68":{"name":"Andreas Schjelderup","club":"Benfica"},"69":{"name":"Rafa Silva","club":"Benfica"},"70":{"name":"Gianluca Prestianni","club":"Benfica"},"71":{"name":"Jhon Durán","club":"Benfica"},"72":{"name":"Vangélis Pavlídis","club":"Benfica"},"73":{"name":"Emblema","club":"Braga"},"74":{"name":"Bernardo Fontes","club":"Braga"},"75":{"name":"Sergio Barcia","club":"Braga"},"76":{"name":"Gustaf Lagerbielke","club":"Braga"},"77":{"name":"Denis Huseinbašić","club":"Braga"},"78":{"name":"João Moutinho","club":"Braga"},"79":{"name":"Tommy Marqués","club":"Braga"},"80":{"name":"Ricardo Horta","club":"Braga"},"81":{"name":"Pau Víctor","club":"Braga"},"82":{"name":"Emblema","club":"Famalicão"},"83":{"name":"Lazar Carević","club":"Famalicão"},"84":{"name":"Rodrigo Pinheiro","club":"Famalicão"},"85":{"name":"Finn van Breemen","club":"Famalicão"},"86":{"name":"Mathias De Amorim","club":"Famalicão"},"87":{"name":"Paulo Moreira","club":"Famalicão"},"88":{"name":"Óscar Aranda","club":"Famalicão"},"89":{"name":"Gil Dias","club":"Famalicão"},"90":{"name":"Marcos Vinicios Sorriso","club":"Famalicão"},"91":{"name":"Emblema","club":"Gil Vicente"},"92":{"name":"Lucão","club":"Gil Vicente"},"93":{"name":"Ricardo Esgaio","club":"Gil Vicente"},"94":{"name":"Marvin Elimbi","club":"Gil Vicente"},"95":{"name":"Santi García","club":"Gil Vicente"},"96":{"name":"Andreas Lausen","club":"Gil Vicente"},"97":{"name":"Diogo Prioste","club":"Gil Vicente"},"98":{"name":"Murilo Costa","club":"Gil Vicente"},"99":{"name":"Héctor Hernández","club":"Gil Vicente"},"100":{"name":"Emblema","club":"Moreirense"},"101":{"name":"André Ferreira","club":"Moreirense"},"102":{"name":"Dinis Pinto","club":"Moreirense"},"103":{"name":"Maracás","club":"Moreirense"},"104":{"name":"Francisco Domingues","club":"Moreirense"},"105":{"name":"Nile John","club":"Moreirense"},"106":{"name":"Manuel Mendonça","club":"Moreirense"},"107":{"name":"Kiko Bondoso","club":"Moreirense"},"108":{"name":"Alexandre Parsemain","club":"Moreirense"},"109":{"name":"Emblema","club":"Arouca"},"110":{"name":"Ignacio De Arruabarrena","club":"Arouca"},"111":{"name":"Tiago Esgaio","club":"Arouca"},"112":{"name":"José Fontán","club":"Arouca"},"113":{"name":"Taichi Fukui","club":"Arouca"},"114":{"name":"Lee Hyun-ju","club":"Arouca"},"115":{"name":"Pablo Gozálbez","club":"Arouca"},"116":{"name":"Naïs Djouahra","club":"Arouca"},"117":{"name":"Alfonso Trezza","club":"Arouca"},"118":{"name":"Emblema","club":"Vitória Guimarães"},"119":{"name":"Oliwier Zych","club":"Vitória Guimarães"},"120":{"name":"João Mendes","club":"Vitória Guimarães"},"121":{"name":"Thiago Balieiro","club":"Vitória Guimarães"},"122":{"name":"Gonçalo Nogueira","club":"Vitória Guimarães"},"123":{"name":"Samu Silva","club":"Vitória Guimarães"},"124":{"name":"Telmo Arcanjo","club":"Vitória Guimarães"},"125":{"name":"Gustavo Silva","club":"Vitória Guimarães"},"126":{"name":"Oumar Camara","club":"Vitória Guimarães"},"127":{"name":"Emblema","club":"Estoril"},"128":{"name":"Joel Robles","club":"Estoril"},"129":{"name":"Pedro Carvalho","club":"Estoril"},"130":{"name":"Francisco Ferro","club":"Estoril"},"131":{"name":"João Carvalho","club":"Estoril"},"132":{"name":"Xeka","club":"Estoril"},"133":{"name":"Jordan Holsgrove","club":"Estoril"},"134":{"name":"Yanis Begraoui","club":"Estoril"},"135":{"name":"Rafik Guitane","club":"Estoril"},"136":{"name":"Emblema","club":"Alverca"},"137":{"name":"Matheus Mendes","club":"Alverca"},"138":{"name":"Nabil Zoubdi Touaizi","club":"Alverca"},"139":{"name":"Sergi Gómez","club":"Alverca"},"140":{"name":"Ian Luccas","club":"Alverca"},"141":{"name":"Davy Gui","club":"Alverca"},"142":{"name":"Chiquinho","club":"Alverca"},"143":{"name":"Vivaldo Semedo","club":"Alverca"},"144":{"name":"Lucas Figueiredo","club":"Alverca"},"145":{"name":"Emblema","club":"Rio Ave"},"146":{"name":"Ennio van der Gouw","club":"Rio Ave"},"147":{"name":"Gustavo Mancha","club":"Rio Ave"},"148":{"name":"Mários Vrousái","club":"Rio Ave"},"149":{"name":"Andreas Ntoi","club":"Rio Ave"},"150":{"name":"Diogo Nascimento","club":"Rio Ave"},"151":{"name":"Roland Galčík","club":"Rio Ave"},"152":{"name":"Tamble Monteiro","club":"Rio Ave"},"153":{"name":"Jalen Blesa","club":"Rio Ave"},"154":{"name":"Emblema","club":"Santa Clara"},"155":{"name":"Lucas França","club":"Santa Clara"},"156":{"name":"Emanuel Moreira","club":"Santa Clara"},"157":{"name":"Pedro Pacheco","club":"Santa Clara"},"158":{"name":"Pedro Ferreira","club":"Santa Clara"},"159":{"name":"Tiago Ribeiro","club":"Santa Clara"},"160":{"name":"Vinícius Lopes","club":"Santa Clara"},"161":{"name":"Gonçalo Paciência","club":"Santa Clara"},"162":{"name":"Sorriso","club":"Santa Clara"},"163":{"name":"Emblema","club":"Nacional"},"164":{"name":"Renato Marin","club":"Nacional"},"165":{"name":"Wesley Gasolina","club":"Nacional"},"166":{"name":"Léo Santos","club":"Nacional"},"167":{"name":"Igor Liziero","club":"Nacional"},"168":{"name":"Marcus Jensen","club":"Nacional"},"169":{"name":"Miguel Baeza","club":"Nacional"},"170":{"name":"Pablo Ruan","club":"Nacional"},"171":{"name":"Stavros Gavriel","club":"Nacional"},"172":{"name":"Emblema","club":"Estrela da Amadora"},"173":{"name":"Léo Linck","club":"Estrela da Amadora"},"174":{"name":"Rafa Soares","club":"Estrela da Amadora"},"175":{"name":"Stefan Leković","club":"Estrela da Amadora"},"176":{"name":"Lovro Zvonarek","club":"Estrela da Amadora"},"177":{"name":"Eddy Doué","club":"Estrela da Amadora"},"178":{"name":"Ianis Stoica","club":"Estrela da Amadora"},"179":{"name":"Abraham Marcus","club":"Estrela da Amadora"},"180":{"name":"Leandro Antonetti","club":"Estrela da Amadora"},"181":{"name":"Emblema","club":"Casa Pia"},"182":{"name":"André Gomes","club":"Casa Pia"},"183":{"name":"João Goulart","club":"Casa Pia"},"184":{"name":"Abdu Conté","club":"Casa Pia"},"185":{"name":"João Rego","club":"Casa Pia"},"186":{"name":"Lawrence Ofori","club":"Casa Pia"},"187":{"name":"Rochinha","club":"Casa Pia"},"188":{"name":"Alassana Jatta","club":"Casa Pia"},"189":{"name":"Henrique Araújo","club":"Casa Pia"},"190":{"name":"Emblema","club":"Marítimo"},"191":{"name":"Alfonso Pastor","club":"Marítimo"},"192":{"name":"Romain Correia","club":"Marítimo"},"193":{"name":"Rafael Fernandes","club":"Marítimo"},"194":{"name":"Rodrigo Andrade","club":"Marítimo"},"195":{"name":"Raphael Guzzo","club":"Marítimo"},"196":{"name":"Maurice Boakye","club":"Marítimo"},"197":{"name":"Simo Bouzaidi","club":"Marítimo"},"198":{"name":"Martín Tejón","club":"Marítimo"},"199":{"name":"Emblema","club":"Académico Viseu"},"200":{"name":"Ewerthon","club":"Académico Viseu"},"201":{"name":"Anthony Correia","club":"Académico Viseu"},"202":{"name":"Gustavo Costa","club":"Académico Viseu"},"203":{"name":"Cihan Kahraman","club":"Académico Viseu"},"204":{"name":"Luís Silva","club":"Académico Viseu"},"205":{"name":"Soufiane Messeguem","club":"Académico Viseu"},"206":{"name":"André Clóvis","club":"Académico Viseu"},"207":{"name":"Álvaro Zamora","club":"Académico Viseu"},"208":{"name":"André Silva","club":"Porto"},"209":{"name":"Diogo Nascimento","club":"Rio Ave"},"210":{"name":"Doumbia","club":"Sporting CP"},"211":{"name":"Santiago Giménez","club":"Porto"},"212":{"name":"Denis Huseinbašić","club":"Braga"},"213":{"name":"Hwang In-beom","club":"Porto"},"214":{"name":"Ibrahima Ba","club":"Sporting CP"},"215":{"name":"Jesse Derry","club":"Sporting CP"},"216":{"name":"Jhon Durán","club":"Benfica"},"217":{"name":"Geórgios Koútsias","club":"Famalicão"},"218":{"name":"Andreas Lausen","club":"Gil Vicente"},"219":{"name":"Clément Lenglet","club":"Benfica"},"220":{"name":"Lovro Zvonarek","club":"Estrela da Amadora"},"221":{"name":"Sergi Altimira","club":"Sporting CP"},"222":{"name":"Sergio Barcia","club":"Braga"},"223":{"name":"Silas Andersen","club":"Sporting CP"},"224":{"name":"Tiago Andrade","club":"Moreirense"},"225":{"name":"Rodrigo Zalazar","club":"Sporting CP"},"208P":{"name":"André Silva","club":"Porto"},"209P":{"name":"Diogo Nascimento","club":"Rio Ave"},"210P":{"name":"Doumbia","club":"Sporting CP"},"211P":{"name":"Santiago Giménez","club":"Porto"},"212P":{"name":"Denis Huseinbašić","club":"Braga"},"213P":{"name":"Hwang In-beom","club":"Porto"},"214P":{"name":"Ibrahima Ba","club":"Sporting CP"},"215P":{"name":"Jesse Derry","club":"Sporting CP"},"216P":{"name":"Jhon Durán","club":"Benfica"},"217P":{"name":"Geórgios Koútsias","club":"Famalicão"},"218P":{"name":"Andreas Lausen","club":"Gil Vicente"},"219P":{"name":"Clément Lenglet","club":"Benfica"},"220P":{"name":"Lovro Zvonarek","club":"Estrela da Amadora"},"221P":{"name":"Sergi Altimira","club":"Sporting CP"},"222P":{"name":"Sergio Barcia","club":"Braga"},"223P":{"name":"Silas Andersen","club":"Sporting CP"},"224P":{"name":"Tiago Andrade","club":"Moreirense"},"225P":{"name":"Rodrigo Zalazar","club":"Sporting CP"},"226":{"name":"Anísio Cabral","club":"Benfica"},"227":{"name":"Flávio Gonçalves","club":"Sporting CP"},"228":{"name":"Gil Martins","club":"Gil Vicente"},"229":{"name":"João Veloso","club":"Moreirense"},"230":{"name":"Jesse Derry","club":"Sporting CP"},"231":{"name":"Miguel Nogueira","club":"Vitória Guimarães"},"232":{"name":"Oskar Pietuszewski","club":"Porto"},"233":{"name":"Santiago Serra","club":"Estrela da Amadora"},"234":{"name":"Tommy Marqués","club":"Braga"},"235":{"name":"Borja Sainz","club":"Porto"},"236":{"name":"Oumar Camara","club":"Vitória Guimarães"},"237":{"name":"Chiquinho","club":"Alverca"},"238":{"name":"Mario Dorgeles","club":"Braga"},"239":{"name":"Geny Catamo","club":"Sporting CP"},"240":{"name":"Nestory Irankunda","club":"Sporting CP"},"241":{"name":"Martín Tejón","club":"Marítimo"},"242":{"name":"Rafa Silva","club":"Benfica"},"243":{"name":"William Gomes","club":"Porto"},"244":{"name":"Diogo Costa / Vítor Baía","club":"Porto"},"245":{"name":"Claudio Echeverri / Aimar","club":"Benfica"},"246":{"name":"Victor Froholdt / Lucho González","club":"Porto"},"247":{"name":"Jesse Derry / Cristiano Ronaldo","club":"Sporting CP"},"248":{"name":"Clément Lenglet / Nicolas Otamendi","club":"Benfica"},"249":{"name":"Luís Guilherme / Francisco Trincão","club":"Sporting CP"},"250":{"name":"Luis Suárez / Liedson","club":"Sporting CP"},"251":{"name":"Gianluca Prestianni / Ángel Di María","club":"Benfica"},"252":{"name":"William Gomes / Ricardo Quaresma","club":"Porto"},"F1":{"name":"Fantástica Do Futebol Português","club":""},"S1":{"name":"Alan Varela","club":"Porto"},"S2":{"name":"Fredrik Aursnes","club":"Benfica"},"S3":{"name":"Diogo Costa","club":"Porto"},"S4":{"name":"Gonçalo Inácio","club":"Sporting CP"},"S5":{"name":"Luis Suárez","club":"Sporting CP"},"S6":{"name":"Vangélis Pavlídis","club":"Benfica"},"S7":{"name":"Pepê","club":"Porto"},"S8":{"name":"Ricardo Horta","club":"Braga"},"S9":{"name":"Andreas Schjelderup","club":"Benfica"},"BV1":{"name":"André Silva","club":"Porto"},"BV2":{"name":"Sergi Altimira","club":"Sporting CP"},"BV3":{"name":"João Palhinha","club":"Benfica"},"AU-1":{"name":"Fredrik Aursnes","club":"Benfica"},"AU-2":{"name":"Vangélis Pavlídis","club":"Benfica"},"AU-3":{"name":"Samuel Dahl","club":"Benfica"},"AU-4":{"name":"Alberto Costa","club":"Porto"},"AU-5":{"name":"William Gomes","club":"Porto"},"AU-6":{"name":"Sergi Altimira","club":"Sporting CP"},"AU-7":{"name":"Rui Silva","club":"Sporting CP"},"AU-8":{"name":"Dodi Lukébakio","club":"Benfica"},"AU-9":{"name":"Gabri Veiga","club":"Porto"},"AU-10":{"name":"Gonçalo Inácio","club":"Sporting CP"},"AU-11":{"name":"Pau Víctor","club":"Braga"},"AU-12":{"name":"Andreas Schjelderup","club":"Benfica"},"AU-13":{"name":"Samu Aghehowa","club":"Porto"}});
+const failedFrontImages = new Set();
+let frontsDown = false, frontsProbe = null, frontsRound = 0;   // frontsDown: the host does not have the catalogue pictures
+const FRONTS_OFF = "idolos-fronts-off";       // remembered for a day, so the next visits do not ask again
+try { frontsDown = Date.now() - Number(localStorage.getItem(FRONTS_OFF) || 0) < 86400000; } catch (e) {}
+// One small request (headers only): is a catalogue picture really a picture? true / false / null = cannot tell.
+function probeFronts() {
+  return frontsProbe ??= fetch("assets/idolos-fronts/1.jpg", { method: "HEAD", cache: "no-store" })
+    .then((r) => (r.ok ? /^image\//i.test(r.headers.get("Content-Type") || "") : r.status === 404 ? false : null), () => null)
+    .finally(() => { setTimeout(() => { frontsProbe = null; }, 5000); });
+}
+function frontFailedOnce() {
+  if (frontsDown) return;
+  probeFronts().then((ok) => { if (ok !== false || frontsDown) return; frontsDown = true; try { localStorage.setItem(FRONTS_OFF, String(Date.now())); } catch (e) {} render(); });
+}
+// The connection is back, or the app is looked at again: give failed pictures another chance.
+function retryFronts() {
+  if (frontsDown) { probeFronts().then((ok) => { if (ok !== true) return; frontsDown = false; try { localStorage.removeItem(FRONTS_OFF); } catch (e) {} failedFrontImages.clear(); frontsRound++; render(); }); return; }
+  if (failedFrontImages.size) { failedFrontImages.clear(); frontsRound++; render(); }
+}
+addEventListener("online", retryFronts);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") retryFronts(); });
+const frontImageRetries = new WeakMap();
+const resolvedFrontImages = new Map();
+const frontMeta = (c) => CARD_FRONTS[c] || null;
+// Retry a temporarily failed bundled picture twice, with a short stagger.
+// Personal-photo URLs are not retried or rewritten. No ownership data is involved.
+function retryFrontImage(image, code) {
+  const file = frontMeta(code)?.file;
+  const bundled = file ? "assets/idolos-fronts/" + file : "";
+  const original = image.getAttribute("src") || "";
+  if (!bundled || original.split("?")[0] !== bundled) return false;
+  if (frontsDown) return false;
+  frontFailedOnce();
+  let state = frontImageRetries.get(image);
+  if (!state || state.bundled !== bundled) state = { bundled, attempts: 0 };
+  if (state.attempts >= 2) return false;
+  const attempt = ++state.attempts;
+  const nextVersion = Number(original.match(/[?&]front_retry=20261230-(\d+)/)?.[1] || 0) + 1;
+  frontImageRetries.set(image, state);
+  setTimeout(() => {
+    // A rerender, closed viewer or different card must not receive an old retry.
+    if (!image.isConnected || image.getAttribute("src") !== original) return;
+    if (frontsDown) { image.dispatchEvent(new Event("error")); return; }
+    image.src = bundled + "?front_retry=20261230-" + nextVersion;
+  }, 450 * attempt + Math.floor(Math.random() * 250));
+  return true;
+}
+function rememberFailedFront(image, code) {
+  const original = image.getAttribute("src") || "";
+  failedFrontImages.add(original);
+  const file = frontMeta(code)?.file;
+  const bundled = file ? "assets/idolos-fronts/" + file : "";
+  if (bundled && original.split("?")[0] === bundled) {
+    failedFrontImages.add(bundled);
+    resolvedFrontImages.delete(bundled);
+  }
+}
+function rememberLoadedFront(image, code) {
+  const file = frontMeta(code)?.file;
+  const bundled = file ? "assets/idolos-fronts/" + file : "";
+  const original = image.getAttribute("src") || "";
+  if (!bundled || original.split("?")[0] !== bundled || !image.naturalWidth) return;
+  failedFrontImages.delete(original); failedFrontImages.delete(bundled);
+  // Reuse a successful retry after the grid rerenders instead of the failed URL.
+  if (original !== bundled) resolvedFrontImages.set(bundled, original);
+}
+function frontPicture(c) {
+  const personal = photo(c);
+  if (personal && !failedFrontImages.has(personal)) return personal;
+  const file = frontsDown ? "" : frontMeta(c)?.file;
+  const bundled = file ? "assets/idolos-fronts/" + file : "";
+  const resolved = resolvedFrontImages.get(bundled) || bundled;
+  return resolved && !failedFrontImages.has(resolved) ? resolved : "";
+}
+function frontLabel(c) {
+  const f = frontMeta(c);
+  return f ? [f.name, f.club].filter(Boolean).join(" · ") : "";
+}
+const frontUnavailable = (c) => frontMeta(c)?.file ? "Imagem indisponível" : "Imagem ainda não disponível";
+// Each card without a picture is drawn as its number on the club's colours. No crest, logo or photograph is used.
+const CLUB_COLOURS = { "Sporting CP": "#0a7a43 #fff", "Porto": "#1b4fa0 #fff", "Benfica": "#d0202a #fff", "Braga": "#c4202b #fff", "Gil Vicente": "#c8262c #1d3f8f", "Vitória Guimarães": "#22252a #fff", "Moreirense": "#0f7a4a #fff", "Estrela da Amadora": "#c22a30 #0f7a45", "Académico Viseu": "#22252a #fff", "Estoril": "#c79a00 #1c4a9c", "Famalicão": "#1f4b9b #fff", "Rio Ave": "#0f7f49 #fff", "Alverca": "#b4232d #1d3f8f", "Marítimo": "#0e7040 #c8232c", "Arouca": "#b38600 #1c4595", "Santa Clara": "#c1222b #fff", "Nacional": "#26292e #fff", "Casa Pia": "#26292e #fff" };
+const clubStyle = (club) => { const [a, b] = (CLUB_COLOURS[club] || "#0e3b2e #f2b705").split(" "); return "--club:" + a + ";--trim:" + b; };
+function frontMarkup(c, n, pic) {
+  const f = frontMeta(c);
+  return '<span class="front-media">' +
+    (pic ? '<img data-card-front="' + esc(c) + '" src="' + esc(pic) + '" alt="" loading="lazy" decoding="async" width="143" height="200">' : "") +
+    '<span class="front-fallback front-drawn"' + (pic ? " hidden" : "") + ' style="' + clubStyle(f?.club) + '" aria-hidden="true"><i' + (String(c).length > 3 ? " data-long" : "") + '>' + esc(c) + '</i></span></span>' +
+    '<span class="front-caption"><span class="front-code">' + esc(c) + '</span>' +
+    (f ? '<strong class="front-player" style="--len:' + Math.max(6, ...String(f.name).split(/[\s-]+/).map((w) => w.length)) + '">' + esc(f.name) + '</strong>' + (f.club ? '<span class="front-club">' + esc(f.club) + '</span>' : "") : "") +
+    '</span><span class="front-state" aria-hidden="true">' + (n ? "Tenho" : "Falta") + '</span>';
+}
+// Image failure changes only the illustration. The card's controls stay usable.
+$("sections").addEventListener("load", (e) => {
+  const image = e.target;
+  if (image instanceof HTMLImageElement && image.dataset.cardFront) rememberLoadedFront(image, image.dataset.cardFront);
+}, true);
+$("vimg").addEventListener("load", () => { if (vcode) rememberLoadedFront($("vimg"), vcode); });
+$("sections").addEventListener("error", (e) => {
+  const image = e.target;
+  if (!(image instanceof HTMLImageElement) || !image.dataset.cardFront) return;
+  const original = image.getAttribute("src") || "";
+  if (retryFrontImage(image, image.dataset.cardFront)) return;
+  rememberFailedFront(image, image.dataset.cardFront);
+  const replacement = frontPicture(image.dataset.cardFront);
+  if (replacement && replacement !== original) { image.src = replacement; return; }
+  image.hidden = true;
+  const fallback = image.parentElement?.querySelector(".front-fallback");
+  if (fallback) { fallback.textContent = "Imagem indisponível"; fallback.hidden = false; }
+}, true);
+$("vimg").addEventListener("error", () => {
+  if (!vcode) return;
+  const original = $("vimg").getAttribute("src") || "";
+  if (retryFrontImage($("vimg"), vcode)) return;
+  rememberFailedFront($("vimg"), vcode);
+  const replacement = frontPicture(vcode);
+  if (replacement && replacement !== original) { $("vimg").src = replacement; return; }
+  $("vimg").hidden = true; $("vnone").hidden = false;
+  $("vnone").textContent = "Imagem indisponível";
+});
+// Retain Enter/Space tap-to-add. Alt+Enter opens the same detail as a long press.
+$("sections").addEventListener("keydown", (e) => {
+  if (!e.altKey || e.key !== "Enter" || SWAP) return;
+  const tile = e.target.closest(".slot");
+  if (!tile) return;
+  e.preventDefault();
+  openViewer(tile.dataset.code, tile);
+});
+// Keep this modal's keyboard focus inside it, and restore pre-existing inert state.
+let frontViewerBackground = [];
+function lockFrontViewerBackground() {
+  if (frontViewerBackground.length) return;
+  const viewer = $("viewer");
+  for (const element of viewer.parentElement.children) {
+    if (element === viewer || ["SCRIPT", "STYLE", "LINK"].includes(element.tagName)) continue;
+    frontViewerBackground.push([element, element.hasAttribute("inert")]);
+    element.setAttribute("inert", "");
+  }
+}
+function unlockFrontViewerBackground() {
+  for (const [element, wasInert] of frontViewerBackground) {
+    if (!wasInert) element.removeAttribute("inert");
+  }
+  frontViewerBackground = [];
+}
+function frontCanFocus(element) {
+  return element && element.isConnected && !element.disabled &&
+    !element.closest("[hidden], [inert]") && element.getClientRects().length > 0;
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Tab" || $("viewer").hidden) return;
+  const controls = [...$("viewer").querySelectorAll('button, a[href], input, select, textarea, [tabindex]')]
+    .filter((element) => element.tabIndex >= 0 && frontCanFocus(element));
+  e.preventDefault();
+  if (!controls.length) { $("vclose").focus(); return; }
+  const index = controls.indexOf(document.activeElement);
+  const next = index < 0 ? (e.shiftKey ? controls.length - 1 : 0) :
+    (index + (e.shiftKey ? -1 : 1) + controls.length) % controls.length;
+  controls[next].focus();
+});
+document.addEventListener("focusin", (e) => {
+  if (!$("viewer").hidden && !$("viewer").contains(e.target)) $("vclose").focus();
+});
+// ---- End presentation-only catalogue fronts ----
+
+
+// Quantities as saved: only whole numbers above zero count; anything else in a damaged entry counts as nothing (never text).
+function qty(o) { const out = {}; if (o && typeof o === "object") for (const [c, x] of Object.entries(o)) { const n = typeof x === "string" && /^\d{1,4}$/.test(x) ? Number(x) : x; if (Number.isInteger(n) && n > 0 && n <= 9999) out[c] = n; } return out; }
+function tally(moves) {
+  const owned = {};
+  for (const m of moves) {
+    if (m.undone) continue;
+    for (const [c, n] of Object.entries(qty(m.add))) if (ORDER.has(c)) owned[c] = (owned[c] || 0) + n;
+    for (const [c, n] of Object.entries(qty(m.remove))) if (ORDER.has(c)) owned[c] = (owned[c] || 0) - n;
+  }
+  return owned;
+}
+function applyMoves() {
+  const moves = MOVES.slice().sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  OWNED = tally(moves);
+  for (const c of Object.keys(OWNED)) if (OWNED[c] <= 0) delete OWNED[c];
+  PHOTOS = { ...(DATA.photos || {}) };
+  for (const m of moves) if (!m.undone) for (const [c, id] of Object.entries(m.photos || {})) if (typeof id === "string" && /^[\w.~:@+-]+$/.test(id)) PHOTOS[c] = "/_blob/" + id;
+  const last = moves.filter((m) => !m.undone && Object.keys(m.add || {}).length).pop();
+  newest = new Set(last ? Object.keys(last.add) : []);
+}
+
+const WHEN = new Intl.DateTimeFormat("pt-PT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+let logLimit = 20;
+let state = { goal: "252", filter: "all", lang: "pt", q: "", friend: "", fm: "spares", dget: "", dgive: "", addtype: "" };
+let qrShown = false, mineShown = false;
+const save = () => { try { localStorage.setItem(DATA.storeKey || "idolos-view", JSON.stringify(state)); } catch (e) {} };
+const goalOf = () => GOALS.find((g) => g.id === "314"); // Count the entire collection, including all four sections.
+const inGoal = (c) => goalOf().count.includes(SECTION_OF.get(c));
+
+// ---- Reading typed or pasted card codes: 12, 77-80, S3, S1-S9, 12P, AU-2, "132 x2" ----
+const TOK = /(?<![A-Z0-9À-Ý])(?:(AU|BV|S|F)[\s-]?)?(\d{1,4})(P)?(?![A-Z0-9À-Ý])/g;
+const codeOf = (pre, n, p) => p ? (pre ? "" : n + "P") : pre === "AU" ? "AU-" + n : pre + n;
+function readCodes(line, keepRepeats) {
+  const odd = []; let cut = false;                       // odd: written in a way that could mean two things; never guessed
+  const t = line.normalize("NFC").toUpperCase()
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/[\u2010-\u2015\u2212]/g, "-")
+    .replace(/[IÍ]DOLOS\s*\d{4}\s*-\s*\d{2}/g, " ")
+    .replace(/(\d)\*(?=\d)/g, "$1X")                                              // 5*2
+    .replace(/\b(AU|BV|S|F)[ \t.\-]+(?=\d)/g, (m, a) => a === "AU" ? "AU-" : a)    // AU 3, AU.3, S 3
+    .replace(/\bP(?:OWER)?[ \t]*(\d{1,3})(?![\dP])/g, "$1P")                      // P5, P 5, Power 5
+    .replace(/(\d)[ \t]+P(?![\wÀ-Ú])/g, "$1P")                                    // 5 P
+    .split("\n").map((l) => /^\s*-\s+/.test(l) ? l.replace(/(^|\s)-\s+/g, " ") : l.replace(/\d+P?(?:\s+-\s+\d+P?){2,}/g, (m) => m.replace(/\s+-\s+/g, " "))).join("\n")   // "- 5 - 12 - 30" is a list
+    .replace(/(^|[\s,;])(\d+)[X×][ \t]+(\d+P?)/g, (m, a, x, y) => { odd.push(x + "x " + y); return a + " "; })   // "2x 15": two of the 15, or fifteen of the 2?
+    .replace(/(\b[A-Z]*-?\d+P?)\s*[X×]\s*(\d+)/g, keepRepeats ? (m, a, k) => { if (Number(k) > 99) cut = true; return (" " + a).repeat(Math.min(99, Number(k))); } : "$1")
+    .replace(/(^|\s)\d+\s*[X×](?=\s)/g, "$1");
+  const toks = [...t.matchAll(TOK)].map((m) => ({ pre: m[1] || "", n: Number(m[2]), p: !!m[3], raw: m[0].trim(), i: m.index, end: m.index + m[0].length }));
+  const codes = [], unknown = [...odd];
+  if (keepRepeats) { let rest = t; for (const k of toks.slice().reverse()) rest = rest.slice(0, k.i) + " " + rest.slice(k.end); for (const m of rest.matchAll(/[^\s,;:·]*\d[^\s,;:·]*/g)) unknown.push(m[0].toLowerCase()); }   // "carta5", "5a": say so instead of ignoring them
+  const one = (tk) => { const c = codeOf(tk.pre, tk.n, tk.p); ORDER.has(c) ? codes.push(c) : unknown.push(tk.raw); };
+  for (let k = 0; k < toks.length; k++) {
+    const a = toks[k], b = toks[k + 1];
+    const joined = b && /^\s*-\s*$/.test(t.slice(a.end, b.i));
+    const samePre = b && (!a.pre || !b.pre || a.pre === b.pre);
+    if (joined && samePre && b.n > a.n && b.n - a.n <= 300) {
+      const pre = a.pre || b.pre, p = a.p || b.p;
+      const found = range(a.n, b.n, (n) => codeOf(pre, n, p)).filter((c) => ORDER.has(c));
+      found.length ? codes.push(...found) : unknown.push(a.raw + "-" + b.raw);
+      k++;
+    } else one(a);
+  }
+  return { codes, unknown, cut };
+}
+const NEED = /FALT|MISS|NEED|PRECIS|PROCUR|QUERO|WANT|BUSCO/;
+const SPARE = /REPET|SPARE|DUPL|TENHO|TROCO|SOBR|HAVE|DISPON/;
+function readFriend(text, fallback) {
+  const spares = new Set(), needs = new Set(), unknown = [];
+  let mode = fallback;
+  const parts = text.replace(/n[ãa]o\s+tenho/gi, "faltam").split(new RegExp("\\n|(?=" + NEED.source + "|" + SPARE.source + ")", "i"));   // both lists may come in one line
+  for (const raw of parts) {
+    const u = raw.toUpperCase(), n = u.search(NEED), s = u.search(SPARE);
+    if (n >= 0 || s >= 0) mode = n >= 0 && (s < 0 || n < s) ? "needs" : "spares";
+    const r = readCodes(raw);
+    r.codes.forEach((c) => (mode === "needs" ? needs : spares).add(c));
+    unknown.push(...r.unknown);
+  }
+  return { spares, needs, unknown };
+}
+// A swap receipt from the other phone: "Recebes: …" is what you get, "Dás: …" what you give.
+// The same swap already saved on this phone in the last day (the other phone's receipt read back, or read twice).
+function swapDone(rc) {
+  const key = (o) => JSON.stringify(Object.entries(o).sort());
+  const g = key(countOf(rc.get)), v = key(countOf(rc.give)), since = Date.now() - 86400000;
+  return (MOVES || []).some((m) => m.type === "swap" && !m.undone && Date.parse(m.at) > since && key(qty(m.add)) === g && key(qty(m.remove)) === v);
+}
+function readReceipt(text) {
+  if (!text.includes(MARK)) return null;
+  const out = { get: [], give: [] };
+  for (const raw of text.split(/\n/)) {
+    const u = raw.toUpperCase();
+    const r = readCodes(raw.replace(/^[^:]*:/, " "), true).codes;
+    if (/^\s*(RECEBES|YOU GET)/.test(u)) out.get.push(...r);
+    else if (/^\s*(DÁS|DAS|YOU GIVE)/.test(u)) out.give.push(...r);
+  }
+  out.get = out.get.slice(0, 200); out.give = out.give.slice(0, 200);   // no real swap is bigger; a made-up code cannot flood the page
+  return out;
+}
+
+// Numbers in a row become ranges: 1–4, 6–76.
+function ranges(codes, dash) {
+  const out = [];
+  let run = null;
+  const close = () => { if (run) out.push(run[0] === run[1] ? String(run[0]) : run[0] + dash + run[1]); run = null; };
+  for (const c of codes) {
+    const n = /^\d+$/.test(c) ? Number(c) : NaN;
+    if (run && n === run[1] + 1) { run[1] = n; continue; }
+    close();
+    if (Number.isNaN(n)) out.push(c); else run = [n, n];
+  }
+  close();
+  return out.join(", ");
+}
+const copyLine = (n) => "Ídolos 2026-27 · cópia: " + (ALL.filter((c) => n(c) > 0).map((c) => n(c) > 1 ? c + "x" + n(c) : c).join(" ") || "-");
+const waLink = (text) => "https://wa.me/?text=" + encodeURIComponent(text);
+const list = (cs) => cs.map((c) => c + (held(c) > 2 ? " ×" + (held(c) - 1) : "")).join(", ");
+const countOf = (codes) => codes.reduce((m, c) => ((m[c] = (m[c] || 0) + 1), m), {});
+const spell = (m) => Object.entries(m).sort((a, b) => byOrder(a[0], b[0])).map(([c, n]) => c + (n > 1 ? " ×" + n : "")).join(", ");
+
+function renderQuick() {
+  const r = readCodes(state.q);
+  const seen = [...new Set(r.codes)];
+  if (!seen.length && !r.unknown.length) { $("qout").innerHTML = ""; return; }
+  const chips = seen.map((c) => {
+    const n = held(c);
+    if (n > 1) return '<span class="chip have"><b>' + esc(c) + "</b>tens · " + plural(n - 1, "repetida", "repetidas") + "</span>";
+    if (n === 1) return '<span class="chip have"><b>' + esc(c) + "</b>tens</span>";
+    return inGoal(c) ? '<span class="chip need"><b>' + esc(c) + "</b>precisas</span>" : '<span class="chip unk"><b>' + esc(c) + "</b>em falta, fora desta meta</span>";
+  }).concat(r.unknown.map((x) => '<span class="chip unk"><b>' + esc(x) + "</b>não é desta coleção</span>"));
+  const need = seen.filter((c) => !held(c) && inGoal(c));
+  const sum = !seen.length ? "" : need.length ? "Precisas de " + need.length + " destas: " + esc(need.join(", ")) + "." : "Não precisas de nenhuma destas.";
+  $("qout").innerHTML = '<div class="chips">' + chips.join("") + "</div>" + (sum ? '<p class="sum">' + sum + "</p>" : "") +
+    (need.length ? '<div class="row"><button type="button" class="alt small" id="q2get">Pôr estas em “Recebo”</button></div>' : "");
+}
+
+// ---- Swap: what their list offers you ----
+let offer = { get: [], give: [] };
+function renderTrade() {
+  for (const m of ["spares", "needs"]) $("fm-" + m).checked = state.fm === m;
+  offer = { get: [], give: [] };
+  if (!state.friend.trim()) { $("tout").innerHTML = ""; return; }
+  const f = readFriend(state.friend, state.fm);
+  const theirSpares = [...f.spares].sort(byOrder), theirNeeds = [...f.needs].sort(byOrder);
+  const wanted = theirSpares.filter((c) => !held(c));
+  const get = wanted.filter((c) => inGoal(c) && !isAuto(c)), getA = wanted.filter((c) => inGoal(c) && isAuto(c));
+  const outside = wanted.filter((c) => !inGoal(c));
+  const mine = theirNeeds.filter((c) => held(c) > 1);
+  const give = mine.filter((c) => !isAuto(c)), giveA = mine.filter(isAuto);
+  offer = { get: [...get, ...getA], give: [...give, ...giveA] };
+  const fair = Math.min(get.length, give.length);
+  const read = "Lido da lista do outro: " + plural(theirSpares.length, "repetida", "repetidas") + ", " + theirNeeds.length + " em falta." +
+    (f.unknown.length ? " Não são desta coleção: " + esc(f.unknown.join(", ")) + "." : "");
+  let note;
+  if (!theirNeeds.length) note = "A lista do outro não tem cartas em falta, por isso só aparece o que podes receber.";
+  else if (!get.length && !give.length) note = "Ainda não há troca possível entre vocês.";
+  else note = "Troca justa: " + fair + " por " + fair + ". Toca nas cartas para as pôr na troca abaixo.";
+  const chipsFor = (cs, side) => cs.length ? '<div class="chips">' + cs.map((c) => '<button type="button" class="chip" data-' + side + '="' + esc(c) + '" aria-pressed="' + inDeal(side, c) + '"><b>' + esc(c) + "</b>" + (isAuto(c) ? "autógrafo" : "") + "</button>").join("") + "</div>" : '<p class="muted">Nenhuma</p>';
+  const out = outside.length ? '<p class="muted">Também tem ' + esc(outside.join(", ")) + ", que te faltam mas estão fora desta meta.</p>" : "";
+  $("tout").innerHTML = '<p class="muted">' + read + "</p>" +
+    '<div class="two"><div class="get"><span>Podes receber</span><span class="n">' + offer.get.length + "</span>" + chipsFor(offer.get, "get") + "</div>" +
+    "<div><span>Podes dar</span><span class=\"n\">" + offer.give.length + "</span>" + (theirNeeds.length ? chipsFor(offer.give, "give") : '<p class="muted">À espera da lista do que lhe falta</p>') + "</div></div>" +
+    '<p class="sum">' + note + "</p>" + (getA.length || giveA.length ? '<p class="muted">Os autógrafos só se trocam por outro autógrafo.</p>' : "") + out +
+    (offer.get.length || offer.give.length ? '<div class="row"><button type="button" id="fillall" class="alt">Pôr todas estas na troca</button></div>' : "");
+}
+const dealMemo = {};
+const dealCodes = (side) => { const s = state[side === "get" ? "dget" : "dgive"] || ""; const m = dealMemo[side]; if (m && m.s === s) return m.codes; const codes = readCodes(s, true).codes; dealMemo[side] = { s, codes }; return codes; };
+const inDeal = (side, c) => dealCodes(side).includes(c);
+function toggleDeal(side, c) {
+  const key = side === "get" ? "dget" : "dgive";
+  const cs = dealCodes(side);
+  const next = cs.includes(c) ? cs.filter((x) => x !== c) : [...cs, c].sort(byOrder);
+  state[key] = next.join(" ");
+  $(key).value = state[key];
+  dropSwapList(); save(); renderDeal(); renderTrade();
+}
+
+// ---- Swap: the cards you agree, checked against your album as you type ----
+function dealCheck() {
+  const get = readCodes(state.dget, true), give = readCodes(state.dgive, true);
+  const g = countOf(get.codes), v = countOf(give.codes);
+  const errors = [], warns = [];
+  for (const [c, n] of Object.entries(v)) {
+    if (held(c) === 0) errors.push("Não tens a " + c + ".");
+    else if (n > held(c)) errors.push("Só tens " + held(c) + " da " + c + ".");
+    else if (n === held(c)) warns.push(c);
+  }
+  if (get.unknown.length || give.unknown.length) errors.push("Não são desta coleção: " + [...get.unknown, ...give.unknown].join(", ") + ".");
+  const autoGet = get.codes.filter(isAuto).length, autoGive = give.codes.filter(isAuto).length;
+  return { get, give, g, v, errors, warns, autoMix: autoGet !== autoGive };
+}
+function renderDeal() {
+  const d = dealCheck();
+  $("dgetout").innerHTML = '<div class="chips">' + Object.entries(d.g).map(([c, n]) =>
+    held(c) ? '<span class="chip have"><b>' + esc(c) + "</b>" + (n > 1 ? "×" + n + " · " : "") + "já tens, fica repetida</span>"
+            : '<span class="chip need"><b>' + esc(c) + "</b>" + (n > 1 ? "×" + n + " · " : "") + "precisas</span>").join("") +
+    d.get.unknown.map((x) => '<span class="chip unk"><b>' + esc(x) + "</b>não é desta coleção</span>").join("") + "</div>";
+  $("dgiveout").innerHTML = '<div class="chips">' + Object.entries(d.v).map(([c, n]) =>
+    held(c) === 0 ? '<span class="chip bad"><b>' + esc(c) + "</b>não tens</span>" :
+    n > held(c) ? '<span class="chip bad"><b>' + esc(c) + "</b>só tens " + held(c) + "</span>" :
+    n === held(c) ? '<span class="chip warn"><b>' + esc(c) + "</b>" + (n > 1 ? "×" + n + " · " : "") + (n > 1 ? "todos os teus exemplares" : "o teu único exemplar") + "</span>" :
+    '<span class="chip have"><b>' + esc(c) + "</b>" + (n > 1 ? "×" + n + " · " : "") + "repetida</span>").join("") +
+    d.give.unknown.map((x) => '<span class="chip unk"><b>' + esc(x) + "</b>não é desta coleção</span>").join("") + "</div>";
+  const a = d.get.codes.length, b = d.give.codes.length;
+  $("dealsum").textContent = !a && !b ? "" : "Recebes " + a + ", dás " + b + "." + (a !== b && a && b ? " Não é uma por uma: confirmem que estão os dois de acordo." : "") + (d.autoMix ? " Os autógrafos só se trocam por outro autógrafo." : "");
+  $("doswap").disabled = !a && !b;
+}
+
+let pendingSwap = null;
+function dropSwapList() { if (!pendingSwap) return; pendingSwap = null; $("swapout").innerHTML = ""; }
+function startSwap() {
+  const d = dealCheck();
+  if (!d.get.codes.length && !d.give.codes.length) return;
+  if (d.errors.length) { $("swapout").innerHTML = '<div class="confirm"><p class="err">' + esc(d.errors.join(" ")) + "</p><p>Corrige os números acima e tenta outra vez.</p></div>"; return; }
+  pendingSwap = { add: d.g, remove: d.v, warns: d.warns.join(",") };
+  const tiles = (codes, side) => codes.slice().sort(byOrder).map((c, i) => {
+    const pic = side === "give" ? photo(c) : "";
+    return '<button type="button" class="tile" data-tick="' + side + i + '" aria-pressed="false" aria-label="' + esc((side === "give" ? "Dar " : "Receber ") + c) + '">' + (pic ? '<img src="' + esc(pic) + '" alt=""><span class="no">' + esc(c) + "</span>" : esc(c)) + "</button>";
+  }).join("") || '<p class="muted">Nada</p>';
+  const total = d.give.codes.length + d.get.codes.length;
+  $("swapout").innerHTML = '<div class="confirm"><p class="sum">Entreguem as cartas e marca cada uma quando muda de mãos.</p>' +
+    '<div class="hand"><div class="give"><h4>Dás (' + d.give.codes.length + ")</h4><div class=\"tiles\">" + tiles(d.give.codes, "give") + "</div></div>" +
+    '<div class="get"><h4>Recebes (' + d.get.codes.length + ")</h4><div class=\"tiles\">" + tiles(d.get.codes, "get") + "</div></div></div>" +
+    (d.warns.length ? '<p class="err">Vais dar o teu único exemplar de ' + esc(d.warns.join(", ")) + ": volta a faltar-te.</p>" : "") +
+    (d.autoMix ? '<p class="err">Atenção: os autógrafos só se trocam por outro autógrafo.</p>' : "") +
+    '<p class="sum" id="tickn" data-total="' + total + '">0 de ' + total + " marcadas</p>" +
+    '<div class="row"><button type="button" id="swapyes" class="btn gold big" disabled>Confirmar a troca</button><button type="button" id="swapno" class="alt">Voltar</button></div></div>';
+}
+function receiptText(add, remove) {
+  const pt = state.lang === "pt";
+  return [
+    pt ? "Ídolos 2026-27 · troca feita" : "Ídolos 2026-27 · swap done",
+    (pt ? "Recebes: " : "You get: ") + (spell(remove) || (pt ? "nada" : "nothing")),
+    (pt ? "Dás: " : "You give: ") + (spell(add) || (pt ? "nada" : "nothing")),
+    MARK
+  ].join("\n");
+}
+async function confirmSwap() {
+  if (!pendingSwap) return;
+  { const d = dealCheck(), same = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
+    if (d.errors.length || !same(d.g, pendingSwap.add) || !same(d.v, pendingSwap.remove) || d.warns.join(",") !== pendingSwap.warns) {
+      startSwap(); $("swapout").insertAdjacentHTML("afterbegin", '<p class="err">O álbum ou a troca mudaram. Vê a lista outra vez.</p>'); return; } }
+  const sw = pendingSwap;
+  pendingSwap = null;
+  await settleTaps();
+  const gone = Object.entries(sw.remove).filter(([c, n]) => n > held(c)).map(([c]) => c);
+  if (gone.length) { $("swapout").innerHTML = '<div class="confirm"><p class="err">Entretanto o álbum mudou: já não tens ' + esc(gone.join(", ")) + " para dar. Vê os números acima e tenta outra vez.</p></div>"; return; }
+  let saved = false, id = null;
+  $("swapyes").disabled = true;
+  if (canSave) {
+    try { id = await saveMove({ type: "swap", add: sw.add, remove: sw.remove, note: "" }); saved = true; }
+    catch (e) { $("swapout").innerHTML = '<div class="confirm"><p class="err">Não foi possível guardar a troca (' + esc(e && e.message || "erro") + "). Nada foi alterado. Tenta outra vez.</p></div>"; return; }
+  }
+  const text = receiptText(sw.add, sw.remove);
+  const pt = state.lang === "pt";
+  const forUpdate = [pt ? "Ídolos 2026-27 · troca" : "Ídolos 2026-27 · swap", (pt ? "Recebi: " : "I got: ") + (spell(sw.add) || "-"), (pt ? "Dei: " : "I gave: ") + (spell(sw.remove) || "-")].join("\n");
+  state.dget = ""; state.dgive = ""; $("dget").value = ""; $("dgive").value = ""; save();
+  $("swapout").innerHTML = '<div class="done"><p class="sum">' + (saved ? "Troca feita. O teu álbum está atualizado." : "Troca combinada. Esta página não consegue guardar: envia-a para o teu álbum ser atualizado.") + "</p>" +
+    '<p class="muted">A outra pessoa pode ler este código com a página do álbum dela para atualizar o seu, ou podes enviá-lo por WhatsApp.</p>' +
+    '<div class="qr on" id="qr3" role="img" aria-label="Código QR da troca"></div>' +
+    '<div class="copy"><textarea id="rmsg" readonly aria-label="Mensagem da troca">' + esc(saved ? text : forUpdate) + '</textarea><button type="button" id="rcopy">Copiar</button><a class="wa" href="' + esc(waLink(saved ? text : forUpdate)) + '" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>' +
+    (saved ? '<button type="button" class="alt" data-undo="' + esc(id) + '">Desfazer esta troca</button>' : "") + '<span id="rcopied" class="muted" aria-live="polite"></span></div></div>';
+  drawQr(text, $("qr3"), "Lê com a página do álbum no outro telemóvel para o atualizar.");
+  render();
+}
+
+function swapText() {
+  const goal = goalOf();
+  const counted = SECTIONS.filter((s) => goal.count.includes(s.id));
+  const total = counted.reduce((n, s) => n + s.codes.length, 0);
+  const spare = ALL.filter((c) => held(c) > 1);
+  const normal = spare.filter((c) => !isAuto(c)), autos = spare.filter(isAuto);
+  const missing = counted.flatMap((s) => s.codes.filter((c) => held(c) === 0));
+  const pt = state.lang === "pt";
+  return [
+    "Ídolos 2026-27",
+    (pt ? "Repetidas: " : "Spares: ") + (normal.length ? list(normal) : pt ? "nenhuma" : "none"),
+    autos.length ? (pt ? "Autógrafos repetidos (só troco por autógrafo): " : "Spare autographs (swapped only for an autograph): ") + list(autos) : "",
+    (pt ? "Faltam (" : "Missing (") + missing.length + (pt ? " de " : " of ") + total + "): " + (missing.length ? ranges(missing, "-") : pt ? "nenhuma" : "none")
+  ].filter(Boolean).join("\n");
+}
+
+// ---- Libraries kept beside the page, loaded only when needed ----
+const libs = {};
+function loadScript(src, name) {
+  if (window[name]) return Promise.resolve(window[name]);
+  return libs[src] ??= new Promise((ok, fail) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = () => (window[name] ? ok(window[name]) : fail(new Error("not loaded")));
+    s.onerror = () => { delete libs[src]; s.remove(); fail(new Error("not loaded")); };
+    document.head.appendChild(s);
+  });
+}
+async function drawQr(text, box, caption) {
+  try {
+    const qrcode = await loadScript("lib/qrcode.js", "qrcode");
+    qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
+    const q = qrcode(0, "L");
+    q.addData(text, "Byte");
+    q.make();
+    box.innerHTML = q.createSvgTag({ cellSize: 4, margin: 4, scalable: true }) + "<p>" + esc(caption) + "</p>";
+  } catch (e) {
+    box.innerHTML = "<p>Não foi possível criar o código QR aqui. Usa Copiar.</p>";
+  }
+}
+function renderQr() {
+  for (const [on, box, btn, label] of [[qrShown, "qr", "qrbtn", "código QR"], [mineShown, "qr2", "showmine", "o meu código QR"]]) {
+    $(box).classList.toggle("on", on);
+    $(btn).textContent = (on ? "Esconder " : "Mostrar ") + label;
+    $(btn).setAttribute("aria-expanded", String(on));
+    if (on) drawQr(swapText(), $(box), "Lê com a câmara do telemóvel, ou com a página do álbum, para ver esta lista de trocas.");
+  }
+}
+
+// ---- Reading a QR code from a photo ----
+async function imageCanvas(file, maxSide) {
+  let src;
+  try { src = await createImageBitmap(file, { imageOrientation: "from-image" }); }
+  catch (e) {
+    src = await new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => fail(new Error("Não foi possível abrir esta fotografia.")); i.src = URL.createObjectURL(file); });
+  }
+  const w = src.width || src.naturalWidth, h = src.height || src.naturalHeight;
+  const k = maxSide ? Math.min(1, maxSide / Math.max(w, h)) : 1;
+  const c = document.createElement("canvas");
+  c.width = Math.round(w * k); c.height = Math.round(h * k);
+  const g = c.getContext("2d", { willReadFrequently: true });
+  g.drawImage(src, 0, 0, c.width, c.height);
+  if (src.close) src.close();
+  return c;
+}
+// Text from the other phone, scanned or pasted: a swap receipt fills the deal, anything else is a list.
+function takeText(text) {
+  const rc = readReceipt(text);
+  if (rc && swapDone(rc)) {
+    state.dget = ""; state.dgive = ""; $("dget").value = ""; $("dgive").value = ""; dropSwapList();
+    $("qrstatus").textContent = "Esta troca já está no teu álbum. Não é preciso fazer mais nada.";
+  } else if (rc) {
+    state.dget = rc.get.join(" "); state.dgive = rc.give.join(" ");
+    $("dget").value = state.dget; $("dgive").value = state.dgive; dropSwapList();
+    $("qrstatus").textContent = "É uma troca vinda do outro telemóvel. Confirma abaixo e toca em Fazer a troca.";
+  } else if (!readCodes(text).codes.length) {
+    $("qrstatus").textContent = "Este código QR não tem uma lista de cartas nem uma troca."; return;
+  } else {
+    state.friend = text; $("friend").value = text; $("pastebox").open = true;
+    $("qrstatus").textContent = "Lista lida. Toca nas cartas que combinaram, ou põe-nas todas na troca.";
+  }
+  save(); renderTrade(); renderDeal();
+}
+async function scanQr(file) {
+  $("qrstatus").textContent = "A ler o código QR…";
+  try {
+    const jsQR = await loadScript("lib/jsQR.js", "jsQR");
+    let text = null;
+    for (const side of [1400, 900, 2400]) {
+      const c = await imageCanvas(file, side);
+      const img = c.getContext("2d").getImageData(0, 0, c.width, c.height);
+      const r = jsQR(img.data, c.width, c.height, { inversionAttempts: "attemptBoth" });
+      c.width = 0; c.height = 0;
+      if (r && r.data) { text = r.data; break; }
+    }
+    if (!text) { $("qrstatus").textContent = "Não encontrei nenhum código QR nesta fotografia. Aproxima o telemóvel para o código ocupar quase toda a fotografia, ou cola a lista."; return; }
+    takeText(text);
+  } catch (e) {
+    $("qrstatus").textContent = "Não foi possível ler o código QR aqui. Cola a lista.";
+  }
+}
+
+// ---- Add cards: the reader reads the photos on this phone; you check every number before it is added ----
+let found = [], fid = 0;
+let reading = false;
+const VENDOR = () => new URL("vendor/tesseract/", document.baseURI).href;
+async function cropBlob(canvas, b) {
+  const pad = 0.02 * (b.y1 - b.y0);
+  const x0 = Math.max(0, b.x0 - pad), y0 = Math.max(0, b.y0 - pad), x1 = Math.min(canvas.width, b.x1 + pad), y1 = Math.min(canvas.height, b.y1 + pad);
+  const s = Math.min(1, 640 / (y1 - y0));
+  const c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round((x1 - x0) * s)); c.height = Math.max(1, Math.round((y1 - y0) * s));
+  const g = c.getContext("2d");
+  g.imageSmoothingQuality = "high";
+  g.drawImage(canvas, x0, y0, x1 - x0, y1 - y0, 0, 0, c.width, c.height);
+  return new Promise((ok) => c.toBlob((bl) => { c.width = 0; c.height = 0; ok(bl); }, "image/jpeg", 0.82));
+}
+async function readPhotos(files) {
+  if (reading || !files.length) return;
+  reading = true;
+  $("addout").innerHTML = "";
+  const st = $("readstatus");
+  let reader;
+  try {
+    st.textContent = "A preparar o leitor de cartas…";
+    reader = await loadScript("reader/reader.js", "IdolosReader");
+    await Promise.race([
+      reader.warm(VENDOR(), (s, p) => { if (/load|init/i.test(s)) st.textContent = "A preparar o leitor de cartas (só da primeira vez)… " + Math.round((p || 0) * 100) + "%"; }),
+      new Promise((_, fail) => setTimeout(() => fail(new Error("slow")), 90000))
+    ]);
+  } catch (e) {
+    st.textContent = "O leitor de cartas não funciona aqui. Escreve os números na caixa acima.";
+    reading = false;
+    return;
+  }
+  let n = 0, cards = 0;
+  for (const file of files) {
+    n++;
+    st.textContent = "A ler a fotografia " + n + " de " + files.length + "…";
+    try {
+      const canvas = await imageCanvas(file, 4200);
+      const r = await reader.readPhoto(canvas, VENDOR());
+      for (const c of r.cards) {
+        const blob = await cropBlob(canvas, c.box);
+        const ok = c.code && c.options.length <= 1;
+        found.push({ id: ++fid, blob, url: blob ? URL.createObjectURL(blob) : "", code: c.code || "", how: ok ? "read" : c.code ? "check" : "none", inc: true });
+        cards++;
+      }
+      if (!r.cards.length) st.textContent = "Nenhuma carta encontrada na fotografia " + n + ".";
+      canvas.width = 0; canvas.height = 0;
+    } catch (e) {
+      found.push({ id: ++fid, blob: null, url: "", code: "", how: "none", inc: false, failed: file.name || "uma fotografia" });
+    }
+    renderFound();
+  }
+  const ask = found.filter((f) => f.how !== "read" && f.inc).length;
+  st.textContent = plural(files.length, "fotografia lida", "fotografias lidas") + ": " + plural(cards, "carta encontrada", "cartas encontradas") + "." + (ask ? " Confirma " + (ask === 1 ? "a carta" : "as " + ask + " cartas") + " com contorno amarelo." : " Confirma os números e toca em Adicionar.");
+  reading = false;
+}
+function addTyped() {
+  if (looksLikeCopy(state.addtype)) {
+    $("rsttext").value = state.addtype; state.addtype = ""; $("addtype").value = ""; save();
+    $("history").open = true; showRestore($("rsttext").value); $("rsttext").scrollIntoView({ block: "center" });
+    $("live").textContent = "Isto é uma cópia de segurança: confirma em Repor uma cópia, para não somar cartas.";
+    return;
+  }
+  const r = readCodes(state.addtype, true);
+  if (!r.codes.length) { $("readstatus").textContent = r.unknown.length ? "Não são desta coleção: " + r.unknown.join(", ") + "." : "Escreve os números das cartas novas."; return; }
+  for (const c of r.codes) found.push({ id: ++fid, blob: null, url: "", code: c, how: "typed", inc: true });
+  state.addtype = ""; $("addtype").value = ""; save();
+  $("readstatus").textContent = r.unknown.length ? "Não são desta coleção: " + r.unknown.join(", ") + "." : "";
+  renderFound();
+}
+const normCode = (s) => { const r = readCodes(String(s)); return r.codes.length === 1 && !r.unknown.length ? r.codes[0] : ""; };
+function foundHint(f) {
+  if (f.failed) return "Não foi possível ler esta fotografia.";
+  const c = normCode(f.code);
+  if (!f.code.trim()) return f.how === "none" ? "Escreve o número desta carta." : "";
+  if (!c) return "Este número não existe nesta coleção.";
+  const already = found.filter((x) => x.inc && x.id < f.id && normCode(x.code) === c).length;
+  const total = held(c) + already;
+  const what = total ? "Já tens: fica repetida." : "Carta nova para o teu álbum.";
+  return (f.how === "check" ? "Confirma este número. " : f.how === "read" ? "Lido na fotografia. " : "") + what;
+}
+function renderFound() {
+  $("found").innerHTML = found.map((f) => {
+    const c = normCode(f.code);
+    const ask = f.inc && (f.how !== "read" && f.how !== "typed" || (f.code && !c));
+    return '<li class="' + (f.inc ? "" : "skip ") + (ask ? "ask" : "") + '" data-id="' + f.id + '">' +
+      (f.url ? '<img src="' + esc(f.url) + '" alt="Carta ' + esc(f.code || "não lida") + '">' : '<span class="nophoto">' + (f.how === "typed" ? "Escrita" : "Sem fotografia") + "</span>") +
+      '<input class="num" data-num="' + f.id + '" value="' + esc(f.code) + '" inputmode="text" autocapitalize="characters" aria-label="Número da carta">' +
+      '<span class="hint" data-hint="' + f.id + '">' + esc(foundHint(f)) + "</span>" +
+      '<label class="inc"><input type="checkbox" data-inc="' + f.id + '"' + (f.inc ? " checked" : "") + ">Adicionar esta carta</label></li>";
+  }).join("");
+  updateAddBar();
+}
+function addable() { return found.filter((f) => f.inc && normCode(f.code)); }
+function updateAddBar() {
+  const ok = addable(), bad = found.filter((f) => f.inc && !normCode(f.code));
+  $("addbar").hidden = !found.length;
+  $("addgo").disabled = !ok.length || bad.length > 0;
+  $("addgo").textContent = canSave ? "Adicionar " + plural(ok.length, "carta", "cartas") : "Criar mensagem com " + plural(ok.length, "carta", "cartas");
+  if (found.length) $("addout").innerHTML = bad.length ? '<p class="err">' + plural(bad.length, "carta precisa", "cartas precisam") + " de número, ou desmarca.</p>" : "";
+}
+async function addFound() {
+  const ok = addable();
+  if (!ok.length) return;
+  const add = countOf(ok.map((f) => normCode(f.code)));
+  if (!canSave) {
+    const pt = state.lang === "pt";
+    const text = (pt ? "Ídolos 2026-27 · cartas novas (" : "Ídolos 2026-27 · new cards (") + ok.length + "): " + spell(add);
+    $("addout").innerHTML = '<div class="done"><p class="sum">Esta página não consegue guardar. Envia esta mensagem para o teu álbum ser atualizado.</p><div class="copy"><textarea id="amsg" readonly aria-label="Mensagem das cartas novas">' + esc(text) + '</textarea><button type="button" id="acopy">Copiar</button><a class="wa" href="' + esc(waLink(text)) + '" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a><span id="acopied" class="muted" aria-live="polite"></span></div></div>';
+    return;
+  }
+  $("addgo").disabled = true;
+  const photos = {};
+  let missedPhotos = 0;
+  if (assets) {
+    for (const f of ok) {
+      const c = normCode(f.code);
+      if (!f.blob || photos[c] || PHOTOS[c]) continue;
+      $("readstatus").textContent = "A guardar as fotografias…";
+      try { const a = await assets.upload(f.blob); if (a && a.id) photos[c] = a.id; } catch (e) { missedPhotos++; }
+    }
+  }
+  await settleTaps();
+  try {
+    const withPhoto = ok.filter((f) => f.blob).length;
+    await saveMove({ type: withPhoto ? "photos" : "typed", add, photos, note: withPhoto ? plural(withPhoto, "carta", "cartas") + " de fotografias" : "escritas" });
+  } catch (e) {
+    $("readstatus").textContent = "";
+    $("addout").innerHTML = '<p class="err">Não foi possível guardar as cartas (' + esc(e && e.message || "erro") + "). Nada foi adicionado. Tenta outra vez.</p>";
+    $("addgo").disabled = false;
+    return;
+  }
+  for (const f of found) if (f.url) URL.revokeObjectURL(f.url);
+  found = [];
+  renderFound();
+  $("readstatus").textContent = "";
+  $("addout").innerHTML = '<div class="done"><p class="sum">Adicionadas: ' + esc(spell(add)) + ".</p>" + (missedPhotos ? '<p class="muted">' + plural(missedPhotos, "fotografia não foi guardada", "fotografias não foram guardadas") + "; as cartas foram adicionadas.</p>" : "") + "</div>";
+  save(); render();
+}
+
+// ---- Saving: every add and swap is kept as its own entry, so nothing overwrites anything ----
+const LOCAL_KEY = () => (DATA.storeKey || "idolos-view") + "-moves";
+// Saved moves are only changed in memory after they are written. Before writing, the list stored by any other open
+// tab is merged in by id (nothing is ever dropped; "undone" wins), so two tabs cannot erase each other's cards.
+const DAMAGED = "Os dados guardados neste telemóvel estão danificados. Nada foi apagado e a página não vai gravar por cima. Pede ajuda antes de continuar.";
+function readStoredMoves() {
+  const text = localStorage.getItem(LOCAL_KEY());          // throws when the browser blocks the storage
+  let raw;
+  try { raw = JSON.parse(text || "[]"); } catch (e) { raw = undefined; }
+  if (!Array.isArray(raw)) { const d = new Error("damaged saved list"); d.damaged = true; throw d; }
+  return raw.filter((m) => m && typeof m === "object");
+}
+let damaged = false;
+function showDamaged() { damaged = true; canSave = false; $("live").textContent = DAMAGED; $("updated").textContent = "dados danificados"; }
+// A save that failed is tried again by the page itself, and the header says "por guardar" until it works.
+let unsaved = false, retryTimer = null, retryWait = 3000;
+function markUnsaved() {
+  unsaved = true; $("updated").textContent = "por guardar";
+  $("live").textContent = "Não ficou guardado. A página vai tentar outra vez sozinha.";
+  clearTimeout(retryTimer); retryTimer = setTimeout(flushTaps, retryWait); retryWait = Math.min(retryWait * 2, 30000);
+}
+function markSaved() { if (!unsaved) return; unsaved = false; retryWait = 3000; clearTimeout(retryTimer); $("updated").textContent = "guardado neste telemóvel"; }
+function mergeMoves(a, b) {
+  const keyed = (list) => { const seen = new Map(); return list.map((m) => { const k = m.id ? "i" + m.id : "t" + JSON.stringify(m); const n = (seen.get(k) || 0) + 1; seen.set(k, n); return [k + "#" + n, m]; }); };
+  const out = new Map();
+  for (const [k, m] of [...keyed(a), ...keyed(b)]) { const old = out.get(k); out.set(k, old ? { ...old, ...m, undone: !!(old.undone || m.undone) } : m); }
+  return [...out.values()].sort((x, y) => String(x.at).localeCompare(String(y.at)));
+}
+function writeMoves(list) {
+  const merged = mergeMoves(readStoredMoves(), list);
+  localStorage.setItem(LOCAL_KEY(), JSON.stringify(merged));
+  schedulePush();
+  return merged;
+}
+function localWrite() { MOVES = writeMoves(MOVES || []); }
+const newId = () => "l" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function baseMoves() {
+  const base = mergeMoves(readStoredMoves(), MOVES || []);
+  const add = {};
+  for (const [c, n] of Object.entries(tally(base))) if (n < 0) add[c] = -n;
+  if (Object.keys(add).length) base.push({ type: "fix", add, remove: {}, note: "acerto automático", id: newId(), at: new Date().toISOString(), undone: false });
+  return base;
+}
+addEventListener("storage", (e) => {
+  if (!DATA.local || VIEW || e.key !== LOCAL_KEY()) return;
+  try {
+    const stored = readStoredMoves();
+    const ids = new Set(stored.map((m) => m.id));
+    const dropped = (MOVES || []).some((m) => m.id && !ids.has(m.id));
+    MOVES = mergeMoves(stored, MOVES || []);
+    if (dropped) localStorage.setItem(LOCAL_KEY(), JSON.stringify(MOVES));
+    applyMoves();
+    for (const c of Object.keys(TAP)) if (TAP[c] < 0 && (OWNED[c] || 0) + TAP[c] < 0) { TAP[c] = -(OWNED[c] || 0); if (!TAP[c]) delete TAP[c]; }
+    render();
+  } catch (x) { if (x && x.damaged) showDamaged(); }
+});
+
+// ---- Sharing with another phone: the owner sends a copy with a secret key; others read it with an id made from that key ----
+const SYNC = DATA.sync ? location.origin : "";
+let VIEW = null;
+const SHARE_KEY = () => LOCAL_KEY() + "-share";
+const shareKey = () => { try { return localStorage.getItem(SHARE_KEY()) || ""; } catch (e) { return ""; } };
+async function idOf(key) {
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("idolos:" + key));
+  return [...new Uint8Array(d)].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+// One copy travels at a time (so an older one can never land on top of a newer one); a copy that fails is sent
+// again by itself; nothing is sent when the saved album could not be read; leaving the page sends what is pending.
+let pushTimer = null, pushBusy = null, pushAgain = false, pushDirty = false, pushFails = 0, stopping = false;
+function schedulePush(ms) { if (!SYNC || !shareKey() || VIEW) return; pushDirty = true; clearTimeout(pushTimer); pushTimer = setTimeout(pushShare, ms == null ? 1500 : ms); }
+function pushShare() {
+  if (pushBusy) { pushAgain = true; return pushBusy; }
+  pushBusy = sendCopy().finally(() => { pushBusy = null; if (pushAgain) { pushAgain = false; schedulePush(0); } });
+  return pushBusy;
+}
+async function sendCopy() {
+  const k = shareKey(); if (!SYNC || !k || VIEW || stopping || !MOVES) return;   // MOVES is empty when the saved album could not be read
+  clearTimeout(pushTimer);
+  const owned = {}; for (const [c, n] of Object.entries(OWNED)) if (n > 0) owned[c] = Math.min(99, n);
+  let ok = false; pushDirty = false;
+  try {
+    const r = await fetch(SYNC + "/v1/album/" + k, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ owned }), keepalive: true, signal: giveUp(12000) });
+    if (r.ok) { ok = true; localStorage.setItem(SHARE_KEY() + "-at", (await r.json()).updated); }
+  } catch (e) {}
+  pushFails = ok ? 0 : pushFails + 1;
+  if (!ok && !stopping && shareKey()) schedulePush(Math.min(300000, 3000 * 2 ** Math.min(pushFails - 1, 7)));   // 3 s, 6 s, 12 s … at most 5 min
+  renderShare();
+}
+function giveUp(ms) { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; }
+const pushIfPending = () => { if (pushDirty && !pushBusy) pushShare(); };
+addEventListener("online", () => schedulePush(0));
+const timeText = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString("pt-PT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); };
+async function renderShare() {
+  if (!SYNC || VIEW) return;
+  $("share").hidden = false;
+  const k = shareKey();
+  $("sharebtn").textContent = k ? "Mostrar o link outra vez" : "Criar o link";
+  if (!k || !$("shareout").dataset.open) { $("shareout").innerHTML = ""; return; }
+  const link = location.origin + location.pathname + "#ver=" + (await idOf(k));
+  const at = localStorage.getItem(SHARE_KEY() + "-at");
+  $("shareout").innerHTML = '<div class="qr on" id="shareqr" role="img" aria-label="Código QR para ver a tua coleção"></div>' +
+    '<p class="sum">No outro telemóvel, abre a câmara e aponta para este código. Ou envia o link.</p>' +
+    '<div class="copy"><textarea id="sharelink" readonly aria-label="Link para ver a tua coleção">' + esc(link) + '</textarea><button type="button" id="sharecopy">Copiar</button><a class="wa" href="' + esc(waLink("Vê a minha coleção de cartas Ídolos (atualiza-se sozinha): " + link)) + '" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a><span id="sharecopied" class="muted" aria-live="polite"></span></div>' +
+    '<p class="muted">' + (pushFails ? "Ainda não foi possível enviar a última alteração. A página tenta outra vez sozinha." : at ? "Última atualização enviada: " + esc(timeText(at)) + "." : "A enviar a primeira cópia…") + '</p>' +
+    '<div class="row"><button type="button" id="sharestop" class="alt">Parar de partilhar</button></div>';
+  drawQr(link, $("shareqr"), "");
+}
+$("sharebtn").addEventListener("click", async () => {
+  if (!shareKey()) {
+    const b = crypto.getRandomValues(new Uint8Array(32));
+    const key = btoa(String.fromCharCode(...b)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    try { localStorage.setItem(SHARE_KEY(), key); } catch (e) { $("live").textContent = "Este navegador não consegue guardar o código."; return; }
+  }
+  $("shareout").dataset.open = "1";
+  renderShare(); await pushShare(); renderShare();
+});
+$("shareout").addEventListener("click", async (e) => {
+  if (e.target.id === "sharecopy") copyText($("sharelink").value, $("sharecopied"));
+  if (e.target.id === "sharestop") {
+    const k = shareKey();
+    e.target.disabled = true; stopping = true; pushAgain = false; clearTimeout(pushTimer);
+    if (pushBusy) await pushBusy.catch(() => {});      // a copy still travelling arrives first, the stop last
+    clearTimeout(pushTimer);
+    let ok = !k;
+    if (k) { try { ok = (await fetch(SYNC + "/v1/album/" + k, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ owned: {}, stopped: true }), signal: giveUp(12000) })).ok; } catch (x) {} }
+    stopping = false;
+    if (!ok) { $("live").textContent = "Não foi possível parar a partilha agora (sem internet?). Continua ligada: tenta outra vez."; renderShare(); return; }
+    localStorage.removeItem(SHARE_KEY()); localStorage.removeItem(SHARE_KEY() + "-at"); delete $("shareout").dataset.open;
+    pushDirty = false; pushFails = 0;
+    $("live").textContent = "Deixaste de partilhar. O link antigo já não mostra cartas.";
+    renderShare();
+  }
+});
+// viewing someone else's shared collection
+const FOLLOW_KEY = "idolos-follows";
+const follows = () => { try { return JSON.parse(localStorage.getItem(FOLLOW_KEY) || "[]").filter((f) => f && /^[a-f0-9]{24}$/.test(f.id)); } catch (e) { return []; } };
+function saveFollows(list) {
+  const keep = list.slice(0, 10);
+  try {
+    localStorage.setItem(FOLLOW_KEY, JSON.stringify(keep));
+    for (const k of Object.keys(localStorage)) { const m = k.match(/^idolos-view-([a-f0-9]{24})$/); if (m && !keep.some((f) => f.id === m[1])) localStorage.removeItem(k); }
+  } catch (e) {}
+}
+function renderFollows() {
+  const list = follows();
+  $("follows").hidden = !SYNC || VIEW || !list.length;
+  $("follows").innerHTML = "Coleções que segues: " + list.map((f) => '<button type="button" data-follow="' + esc(f.id) + '">' + esc(f.label || "Coleção partilhada") + '</button><button type="button" class="unfollow" data-unfollow="' + esc(f.id) + '" aria-label="Deixar de seguir ' + esc(f.label || "Coleção partilhada") + '">×</button>').join("");
+}
+$("follows").addEventListener("click", (e) => {
+  const d = e.target.dataset || {};
+  if (d.unfollow) { saveFollows(follows().filter((f) => f.id !== d.unfollow)); renderFollows(); $("live").textContent = "Deixaste de seguir essa coleção."; return; }
+  if (d.follow) location.hash = "ver=" + d.follow;
+});
+addEventListener("hashchange", () => location.reload());
+async function pullView() {
+  if (!VIEW) return;
+  try {
+    const r = await fetch(SYNC + "/v1/album/" + VIEW.id, { cache: "no-store" });
+    if (r.status === 404) { $("viewwhen").textContent = "Ainda não há cartas partilhadas neste link."; return; }
+    if (!r.ok) { $("viewwhen").textContent = "O serviço de partilha não respondeu: a mostrar a última cópia" + (VIEW.updated ? " (" + timeText(VIEW.updated) + ")" : "") + "."; return; }
+    const j = await r.json();
+    if (!j || typeof j.owned !== "object") throw new Error("bad answer");
+    if (j.owned === null) {                            // the owner tapped "Parar de partilhar"
+      OWNED = {}; VIEW.updated = "";
+      try { localStorage.removeItem("idolos-view-" + VIEW.id); } catch (e) {}
+      $("viewwhen").textContent = "Esta coleção deixou de ser partilhada."; render(); return;
+    }
+    if (VIEW.shown && j.updated === VIEW.updated) { $("viewwhen").textContent = "Última alteração: " + timeText(j.updated) + "."; return; }
+    OWNED = {}; for (const [c, n] of Object.entries(j.owned || {})) if (ORDER.has(c) && Number.isInteger(n) && n > 0) OWNED[c] = n;
+    VIEW.updated = j.updated;
+    try { localStorage.setItem("idolos-view-" + VIEW.id, JSON.stringify({ owned: OWNED, updated: j.updated })); } catch (e) {}
+    $("viewwhen").textContent = "Última alteração: " + timeText(j.updated) + ".";
+    VIEW.shown = true;
+    render();
+  } catch (e) { $("viewwhen").textContent = "Sem internet: a mostrar a última cópia" + (VIEW.updated ? " (" + timeText(VIEW.updated) + ")" : "") + "."; }
+}
+function startViewer(id) {
+  VIEW = { id, updated: "" };
+  document.body.classList.add("viewing");
+  $("viewbar").hidden = false;
+  const list = follows(); let f = list.find((x) => x.id === id);
+  if (!f) { f = { id, label: "Coleção partilhada" }; saveFollows([f, ...list]); }
+  $("viewname").value = f.label; $("who").textContent = f.label;
+  try { const c = JSON.parse(localStorage.getItem("idolos-view-" + id) || "null"); if (c) { OWNED = {}; for (const [k, n] of Object.entries(c.owned || {})) if (ORDER.has(k) && Number.isInteger(n) && n > 0) OWNED[k] = n; VIEW.updated = c.updated; } } catch (e) {}
+  MOVES = []; canSave = false;
+  $("updated").textContent = "só para ver";
+  render(); pullView();
+  setInterval(() => { if (document.visibilityState === "visible") pullView(); }, 15000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pullView(); });
+}
+$("viewname").addEventListener("input", () => { const v = $("viewname").value.trim() || "Coleção partilhada"; $("who").textContent = v; saveFollows(follows().map((f) => f.id === VIEW.id ? { ...f, label: v } : f)); });
+$("viewback").addEventListener("click", () => { history.replaceState(null, "", location.pathname); location.reload(); });
+$("viewcopy").addEventListener("click", () => copyText($("bktext").value, $("viewcopied")));
+async function saveMove(m) {
+  if (DATA.local) {
+    const id = newId();
+    const base = baseMoves(), tot = tally(base);
+    if (m.remove) { const remove = {}; for (const [c, n] of Object.entries(qty(m.remove))) { const k = Math.min(n, Math.max(0, tot[c] || 0)); if (k > 0) remove[c] = k; } m = { ...m, remove }; }
+    MOVES = writeMoves([...base, { ...m, id, at: new Date().toISOString(), undone: false }]);
+    applyMoves(); render();
+    return id;
+  }
+  const ref = db.collection("moves").doc();
+  await ref.set({ ...m, at: new Date().toISOString(), undone: false });
+  return ref.id;
+}
+async function undoMove(id) {
+  if (!(await settleTaps())) { $("live").textContent = "Não foi possível desfazer. Tenta outra vez."; return; }
+  const m = (MOVES || []).find((x) => x.id === id);
+  if (!m || m.undone) return;
+  const after = tally(MOVES.filter((x) => x.id !== id));
+  const short = Object.keys(qty(m.add)).filter((c) => (after[c] || 0) < 0);
+  if (short.length) { $("live").textContent = "Não é possível desfazer: entretanto já trocaste " + short.join(", ") + "."; return; }
+  if (DATA.local) {
+    try { MOVES = writeMoves(baseMoves().map((x) => x.id === id ? { ...x, undone: true } : x)); }
+    catch (e) { $("live").textContent = "Não foi possível desfazer. Tenta outra vez."; return; }
+    applyMoves(); render(); $("live").textContent = "Desfeito."; return;
+  }
+  try { await db.doc("moves/" + id).update({ undone: true }); $("live").textContent = "Desfeito."; }
+  catch (e) { $("live").textContent = "Não foi possível desfazer. Tenta outra vez."; }
+}
+
+// ---- Swap events ----
+function today() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+const dateText = (s) => { const d = new Date(s + "T12:00:00"); return isNaN(d) ? s : d.toLocaleDateString("pt-PT", { weekday: "short", day: "numeric", month: "short", year: "numeric" }); };
+const safeLink = (u) => /^https:\/\//.test(String(u || "")) ? String(u) : "";
+function renderEvents() {
+  const all = [...(DATA.events || []).map((e) => ({ ...e, fixed: true })), ...EXTRA_EVENTS];
+  const t = today();
+  const upcoming = all.filter((e) => (e.end || e.date) >= t).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const pt = state.lang === "pt";
+  $("evlist").innerHTML = upcoming.length ? upcoming.map((e) => {
+    const when = dateText(e.date) + (e.end && e.end !== e.date ? " – " + dateText(e.end) : "") + (e.time ? ", " + e.time : "");
+    const msg = (pt ? "Encontro de trocas: " : "Swap event: ") + [e.place, e.town].filter(Boolean).join(", ") + ", " + when + (e.organiser ? " (" + e.organiser + ")" : "") + (safeLink(e.link) ? "\n" + e.link : "");
+    return "<li><span class=\"evdate\">" + esc(when) + "</span><br><b>" + esc([e.place, e.town].filter(Boolean).join(", ")) + "</b>" +
+      (e.organiser ? " · " + esc(e.organiser) : "") + (e.what ? "<br>" + esc(e.what) : "") + (e.note ? '<br><span class="muted">' + esc(e.note) + "</span>" : "") +
+      '<div class="row">' + (safeLink(e.link) ? '<a class="btn alt small" href="' + esc(e.link) + '" target="_blank" rel="noopener noreferrer">Detalhes</a>' : "") +
+      '<a class="wa small" href="' + esc(waLink(msg)) + '" target="_blank" rel="noopener noreferrer">Partilhar por WhatsApp</a>' +
+      (!e.fixed && db ? '<button type="button" class="alt small" data-evdel="' + esc(e.id) + '">Remover</button>' : "") + "</div></li>";
+  }).join("") : '<li class="muted">Ainda não há encontros de trocas anunciados. Acrescenta um quando souberes, ou consulta os sítios abaixo.</li>';
+  $("sources").innerHTML = (DATA.sources || []).map((s) => "<li><b>" + (safeLink(s.link) ? '<a href="' + esc(s.link) + '" target="_blank" rel="noopener noreferrer">' + esc(s.name) + "</a>" : esc(s.name)) + "</b><br>" + esc(s.what) + "</li>").join("");
+  $("evadd").hidden = !db;
+  $("evstatic").hidden = !!db;
+}
+async function saveEvent(ev) {
+  const e = { date: $("ev-date").value, time: $("ev-time").value.trim(), place: $("ev-place").value.trim(), town: $("ev-town").value.trim(), organiser: $("ev-org").value.trim(), link: safeLink($("ev-link").value.trim()), note: $("ev-note").value.trim(), at: new Date().toISOString() };
+  if (!e.date || !e.place || !e.town) return;
+  try { await db.collection("events").doc().set(e); $("evform").reset(); $("evsaved").textContent = "Guardado."; }
+  catch (x) { $("evsaved").textContent = "Não foi possível guardar. Tenta outra vez."; }
+}
+
+// ---- The album ----
+let lastGridKey = "", lastSwap = false;
+const tileLabel = (c, n, pic) => (n === 0 ? c + ": em falta" : n > 1 ? c + ": tens, " + plural(n - 1, "repetida", "repetidas") : c + ": tens") + (newest.has(c) && n ? ", nova" : "") + (frontLabel(c) ? " · " + frontLabel(c) : "") + (pic ? ", com fotografia" : "");
+// Same result as a full rebuild when only quantities changed, without throwing the 314 tiles and pictures away.
+function patchGrid(goal) {
+  const heads = $("sections").querySelectorAll(".sechead");
+  let h = 0;
+  for (const s of SECTIONS) {
+    const head = heads[h++]; if (!head) continue;
+    const done = s.codes.filter((c) => held(c) > 0).length, pct = Math.round((100 * done) / s.codes.length);
+    const arc = head.querySelectorAll("circle")[1], dash = (1.3823 * pct).toFixed(1) + " 200"; if (arc && arc.getAttribute("stroke-dasharray") !== dash) arc.setAttribute("stroke-dasharray", dash);
+    const txt = head.querySelector("text"); if (txt && txt.textContent !== pct + "%") txt.textContent = pct + "%";
+    const want = done + " / " + s.codes.length + (goal.count.includes(s.id) ? (s.apart ? " · só se troca por outro autógrafo" : "") : " ");
+    const small = head.querySelector("small"); if (small && small.firstChild && small.firstChild.nodeValue !== want) small.firstChild.nodeValue = want;
+  }
+  for (const el of $("sections").querySelectorAll(".slot")) {
+    const c = el.dataset.code, n = held(c);
+    el.classList.toggle("have", n > 0); el.classList.toggle("new", newest.has(c) && n > 0);
+    const lab = tileLabel(c, n, el.classList.contains("pic")); if (el.getAttribute("aria-label") !== lab) el.setAttribute("aria-label", lab);
+    const st = el.querySelector(".front-state"), sw = n ? "Tenho" : "Falta"; if (st && st.textContent !== sw) st.textContent = sw;
+    let mi = el.querySelector(".minus"), bd = el.querySelector("b");
+    if (n > 0 && !mi) { mi = document.createElement("span"); mi.className = "minus"; mi.dataset.minus = c; mi.setAttribute("role", "button"); mi.setAttribute("aria-label", "Tirar uma " + c); mi.textContent = "−"; el.prepend(mi); }
+    if (n === 0 && mi) mi.remove();
+    if (n > 1) { if (!bd) { bd = document.createElement("b"); el.append(bd); } if (bd.textContent !== "×" + n) bd.textContent = "×" + n; } else if (bd) bd.remove();
+  }
+}
+function render() {
+  const goal = goalOf();
+  const counted = SECTIONS.filter((s) => goal.count.includes(s.id));
+  const total = counted.reduce((n, s) => n + s.codes.length, 0);
+  const have = counted.reduce((n, s) => n + s.codes.filter((c) => held(c) > 0).length, 0);
+  const cards = ALL.reduce((n, c) => n + held(c), 0);
+  const kinds = ALL.filter((c) => held(c) > 0).length;
+  const spares = ALL.reduce((n, c) => n + Math.max(0, held(c) - 1), 0);
+
+  $("count").innerHTML = "<span>" + have + "</span> <small>de " + total + "</small>";
+  $("fill").style.width = (total ? (100 * have) / total : 0) + "%";
+  const spareCodes = ALL.filter((c) => held(c) > 1);
+  const open = $("subline").classList.contains("open");
+  $("subline").innerHTML = esc(cards + (cards === 1 ? " carta · " : " cartas · ")) + (spares
+    ? '<button type="button" id="sparebtn" aria-expanded="' + open + '" aria-controls="sparepop">' + spares + (spares === 1 ? " repetida para trocar" : " repetidas para trocar") + '</button><span id="sparepop" role="tooltip">' +
+      spareCodes.map((c) => "<b>" + esc(c) + (held(c) > 2 ? "<i>×" + (held(c) - 1) + "</i>" : "") + "</b>").join("") + "</span>"
+    : "ainda sem repetidas");
+  $("stats").innerHTML = [[cards, "cartas"], [kinds, "diferentes"], [spares, spares === 1 ? "repetida" : "repetidas"], [total - have, "em falta"]]
+    .map(([n, l]) => "<div><b>" + n + "</b><span>" + l + "</span></div>").join("");
+
+  for (const g of GOALS) { const i = $("goal-" + g.id); if (i) i.checked = g.id === goal.id; }
+  for (const f of ["all", "mine", "missing", "dups", "new"]) $("f-" + f).setAttribute("aria-pressed", String(state.filter === f));
+
+  const gridKey = JSON.stringify([state.filter, state.folded || {}, !!VIEW, goal.id, frontsDown, frontsRound]);
+  const canPatch = !SWAP && !lastSwap && gridKey === lastGridKey && $("sections").querySelector(".slot");
+  lastGridKey = gridKey; lastSwap = SWAP;
+  if (canPatch) patchGrid(goal); else {
+  $("sections").innerHTML = SECTIONS.map((s) => {
+    const isCounted = goal.count.includes(s.id);
+    const shown = s.codes.filter((c) =>
+      state.filter === "missing" ? isCounted && held(c) === 0 :
+      state.filter === "dups" ? held(c) > 1 :
+      state.filter === "new" ? newest.has(c) && held(c) > 0 :
+      state.filter === "mine" ? held(c) > 0 : true);
+    if (!shown.length) return "";
+    const done = s.codes.filter((c) => held(c) > 0).length;
+    const count = state.filter === "missing" ? shown.length + " em falta" : state.filter === "dups" ? shown.length + " com repetidas" : state.filter === "new" ? shown.length + " novas" : state.filter === "mine" ? shown.length + " tuas" : done + " de " + s.codes.length;
+    const note = "";
+    const apart = s.apart ? " · só se troca por outro autógrafo" : "";
+    const pct = Math.round((100 * done) / s.codes.length);
+    const folded = !!(state.folded || {})[s.id] && state.filter === "all";
+    const ring = '<svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="26" cy="26" r="22" fill="none" stroke="var(--have2)" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + (1.3823 * pct).toFixed(1) + ' 200" transform="rotate(-90 26 26)"/><text x="26" y="30" text-anchor="middle">' + pct + "%</text></svg>";
+    return '<div class="sechead">' + ring + "<div><h2>" + esc(s.name) + "</h2><small>" + done + " / " + s.codes.length + (isCounted ? "" : ' <span class="xtra">EXTRA</span>') + apart + "</small></div>" +
+      (state.filter === "all" ? '<button type="button" class="fold" data-fold="' + s.id + '" aria-expanded="' + !folded + '" aria-label="' + (folded ? "Mostrar " : "Esconder ") + esc(s.name) + '">' + "<i></i></button>" : "") + "</div>" +
+      (folded ? "" : '<div class="grid">' + shown.map((c) => {
+        const n = held(c);
+        const pic = frontPicture(c); // personal photo first, then the correct bundled catalogue front
+        const sw = SWAP ? [n > 1 ? "spare" : "", inDeal("give", c) ? "ingive" : "", inDeal("get", c) ? "inget" : ""] : [];
+        const cls = ["slot", "front-card", ...sw, n ? "have" : "", pic ? "pic" : "", isCounted ? "" : "off", checking.has(c) ? "check" : "", newest.has(c) && n ? "new" : ""].filter(Boolean).join(" ");
+        const label = (n === 0 ? c + ": em falta" : n > 1 ? c + ": tens, " + plural(n - 1, "repetida", "repetidas") : c + ": tens") + (newest.has(c) && n ? ", nova" : "") + (frontLabel(c) ? " · " + frontLabel(c) : "");
+        const minus = !SWAP && n ? '<span class="minus" data-minus="' + esc(c) + '" role="button" aria-label="Tirar uma ' + esc(c) + '">−</span>' : "";
+        return '<button type="button" class="' + cls + '" data-code="' + esc(c) + '" aria-label="' + esc(label + (pic ? ", com fotografia" : "")) + '">' + minus + frontMarkup(c, n, pic) + (n > 1 ? "<b>×" + n + "</b>" : "") + "</button>";
+      }).join("") + "</div>");
+  }).join("") || '<p class="muted">' + (state.filter === "dups" ? "Ainda sem repetidas." : state.filter === "new" ? "Ainda sem cartas novas." : state.filter === "mine" ? "Ainda sem cartas." : "Não falta nada nesta meta.") + "</p>";
+
+  $("sections").insertAdjacentHTML("afterbegin", '<p class="fronts-help">' + (VIEW ? "Deixa o dedo em cima de uma carta para a ver." : SWAP ? "" : "Toca numa carta para juntar uma. Toca no − para tirar uma. Deixa o dedo em cima para a ver.") + "</p>");
+  document.documentElement.style.scrollPaddingTop = ($("tapbar").offsetHeight + 12) + "px";
+  }
+  $("sections").dataset.view = state.filter;
+  $("sections").classList.toggle("tapping", false);
+  $("sections").classList.toggle("swapping", SWAP);
+  $("sections").classList.toggle("compact", state.grid === "compact");
+  $("gridbtn").textContent = state.grid === "compact" ? "Cartas grandes" : "Grelha compacta";
+  if (vcode && !$("viewer").hidden) viewCount();
+  if (SWAP) { const g = dealCodes("get").length, v = dealCodes("give").length; $("swapcount").textContent = "Dou " + v + " · Recebo " + g; $("swapgo").textContent = g + v ? "Ver a troca" : "Código QR ou lista"; }
+  if (DATA.local) {
+    $("backup").hidden = false;
+    const bk = copyLine((c) => OWNED[c] || 0);
+    $("bktext").value = bk; $("bkwa").href = waLink(bk);
+  }
+  if (false) {
+    const add = {}, rem = {};
+    for (const [c, d] of Object.entries(TAP)) if (d > 0) add[c] = d; else if (d < 0) rem[c] = -d;
+    const n = Object.values(TAP).reduce((a, d) => a + Math.abs(d), 0);
+    $("tapsave").disabled = !n;
+    $("tapsave").textContent = n ? "Guardar: " + [spell(add) && "+ " + spell(add), spell(rem) && "− " + spell(rem)].filter(Boolean).join("  ") : "Guardar";
+  }
+  const miss = counted.flatMap((s) => s.codes.filter((c) => held(c) === 0));
+  const dupN = ALL.filter((c) => held(c) > 1).length;
+  const newN = [...newest].filter((c) => held(c) > 0).length;
+  $("viewsum").innerHTML =
+    state.filter === "missing" ? '<p class="viewsum">Ainda te faltam ' + miss.length + " cartas nesta meta." + (have ? " " + (have === 1 ? "A tua carta está escondida." : "As tuas " + have + " cartas estão escondidas.") : "") + "<span>" + esc(ranges(miss, "–") || "Não falta nada.") + "</span></p>" :
+    state.filter === "dups" ? '<p class="viewsum">' + dupN + (dupN === 1 ? " carta tem" : " cartas têm") + " repetidas para trocar.</p>" :
+    state.filter === "new" ? '<p class="viewsum">' + plural(newN, "carta diferente", "cartas diferentes") + " da última vez que adicionaste.</p>" :
+    state.filter === "mine" ? '<p class="viewsum">' + kinds + " cartas diferentes, " + cards + " no total." + (Object.keys(PHOTOS).length ? " Toca numa para a ver maior." : "") + "</p>" : "";
+
+  $("check").hidden = !DATA.toCheck.length;
+  $("check").innerHTML = "<h3>Por confirmar</h3>" + (DATA.toCheck.length
+    ? '<p class="muted">O leitor não tinha a certeza destas. Envia o número certo de cada fotografia.</p><ul class="log">' +
+      DATA.toCheck.map((x) => "<li><b>" + esc(x.photo) + "</b> · " + esc(x.note) + "</li>").join("") + "</ul>" : "");
+
+  $("swap").value = swapText();
+  $("wa").href = waLink($("swap").value);
+  $("lang").value = state.lang;
+  renderQuick();
+  renderTrade();
+  renderDeal();
+  renderEvents();
+  if (qrShown || mineShown) renderQr();
+  $("askwa").href = waLink($("askmsg").value);
+
+  if (!$("history").open) { logStale = true; return; }      // built only when the panel is open
+  renderLog();
+}
+let logStale = true;
+function renderLog() {
+  logStale = false;
+  if (MOVES) {
+    const all = MOVES.slice().sort((a, b) => String(b.at).localeCompare(String(a.at)));
+    const ms = all.slice(0, logLimit);
+    $("log").innerHTML = ms.length ? ms.map((m) => {
+      const d = new Date(m.at);
+      const when = isNaN(d) ? "" : WHEN.format(d);
+      const add = spell(m.add || {}), rem = spell(m.remove || {});
+      const what = m.type === "fix" ? "Acerto automático das contas" + (add ? " · " + add : "") : m.type === "restore" ? "Cópia reposta" + (add ? " · juntadas " + add : "") + (rem ? " · retiradas " + rem : "") : m.type === "taps" ? [add && "Adicionadas " + add, rem && "Retiradas " + rem].filter(Boolean).join(" · ") : m.type === "photo" ? "Nova fotografia da " + Object.keys(m.photos || {}).join(", ") : m.type === "swap" ? "Troca: recebi " + (add || "nada") + ", dei " + (rem || "nada") : "Adicionadas " + add + (m.note ? " · " + m.note : "");
+      return '<li class="' + (m.undone ? "undone" : "") + '"><b>' + esc(when) + "</b> · " + esc(what) + (m.undone ? ' · <span class="muted">desfeito</span>' : m.type === "fix" ? "" : ' <button type="button" class="alt small btn" data-undo="' + esc(m.id) + '">Desfazer</button>') + "</li>";
+    }).join("") + (all.length > ms.length ? '<li><button type="button" class="alt small btn" id="logmore">Mostrar mais antigas (' + (all.length - ms.length) + ")</button></li>" : "") : '<li class="muted">Ainda não adicionaste nada.</li>';
+  } else {
+    $("log").innerHTML = (DATA.batches.length ? "" : '<li class="muted">Ainda sem cartas. Adiciona-as com o botão das fotografias.</li>') + DATA.batches.slice().reverse().map((b) =>
+      "<li><b>" + esc(new Date(b.date + "T12:00:00").toLocaleDateString("pt-PT", { day: "numeric", month: "short" })) + "</b> · " +
+      esc(b.photos) + " fotografias, " + esc(b.cards) + " cartas adicionadas" + (b.codes ? " (" + esc(b.codes.slice().sort(byOrder).join(", ")) + ")" : "") +
+      ' · <span class="muted">' + esc(b.note) + "</span></li>").join("");
+  }
+}
+
+async function copyText(text, status) {
+  try { await navigator.clipboard.writeText(text); status.textContent = "Copiado."; return true; }
+  catch (e) { status.textContent = "Seleciona o texto e copia-o."; return false; }
+}
+
+// ---- Saving between visits, where this page allows it ----
+function startLocal() {
+  try {
+    let list;
+    try { list = readStoredMoves(); } catch (x) { if (x && x.damaged) { showDamaged(); return; } throw x; }
+    MOVES = list; applyMoves();                              // the album is shown even if writing turns out not to work
+    try { localStorage.setItem("idolos-test", "1"); localStorage.removeItem("idolos-test"); }
+    catch (x) { $("live").textContent = "Este telemóvel não está a deixar guardar (pode estar sem espaço). O álbum aparece, mas as alterações não ficam guardadas."; $("updated").textContent = "sem gravar"; return; }
+    canSave = true;
+    if (MOVES.length && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});   // ask the browser not to clear the album
+    $("updated").textContent = "guardado neste telemóvel";
+  } catch (e) {
+    if (!$("live").textContent) $("live").textContent = "Este navegador não consegue guardar o teu álbum. Usa a cópia de segurança no Histórico depois de cada alteração.";
+  }
+}
+async function connect() {
+  const asked = SYNC && location.hash.startsWith("#ver=") ? location.hash.slice(5) : "";
+  let ver = /^[a-f0-9]{24}$/.test(asked) ? asked : "", mine = false;
+  if (ver && shareKey()) { try { mine = (await idOf(shareKey())) === ver; } catch (e) {} }
+  if (mine) { ver = ""; history.replaceState(null, "", location.pathname); }   // your own link on your own phone: your album
+  if (ver) { startViewer(ver); return; }
+  if (DATA.local) {
+    startLocal(); render(); remindCopy(); updateAddBar(); renderShare(); renderFollows(); schedulePush();
+    if (mine) $("live").textContent = "Este link de partilha é o da tua coleção: é para enviares a outra pessoa.";
+    else if (asked) $("live").textContent = "Este link de partilha não está completo. Pede o link ou o código QR outra vez.";
+    return;
+  }
+  const use = null;   // a hosted copy with a shared database could plug in here
+  if (!use) return;
+  try {
+    const user = await use("user");
+    if (user && user.canEdit && !(await user.canEdit())) return;
+    const d = await use("db");
+    if (!d) return;
+    db = d;
+    assets = await use("assets").catch(() => null);
+  } catch (e) { return; }
+  let fresh = false;
+  const slow = setTimeout(() => { if (!fresh) $("live").textContent = "Ainda não foi possível chegar ao álbum guardado. A mostrar a cópia de " + $("updated").textContent.replace("atualizado ", "") + "."; }, 10000);
+  db.collection("moves").onSnapshot((s) => {
+    if (!s.metadata.fromCache) { fresh = true; clearTimeout(slow); $("live").textContent = ""; }
+    MOVES = s.docs.map((x) => ({ id: x.id, ...x.data() }));
+    canSave = true;
+    applyMoves();
+    $("updated").textContent = "guardado em direto";
+    $("add-how").textContent = "Fotografa o verso das tuas cartas, até 4 de cada vez numa superfície escura. A página lê cada número no teu telemóvel e confirmas antes de se adicionar alguma coisa. Também podes fotografar a frente de uma carta: escreve o número.";
+    render(); updateAddBar();
+  }, (e) => { clearTimeout(slow); $("live").textContent = "Não é possível guardar agora. As alterações não ficam guardadas."; canSave = false; render(); updateAddBar(); });
+  db.collection("events").onSnapshot((s) => {
+    EXTRA_EVENTS = s.docs.map((x) => ({ id: x.id, ...x.data() })).filter((e) => typeof e.date === "string");
+    renderEvents();
+  }, () => {});
+}
+
+function start(saved) {
+  try { state = { ...state, ...JSON.parse(localStorage.getItem(DATA.storeKey || "idolos-view") || "{}") }; } catch (e) {}
+  if (saved && typeof saved === "object" && saved.goal) state = { ...state, ...saved };
+  state.filter = "all"; state.goal = "252";
+  $("goals").insertAdjacentHTML("beforeend", GOALS.map((g) =>
+    '<label for="goal-' + g.id + '"><input type="radio" name="goal" id="goal-' + g.id + '" value="' + g.id + '"><span>' + esc(g.label) + "</span></label>").join(""));
+  $("updated").textContent = "atualizado " + new Date(DATA.updated).toLocaleString("pt-PT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  if (DATA.name) $("who").textContent = "Coleção do " + DATA.name;
+  if (Object.keys(DATA.photos || {}).length) $("privacy").textContent = "Tem as tuas fotografias: mantém esta página privada.";
+  for (const k of ["q", "friend", "dget", "dgive", "addtype"]) $(k).value = state[k] || "";
+  if (state.friend) $("pastebox").open = true;
+  if (!DATA.local) { render(); updateAddBar(); }
+  connect();
+}
+
+function tapMode(on) {
+  return;
+  $("modebtns").hidden = on; $("tapping").hidden = !on;
+  render();
+}
+$("tapon").addEventListener("click", () => tapMode(true));
+function swapMode(on) {
+  if (on && Object.keys(TAP).length) flushTaps();
+  SWAP = on; $("modebtns").hidden = on; $("swapmode").hidden = !on;
+  if (on) $("tapbar").scrollIntoView({ block: "start" });
+  render();
+}
+$("gridbtn").addEventListener("click", () => { state.grid = state.grid === "compact" ? "big" : "compact"; save(); render(); });
+$("swapoff").addEventListener("click", () => swapMode(false));
+$("swapgo").addEventListener("click", () => { swapMode(false); $("swapper").open = true; $("swapper").scrollIntoView({ block: "start" }); });
+$("bkcopy").addEventListener("click", () => copyText($("bktext").value, $("bkcopied")).then((ok) => { if (ok) copyMade(); }));
+$("bkwa").addEventListener("click", () => copyMade());
+// ---- Reminder to send a backup copy. Decided only when the page opens, so that the cards never move under a finger. ----
+const COPY_KEY = () => LOCAL_KEY() + "-copy";
+const totals = () => Object.fromEntries(ALL.filter((c) => held(c) > 0).map((c) => [c, held(c)]));
+function copyRecord() { try { const r = JSON.parse(localStorage.getItem(COPY_KEY()) || "null"); return r && typeof r === "object" ? r : {}; } catch (e) { return {}; } }
+function copyNote(r) { try { localStorage.setItem(COPY_KEY(), JSON.stringify(r)); } catch (e) {} $("nag").hidden = true; }
+function copyMade() { if (DATA.local && !VIEW) copyNote({ at: Date.now(), owned: totals() }); }
+function remindCopy() {
+  if (VIEW || !canSave) return;
+  const r = copyRecord(), now = totals(), old = r.owned && typeof r.owned === "object" ? r.owned : null, day = 86400000;
+  if (r.later && Date.now() - r.later < 3 * day) return;
+  if (!old) { if (Object.keys(now).length < 10) return; $("nagtext").textContent = "Guarda uma cópia do teu álbum no WhatsApp"; }
+  else {
+    const n = [...new Set([...Object.keys(now), ...Object.keys(old)])].reduce((k, c) => k + Math.abs((now[c] || 0) - (Number(old[c]) || 0)), 0);
+    if (!(n >= 20 || (n && Date.now() - (r.at || 0) >= 7 * day))) return;
+    $("nagtext").textContent = plural(n, "mudança", "mudanças") + " desde a última cópia do álbum";
+  }
+  $("nag").hidden = false;
+}
+if (DATA.local) $("events").hidden = true;      // nobody can add a meeting on this page
+$("nagwa").addEventListener("click", () => { $("nagwa").href = waLink(copyLine(held)); setTimeout(copyMade, 0); });
+$("nagx").addEventListener("click", () => copyNote({ ...copyRecord(), later: Date.now() }));
+$("tapcancel").addEventListener("click", () => tapMode(false));
+$("tapsave").addEventListener("click", async () => {
+  const add = {}, remove = {};
+  for (const [c, d] of Object.entries(TAP || {})) if (d > 0) add[c] = d; else if (d < 0) remove[c] = -d;
+  if (!Object.keys(add).length && !Object.keys(remove).length) return;
+  if (!canSave) {
+    const text = "Ídolos 2026-27 · " + [spell(add) && "novas: " + spell(add), spell(remove) && "retirar: " + spell(remove)].filter(Boolean).join(" · ");
+    tapMode(false); $("live").textContent = "Esta página não consegue guardar. Envia isto: " + text; return;
+  }
+  $("tapsave").disabled = true;
+  try { await saveMove({ type: "taps", add, remove, note: "" }); tapMode(false); $("live").textContent = "Guardado."; }
+  catch (e) { $("tapsave").disabled = false; $("live").textContent = "Não ficou guardado. Tenta outra vez."; }
+});
+$("subline").addEventListener("click", (e) => {
+  if (!e.target.closest("#sparebtn")) return;
+  const o = $("subline").classList.toggle("open");
+  $("sparebtn").setAttribute("aria-expanded", String(o));
+});
+document.addEventListener("click", (e) => { if (!e.target.closest("#subline")) $("subline").classList.remove("open"); });
+document.querySelector(".dock").addEventListener("click", (e) => {
+  const a = e.target.closest("a"); if (!a) return;
+  if (a.getAttribute("href") === "#swapper") { e.preventDefault(); swapMode(true); return; }
+  const d = document.querySelector(a.getAttribute("href")); if (!d) return;
+  e.preventDefault(); d.open = true; d.scrollIntoView({ block: "start", behavior: "instant" });
+  const f = d.querySelector("input:not([type=file]):not([hidden]), label.btn"); if (f && f.focus) f.focus({ preventScroll: true });
+});
+$("goals").addEventListener("change", (e) => { state.goal = e.target.value; save(); render(); });
+for (const f of ["all", "mine", "missing", "dups", "new"]) $("f-" + f).addEventListener("click", () => { state.filter = f; save(); render(); });
+$("lang").addEventListener("change", () => { state.lang = $("lang").value; save(); render(); });
+$("q").addEventListener("input", () => { state.q = $("q").value; save(); renderQuick(); });
+$("qout").addEventListener("click", (e) => {
+  if (e.target.id !== "q2get") return;
+  const need = [...new Set(readCodes(state.q).codes)].filter((c) => !held(c) && inGoal(c));
+  state.dget = [...new Set([...dealCodes("get"), ...need])].sort(byOrder).join(" ");
+  $("dget").value = state.dget; dropSwapList(); save(); renderDeal(); renderTrade();
+  $("swapper").open = true; $("swapper").scrollIntoView();
+});
+$("friend").addEventListener("input", () => {
+  if (readReceipt($("friend").value)) { const text = $("friend").value; $("friend").value = ""; state.friend = ""; takeText(text); return; }
+  state.friend = $("friend").value; save(); renderTrade();
+});
+for (const m of ["spares", "needs"]) $("fm-" + m).addEventListener("change", () => { state.fm = m; save(); renderTrade(); });
+for (const k of ["dget", "dgive"]) $(k).addEventListener("input", () => { state[k] = $(k).value; save(); renderDeal(); renderTrade(); $("swapout").innerHTML = ""; pendingSwap = null; });
+$("tout").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "fillall") {
+    state.dget = [...new Set([...dealCodes("get"), ...offer.get])].sort(byOrder).join(" ");
+    state.dgive = [...new Set([...dealCodes("give"), ...offer.give])].sort(byOrder).join(" ");
+    $("dget").value = state.dget; $("dgive").value = state.dgive; dropSwapList(); save(); renderDeal(); renderTrade();
+  } else if (b.dataset.get) toggleDeal("get", b.dataset.get);
+  else if (b.dataset.give) toggleDeal("give", b.dataset.give);
+});
+$("doswap").addEventListener("click", startSwap);
+$("clearswap").addEventListener("click", () => {
+  for (const k of ["dget", "dgive", "friend"]) { state[k] = ""; $(k).value = ""; }
+  $("swapout").innerHTML = ""; $("qrstatus").textContent = ""; pendingSwap = null; save(); renderTrade(); renderDeal();
+});
+$("swapout").addEventListener("click", (e) => {
+  const t = e.target.closest(".tile");
+  if (t) {
+    t.setAttribute("aria-pressed", String(t.getAttribute("aria-pressed") !== "true"));
+    const n = $("swapout").querySelectorAll('.tile[aria-pressed="true"]').length, tot = Number($("tickn").dataset.total);
+    $("tickn").textContent = n + " de " + tot + " marcadas" + (n === tot ? ". Todas marcadas." : "");
+    $("swapyes").disabled = n !== tot;
+    return;
+  }
+  if (e.target.id === "swapyes") confirmSwap();
+  else if (e.target.id === "swapno") { pendingSwap = null; $("swapout").innerHTML = ""; }
+  else if (e.target.id === "rcopy") copyText($("rmsg").value, $("rcopied"));
+  else if (e.target.dataset.undo) { const id = e.target.dataset.undo; undoMove(id).then(() => { if ((MOVES || []).some((m) => m.id === id && m.undone)) $("swapout").innerHTML = ""; }); }
+});
+$("log").addEventListener("click", (e) => { if (e.target.id === "logmore") { logLimit += 200; renderLog(); } else if (e.target.dataset.undo) undoMove(e.target.dataset.undo); });
+$("history").addEventListener("toggle", () => { if ($("history").open && logStale) renderLog(); });
+$("qrfile").addEventListener("change", () => { const f = $("qrfile").files[0]; if (f) scanQr(f); $("qrfile").value = ""; });
+$("showmine").addEventListener("click", () => { mineShown = !mineShown; renderQr(); });
+$("photos").addEventListener("change", () => { const fs = [...$("photos").files]; $("photos").value = ""; readPhotos(fs); });
+$("addtype").addEventListener("input", () => { state.addtype = $("addtype").value; save(); });
+$("addtype").addEventListener("keydown", (e) => { if (e.key === "Enter") addTyped(); });
+$("addtypebtn").addEventListener("click", addTyped);
+$("found").addEventListener("input", (e) => {
+  const id = Number(e.target.dataset.num || e.target.dataset.inc);
+  const f = found.find((x) => x.id === id);
+  if (!f) return;
+  if (e.target.dataset.num) { f.code = e.target.value.trim().toUpperCase(); if (f.how === "none" || f.how === "check") f.how = "typed"; }
+  if (e.target.dataset.inc) { f.inc = e.target.checked; e.target.closest("li").classList.toggle("skip", !f.inc); }
+  for (const x of found) { const h = document.querySelector('[data-hint="' + x.id + '"]'); if (h) h.textContent = foundHint(x); }
+  const li = e.target.closest("li");
+  li.classList.toggle("ask", f.inc && !normCode(f.code));
+  updateAddBar();
+});
+$("addgo").addEventListener("click", addFound);
+$("addcancel").addEventListener("click", () => { for (const f of found) if (f.url) URL.revokeObjectURL(f.url); found = []; renderFound(); $("readstatus").textContent = ""; $("addout").innerHTML = ""; });
+$("addout").addEventListener("click", (e) => { if (e.target.id === "acopy") copyText($("amsg").value, $("acopied")); });
+$("evform").addEventListener("submit", (e) => { e.preventDefault(); saveEvent(); });
+$("evlist").addEventListener("click", async (e) => { const id = e.target.dataset.evdel; if (id && db) { try { await db.doc("events/" + id).delete(); } catch (x) {} } });
+$("askcopy").addEventListener("click", () => copyText($("askmsg").value, $("askcopied")));
+let goneCard = "", goneAt = 0, lastAdd = null;
+$("sections").addEventListener("click", (e) => {
+  if (VIEW) { const fb = e.target.closest("[data-fold]"); if (fb) { state.folded = { ...(state.folded || {}), [fb.dataset.fold]: !(state.folded || {})[fb.dataset.fold] }; save(); render(); } return; }
+  if (SWAP) {
+    const tb = e.target.closest(".slot"); if (!tb) { const fb2 = e.target.closest("[data-fold]"); if (!fb2) return; } else {
+    const c = tb.dataset.code, n = held(c);
+    if (n > 1 || inDeal("give", c)) toggleDeal("give", c);
+    else if (n === 0 || inDeal("get", c)) toggleDeal("get", c);
+    else { $("live").textContent = c + ": só tens uma, não é para trocar."; return; }
+    $("live").textContent = ""; render(); return; }
+  }
+  const fb = e.target.closest("[data-fold]");
+  if (fb) { state.folded = { ...(state.folded || {}), [fb.dataset.fold]: !(state.folded || {})[fb.dataset.fold] }; save(); render(); return; }
+  if (longPressed) { longPressed = false; return; }
+  let mi = e.target.closest("[data-minus]");
+  const tb = e.target.closest(".slot");
+  if (!mi && !tb) return;
+  const c = mi ? mi.dataset.minus : tb.dataset.code;
+  // "−" appears under a finger that is adding quickly at the corner of a card: the same spot goes on adding
+  if (mi && lastAdd && lastAdd.c === c && Date.now() - lastAdd.at < 900 && Math.hypot(e.clientX - lastAdd.x, e.clientY - lastAdd.y) < 12) mi = null;
+  if (!canSave) { $("live").textContent = ""; $("live").textContent = damaged ? DAMAGED : "Esta página ainda não consegue guardar."; return; }
+  if (!mi && c === goneCard && held(c) === 0 && Date.now() - goneAt < 350) { goneCard = ""; return; }      // second half of a double touch on "−"
+  goneCard = "";
+  if (mi && held(c) === 1) { goneCard = c; goneAt = Date.now(); }
+  if (mi) { if (held(c) > 0) TAP[c] = (TAP[c] || 0) - 1; } else TAP[c] = (TAP[c] || 0) + 1;
+  lastAdd = !mi && (e.clientX || e.clientY) ? { c, x: e.clientX, y: e.clientY, at: Date.now() } : null;
+  if (!TAP[c]) delete TAP[c];
+  const n = held(c);
+  $("live").textContent = (mi ? "− " : "+ ") + c + " · tens " + n;
+  paintTile(c); scheduleRender(); scheduleFlush();
+});
+// hold a card to open its window (photo)
+let longPressed = false, pressTimer = null;
+document.addEventListener("pointerdown", () => { longPressed = false; }, true);
+document.addEventListener("click", (e) => { if (longPressed) { longPressed = false; e.stopPropagation(); e.preventDefault(); } }, true);
+$("sections").addEventListener("pointerdown", (e) => {
+  clearTimeout(pressTimer);
+  const tb = e.target.closest(".slot"); if (!tb || SWAP || !e.isPrimary || e.target.closest("[data-minus]")) return;
+  pressTimer = setTimeout(() => { longPressed = true; openViewer(tb.dataset.code, tb); }, 550);
+});
+for (const ev of ["pointerup", "pointerleave", "pointercancel", "pointermove"]) $("sections").addEventListener(ev, (e) => { if (ev !== "pointermove" || Math.abs(e.movementX) + Math.abs(e.movementY) > 6) clearTimeout(pressTimer); });
+$("sections").addEventListener("contextmenu", (e) => { if (e.target.closest(".slot")) e.preventDefault(); });
+// fast path: change only the tapped card now, the rest of the page a moment later
+function paintTile(c) {
+  const el = document.querySelector('.slot[data-code="' + CSS.escape(c) + '"]');
+  if (!el) return render();
+  const n = held(c);
+  el.classList.toggle("have", n > 0);
+  const frontState = el.querySelector(".front-state");
+  if (frontState) frontState.textContent = n ? "Tenho" : "Falta";
+  let mi = el.querySelector(".minus"), bd = el.querySelector("b");
+  if (n > 0 && !mi) { mi = document.createElement("span"); mi.className = "minus"; mi.dataset.minus = c; mi.setAttribute("role", "button"); mi.setAttribute("aria-label", "Tirar uma " + c); mi.textContent = "−"; el.prepend(mi); }
+  if (n === 0 && mi) mi.remove();
+  if (n > 1) { if (!bd) { bd = document.createElement("b"); el.append(bd); } bd.textContent = "×" + n; } else if (bd) bd.remove();
+}
+let renderTimer = null;
+function scheduleRender() { clearTimeout(renderTimer); renderTimer = setTimeout(render, 350); }
+let flushTimer = null, flushing = false, waitingSince = 0;
+function scheduleFlush() { if (!waitingSince) waitingSince = Date.now(); clearTimeout(flushTimer); flushTimer = setTimeout(flushTaps, Math.max(0, Math.min(900, waitingSince + 2500 - Date.now()))); }
+async function settleTaps() { if (Object.keys(TAP).length) await flushTaps(); return !Object.keys(TAP).length; }
+async function flushTaps() {
+  if (flushing) { scheduleFlush(); return; }
+  const add = {}, remove = {};
+  for (const [c, d] of Object.entries(TAP)) if (d > 0) add[c] = d; else if (d < 0) remove[c] = -d;
+  if (!Object.keys(add).length && !Object.keys(remove).length) return;
+  const sent = TAP; TAP = {}; waitingSince = 0;
+  flushing = true;
+  let temp = null;
+  if (!DATA.local && MOVES) { temp = { id: "pending-" + Date.now(), type: "taps", add, remove, at: new Date().toISOString(), undone: false }; MOVES = [...MOVES, temp]; applyMoves(); render(); }
+  let savedOk = false;
+  try {
+    await saveMove({ type: "taps", add, remove, note: "" });
+    markSaved(); savedOk = true;
+    $("live").textContent = "Guardado.";
+  } catch (e) {
+    if (temp) { MOVES = MOVES.filter((m) => m !== temp); applyMoves(); }
+    for (const [c, d] of Object.entries(sent)) { TAP[c] = (TAP[c] || 0) + d; if (!TAP[c]) delete TAP[c]; }
+    if (e && e.damaged) showDamaged(); else markUnsaved();
+  }
+  flushing = false; if (!DATA.local || !savedOk) render();
+}
+function quickPreview() {
+  const r = readCodes($("quickadd").value, true);
+  const add = countOf(r.codes);
+  document.querySelectorAll(".slot.preview").forEach((x) => x.classList.remove("preview"));
+  $("quickprev").innerHTML = Object.entries(add).sort((a, b) => byOrder(a[0], b[0])).map(([c, k]) => {
+    const n = held(c), after = n + k;
+    const el = document.querySelector('.slot[data-code="' + CSS.escape(c) + '"]'); if (el) el.classList.add("preview");
+    return n === 0 ? '<span class="chip newc"><b>' + esc(c) + "</b>nova" + (k > 1 ? " · fica ×" + after : "") + "</span>"
+                   : '<span class="chip have"><b>' + esc(c) + "</b>já tens · fica ×" + after + "</span>";
+  }).join("");
+  $("quickprev").innerHTML = r.unknown.map((x) => '<span class="chip bad"><b>' + esc(x) + "</b>" + (/^(AU-?|BV|S|F)?\d+P?$/i.test(x) ? "não existe nesta coleção" : "não percebi") + "</span>").join("") + (r.cut ? '<span class="muted">no máximo 99 de cada vez</span>' : "") + $("quickprev").innerHTML;
+  const total = r.codes.length;
+  $("quickgo").textContent = total ? "Juntar " + total : "Juntar";
+}
+$("quickadd").addEventListener("input", quickPreview);
+// ---- Restoring a backup copy: the album becomes exactly the copy ----
+const looksLikeCopy = (t) => /c[oó]pia\s*:/i.test(t);
+const otherText = (t) => t.includes(MARK) ? "Isto é um recibo de troca. Lê o código QR em Trocar, para não juntar cartas a mais." : /(repetidas|faltam|spares|missing)\s*[:(]/i.test(t) ? "Isto é uma lista de trocas de outra pessoa. Cola-a em Trocar, para não juntar cartas a mais." : "";
+let pendingRestore = null;
+function parseCopy(text) {
+  const marks = [...text.matchAll(/c[oó]pia\s*:/gi)];
+  if (!marks.length) return { refuse: text.includes(MARK) ? "Isto é um recibo de troca, não é uma cópia de segurança." : /REPET|FALT|SPARE|MISSING/i.test(text) ? "Isto é uma lista de trocas, não é uma cópia de segurança." : text.trim() ? "Isto não é uma cópia de segurança. Uma cópia tem a palavra «cópia:» antes dos números." : "Cola aqui a cópia." };
+  if (marks.length > 1) return { refuse: "Há mais de uma cópia neste texto. Cola só uma." };
+  const body = text.slice(marks[0].index + marks[0][0].length).normalize("NFC").toUpperCase()
+    .replace(/[\u2010-\u2015\u2212]/g, "-").replace(/×/g, "X").replace(/[*_~`]/g, " ").replace(/[.,;]+(?=\s|$)/g, " ").replace(/,/g, " ")
+    .replace(/(?<=[0-9P]) X (?=\d)/g, "X");
+  const target = {}, bad = [];
+  for (const piece of body.split(/\s+/).filter(Boolean)) {
+    if (piece === "-") continue;
+    const m = /^(AU-?\d{1,2}|BV\d|S\d|F\d|\d{1,3}P?)(?:X(\d{1,4}))?$/.exec(piece);
+    const code = m && m[1].replace(/^AU-?/, "AU-").replace(/^0+(?=\d)/, "");
+    if (!m || !ORDER.has(code) || m[2] === "0") { bad.push(piece); continue; }
+    target[code] = (target[code] || 0) + (m[2] ? Number(m[2]) : 1);
+  }
+  if (bad.length) return { refuse: "Não consegui ler: «" + bad.slice(0, 6).join(" ") + (bad.length > 6 ? " …" : "") + "». Cola só a mensagem da cópia, sem mais texto." };
+  if (!Object.keys(target).length) return { refuse: "Esta cópia não tem cartas." };
+  return { target };
+}
+function restorePlan(text) {
+  const pc = parseCopy(text), target = pc.target || {};
+  const now = {}; for (const [c, n] of Object.entries(OWNED)) if (n > 0) now[c] = n;
+  for (const [c, d] of Object.entries(TAP || {})) { now[c] = (now[c] || 0) + d; if (now[c] <= 0) delete now[c]; }
+  const add = {}, remove = {};
+  for (const c of new Set([...Object.keys(now), ...Object.keys(target)])) {
+    const d = (target[c] || 0) - (now[c] || 0);
+    if (d > 0) add[c] = d; else if (d < 0) remove[c] = -d;
+  }
+  const sum = (o) => Object.values(o).reduce((a, n) => a + n, 0);
+  return { refuse: pc.refuse, target, now, add, remove, before: [sum(now), Object.keys(now).length], after: [sum(target), Object.keys(target).length] };
+}
+function showRestore(text, stale) {
+  pendingRestore = null;
+  const out = $("rstout");
+  const plan = restorePlan(text || "");
+  if (plan.refuse) { out.innerHTML = '<p class="err">' + esc(plan.refuse) + "</p>"; return; }
+  const nAdd = Object.values(plan.add).reduce((a, n) => a + n, 0), nRem = Object.values(plan.remove).reduce((a, n) => a + n, 0);
+  const unk = stale ? '<p class="err">O álbum mudou desde que viste as diferenças. Vê outra vez.</p>' : "";
+  if (!nAdd && !nRem) { out.innerHTML = '<p class="sum">O álbum já está igual a esta cópia. Não há nada a mudar.</p>'; return; }
+  pendingRestore = { add: plan.add, remove: plan.remove };
+  out.innerHTML = '<div class="confirm">' + unk + '<p class="sum">Agora: ' + plan.before[0] + " cartas (" + plan.before[1] + " diferentes). Depois de repor: " + plan.after[0] + " cartas (" + plan.after[1] + " diferentes).</p>" +
+    (nAdd ? "<p><b>Juntar " + nAdd + ":</b> " + esc(spell(plan.add)) + "</p>" : "") +
+    (nRem ? '<p class="err"><b>Tirar ' + nRem + ":</b> " + esc(spell(plan.remove)) + "</p>" : "") +
+    '<div class="row"><button type="button" id="rstgo" class="btn gold big">Repor esta cópia</button><button type="button" id="rstno" class="alt">Cancelar</button></div></div>';
+}
+$("rstcheck").addEventListener("click", () => showRestore($("rsttext").value));
+$("rsttext").addEventListener("input", () => { pendingRestore = null; $("rstout").innerHTML = ""; });
+$("rstout").addEventListener("click", async (e) => {
+  if (e.target.id === "rstno") { pendingRestore = null; $("rstout").innerHTML = ""; return; }
+  if (e.target.id !== "rstgo" || !pendingRestore) return;
+  if (!canSave) { $("live").textContent = "Esta página ainda não consegue guardar."; return; }
+  if (Object.keys(TAP || {}).length) await flushTaps();
+  const plan = restorePlan($("rsttext").value);
+  const same = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
+  if (plan.refuse || !same(plan.add, pendingRestore.add) || !same(plan.remove, pendingRestore.remove)) { showRestore($("rsttext").value, true); return; }
+  e.target.disabled = true;
+  try {
+    await saveMove({ type: "restore", add: plan.add, remove: plan.remove, note: "cópia reposta" });
+    pendingRestore = null; $("rsttext").value = "";
+    $("rstout").innerHTML = '<p class="sum">Cópia reposta: o álbum tem agora ' + plan.after[0] + " cartas (" + plan.after[1] + " diferentes). Se não era isto, toca em Desfazer no Histórico.</p>";
+  } catch (x) { e.target.disabled = false; $("live").textContent = "Não ficou guardado. Tenta outra vez."; }
+});
+$("quickform").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (looksLikeCopy($("quickadd").value)) {
+    $("rsttext").value = $("quickadd").value; $("quickadd").value = ""; quickPreview();
+    $("history").open = true; showRestore($("rsttext").value); $("rsttext").scrollIntoView({ block: "center" });
+    $("live").textContent = "Isto é uma cópia de segurança: confirma em Repor uma cópia, para não somar cartas.";
+    return;
+  }
+  if (otherText($("quickadd").value)) { $("live").textContent = otherText($("quickadd").value); return; }
+  const r = readCodes($("quickadd").value, true);
+  if (!r.codes.length) { $("live").textContent = r.unknown.length ? "Não são desta coleção: " + r.unknown.join(", ") : "Escreve os números das cartas."; return; }
+  if (!canSave) { $("live").textContent = "Esta página ainda não consegue guardar."; return; }
+  const add = countOf(r.codes);
+  await settleTaps();
+  try {
+    await saveMove({ type: "typed", add, note: "escritas" });
+    $("quickadd").value = ""; quickPreview();
+    $("live").textContent = "Juntadas: " + spell(add) + (r.cut ? " (no máximo 99 de cada vez)" : "") + (r.unknown.length ? " · Não são desta coleção: " + r.unknown.join(", ") : "");
+  } catch (x) { $("live").textContent = "Não ficou guardado. Tenta outra vez."; }
+});
+// ---- Home screen shortcut and sending the app (always the plain address: never the link to somebody's album) ----
+const APP_URL = location.origin + location.pathname;
+$("appcopy").addEventListener("click", () => copyText(APP_URL, $("appcopied")));
+$("appwa").href = "https://wa.me/?text=" + encodeURIComponent("Álbum Ídolos 2026-27, grátis e sem contas: " + APP_URL);
+$("insinapp").hidden = !/FBAN|FBAV|Instagram|; wv\)/.test(navigator.userAgent);
+let installPrompt = null;
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installPrompt = e; $("installgo").hidden = false; });
+addEventListener("appinstalled", () => { installPrompt = null; $("installgo").hidden = true; });
+$("installgo").addEventListener("click", async () => { if (!installPrompt) return; const p = installPrompt; installPrompt = null; $("installgo").hidden = true; try { await p.prompt(); } catch (e) {} });
+let liveTimer = null;
+new MutationObserver(() => { clearTimeout(liveTimer); if ($("live").textContent && !/danificados|não está a deixar guardar|link de partilha/.test($("live").textContent)) liveTimer = setTimeout(() => { $("live").textContent = ""; }, 3500); }).observe($("live"), { childList: true, characterData: true, subtree: true });
+addEventListener("pagehide", () => { if (Object.keys(TAP).length) flushTaps(); pushIfPending(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && !VIEW) { if (Object.keys(TAP).length) flushTaps(); pushIfPending(); } });
+let opener = null;
+function openViewer(c, from) {
+  opener = from; vcode = c;
+  const pic = frontPicture(c);
+  $("vimg").hidden = !pic; $("vnone").hidden = !!pic;
+  $("vnone").innerHTML = "<i>" + esc(c) + "</i>"; $("vnone").className = "front-drawn"; $("vnone").style = clubStyle(frontMeta(c)?.club);
+  if (pic) $("vimg").src = pic; else $("vimg").removeAttribute("src");
+  $("vpicwrap").hidden = !assets;
+  $("vpictext").textContent = pic ? "Mudar fotografia (opcional)" : "Adicionar fotografia (opcional)";
+  $("vstat").textContent = "";
+  $("vimg").alt = "Carta " + c + (frontLabel(c) ? " · " + frontLabel(c) : "");
+  viewCount();
+  $("viewer").hidden = false;
+  lockFrontViewerBackground();
+  $("vclose").focus();
+  if (!(history.state && history.state.idolosCard)) history.pushState({ idolosCard: 1 }, "");
+}
+addEventListener("popstate", () => { if (!$("viewer").hidden) closeViewer(true); });
+function viewCount() {
+  const c = vcode, n = held(c);
+  $("vcap").textContent = (frontLabel(c) ? frontLabel(c) + " · " : "") + "Carta " + c + (n === 0 ? " · não tens" : n === 1 ? " · tens 1" : " · tens " + n + " (" + (n - 1) + " para trocar)");
+  $("vn").textContent = "×" + n;
+  $("viewer").classList.toggle("front-owned", n > 0);
+  $("vminus").disabled = n === 0 || !canSave;
+  $("vplus").disabled = !canSave;
+  $("vpicwrap").hidden = !assets || n === 0;
+}
+async function changeOne(d) {
+  const c = vcode;
+  if (!c) return;
+  if (!canSave) { $("vstat").textContent = "Esta página não consegue guardar."; return; }
+  if (!(await settleTaps())) { $("vstat").textContent = "Não ficou guardado. Tenta outra vez."; viewCount(); return; }
+  if (d < 0 && held(c) === 0) { viewCount(); return; }
+  $("vminus").disabled = true; $("vplus").disabled = true;
+  try {
+    await saveMove({ type: "taps", add: d > 0 ? { [c]: 1 } : {}, remove: d < 0 ? { [c]: 1 } : {}, note: "" });
+    $("vstat").textContent = d > 0 ? "Juntaste uma " + c + "." : "Tiraste uma " + c + ". Podes desfazer no Histórico.";
+  } catch (e) { $("vstat").textContent = "Não ficou guardado. Tenta outra vez."; }
+  $("vplus").disabled = false; viewCount();
+}
+let vPress = false;
+$("viewer").addEventListener("pointerdown", () => { vPress = true; }, true);
+$("viewer").addEventListener("click", (e) => { const ok = vPress || e.detail === 0; vPress = false; if (!ok) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+$("vminus").addEventListener("click", () => changeOne(-1));
+$("vplus").addEventListener("click", () => changeOne(1));
+$("vpic").addEventListener("change", async (e) => {
+  const f = e.target.files && e.target.files[0]; e.target.value = "";
+  if (!f || !vcode || !assets) return;
+  const c = vcode;
+  $("vstat").textContent = "A guardar a fotografia…";
+  try {
+    const cv = await imageCanvas(f, 1600);
+    const blob = await cropBlob(cv, { x0: 0, y0: 0, x1: cv.width, y1: cv.height });
+    cv.width = 0; cv.height = 0;
+    const a = await assets.upload(blob);
+    if (!a || !a.id) throw new Error("no id");
+    await saveMove({ type: "photo", add: {}, remove: {}, photos: { [c]: a.id }, note: "" });
+    $("vstat").textContent = "Fotografia da " + c + " guardada. Toca na carta no álbum para a voltares a ver.";
+    $("vimg").src = "/_blob/" + a.id; $("vimg").hidden = false; $("vnone").hidden = true; $("vpictext").textContent = "Mudar fotografia";
+  } catch (err) { $("vstat").textContent = "Não foi possível guardar a fotografia. Tenta outra vez."; }
+});
+function closeViewer(fromBack) {
+  if (fromBack !== true && history.state && history.state.idolosCard) history.back();
+  $("viewer").hidden = true;
+  $("vimg").removeAttribute("src");
+  unlockFrontViewerBackground();
+  clearTimeout(pressTimer); longPressed = false;
+  const current = vcode ? $("sections").querySelector('.slot[data-code="' + CSS.escape(vcode) + '"]') : null;
+  const target = [current, opener, $("f-" + state.filter), $("f-all")].find(frontCanFocus);
+  opener = null;
+  if (target) target.focus({ preventScroll: true });
+}
+$("vclose").addEventListener("click", closeViewer);
+$("viewer").addEventListener("contextmenu", (e) => e.preventDefault());
+$("vimg").draggable = false;
+$("viewer").addEventListener("click", (e) => { if (e.target.id === "viewer") closeViewer(); });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("viewer").hidden) closeViewer(); });
+$("copy").addEventListener("click", () => copyText($("swap").value, $("copied")));
+$("qrbtn").addEventListener("click", () => { qrShown = !qrShown; renderQr(); });
+
+start({});
+}
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+if ("serviceWorker" in navigator && !navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () => { for (const i of document.querySelectorAll("#sections img")) if (i.complete && i.naturalWidth) fetch(i.currentSrc || i.src).catch(() => {}); }, { once: true });
+</script>
+</body>
+</html>

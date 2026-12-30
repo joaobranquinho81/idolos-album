@@ -1,0 +1,1 @@
+For the collection page: worker.min.js is tesseract.js's worker with one change: it reads the language data from lang/eng.traineddata.gz.txt (the same gzip file as base64 text), because the page host does not serve .gz files.

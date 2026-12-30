@@ -1,0 +1,1886 @@
+[
+ {
+  "codigo": "1",
+  "nome": "André Clóvis",
+  "clube": "Académico Viseu",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "2",
+  "nome": "Fredrik Aursnes",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "3",
+  "nome": "Yanis Begraoui",
+  "clube": "Estoril",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "4",
+  "nome": "Diogo Costa",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "5",
+  "nome": "Eduardo Quaresma",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "6",
+  "nome": "Victor Froholdt",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "7",
+  "nome": "Gabri Veiga",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "8",
+  "nome": "Gonçalo Inácio",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "9",
+  "nome": "João Moutinho",
+  "clube": "Braga",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "10",
+  "nome": "Jakub Kiwior",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "11",
+  "nome": "Luis Suárez",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "12",
+  "nome": "Maxi Araújo",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "13",
+  "nome": "Vangélis Pavlídis",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "14",
+  "nome": "Gianluca Prestianni",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "15",
+  "nome": "Ricardo Esgaio",
+  "clube": "Gil Vicente",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "16",
+  "nome": "Ricardo Horta",
+  "clube": "Braga",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "17",
+  "nome": "Samu Silva",
+  "clube": "Vitória Guimarães",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "18",
+  "nome": "Tomás Araújo",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "1P",
+  "nome": "André Clóvis",
+  "clube": "Académico Viseu",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "2P",
+  "nome": "Fredrik Aursnes",
+  "clube": "Benfica",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "3P",
+  "nome": "Yanis Begraoui",
+  "clube": "Estoril",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "4P",
+  "nome": "Diogo Costa",
+  "clube": "Porto",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "5P",
+  "nome": "Eduardo Quaresma",
+  "clube": "Sporting CP",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "6P",
+  "nome": "Victor Froholdt",
+  "clube": "Porto",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "7P",
+  "nome": "Gabri Veiga",
+  "clube": "Porto",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "8P",
+  "nome": "Gonçalo Inácio",
+  "clube": "Sporting CP",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "9P",
+  "nome": "João Moutinho",
+  "clube": "Braga",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "10P",
+  "nome": "Jakub Kiwior",
+  "clube": "Porto",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "11P",
+  "nome": "Luis Suárez",
+  "clube": "Sporting CP",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "12P",
+  "nome": "Maxi Araújo",
+  "clube": "Sporting CP",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "13P",
+  "nome": "Vangélis Pavlídis",
+  "clube": "Benfica",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "14P",
+  "nome": "Gianluca Prestianni",
+  "clube": "Benfica",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "15P",
+  "nome": "Ricardo Esgaio",
+  "clube": "Gil Vicente",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "16P",
+  "nome": "Ricardo Horta",
+  "clube": "Braga",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "17P",
+  "nome": "Samu Silva",
+  "clube": "Vitória Guimarães",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "18P",
+  "nome": "Tomás Araújo",
+  "clube": "Benfica",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "19",
+  "nome": "Emblema",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "20",
+  "nome": "Diogo Costa",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "21",
+  "nome": "Jan Bednarek",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "22",
+  "nome": "Jakub Kiwior",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "23",
+  "nome": "Martim Fernandes",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "24",
+  "nome": "Alberto Costa",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "25",
+  "nome": "Nehuén Pérez",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "26",
+  "nome": "Pablo Rosario",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "27",
+  "nome": "Victor Froholdt",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "28",
+  "nome": "Alan Varela",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "29",
+  "nome": "Gabri Veiga",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "30",
+  "nome": "Hwang In-beom",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "31",
+  "nome": "Pepê",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "32",
+  "nome": "William Gomes",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "33",
+  "nome": "Borja Sainz",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "34",
+  "nome": "Santiago Giménez",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "35",
+  "nome": "Samu Aghehowa",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "36",
+  "nome": "André Silva",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "37",
+  "nome": "Emblema",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "38",
+  "nome": "Rui Silva",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "39",
+  "nome": "Iván Fresneda",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "40",
+  "nome": "Zeno Debast",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "41",
+  "nome": "Gonçalo Inácio",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "42",
+  "nome": "Eduardo Quaresma",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "43",
+  "nome": "Ibrahima Ba",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "44",
+  "nome": "Maxi Araújo",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "45",
+  "nome": "Issa Doumbia",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "46",
+  "nome": "Rodrigo Zalazar",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "47",
+  "nome": "Sergi Altimira",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "48",
+  "nome": "Silas Andersen",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "49",
+  "nome": "Flávio Gonçalves",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "50",
+  "nome": "Jesse Derry",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "51",
+  "nome": "Luís Guilherme",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "52",
+  "nome": "Geny Catamo",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "53",
+  "nome": "Fótis Ioannídis",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "54",
+  "nome": "Luis Suárez",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "55",
+  "nome": "Emblema",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "56",
+  "nome": "Samuel Soares",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "57",
+  "nome": "Souffian El Karouani",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "58",
+  "nome": "Clément Lenglet",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "59",
+  "nome": "Alexander Bah",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "60",
+  "nome": "Tomás Araújo",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "61",
+  "nome": "Samuel Dahl",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "62",
+  "nome": "Leandro Barreiro",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "63",
+  "nome": "Fredrik Aursnes",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "64",
+  "nome": "Claudio Echeverri",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "65",
+  "nome": "Georgiy Sudakov",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "66",
+  "nome": "João Palhinha",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "67",
+  "nome": "Dodi Lukébakio",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "68",
+  "nome": "Andreas Schjelderup",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "69",
+  "nome": "Rafa Silva",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "70",
+  "nome": "Gianluca Prestianni",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "71",
+  "nome": "Jhon Durán",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "72",
+  "nome": "Vangélis Pavlídis",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "73",
+  "nome": "Emblema",
+  "clube": "Braga",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "74",
+  "nome": "Bernardo Fontes",
+  "clube": "Braga",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "75",
+  "nome": "Sergio Barcia",
+  "clube": "Braga",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "76",
+  "nome": "Gustaf Lagerbielke",
+  "clube": "Braga",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "77",
+  "nome": "Denis Huseinbašić",
+  "clube": "Braga",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "78",
+  "nome": "João Moutinho",
+  "clube": "Braga",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "79",
+  "nome": "Tommy Marqués",
+  "clube": "Braga",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "80",
+  "nome": "Ricardo Horta",
+  "clube": "Braga",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "81",
+  "nome": "Pau Víctor",
+  "clube": "Braga",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "82",
+  "nome": "Emblema",
+  "clube": "Famalicão",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "83",
+  "nome": "Lazar Carević",
+  "clube": "Famalicão",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "84",
+  "nome": "Rodrigo Pinheiro",
+  "clube": "Famalicão",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "85",
+  "nome": "Finn van Breemen",
+  "clube": "Famalicão",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "86",
+  "nome": "Mathias De Amorim",
+  "clube": "Famalicão",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "87",
+  "nome": "Paulo Moreira",
+  "clube": "Famalicão",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "88",
+  "nome": "Óscar Aranda",
+  "clube": "Famalicão",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "89",
+  "nome": "Gil Dias",
+  "clube": "Famalicão",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "90",
+  "nome": "Marcos Vinicios Sorriso",
+  "clube": "Famalicão",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "91",
+  "nome": "Emblema",
+  "clube": "Gil Vicente",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "92",
+  "nome": "Lucão",
+  "clube": "Gil Vicente",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "93",
+  "nome": "Ricardo Esgaio",
+  "clube": "Gil Vicente",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "94",
+  "nome": "Marvin Elimbi",
+  "clube": "Gil Vicente",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "95",
+  "nome": "Santi García",
+  "clube": "Gil Vicente",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "96",
+  "nome": "Andreas Lausen",
+  "clube": "Gil Vicente",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "97",
+  "nome": "Diogo Prioste",
+  "clube": "Gil Vicente",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "98",
+  "nome": "Murilo Costa",
+  "clube": "Gil Vicente",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "99",
+  "nome": "Héctor Hernández",
+  "clube": "Gil Vicente",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "100",
+  "nome": "Emblema",
+  "clube": "Moreirense",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "101",
+  "nome": "André Ferreira",
+  "clube": "Moreirense",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "102",
+  "nome": "Dinis Pinto",
+  "clube": "Moreirense",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "103",
+  "nome": "Maracás",
+  "clube": "Moreirense",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "104",
+  "nome": "Francisco Domingues",
+  "clube": "Moreirense",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "105",
+  "nome": "Nile John",
+  "clube": "Moreirense",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "106",
+  "nome": "Manuel Mendonça",
+  "clube": "Moreirense",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "107",
+  "nome": "Kiko Bondoso",
+  "clube": "Moreirense",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "108",
+  "nome": "Alexandre Parsemain",
+  "clube": "Moreirense",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "109",
+  "nome": "Emblema",
+  "clube": "Arouca",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "110",
+  "nome": "Ignacio De Arruabarrena",
+  "clube": "Arouca",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "111",
+  "nome": "Tiago Esgaio",
+  "clube": "Arouca",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "112",
+  "nome": "José Fontán",
+  "clube": "Arouca",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "113",
+  "nome": "Taichi Fukui",
+  "clube": "Arouca",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "114",
+  "nome": "Lee Hyun-ju",
+  "clube": "Arouca",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "115",
+  "nome": "Pablo Gozálbez",
+  "clube": "Arouca",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "116",
+  "nome": "Naïs Djouahra",
+  "clube": "Arouca",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "117",
+  "nome": "Alfonso Trezza",
+  "clube": "Arouca",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "118",
+  "nome": "Emblema",
+  "clube": "Vitória Guimarães",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "119",
+  "nome": "Oliwier Zych",
+  "clube": "Vitória Guimarães",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "120",
+  "nome": "João Mendes",
+  "clube": "Vitória Guimarães",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "121",
+  "nome": "Thiago Balieiro",
+  "clube": "Vitória Guimarães",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "122",
+  "nome": "Gonçalo Nogueira",
+  "clube": "Vitória Guimarães",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "123",
+  "nome": "Samu Silva",
+  "clube": "Vitória Guimarães",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "124",
+  "nome": "Telmo Arcanjo",
+  "clube": "Vitória Guimarães",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "125",
+  "nome": "Gustavo Silva",
+  "clube": "Vitória Guimarães",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "126",
+  "nome": "Oumar Camara",
+  "clube": "Vitória Guimarães",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "127",
+  "nome": "Emblema",
+  "clube": "Estoril",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "128",
+  "nome": "Joel Robles",
+  "clube": "Estoril",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "129",
+  "nome": "Pedro Carvalho",
+  "clube": "Estoril",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "130",
+  "nome": "Francisco Ferro",
+  "clube": "Estoril",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "131",
+  "nome": "João Carvalho",
+  "clube": "Estoril",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "132",
+  "nome": "Xeka",
+  "clube": "Estoril",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "133",
+  "nome": "Jordan Holsgrove",
+  "clube": "Estoril",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "134",
+  "nome": "Yanis Begraoui",
+  "clube": "Estoril",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "135",
+  "nome": "Rafik Guitane",
+  "clube": "Estoril",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "136",
+  "nome": "Emblema",
+  "clube": "Alverca",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "137",
+  "nome": "Matheus Mendes",
+  "clube": "Alverca",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "138",
+  "nome": "Nabil Zoubdi Touaizi",
+  "clube": "Alverca",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "139",
+  "nome": "Sergi Gómez",
+  "clube": "Alverca",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "140",
+  "nome": "Ian Luccas",
+  "clube": "Alverca",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "141",
+  "nome": "Davy Gui",
+  "clube": "Alverca",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "142",
+  "nome": "Chiquinho",
+  "clube": "Alverca",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "143",
+  "nome": "Vivaldo Semedo",
+  "clube": "Alverca",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "144",
+  "nome": "Lucas Figueiredo",
+  "clube": "Alverca",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "145",
+  "nome": "Emblema",
+  "clube": "Rio Ave",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "146",
+  "nome": "Ennio van der Gouw",
+  "clube": "Rio Ave",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "147",
+  "nome": "Gustavo Mancha",
+  "clube": "Rio Ave",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "148",
+  "nome": "Mários Vrousái",
+  "clube": "Rio Ave",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "149",
+  "nome": "Andreas Ntoi",
+  "clube": "Rio Ave",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "150",
+  "nome": "Diogo Nascimento",
+  "clube": "Rio Ave",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "151",
+  "nome": "Roland Galčík",
+  "clube": "Rio Ave",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "152",
+  "nome": "Tamble Monteiro",
+  "clube": "Rio Ave",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "153",
+  "nome": "Jalen Blesa",
+  "clube": "Rio Ave",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "154",
+  "nome": "Emblema",
+  "clube": "Santa Clara",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "155",
+  "nome": "Lucas França",
+  "clube": "Santa Clara",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "156",
+  "nome": "Emanuel Moreira",
+  "clube": "Santa Clara",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "157",
+  "nome": "Pedro Pacheco",
+  "clube": "Santa Clara",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "158",
+  "nome": "Pedro Ferreira",
+  "clube": "Santa Clara",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "159",
+  "nome": "Tiago Ribeiro",
+  "clube": "Santa Clara",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "160",
+  "nome": "Vinícius Lopes",
+  "clube": "Santa Clara",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "161",
+  "nome": "Gonçalo Paciência",
+  "clube": "Santa Clara",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "162",
+  "nome": "Sorriso",
+  "clube": "Santa Clara",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "163",
+  "nome": "Emblema",
+  "clube": "Nacional",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "164",
+  "nome": "Renato Marin",
+  "clube": "Nacional",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "165",
+  "nome": "Wesley Gasolina",
+  "clube": "Nacional",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "166",
+  "nome": "Léo Santos",
+  "clube": "Nacional",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "167",
+  "nome": "Igor Liziero",
+  "clube": "Nacional",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "168",
+  "nome": "Marcus Jensen",
+  "clube": "Nacional",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "169",
+  "nome": "Miguel Baeza",
+  "clube": "Nacional",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "170",
+  "nome": "Pablo Ruan",
+  "clube": "Nacional",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "171",
+  "nome": "Stavros Gavriel",
+  "clube": "Nacional",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "172",
+  "nome": "Emblema",
+  "clube": "Estrela da Amadora",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "173",
+  "nome": "Léo Linck",
+  "clube": "Estrela da Amadora",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "174",
+  "nome": "Rafa Soares",
+  "clube": "Estrela da Amadora",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "175",
+  "nome": "Stefan Leković",
+  "clube": "Estrela da Amadora",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "176",
+  "nome": "Lovro Zvonarek",
+  "clube": "Estrela da Amadora",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "177",
+  "nome": "Eddy Doué",
+  "clube": "Estrela da Amadora",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "178",
+  "nome": "Ianis Stoica",
+  "clube": "Estrela da Amadora",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "179",
+  "nome": "Abraham Marcus",
+  "clube": "Estrela da Amadora",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "180",
+  "nome": "Leandro Antonetti",
+  "clube": "Estrela da Amadora",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "181",
+  "nome": "Emblema",
+  "clube": "Casa Pia",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "182",
+  "nome": "André Gomes",
+  "clube": "Casa Pia",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "183",
+  "nome": "João Goulart",
+  "clube": "Casa Pia",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "184",
+  "nome": "Abdu Conté",
+  "clube": "Casa Pia",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "185",
+  "nome": "João Rego",
+  "clube": "Casa Pia",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "186",
+  "nome": "Lawrence Ofori",
+  "clube": "Casa Pia",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "187",
+  "nome": "Rochinha",
+  "clube": "Casa Pia",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "188",
+  "nome": "Alassana Jatta",
+  "clube": "Casa Pia",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "189",
+  "nome": "Henrique Araújo",
+  "clube": "Casa Pia",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "190",
+  "nome": "Emblema",
+  "clube": "Marítimo",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "191",
+  "nome": "Alfonso Pastor",
+  "clube": "Marítimo",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "192",
+  "nome": "Romain Correia",
+  "clube": "Marítimo",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "193",
+  "nome": "Rafael Fernandes",
+  "clube": "Marítimo",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "194",
+  "nome": "Rodrigo Andrade",
+  "clube": "Marítimo",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "195",
+  "nome": "Raphael Guzzo",
+  "clube": "Marítimo",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "196",
+  "nome": "Maurice Boakye",
+  "clube": "Marítimo",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "197",
+  "nome": "Simo Bouzaidi",
+  "clube": "Marítimo",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "198",
+  "nome": "Martín Tejón",
+  "clube": "Marítimo",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "199",
+  "nome": "Emblema",
+  "clube": "Académico Viseu",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "200",
+  "nome": "Ewerthon",
+  "clube": "Académico Viseu",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "201",
+  "nome": "Anthony Correia",
+  "clube": "Académico Viseu",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "202",
+  "nome": "Gustavo Costa",
+  "clube": "Académico Viseu",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "203",
+  "nome": "Cihan Kahraman",
+  "clube": "Académico Viseu",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "204",
+  "nome": "Luís Silva",
+  "clube": "Académico Viseu",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "205",
+  "nome": "Soufiane Messeguem",
+  "clube": "Académico Viseu",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "206",
+  "nome": "André Clóvis",
+  "clube": "Académico Viseu",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "207",
+  "nome": "Álvaro Zamora",
+  "clube": "Académico Viseu",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "208",
+  "nome": "André Silva",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "209",
+  "nome": "Diogo Nascimento",
+  "clube": "Rio Ave",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "210",
+  "nome": "Doumbia",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "211",
+  "nome": "Santiago Giménez",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "212",
+  "nome": "Denis Huseinbašić",
+  "clube": "Braga",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "213",
+  "nome": "Hwang In-beom",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "214",
+  "nome": "Ibrahima Ba",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "215",
+  "nome": "Jesse Derry",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "216",
+  "nome": "Jhon Durán",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "217",
+  "nome": "Geórgios Koútsias",
+  "clube": "Famalicão",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "218",
+  "nome": "Andreas Lausen",
+  "clube": "Gil Vicente",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "219",
+  "nome": "Clément Lenglet",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "220",
+  "nome": "Lovro Zvonarek",
+  "clube": "Estrela da Amadora",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "221",
+  "nome": "Sergi Altimira",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "222",
+  "nome": "Sergio Barcia",
+  "clube": "Braga",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "223",
+  "nome": "Silas Andersen",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "224",
+  "nome": "Tiago Andrade",
+  "clube": "Moreirense",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "225",
+  "nome": "Rodrigo Zalazar",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "208P",
+  "nome": "André Silva",
+  "clube": "Porto",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "209P",
+  "nome": "Diogo Nascimento",
+  "clube": "Rio Ave",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "210P",
+  "nome": "Doumbia",
+  "clube": "Sporting CP",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "211P",
+  "nome": "Santiago Giménez",
+  "clube": "Porto",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "212P",
+  "nome": "Denis Huseinbašić",
+  "clube": "Braga",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "213P",
+  "nome": "Hwang In-beom",
+  "clube": "Porto",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "214P",
+  "nome": "Ibrahima Ba",
+  "clube": "Sporting CP",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "215P",
+  "nome": "Jesse Derry",
+  "clube": "Sporting CP",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "216P",
+  "nome": "Jhon Durán",
+  "clube": "Benfica",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "217P",
+  "nome": "Geórgios Koútsias",
+  "clube": "Famalicão",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "218P",
+  "nome": "Andreas Lausen",
+  "clube": "Gil Vicente",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "219P",
+  "nome": "Clément Lenglet",
+  "clube": "Benfica",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "220P",
+  "nome": "Lovro Zvonarek",
+  "clube": "Estrela da Amadora",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "221P",
+  "nome": "Sergi Altimira",
+  "clube": "Sporting CP",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "222P",
+  "nome": "Sergio Barcia",
+  "clube": "Braga",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "223P",
+  "nome": "Silas Andersen",
+  "clube": "Sporting CP",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "224P",
+  "nome": "Tiago Andrade",
+  "clube": "Moreirense",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "225P",
+  "nome": "Rodrigo Zalazar",
+  "clube": "Sporting CP",
+  "tipo": "Power"
+ },
+ {
+  "codigo": "226",
+  "nome": "Anísio Cabral",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "227",
+  "nome": "Flávio Gonçalves",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "228",
+  "nome": "Gil Martins",
+  "clube": "Gil Vicente",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "229",
+  "nome": "João Veloso",
+  "clube": "Moreirense",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "230",
+  "nome": "Jesse Derry",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "231",
+  "nome": "Miguel Nogueira",
+  "clube": "Vitória Guimarães",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "232",
+  "nome": "Oskar Pietuszewski",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "233",
+  "nome": "Santiago Serra",
+  "clube": "Estrela da Amadora",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "234",
+  "nome": "Tommy Marqués",
+  "clube": "Braga",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "235",
+  "nome": "Borja Sainz",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "236",
+  "nome": "Oumar Camara",
+  "clube": "Vitória Guimarães",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "237",
+  "nome": "Chiquinho",
+  "clube": "Alverca",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "238",
+  "nome": "Mario Dorgeles",
+  "clube": "Braga",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "239",
+  "nome": "Geny Catamo",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "240",
+  "nome": "Nestory Irankunda",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "241",
+  "nome": "Martín Tejón",
+  "clube": "Marítimo",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "242",
+  "nome": "Rafa Silva",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "243",
+  "nome": "William Gomes",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "244",
+  "nome": "Diogo Costa / Vítor Baía",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "245",
+  "nome": "Claudio Echeverri / Aimar",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "246",
+  "nome": "Victor Froholdt / Lucho González",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "247",
+  "nome": "Jesse Derry / Cristiano Ronaldo",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "248",
+  "nome": "Clément Lenglet / Nicolas Otamendi",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "249",
+  "nome": "Luís Guilherme / Francisco Trincão",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "250",
+  "nome": "Luis Suárez / Liedson",
+  "clube": "Sporting CP",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "251",
+  "nome": "Gianluca Prestianni / Ángel Di María",
+  "clube": "Benfica",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "252",
+  "nome": "William Gomes / Ricardo Quaresma",
+  "clube": "Porto",
+  "tipo": "Numerada"
+ },
+ {
+  "codigo": "F1",
+  "nome": "Fantástica Do Futebol Português",
+  "clube": "",
+  "tipo": "Especial"
+ },
+ {
+  "codigo": "S1",
+  "nome": "Alan Varela",
+  "clube": "Porto",
+  "tipo": "Especial"
+ },
+ {
+  "codigo": "S2",
+  "nome": "Fredrik Aursnes",
+  "clube": "Benfica",
+  "tipo": "Especial"
+ },
+ {
+  "codigo": "S3",
+  "nome": "Diogo Costa",
+  "clube": "Porto",
+  "tipo": "Especial"
+ },
+ {
+  "codigo": "S4",
+  "nome": "Gonçalo Inácio",
+  "clube": "Sporting CP",
+  "tipo": "Especial"
+ },
+ {
+  "codigo": "S5",
+  "nome": "Luis Suárez",
+  "clube": "Sporting CP",
+  "tipo": "Especial"
+ },
+ {
+  "codigo": "S6",
+  "nome": "Vangélis Pavlídis",
+  "clube": "Benfica",
+  "tipo": "Especial"
+ },
+ {
+  "codigo": "S7",
+  "nome": "Pepê",
+  "clube": "Porto",
+  "tipo": "Especial"
+ },
+ {
+  "codigo": "S8",
+  "nome": "Ricardo Horta",
+  "clube": "Braga",
+  "tipo": "Especial"
+ },
+ {
+  "codigo": "S9",
+  "nome": "Andreas Schjelderup",
+  "clube": "Benfica",
+  "tipo": "Especial"
+ },
+ {
+  "codigo": "BV1",
+  "nome": "André Silva",
+  "clube": "Porto",
+  "tipo": "Especial"
+ },
+ {
+  "codigo": "BV2",
+  "nome": "Sergi Altimira",
+  "clube": "Sporting CP",
+  "tipo": "Especial"
+ },
+ {
+  "codigo": "BV3",
+  "nome": "João Palhinha",
+  "clube": "Benfica",
+  "tipo": "Especial"
+ },
+ {
+  "codigo": "AU-1",
+  "nome": "Fredrik Aursnes",
+  "clube": "Benfica",
+  "tipo": "Autógrafo"
+ },
+ {
+  "codigo": "AU-2",
+  "nome": "Vangélis Pavlídis",
+  "clube": "Benfica",
+  "tipo": "Autógrafo"
+ },
+ {
+  "codigo": "AU-3",
+  "nome": "Samuel Dahl",
+  "clube": "Benfica",
+  "tipo": "Autógrafo"
+ },
+ {
+  "codigo": "AU-4",
+  "nome": "Alberto Costa",
+  "clube": "Porto",
+  "tipo": "Autógrafo"
+ },
+ {
+  "codigo": "AU-5",
+  "nome": "William Gomes",
+  "clube": "Porto",
+  "tipo": "Autógrafo"
+ },
+ {
+  "codigo": "AU-6",
+  "nome": "Sergi Altimira",
+  "clube": "Sporting CP",
+  "tipo": "Autógrafo"
+ },
+ {
+  "codigo": "AU-7",
+  "nome": "Rui Silva",
+  "clube": "Sporting CP",
+  "tipo": "Autógrafo"
+ },
+ {
+  "codigo": "AU-8",
+  "nome": "Dodi Lukébakio",
+  "clube": "Benfica",
+  "tipo": "Autógrafo"
+ },
+ {
+  "codigo": "AU-9",
+  "nome": "Gabri Veiga",
+  "clube": "Porto",
+  "tipo": "Autógrafo"
+ },
+ {
+  "codigo": "AU-10",
+  "nome": "Gonçalo Inácio",
+  "clube": "Sporting CP",
+  "tipo": "Autógrafo"
+ },
+ {
+  "codigo": "AU-11",
+  "nome": "Pau Víctor",
+  "clube": "Braga",
+  "tipo": "Autógrafo"
+ },
+ {
+  "codigo": "AU-12",
+  "nome": "Andreas Schjelderup",
+  "clube": "Benfica",
+  "tipo": "Autógrafo"
+ },
+ {
+  "codigo": "AU-13",
+  "nome": "Samu Aghehowa",
+  "clube": "Porto",
+  "tipo": "Autógrafo"
+ }
+]

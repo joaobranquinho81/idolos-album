@@ -1,0 +1,315 @@
+codigo,nome,clube,tipo
+1,André Clóvis,Académico Viseu,Numerada
+2,Fredrik Aursnes,Benfica,Numerada
+3,Yanis Begraoui,Estoril,Numerada
+4,Diogo Costa,Porto,Numerada
+5,Eduardo Quaresma,Sporting CP,Numerada
+6,Victor Froholdt,Porto,Numerada
+7,Gabri Veiga,Porto,Numerada
+8,Gonçalo Inácio,Sporting CP,Numerada
+9,João Moutinho,Braga,Numerada
+10,Jakub Kiwior,Porto,Numerada
+11,Luis Suárez,Sporting CP,Numerada
+12,Maxi Araújo,Sporting CP,Numerada
+13,Vangélis Pavlídis,Benfica,Numerada
+14,Gianluca Prestianni,Benfica,Numerada
+15,Ricardo Esgaio,Gil Vicente,Numerada
+16,Ricardo Horta,Braga,Numerada
+17,Samu Silva,Vitória Guimarães,Numerada
+18,Tomás Araújo,Benfica,Numerada
+1P,André Clóvis,Académico Viseu,Power
+2P,Fredrik Aursnes,Benfica,Power
+3P,Yanis Begraoui,Estoril,Power
+4P,Diogo Costa,Porto,Power
+5P,Eduardo Quaresma,Sporting CP,Power
+6P,Victor Froholdt,Porto,Power
+7P,Gabri Veiga,Porto,Power
+8P,Gonçalo Inácio,Sporting CP,Power
+9P,João Moutinho,Braga,Power
+10P,Jakub Kiwior,Porto,Power
+11P,Luis Suárez,Sporting CP,Power
+12P,Maxi Araújo,Sporting CP,Power
+13P,Vangélis Pavlídis,Benfica,Power
+14P,Gianluca Prestianni,Benfica,Power
+15P,Ricardo Esgaio,Gil Vicente,Power
+16P,Ricardo Horta,Braga,Power
+17P,Samu Silva,Vitória Guimarães,Power
+18P,Tomás Araújo,Benfica,Power
+19,Emblema,Porto,Numerada
+20,Diogo Costa,Porto,Numerada
+21,Jan Bednarek,Porto,Numerada
+22,Jakub Kiwior,Porto,Numerada
+23,Martim Fernandes,Porto,Numerada
+24,Alberto Costa,Porto,Numerada
+25,Nehuén Pérez,Porto,Numerada
+26,Pablo Rosario,Porto,Numerada
+27,Victor Froholdt,Porto,Numerada
+28,Alan Varela,Porto,Numerada
+29,Gabri Veiga,Porto,Numerada
+30,Hwang In-beom,Porto,Numerada
+31,Pepê,Porto,Numerada
+32,William Gomes,Porto,Numerada
+33,Borja Sainz,Porto,Numerada
+34,Santiago Giménez,Porto,Numerada
+35,Samu Aghehowa,Porto,Numerada
+36,André Silva,Porto,Numerada
+37,Emblema,Sporting CP,Numerada
+38,Rui Silva,Sporting CP,Numerada
+39,Iván Fresneda,Sporting CP,Numerada
+40,Zeno Debast,Sporting CP,Numerada
+41,Gonçalo Inácio,Sporting CP,Numerada
+42,Eduardo Quaresma,Sporting CP,Numerada
+43,Ibrahima Ba,Sporting CP,Numerada
+44,Maxi Araújo,Sporting CP,Numerada
+45,Issa Doumbia,Sporting CP,Numerada
+46,Rodrigo Zalazar,Sporting CP,Numerada
+47,Sergi Altimira,Sporting CP,Numerada
+48,Silas Andersen,Sporting CP,Numerada
+49,Flávio Gonçalves,Sporting CP,Numerada
+50,Jesse Derry,Sporting CP,Numerada
+51,Luís Guilherme,Sporting CP,Numerada
+52,Geny Catamo,Sporting CP,Numerada
+53,Fótis Ioannídis,Sporting CP,Numerada
+54,Luis Suárez,Sporting CP,Numerada
+55,Emblema,Benfica,Numerada
+56,Samuel Soares,Benfica,Numerada
+57,Souffian El Karouani,Benfica,Numerada
+58,Clément Lenglet,Benfica,Numerada
+59,Alexander Bah,Benfica,Numerada
+60,Tomás Araújo,Benfica,Numerada
+61,Samuel Dahl,Benfica,Numerada
+62,Leandro Barreiro,Benfica,Numerada
+63,Fredrik Aursnes,Benfica,Numerada
+64,Claudio Echeverri,Benfica,Numerada
+65,Georgiy Sudakov,Benfica,Numerada
+66,João Palhinha,Benfica,Numerada
+67,Dodi Lukébakio,Benfica,Numerada
+68,Andreas Schjelderup,Benfica,Numerada
+69,Rafa Silva,Benfica,Numerada
+70,Gianluca Prestianni,Benfica,Numerada
+71,Jhon Durán,Benfica,Numerada
+72,Vangélis Pavlídis,Benfica,Numerada
+73,Emblema,Braga,Numerada
+74,Bernardo Fontes,Braga,Numerada
+75,Sergio Barcia,Braga,Numerada
+76,Gustaf Lagerbielke,Braga,Numerada
+77,Denis Huseinbašić,Braga,Numerada
+78,João Moutinho,Braga,Numerada
+79,Tommy Marqués,Braga,Numerada
+80,Ricardo Horta,Braga,Numerada
+81,Pau Víctor,Braga,Numerada
+82,Emblema,Famalicão,Numerada
+83,Lazar Carević,Famalicão,Numerada
+84,Rodrigo Pinheiro,Famalicão,Numerada
+85,Finn van Breemen,Famalicão,Numerada
+86,Mathias De Amorim,Famalicão,Numerada
+87,Paulo Moreira,Famalicão,Numerada
+88,Óscar Aranda,Famalicão,Numerada
+89,Gil Dias,Famalicão,Numerada
+90,Marcos Vinicios Sorriso,Famalicão,Numerada
+91,Emblema,Gil Vicente,Numerada
+92,Lucão,Gil Vicente,Numerada
+93,Ricardo Esgaio,Gil Vicente,Numerada
+94,Marvin Elimbi,Gil Vicente,Numerada
+95,Santi García,Gil Vicente,Numerada
+96,Andreas Lausen,Gil Vicente,Numerada
+97,Diogo Prioste,Gil Vicente,Numerada
+98,Murilo Costa,Gil Vicente,Numerada
+99,Héctor Hernández,Gil Vicente,Numerada
+100,Emblema,Moreirense,Numerada
+101,André Ferreira,Moreirense,Numerada
+102,Dinis Pinto,Moreirense,Numerada
+103,Maracás,Moreirense,Numerada
+104,Francisco Domingues,Moreirense,Numerada
+105,Nile John,Moreirense,Numerada
+106,Manuel Mendonça,Moreirense,Numerada
+107,Kiko Bondoso,Moreirense,Numerada
+108,Alexandre Parsemain,Moreirense,Numerada
+109,Emblema,Arouca,Numerada
+110,Ignacio De Arruabarrena,Arouca,Numerada
+111,Tiago Esgaio,Arouca,Numerada
+112,José Fontán,Arouca,Numerada
+113,Taichi Fukui,Arouca,Numerada
+114,Lee Hyun-ju,Arouca,Numerada
+115,Pablo Gozálbez,Arouca,Numerada
+116,Naïs Djouahra,Arouca,Numerada
+117,Alfonso Trezza,Arouca,Numerada
+118,Emblema,Vitória Guimarães,Numerada
+119,Oliwier Zych,Vitória Guimarães,Numerada
+120,João Mendes,Vitória Guimarães,Numerada
+121,Thiago Balieiro,Vitória Guimarães,Numerada
+122,Gonçalo Nogueira,Vitória Guimarães,Numerada
+123,Samu Silva,Vitória Guimarães,Numerada
+124,Telmo Arcanjo,Vitória Guimarães,Numerada
+125,Gustavo Silva,Vitória Guimarães,Numerada
+126,Oumar Camara,Vitória Guimarães,Numerada
+127,Emblema,Estoril,Numerada
+128,Joel Robles,Estoril,Numerada
+129,Pedro Carvalho,Estoril,Numerada
+130,Francisco Ferro,Estoril,Numerada
+131,João Carvalho,Estoril,Numerada
+132,Xeka,Estoril,Numerada
+133,Jordan Holsgrove,Estoril,Numerada
+134,Yanis Begraoui,Estoril,Numerada
+135,Rafik Guitane,Estoril,Numerada
+136,Emblema,Alverca,Numerada
+137,Matheus Mendes,Alverca,Numerada
+138,Nabil Zoubdi Touaizi,Alverca,Numerada
+139,Sergi Gómez,Alverca,Numerada
+140,Ian Luccas,Alverca,Numerada
+141,Davy Gui,Alverca,Numerada
+142,Chiquinho,Alverca,Numerada
+143,Vivaldo Semedo,Alverca,Numerada
+144,Lucas Figueiredo,Alverca,Numerada
+145,Emblema,Rio Ave,Numerada
+146,Ennio van der Gouw,Rio Ave,Numerada
+147,Gustavo Mancha,Rio Ave,Numerada
+148,Mários Vrousái,Rio Ave,Numerada
+149,Andreas Ntoi,Rio Ave,Numerada
+150,Diogo Nascimento,Rio Ave,Numerada
+151,Roland Galčík,Rio Ave,Numerada
+152,Tamble Monteiro,Rio Ave,Numerada
+153,Jalen Blesa,Rio Ave,Numerada
+154,Emblema,Santa Clara,Numerada
+155,Lucas França,Santa Clara,Numerada
+156,Emanuel Moreira,Santa Clara,Numerada
+157,Pedro Pacheco,Santa Clara,Numerada
+158,Pedro Ferreira,Santa Clara,Numerada
+159,Tiago Ribeiro,Santa Clara,Numerada
+160,Vinícius Lopes,Santa Clara,Numerada
+161,Gonçalo Paciência,Santa Clara,Numerada
+162,Sorriso,Santa Clara,Numerada
+163,Emblema,Nacional,Numerada
+164,Renato Marin,Nacional,Numerada
+165,Wesley Gasolina,Nacional,Numerada
+166,Léo Santos,Nacional,Numerada
+167,Igor Liziero,Nacional,Numerada
+168,Marcus Jensen,Nacional,Numerada
+169,Miguel Baeza,Nacional,Numerada
+170,Pablo Ruan,Nacional,Numerada
+171,Stavros Gavriel,Nacional,Numerada
+172,Emblema,Estrela da Amadora,Numerada
+173,Léo Linck,Estrela da Amadora,Numerada
+174,Rafa Soares,Estrela da Amadora,Numerada
+175,Stefan Leković,Estrela da Amadora,Numerada
+176,Lovro Zvonarek,Estrela da Amadora,Numerada
+177,Eddy Doué,Estrela da Amadora,Numerada
+178,Ianis Stoica,Estrela da Amadora,Numerada
+179,Abraham Marcus,Estrela da Amadora,Numerada
+180,Leandro Antonetti,Estrela da Amadora,Numerada
+181,Emblema,Casa Pia,Numerada
+182,André Gomes,Casa Pia,Numerada
+183,João Goulart,Casa Pia,Numerada
+184,Abdu Conté,Casa Pia,Numerada
+185,João Rego,Casa Pia,Numerada
+186,Lawrence Ofori,Casa Pia,Numerada
+187,Rochinha,Casa Pia,Numerada
+188,Alassana Jatta,Casa Pia,Numerada
+189,Henrique Araújo,Casa Pia,Numerada
+190,Emblema,Marítimo,Numerada
+191,Alfonso Pastor,Marítimo,Numerada
+192,Romain Correia,Marítimo,Numerada
+193,Rafael Fernandes,Marítimo,Numerada
+194,Rodrigo Andrade,Marítimo,Numerada
+195,Raphael Guzzo,Marítimo,Numerada
+196,Maurice Boakye,Marítimo,Numerada
+197,Simo Bouzaidi,Marítimo,Numerada
+198,Martín Tejón,Marítimo,Numerada
+199,Emblema,Académico Viseu,Numerada
+200,Ewerthon,Académico Viseu,Numerada
+201,Anthony Correia,Académico Viseu,Numerada
+202,Gustavo Costa,Académico Viseu,Numerada
+203,Cihan Kahraman,Académico Viseu,Numerada
+204,Luís Silva,Académico Viseu,Numerada
+205,Soufiane Messeguem,Académico Viseu,Numerada
+206,André Clóvis,Académico Viseu,Numerada
+207,Álvaro Zamora,Académico Viseu,Numerada
+208,André Silva,Porto,Numerada
+209,Diogo Nascimento,Rio Ave,Numerada
+210,Doumbia,Sporting CP,Numerada
+211,Santiago Giménez,Porto,Numerada
+212,Denis Huseinbašić,Braga,Numerada
+213,Hwang In-beom,Porto,Numerada
+214,Ibrahima Ba,Sporting CP,Numerada
+215,Jesse Derry,Sporting CP,Numerada
+216,Jhon Durán,Benfica,Numerada
+217,Geórgios Koútsias,Famalicão,Numerada
+218,Andreas Lausen,Gil Vicente,Numerada
+219,Clément Lenglet,Benfica,Numerada
+220,Lovro Zvonarek,Estrela da Amadora,Numerada
+221,Sergi Altimira,Sporting CP,Numerada
+222,Sergio Barcia,Braga,Numerada
+223,Silas Andersen,Sporting CP,Numerada
+224,Tiago Andrade,Moreirense,Numerada
+225,Rodrigo Zalazar,Sporting CP,Numerada
+208P,André Silva,Porto,Power
+209P,Diogo Nascimento,Rio Ave,Power
+210P,Doumbia,Sporting CP,Power
+211P,Santiago Giménez,Porto,Power
+212P,Denis Huseinbašić,Braga,Power
+213P,Hwang In-beom,Porto,Power
+214P,Ibrahima Ba,Sporting CP,Power
+215P,Jesse Derry,Sporting CP,Power
+216P,Jhon Durán,Benfica,Power
+217P,Geórgios Koútsias,Famalicão,Power
+218P,Andreas Lausen,Gil Vicente,Power
+219P,Clément Lenglet,Benfica,Power
+220P,Lovro Zvonarek,Estrela da Amadora,Power
+221P,Sergi Altimira,Sporting CP,Power
+222P,Sergio Barcia,Braga,Power
+223P,Silas Andersen,Sporting CP,Power
+224P,Tiago Andrade,Moreirense,Power
+225P,Rodrigo Zalazar,Sporting CP,Power
+226,Anísio Cabral,Benfica,Numerada
+227,Flávio Gonçalves,Sporting CP,Numerada
+228,Gil Martins,Gil Vicente,Numerada
+229,João Veloso,Moreirense,Numerada
+230,Jesse Derry,Sporting CP,Numerada
+231,Miguel Nogueira,Vitória Guimarães,Numerada
+232,Oskar Pietuszewski,Porto,Numerada
+233,Santiago Serra,Estrela da Amadora,Numerada
+234,Tommy Marqués,Braga,Numerada
+235,Borja Sainz,Porto,Numerada
+236,Oumar Camara,Vitória Guimarães,Numerada
+237,Chiquinho,Alverca,Numerada
+238,Mario Dorgeles,Braga,Numerada
+239,Geny Catamo,Sporting CP,Numerada
+240,Nestory Irankunda,Sporting CP,Numerada
+241,Martín Tejón,Marítimo,Numerada
+242,Rafa Silva,Benfica,Numerada
+243,William Gomes,Porto,Numerada
+244,Diogo Costa / Vítor Baía,Porto,Numerada
+245,Claudio Echeverri / Aimar,Benfica,Numerada
+246,Victor Froholdt / Lucho González,Porto,Numerada
+247,Jesse Derry / Cristiano Ronaldo,Sporting CP,Numerada
+248,Clément Lenglet / Nicolas Otamendi,Benfica,Numerada
+249,Luís Guilherme / Francisco Trincão,Sporting CP,Numerada
+250,Luis Suárez / Liedson,Sporting CP,Numerada
+251,Gianluca Prestianni / Ángel Di María,Benfica,Numerada
+252,William Gomes / Ricardo Quaresma,Porto,Numerada
+F1,Fantástica Do Futebol Português,,Especial
+S1,Alan Varela,Porto,Especial
+S2,Fredrik Aursnes,Benfica,Especial
+S3,Diogo Costa,Porto,Especial
+S4,Gonçalo Inácio,Sporting CP,Especial
+S5,Luis Suárez,Sporting CP,Especial
+S6,Vangélis Pavlídis,Benfica,Especial
+S7,Pepê,Porto,Especial
+S8,Ricardo Horta,Braga,Especial
+S9,Andreas Schjelderup,Benfica,Especial
+BV1,André Silva,Porto,Especial
+BV2,Sergi Altimira,Sporting CP,Especial
+BV3,João Palhinha,Benfica,Especial
+AU-1,Fredrik Aursnes,Benfica,Autógrafo
+AU-2,Vangélis Pavlídis,Benfica,Autógrafo
+AU-3,Samuel Dahl,Benfica,Autógrafo
+AU-4,Alberto Costa,Porto,Autógrafo
+AU-5,William Gomes,Porto,Autógrafo
+AU-6,Sergi Altimira,Sporting CP,Autógrafo
+AU-7,Rui Silva,Sporting CP,Autógrafo
+AU-8,Dodi Lukébakio,Benfica,Autógrafo
+AU-9,Gabri Veiga,Porto,Autógrafo
+AU-10,Gonçalo Inácio,Sporting CP,Autógrafo
+AU-11,Pau Víctor,Braga,Autógrafo
+AU-12,Andreas Schjelderup,Benfica,Autógrafo
+AU-13,Samu Aghehowa,Porto,Autógrafo

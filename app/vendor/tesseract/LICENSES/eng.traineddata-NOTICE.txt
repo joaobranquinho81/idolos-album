@@ -1,0 +1,8 @@
+lang/eng.traineddata.gz: English LSTM recognition model for Tesseract OCR.
+Obtained from the npm package @tesseract.js-data/eng 1.0.0, folder 4.0.0_best_int
+(source repository: https://github.com/naptha/tessdata).
+The model originates from the Tesseract OCR project (tesseract-ocr/tessdata_best),
+released under the Apache License, Version 2.0; the npm distributor converted it to
+integer form. The npm wrapper declares MIT; this project treats the model as Apache-2.0,
+the licence of its origin. Full licence text: tesseract.js-LICENSE.md in this folder.
+Not modified by this project.
