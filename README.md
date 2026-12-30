@@ -101,6 +101,8 @@ O teste de regressão do service worker não precisa de dependências npm. Com N
 node tests/service-worker.cjs
 ```
 
+Consulta o [registo da publicação e dos testes](docs/VERIFICATION.md) para os percursos executados e os limites da verificação.
+
 ## Organização do projeto
 
 | Local | Conteúdo |
