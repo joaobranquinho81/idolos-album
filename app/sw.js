@@ -6,9 +6,11 @@
 //    the copy on the phone;
 //  - own small files (libraries, manifest, icons): shown from the cache at once and checked again in the background,
 //    so a changed file arrives without having to remember to rename a cache; an HTML answer is never stored as a file.
-const CACHE = "idolos-shell-20261230-v3";
-const FRONTS = "idolos-fronts-20261230-v2";   // same name as the released all-in-one cache: pictures already on phones stay
-const READER = "idolos-reader-7";
+// GitHub Pages projects share an origin. Cache names and cleanup belong only to this app's scope.
+const CACHE_PREFIX = "idolos:" + new URL(self.registration.scope).pathname + ":";
+const CACHE = CACHE_PREFIX + "shell-20261230-v4";
+const FRONTS = CACHE_PREFIX + "fronts-20261230-v2";   // kept between shell releases
+const READER = CACHE_PREFIX + "reader-7";
 const CORE = ["icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "lib/LICENSES/jsQR-Apache-2.0.txt", "lib/jsQR.js", "lib/qrcode.js", "manifest.webmanifest", "reader/reader.js"];
 const SLOW_MS = 2500;
 const type = (r) => ((r && r.headers.get("Content-Type")) || "").trim();
@@ -30,8 +32,8 @@ self.addEventListener("install", (e) => {
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (![CACHE, FRONTS, READER].includes(k)) await caches.delete(k);
-    // The first released version kept everything in FRONTS: leave the pictures there, drop the rest once.
+    for (const k of await caches.keys()) if (k.startsWith(CACHE_PREFIX) && ![CACHE, FRONTS, READER].includes(k)) await caches.delete(k);
+    // Keep only card-picture paths in this app's picture cache.
     const fronts = await caches.open(FRONTS);
     for (const q of await fronts.keys()) if (!new URL(q.url).pathname.includes("/assets/idolos-fronts/")) await fronts.delete(q);
     await self.clients.claim();
