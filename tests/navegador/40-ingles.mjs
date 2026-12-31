@@ -16,6 +16,7 @@ export const leftovers = (p) => p.evaluate(([re, flags]) => {
 const settled = (p) => p.waitForFunction(() => document.getElementById('updated').textContent === 'saved on this phone');
 export default { title: 'Inglês em toda a app: num telemóvel inglês nada fica em português; mudar de língua não toca nos dados', async run(t) {
   const p = await t.open({ locale: 'en-GB' }); p.setDefaultTimeout(8000); const clean = async (where) => t.eq(await leftovers(p), [], 'português à vista: ' + where);
+  if (/language: "pt"/.test(await p.content())) await p.click('#langbtn');      // a private copy may start in Portuguese on every phone
   await settled(p); t.eq(await p.evaluate(() => document.documentElement.lang), 'en-GB', 'a página diz que está em inglês'); await clean('ao abrir');
   t.ok(!/cromos\.pt|cromixapp|laststicker|swappaloo|cromosrepes|misfiguritas/i.test(await p.content()), 'a app não manda ninguém para sites concorrentes');
   await p.fill('#quickadd', '5 9999 bla 10x2'); t.match(await p.textContent('#quickprev'), /9999does not exist in this collection.*5new/, 'aviso antes de juntar'); await clean('aviso antes de juntar');
