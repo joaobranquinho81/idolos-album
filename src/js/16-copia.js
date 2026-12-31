@@ -24,8 +24,9 @@ $("bkwa").addEventListener("click", copyMade);
 
 // Restoring: the album becomes exactly the copy. First the differences are shown; then they are confirmed.
 let pendingRestore = null;
+let restoringCopy = false;
 function parseCopy(text) {
-  const refuse = otherCollection(text), marks = [...text.matchAll(/c[oó]pia\s*:/gi)];
+  const refuse = otherCollection(text), marks = [...textOutsideCodes(text).matchAll(/c[oó]pia\s*:/gi)];
   if (refuse) return { refuse };
   if (marks.length > 1) return { refuse: "Há mais de uma cópia neste texto. Cola só uma." };
   if (!marks.length) return { refuse: text.includes(COL.mark) ? "Isto é um recibo de troca, não é uma cópia de segurança."
@@ -43,7 +44,7 @@ function showRestore(changed) {
   if (plan.refuse) { out.innerHTML = '<p class="err">' + esc(plan.refuse) + "</p>"; return; }
   const more = sumOf(plan.add), less = sumOf(plan.remove);
   if (!more && !less) { out.innerHTML = '<p class="sum">O álbum já está igual a esta cópia. Não há nada a mudar.</p>'; return; }
-  pendingRestore = plan;
+  pendingRestore = { ...plan, promisesSnapshot: JSON.stringify(PROMISES) };
   out.innerHTML = '<div class="confirm">' + (changed ? '<p class="err">O álbum mudou desde que viste as diferenças. Vê outra vez.</p>' : "") +
     '<p class="sum">Agora: ' + size(plan.now) + ". Depois de repor: " + size(plan.target) + ".</p>" +
     (more ? "<p><b>Juntar " + more + ":</b> " + esc(spell(plan.add)) + "</p>" : "") +
@@ -56,16 +57,31 @@ function offerRestore(text) {
   say(W("Isto é uma cópia de segurança: confirma em Repor uma cópia, para não somar cartas."));
 }
 async function restoreCopy() {
-  if (!canSave) { say("Esta página ainda não consegue guardar."); return; }
+  if (!canSave) { say("Esta página ainda não consegue guardar."); return false; }
   const seen = pendingRestore;
-  await settleTaps();
-  const plan = parseCopy($("rsttext").value);
-  if (plan.refuse || !sameCounts(plan.add, seen.add) || !sameCounts(plan.remove, seen.remove)) { showRestore(true); return; }
-  try { await saveMove({ type: "restore", add: plan.add, remove: plan.remove, note: "cópia reposta" }); }
-  catch (e) { say("Não ficou guardado. Tenta outra vez."); return; }
-  trimPromises(); render();
-  pendingRestore = null; $("rsttext").value = "";
-  $("rstout").innerHTML = '<p class="sum">Cópia reposta: o álbum tem agora ' + sumOf(plan.target) + W(" cartas (") + Object.keys(plan.target).length + " diferentes). Se não era isto, toca em Desfazer no Histórico.</p>";
+  if (!seen || restoringCopy) return false;
+  restoringCopy = true;
+  try {
+    if (!(await settleTaps())) { say("Há cartas por guardar. A cópia não foi reposta. Tenta outra vez."); return false; }
+    let plan;
+    const saved = await withCollectionWrite(() => {
+      if (VIEW || !canSave || pendingRestore !== seen) return false;
+      if (Object.keys(TAP).length) { say("Há novos toques por guardar. Revê a cópia antes de a repor."); return false; }
+      refreshPromiseState();
+      plan = parseCopy($("rsttext").value);
+      if (plan.refuse || !sameCounts(plan.add, seen.add) || !sameCounts(plan.remove, seen.remove) || JSON.stringify(PROMISES) !== seen.promisesSnapshot) { showRestore(true); return false; }
+      const moves = [...baseMoves(), { type: "restore", add: plan.add, remove: plan.remove, note: "cópia reposta", id: newId(), at: new Date().toISOString(), undone: false }];
+      const promises = clampedPromises(PROMISES, plan.target);
+      if (!writeAll({ [MOVES_KEY]: JSON.stringify(moves), [PROMISES_KEY]: JSON.stringify(promises) })) return false;
+      MOVES = moves; PROMISES = promises; applyMoves();
+      return true;
+    });
+    if (!saved) return false;
+    schedulePush(); render();
+    pendingRestore = null; $("rsttext").value = "";
+    $("rstout").innerHTML = '<p class="sum">Cópia reposta: o álbum tem agora ' + sumOf(plan.target) + W(" cartas (") + Object.keys(plan.target).length + " diferentes). Se não era isto, toca em Desfazer no Histórico.</p>";
+    return true;
+  } finally { restoringCopy = false; }
 }
 $("rstcheck").addEventListener("click", () => showRestore());
 $("rsttext").addEventListener("input", () => { pendingRestore = null; $("rstout").innerHTML = ""; });

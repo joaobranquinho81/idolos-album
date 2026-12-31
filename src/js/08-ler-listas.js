@@ -1,10 +1,18 @@
 // ---- Texts that travel between people: lists of spares and missing cards, swap receipts, backup copies ----
 const NEED = /FALT|MISS|NEED|PRECIS|PROCUR|QUERO|WANT|BUSCO/;
 const SPARE = /REPET|SPARE|DUPL|TENHO|TROCO|SOBR|HAVE|DISPON/;
+// Quoted printed codes may themselves contain words that look like a marker.
+// Mask them without changing character offsets used by the copy parser.
+const textOutsideCodes = (text) => String(text).replace(/"(?:[^"\\]|\\.)*"/g, (part) => " ".repeat(part.length));
 // Text that belongs to another collection is never read as numbers of this one.
 function otherCollection(text) {
-  const t = plain(text), mark = t.match(/([A-Z0-9]+)-(?:TROCA|LISTA)\b/), go = " Muda de coleção no título, em cima.";
-  if (mark) return mark[1] + "-TROCA" === COL.mark ? "" : "Isto é de outra coleção." + go;
+  if (SET.exactCode?.(String(text).trim())) return "";
+  const t = plain(text), marks = [...plain(textOutsideCodes(text)).matchAll(/([A-Z0-9]+)-(?:TROCA|LISTA|COPIA)\b/g)], go = " Muda de coleção no título, em cima.";
+  if (marks.length) return marks.every((m) => m[1] + "-TROCA" === COL.mark) ? "" : "Isto é de outra coleção ou revisão." + go;
+  // A whole valid input in the open catalogue wins over title/team guesses.
+  // Explicit receipt/list identifiers above still identify their own edition.
+  if (SET.acceptsInput?.(text)) return "";
+  if (COL.catalogue && /c[oó]pia\s*:/i.test(textOutsideCodes(text))) return "Esta cópia precisa do identificador e da revisão do catálogo. Usa a mensagem completa ou a cópia completa das coleções.";
   const titled = (c) => { const n = plain(c.title); return /[A-Z]/.test(n) && new RegExp("(^|[^A-Z0-9])" + n.replace(/[^A-Z0-9 ]/g, "\\$&") + "\\s*(·|\\n|$)").test(t); };
   if (titled(COL)) return "";
   const other = collections().find((c) => c.id !== COL.id && titled(c)) || (!SET.grouped && WORLD_CUP_CODE.test(t) && BUILT_IN[1]);   // "POR 15"
@@ -13,7 +21,7 @@ function otherCollection(text) {
 // The list inside a QR code. Ídolos keeps the plain text, that any camera can read; the others use one bit per card
 // for "missing" and one for "spare", so 980 stickers fit in a small code.
 const LIST_MARK = COL.mark.replace(/TROCA$/, "LISTA");
-const plainQr = COL.id === "idolos";
+const plainQr = COL.id === "idolos" || !!COL.catalogue;
 const bits = (has) => { const b = new Uint8Array(Math.ceil(ALL.length / 8)); ALL.forEach((c, i) => { if (has(c)) b[i >> 3] |= 1 << (i & 7); }); return btoa(String.fromCharCode(...b)); };
 const unbits = (s) => { const b = atob(s); return ALL.filter((c, i) => b.charCodeAt(i >> 3) & (1 << (i & 7))); };
 const packList = () => plainQr ? swapText() : [LIST_MARK, bits((c) => held(c) === 0), bits((c) => freeSpares(c) > 0)].join(" ");
@@ -24,6 +32,7 @@ function unpackList(text) {
 }
 // Somebody's list, as they wrote it: which cards they have to give and which they miss.
 function readFriend(text, fallback) {
+  if (SET.readFriend) return SET.readFriend(text, fallback);
   const spares = new Set(), needs = new Set(), unknown = [];
   let mode = fallback;
   const parts = text.replace(/n[ãa]o\s+tenho/gi, "faltam").split(new RegExp("\\n|(?=" + NEED.source + "|" + SPARE.source + ")", "i"));   // both lists may come in one line
@@ -38,12 +47,20 @@ function readFriend(text, fallback) {
 }
 // A swap receipt from the other phone: "Recebes: …" is what you get, "Dás: …" what you give.
 function readReceipt(text) {
-  if (!text.includes(COL.mark)) return null;
+  if (SET.exactCode?.(String(text).trim())) return null;
+  if (!textOutsideCodes(text).includes(COL.mark)) return null;
   const out = { get: [], give: [] };
   for (const raw of text.split("\n")) {
     const side = /^\s*(RECEBES|YOU GET)/i.test(raw) ? "get" : /^\s*(DÁS|DAS|YOU GIVE)/i.test(raw) ? "give" : "";
-    if (side) out[side].push(...readCodes(raw.replace(/^[^:]*:/, " "), true).codes);
+    if (side) {
+      const body = raw.replace(/^[^:]*:/, " ");
+      if (/^\s*(?:nada|nothing|none|nenhuma|-)\s*$/i.test(body)) continue;
+      const r = readCodes(body, true);
+      if (COL.catalogue && (r.unknown.length || r.cut)) return { refuse: "O recibo contém códigos ou quantidades que não pertencem a este catálogo. Confirma a edição e a revisão nos dois telemóveis." };
+      out[side].push(...r.codes);
+    }
   }
+  if (COL.catalogue && (out.get.length > 200 || out.give.length > 200)) return { refuse: "Este recibo é demasiado grande. Divide a troca em entregas de até 200 exemplares de cada lado." };
   return { get: out.get.slice(0, 200), give: out.give.slice(0, 200) };   // no real swap is bigger; a made-up code cannot flood the page
 }
 // The same swap already saved on this phone in the last day (the other phone's receipt read back, or read twice).
@@ -67,11 +84,12 @@ function swapText() {
   return [COL.title,
     (pt ? W("Repetidas: ") : "Spares: ") + (line(spares.filter((c) => !isAuto(c))) || none),
     autos && (pt ? "Autógrafos repetidos (só troco por autógrafo): " : "Spare autographs (swapped only for an autograph): ") + autos,
-    (pt ? "Faltam (" : "Missing (") + missing.length + (pt ? " de " : " of ") + ALL.length + "): " + (SET.ranges(missing, "-") || none)
+    (pt ? "Faltam (" : "Missing (") + missing.length + (pt ? " de " : " of ") + ALL.length + "): " + (SET.ranges(missing, "-") || none),
+    COL.catalogue ? LIST_MARK : ""
   ].filter(Boolean).join("\n");
 }
-const copyLine = (count) => COL.title + " · cópia: " + (SET.text(Object.fromEntries(ALL.map((c) => [c, count(c)])), { times: "x", comma: " " }) || "-");
-const looksLikeCopy = (t) => /c[oó]pia\s*:/i.test(t);
+const copyLine = (count) => COL.title + (COL.catalogue ? " · " + COL.mark.replace(/TROCA$/, "COPIA") : "") + " · cópia: " + (SET.text(Object.fromEntries(ALL.map((c) => [c, count(c)])), { times: "x", comma: " " }) || "-");
+const looksLikeCopy = (t) => !SET.exactCode?.(String(t).trim()) && /c[oó]pia\s*:/i.test(textOutsideCodes(t));
 // Why a pasted text is not a list of new cards ("" when it can be one).
-const notNewCards = (t) => otherCollection(t) || (t.includes(COL.mark) ? W("Isto é um recibo de troca. Lê o código QR em Trocar, para não juntar cartas a mais.")
-  : /(repetidas|faltam|spares|missing)\s*[:(]/i.test(t) ? W("Isto é uma lista de trocas de outra pessoa. Cola-a em Trocar, para não juntar cartas a mais.") : "");
+const notNewCards = (t) => SET.exactCode?.(String(t).trim()) ? "" : otherCollection(t) || (textOutsideCodes(t).includes(COL.mark) ? W("Isto é um recibo de troca. Lê o código QR em Trocar, para não juntar cartas a mais.")
+  : /(repetidas|faltam|spares|missing)\s*[:(]/i.test(textOutsideCodes(t)) ? W("Isto é uma lista de trocas de outra pessoa. Cola-a em Trocar, para não juntar cartas a mais.") : "");

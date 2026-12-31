@@ -54,6 +54,7 @@ function takeText(text) {
   if (other) { $("qrstatus").textContent = other; return; }
   text = unpackList(text);
   const rc = readReceipt(text);
+  if (rc?.refuse) { $("qrstatus").textContent = rc.refuse; return; }
   if (rc && swapDone(rc)) {
     clearDeal();
     $("qrstatus").textContent = "Esta troca já está no teu álbum. Não é preciso fazer mais nada.";

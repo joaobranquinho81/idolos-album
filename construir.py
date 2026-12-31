@@ -11,7 +11,7 @@ import argparse, json, pathlib, re, shutil, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 SRC, APP = HERE / "src", HERE / "app"
-VERSION = "20261231-v6"            # muda em cada publicação: avisa os telemóveis de que há uma página nova
+VERSION = "20261231-v7-pr"         # candidato em PR; não substitui a versão publicada
 
 def read(path):
     return path.read_text(encoding="utf-8").strip()

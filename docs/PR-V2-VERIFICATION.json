@@ -1,0 +1,37 @@
+{
+  "baseCommit": "0a2d7594d60f78cb8a308aef700594579d8e8730",
+  "appVersion": "20261231-v7-pr",
+  "indexSha256": "82126879ab44f853e0072a3b6eb73e48e2103260318d1063a657dbd497691a4b",
+  "buildConsistent": true,
+  "serviceWorkerChecks": {
+    "pass": 7,
+    "fail": 0
+  },
+  "newModuleRegressions": {
+    "lifecycle": 5,
+    "promisesTransactions": 25,
+    "fullBackup": 20,
+    "catalogues": 27,
+    "pass": 77,
+    "fail": 0
+  },
+  "browser": {
+    "status": "blocked before first case",
+    "reason": "Playwright Chromium headless executable is not installed",
+    "existingTestCasesUnchanged": 36,
+    "existingSupportFilesUnchanged": 3,
+    "test02Unchanged": true
+  },
+  "npmTestExitCode": 1,
+  "preservedFiles": [
+    "src/js/06-album.js",
+    "src/js/19-tocar.js",
+    "src/js/00-config.js",
+    "src/dados/idolos.json",
+    "app/_worker.js",
+    "app/_headers",
+    "tests/service-worker.cjs"
+  ],
+  "physicalPhonesTested": false,
+  "deployed": false
+}

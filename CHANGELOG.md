@@ -1,5 +1,18 @@
 # Alterações
 
+## Em revisão · candidato `20261231-v7-pr`
+
+Base: commit `0a2d7594d60f78cb8a308aef700594579d8e8730`. Estas alterações estão num ramo de revisão; não representam uma atualização dos sites publicados.
+
+- As cópias completas param quando há toques que não conseguiram ficar guardados. Se o álbum mudar depois da pré-visualização, mostram de novo as diferenças antes de repor.
+- As cópias recusam saldos negativos e promessas superiores às repetidas disponíveis.
+- As prometidas são novamente lidas dentro de uma operação coordenada entre separadores. A entrega grava o movimento e o fim da promessa em conjunto, com recuperação se a gravação falhar.
+- Importação de catálogos JSON com códigos exatos, edição, fonte, secções base e opcionais, pré-visualização e cópia completa da definição. Os catálogos importados usam listas e QR; não usam o servidor de partilha familiar.
+- Os toques continuam a gravar de forma síncrona ao sair. Os 36 percursos de navegador existentes mantêm-se sem alterações; novos testes de regressão complementam-nos.
+- Sem novos nomes ou imagens oficiais do Mundial. Não são alteradas as chaves de armazenamento das coleções existentes nem o servidor de partilha.
+
+Resultados e limites: [verificação deste candidato](docs/PR-V2-VERIFICATION.md).
+
 ## 2.0 · 31 de dezembro de 2026
 
 **Uma app para todas as coleções.** Os álbuns já guardados no telemóvel abrem tal como estavam.

@@ -11,12 +11,15 @@ A versão pública é servida a partir de `app/`. [`app/index.html`](../app/inde
 | Parte de `src/js/` | Assunto |
 | --- | --- |
 | `00` a `04` | Configuração, utilidades, tipos de coleção, escolha da coleção, palavras carta/cromo |
+| `05` | Operações coordenadas de cópias, prometidas e catálogos; registo para recuperar uma gravação interrompida |
 | `06`, `07` | Álbum guardado no telemóvel; desenho de cada carta |
 | `08` a `11` | Ler listas, prometidas, trocas e códigos QR |
 | `12`, `13` | Leitura por fotografia; partilha familiar (opcional) |
 | `14` a `22` | Desenho da página, coleções, cópias, escrita, toques, janela da carta, instalação e arranque |
 
 Cada tipo de coleção responde às mesmas perguntas: que secções e códigos tem, como se lê o que a pessoa escreve e como se escreve uma lista. O resto da app usa só essas respostas. Uma coleção nova com números simples não precisa de código.
+
+O candidato em revisão acrescenta catálogos JSON pela mesma interface `SET`. A definição inclui códigos impressos, secções, edição, mercado e a precisão original da data de lançamento. O modelo usa apenas dados inventados. Referências a imagens são metadados; a app não as descarrega nem as apresenta nesta implementação.
 
 A página é entregue num só ficheiro de propósito: o telemóvel nunca fica com partes de versões diferentes.
 
@@ -36,6 +39,12 @@ A página é entregue num só ficheiro de propósito: o telemóvel nunca fica co
 O inventário resulta dos movimentos guardados no navegador. Cada coleção tem a sua entrada no armazenamento, e as prometidas têm outra. Os toques são gravados quando a pessoa para de tocar ou sai da página, e aparece um aviso quando a gravação falha. Há tratamento para alterações feitas noutra aba e para listas guardadas que não possam ser lidas.
 
 O armazenamento do navegador não substitui uma cópia de segurança. A **cópia completa** é um ficheiro com todas as coleções, histórico e prometidas. Antes de repor, o ficheiro é verificado por inteiro; a reposição grava tudo ou nada, junta os históricos sem os duplicar e guarda o estado anterior para se poder desfazer. A chave secreta da partilha familiar nunca vai no ficheiro. A cópia numa mensagem tem só códigos e quantidades de uma coleção.
+
+No candidato em revisão, `05-transacoes.js` coordena as operações avançadas com Web Locks. Guarda temporariamente os valores anteriores das entradas que vai alterar e recupera-os se uma gravação falhar. Se nem a recuperação puder concluir, conserva o registo, bloqueia novas alterações nesta página e mostra «recuperação pendente». Nunca afirma que a operação ficou completa nesse caso. Navegadores sem Web Locks mantêm os toques normais; as operações avançadas explicam que é necessário atualizar o navegador.
+
+Este mecanismo não transforma todos os escritores antigos de `localStorage` numa transação única. Em particular, os toques ao sair continuam síncronos e não esperam pelo bloqueio. Uma reposição completa deve ser feita sem editar simultaneamente o mesmo álbum noutros separadores. Esse cenário ainda requer validação no navegador.
+
+O formato de cópia `colecoes-copia-completa`, versão 1, continua a aceitar as cópias anteriores. Cada coleção importada acrescenta o campo opcional `catalogue` com a sua definição. Uma app anterior que ainda não conhece esse tipo recusa essa cópia, sem mudar os dados; não converte os códigos em números simples. O registo dos catálogos usa uma chave própria, sem renomear os movimentos, prometidas ou preferências existentes.
 
 ### Cache e caminhos
 
@@ -75,6 +84,7 @@ O serviço destina-se a guardar códigos e quantidades para uma vista familiar. 
 ```bash
 python3 construir.py --verificar     # app/ corresponde a src/
 node tests/service-worker.cjs        # modo sem internet, sem instalar nada
+npm run test:regressao               # regressões em Node, sem navegador ou rede
 npm install && npx playwright install chromium
 npm test                             # tudo, incluindo os percursos no navegador
 node tests/navegador/apoio/run.mjs --only=33,35   # só alguns percursos

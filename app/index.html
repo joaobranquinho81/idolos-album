@@ -370,6 +370,16 @@ footer.foot .wrap { padding-block: 0!important; margin-block: 0!important }
 #colform .seg { justify-self: start }
 #colform p { margin: 0 }
 #colform .row { margin-top: 0 }
+#catimport { margin: 16px 0; padding-top: 12px; border-top: 1px solid var(--line) }
+#catimport summary { font-weight: 700; cursor: pointer }
+#catimport p { margin: 10px 0 }
+#catimport .catfile { display: grid; gap: 6px; font-weight: 600 }
+#catfile { max-width: 100%; font: inherit }
+#catreview { overflow-wrap: anywhere }
+.catmeta { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 4px 12px }
+.catmeta dt { font-weight: 600 }
+.catmeta dd { margin: 0 }
+.catalogue-info { margin: 8px 0 14px; font-size: 14px }
 #sections.teams { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-flow: dense; gap: 7px }
 @media(min-width:760px) {
   #sections.teams { grid-template-columns: repeat(4,minmax(0,1fr)) }
@@ -423,6 +433,7 @@ h1 #colbtn { white-space: normal; line-height: 1.1 }
 <main class="band">
   <div class="wrap">
     <p id="live" class="status muted" aria-live="polite"></p>
+    <p id="catalogue-info" class="catalogue-info muted" hidden></p>
     <div id="viewbar" class="viewbar" hidden>
       <p><b>Estás a ver uma coleção partilhada.</b> Atualiza-se sozinha. <span id="viewwhen"></span></p>
       <div class="row"><label class="vname">Nome (só neste telemóvel)<input id="viewname" type="text" maxlength="30"></label><button type="button" id="viewback" class="alt">Voltar ao meu álbum</button><button type="button" id="viewcopy" class="alt">Copiar cópia de segurança</button><span id="viewcopied" class="muted" aria-live="polite"></span></div>
@@ -563,6 +574,14 @@ h1 #colbtn { white-space: normal; line-height: 1.1 }
 <dialog id="cols" aria-labelledby="cols-h">
   <div class="colhead"><h2 id="cols-h">As tuas coleções</h2><button type="button" id="colclose" class="alt">Fechar</button></div>
   <div id="collist"></div>
+  <details id="catimport"><summary>Importar catálogo</summary>
+    <p>Códigos impressos, nomes e secções de uma coleção num ficheiro JSON. As quantidades continuam guardadas no teu álbum.</p>
+    <p><a href="catalogue-template.json" download="catalogue-template.json">Descarregar modelo fictício</a></p>
+    <label class="catfile">Escolher catálogo JSON<input id="catfile" type="file" accept="application/json,.json"></label>
+    <p class="muted">Na caixa de códigos, espaços e vírgulas separam quando não há dúvida. Para códigos com separadores, usa aspas e ponto e vírgula como no exemplo da coleção.</p>
+    <p id="catstatus" class="err" aria-live="polite"></p>
+    <div id="catreview" aria-live="polite"></div>
+  </details>
   <details id="colnew"><summary>Juntar outra coleção</summary>
     <form id="colform">
       <label>Nome da coleção<input id="colname" type="text" maxlength="40" required autocomplete="off" placeholder="Liga 2025-26"></label>
@@ -684,6 +703,431 @@ function leftovers(text, tokens) {
   let rest = text;
   for (const k of tokens.slice().reverse()) rest = rest.slice(0, k.i) + " " + rest.slice(k.end);
   return [...rest.matchAll(/[^\s,;:·]*\d[^\s,;:·]*/g)].map((m) => m[0].toLowerCase());
+}
+
+// ---- Imported catalogue definitions and exact printed codes ----
+// Pure validation/serialization. No network requests or inventory writes.
+// Image references are retained as supplied metadata; this edition does not load them.
+const Catalogues = (() => {
+  "use strict";
+  const KEY = "colecoes-catalogos-v1";
+  const MAX_BYTES = 2 * 1024 * 1024, MAX_CARDS = 5000, MAX_CATALOGUES = 100;
+  const ID = /^cat_[a-z0-9]{6,48}$/;
+  const SECTION_ID = /^[a-z][a-z0-9_-]{0,39}$/;
+  const BAD_TEXT = /[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/;
+  const RESERVED_CODES = new Set([...Object.getOwnPropertyNames(Object.prototype), "prototype"].map((s) => s.toLowerCase()));
+  const RESERVED_KEYS = new Set(["__proto__", "prototype", "constructor"]);
+  const HEADER = /^(repetidas?|repetidos?|spares?|duplicates?|faltam|faltas?|missing|needs?|recebes|you get|dás|das|you give)(?:\s*\([^\r\n)]*\))?\s*:\s*/i;
+  const definitions = new WeakMap();
+
+  function freeze(value) {
+    if (value && typeof value === "object" && !Object.isFrozen(value)) {
+      Object.values(value).forEach(freeze); Object.freeze(value);
+    }
+    return value;
+  }
+  const record = (v) => {
+    if (!v || typeof v !== "object" || Array.isArray(v)) return false;
+    const proto = Object.getPrototypeOf(v);
+    return proto === null || Object.getPrototypeOf(proto) === null;
+  };
+  const fold = (s) => String(s).normalize("NFC").toUpperCase();
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  function issue(errors, text) { if (errors.length < 30) errors.push(text); }
+  function safeTree(value, errors) {
+    let nodes = 0, claim = false;
+    function walk(v, depth) {
+      if (++nodes > 100000 || depth > 12) { issue(errors, "O ficheiro tem demasiados níveis ou elementos."); return; }
+      if (v === null || typeof v === "boolean" || (typeof v === "number" && Number.isFinite(v))) return;
+      if (typeof v === "string") { if (v.length > MAX_BYTES) issue(errors, "Há um campo demasiado longo."); return; }
+      if (Array.isArray(v)) { v.forEach((x) => walk(x, depth + 1)); return; }
+      if (!record(v)) { issue(errors, "O catálogo tem de conter apenas dados JSON."); return; }
+      for (const key of Object.keys(v)) {
+        if (RESERVED_KEYS.has(key)) { issue(errors, "O ficheiro contém um nome de campo não permitido."); continue; }
+        if (/verif|trusted|confirmedofficial/i.test(key)) claim = true;
+        const descriptor = Object.getOwnPropertyDescriptor(v, key);
+        if (!descriptor || !("value" in descriptor)) { issue(errors, "O catálogo tem de conter apenas dados JSON."); continue; }
+        walk(descriptor.value, depth + 1);
+      }
+    }
+    walk(value, 0);
+    return claim;
+  }
+  function text(value, label, errors, max, optional) {
+    if (optional && (value === undefined || value === null)) return "";
+    if (typeof value !== "string") { issue(errors, label + ": falta texto válido."); return ""; }
+    const out = value.trim().normalize("NFC");
+    if ((!optional && !out) || out.length > max || BAD_TEXT.test(out)) issue(errors, label + ": usa texto legível, até " + max + " caracteres.");
+    return out;
+  }
+  function validDay(value) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
+    if (!m) return false;
+    const y = +m[1], mo = +m[2], day = +m[3];
+    const leap = y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
+    return y >= 1 && mo >= 1 && mo <= 12 && day >= 1 && day <= [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1];
+  }
+  function httpsUrl(value) {
+    if (typeof value !== "string" || value.length > 2048 || BAD_TEXT.test(value) || value.trim() !== value) return false;
+    try {
+      const url = new URL(value);
+      const host = url.hostname.toLowerCase();
+      return url.protocol === "https:" && !url.username && !url.password && !url.hash &&
+        host.includes(".") && !/^\d+(?:\.\d+){3}$/.test(host) && !host.includes(":") &&
+        !/(?:^|\.)(?:localhost|local|internal|test|invalid)$/.test(host);
+    } catch (_) { return false; }
+  }
+  function imageUrl(value) {
+    if (httpsUrl(value)) return true;
+    if (typeof value !== "string") return false;
+    if (/^assets\/[a-zA-Z0-9_./-]+$/.test(value) && !value.split("/").some((part) => !part || part === "." || part === "..")) return true;
+    const inline = /^data:image\/(?:png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(value);
+    return !!(inline && value.length <= 1024 * 1024 && inline[1].length % 4 === 0);
+  }
+
+  function validate(input) {
+    const errors = [], warnings = [];
+    const verificationClaim = safeTree(input, errors);
+    if (!record(input)) issue(errors, "Escolhe um catálogo JSON com os campos do modelo.");
+    if (errors.length) return { ok: false, value: null, errors, warnings };
+    if (input.schemaVersion !== 1) issue(errors, "Esta versão do formato ainda não é suportada. Usa o modelo da aplicação.");
+    if (typeof input.id !== "string" || !ID.test(input.id)) issue(errors, "O identificador tem de começar por cat_ e ter 6 a 48 letras minúsculas ou algarismos a seguir.");
+    if (!Number.isSafeInteger(input.revision) || input.revision < 1 || input.revision > 1000000000) issue(errors, "A revisão tem de ser um número inteiro positivo.");
+    const value = {
+      schemaVersion: 1, id: input.id, revision: input.revision,
+      title: text(input.title, "Título", errors, 100),
+      word: input.word === "carta" ? "carta" : input.word === "cromo" ? "cromo" : "",
+      publisher: text(input.publisher, "Editora", errors, 100),
+      season: text(input.season, "Época", errors, 60),
+      edition: text(input.edition, "Edição", errors, 100),
+      market: text(input.market, "Mercado", errors, 60),
+      release: { precision: "unknown", value: null },
+      source: { label: "", url: null, recordedOn: null }, sections: [], cards: []
+    };
+    if (!value.word) issue(errors, "Indica se a coleção usa carta ou cromo.");
+    if (!record(input.release) || !["unknown", "year", "month", "day"].includes(input.release.precision)) {
+      issue(errors, "Indica a precisão da data de lançamento: desconhecida, ano, mês ou dia.");
+    } else {
+      const r = input.release, v = r.value;
+      const good = r.precision === "unknown" ? v === null : r.precision === "year" ? typeof v === "string" && /^(?!0000)\d{4}$/.test(v) :
+        r.precision === "month" ? typeof v === "string" && /^(?!0000)\d{4}-(0[1-9]|1[0-2])$/.test(v) : validDay(v);
+      if (!good) issue(errors, "A data de lançamento não corresponde à precisão indicada.");
+      else value.release = { precision: r.precision, value: v };
+    }
+    if (!record(input.source)) issue(errors, "Indica a fonte do catálogo, mesmo que seja um documento sem ligação.");
+    else {
+      value.source.label = text(input.source.label, "Fonte", errors, 200);
+      if (input.source.url != null) {
+        if (!httpsUrl(input.source.url)) issue(errors, "A ligação da fonte tem de ser HTTPS pública, sem credenciais.");
+        else value.source.url = input.source.url;
+      }
+      if (input.source.recordedOn != null) {
+        if (!validDay(input.source.recordedOn)) issue(errors, "A data indicada pela fonte tem de usar AAAA-MM-DD e ser válida.");
+        else value.source.recordedOn = input.source.recordedOn;
+      }
+    }
+    if (!Array.isArray(input.sections) || !input.sections.length || input.sections.length > 100) issue(errors, "Inclui entre 1 e 100 secções.");
+    const sections = new Map();
+    for (const s of Array.isArray(input.sections) ? input.sections.slice(0, 101) : []) {
+      if (!record(s)) { issue(errors, "Cada secção tem de ter identificador, nome e tipo."); continue; }
+      if (typeof s.id !== "string" || !SECTION_ID.test(s.id) || RESERVED_CODES.has(s.id.toLowerCase())) { issue(errors, "Há uma secção com identificador inválido."); continue; }
+      if (sections.has(s.id)) { issue(errors, "A secção " + s.id + " aparece mais de uma vez."); continue; }
+      if (!["base", "optional"].includes(s.kind)) issue(errors, "A secção " + s.id + " precisa do tipo base ou optional.");
+      const section = { id: s.id, name: text(s.name, "Nome da secção", errors, 100), kind: s.kind };
+      sections.set(s.id, section); value.sections.push(section);
+    }
+    if (!Array.isArray(input.cards) || !input.cards.length || input.cards.length > MAX_CARDS) issue(errors, "Inclui entre 1 e " + MAX_CARDS + " códigos de cartas ou cromos.");
+    const codes = new Set(), usage = new Map(), aliases = new Map();
+    for (const c of Array.isArray(input.cards) ? input.cards.slice(0, MAX_CARDS + 1) : []) {
+      if (!record(c)) { issue(errors, "Cada carta precisa de código e secção."); continue; }
+      const code = c.code;
+      if (typeof code !== "string" || !code || code.length > 64 || code.trim() !== code || code.normalize("NFC") !== code ||
+          BAD_TEXT.test(code) || /\p{Cf}/u.test(code) || /[^\S ]/u.test(code) || / {2}/.test(code) || RESERVED_CODES.has(code.toLowerCase())) {
+        issue(errors, "Há um código inválido: usa o texto impresso, sem espaços repetidos, caracteres ocultos ou nomes reservados."); continue;
+      }
+      if (codes.has(code)) { issue(errors, "O código «" + code + "» aparece mais de uma vez."); continue; }
+      codes.add(code);
+      const alias = fold(code); aliases.set(alias, (aliases.get(alias) || 0) + 1);
+      if (!sections.has(c.section)) issue(errors, "O código «" + code + "» indica uma secção que não existe.");
+      usage.set(c.section, (usage.get(c.section) || 0) + 1);
+      const image = { status: "none", url: null };
+      if (c.image !== undefined && !record(c.image)) issue(errors, "A imagem de «" + code + "» precisa de estado e ligação.");
+      else if (record(c.image)) {
+        if (!["none", "pending", "provided"].includes(c.image.status)) issue(errors, "O estado da imagem de «" + code + "» não é reconhecido.");
+        else image.status = c.image.status;
+        if (image.status === "provided") {
+          if (!imageUrl(c.image.url)) issue(errors, "A imagem de «" + code + "» precisa de uma ligação HTTPS pública, ficheiro assets/ ou imagem PNG/JPEG/WebP incorporada.");
+          else image.url = c.image.url;
+        } else if (c.image.url != null) issue(errors, "Uma imagem sem disponibilidade indicada não pode incluir uma ligação.");
+      }
+      value.cards.push({ code, section: c.section, name: text(c.name, "Nome da carta", errors, 160, true), club: text(c.club, "Equipa ou assunto", errors, 120, true), image });
+    }
+    for (const section of value.sections) if (!usage.get(section.id)) issue(errors, "A secção «" + section.name + "» não tem códigos.");
+    if (!value.sections.some((s) => s.kind === "base" && usage.get(s.id))) issue(errors, "Indica pelo menos um código da coleção base.");
+    if ([...aliases.values()].some((n) => n > 1)) warnings.push("Alguns códigos distinguem maiúsculas de minúsculas. Nesses casos, escreve o código exatamente como está no catálogo.");
+    if (value.cards.some((c) => /[;"\\]|\s[x×*]\d/i.test(c.code))) warnings.push("Há códigos com separadores. Usa o formato entre aspas que a aplicação mostra nas listas.");
+    if (verificationClaim) warnings.push("O ficheiro contém uma declaração de verificação. Essa declaração não foi verificada pela aplicação.");
+    warnings.push("Fonte, data e imagens são informações fornecidas pelo ficheiro; a aplicação ainda não as verificou.");
+    return { ok: !errors.length, value: errors.length ? null : freeze(value), errors, warnings };
+  }
+
+  function parse(raw) {
+    if (typeof raw !== "string" || new TextEncoder().encode(raw).length > MAX_BYTES) return { ok: false, value: null, errors: ["O ficheiro é demasiado grande. O limite é 2 MB."], warnings: [] };
+    try { return validate(JSON.parse(raw)); }
+    catch (_) { return { ok: false, value: null, errors: ["Não consegui ler este JSON. Usa o modelo e verifica as aspas e vírgulas."], warnings: [] }; }
+  }
+  function registry(raw) {
+    let input;
+    try { input = raw == null || raw === "" ? [] : JSON.parse(raw); }
+    catch (_) { throw new Error("Os catálogos guardados não podem ser lidos. Guarda uma cópia antes de tentar recuperar os dados."); }
+    if (!Array.isArray(input) || input.length > MAX_CATALOGUES) throw new Error("A lista de catálogos guardada não tem um formato válido.");
+    const out = [], seen = new Set();
+    for (const entry of input) {
+      const checked = validate(entry);
+      if (!checked.ok || seen.has(checked.value.id)) throw new Error("Há um catálogo guardado inválido ou repetido. Não foi substituído nenhum dado.");
+      seen.add(checked.value.id); out.push(checked.value);
+    }
+    return out;
+  }
+  const list = (storage) => registry((storage || globalThis.localStorage).getItem(KEY));
+  const find = (id, items) => (Array.isArray(items) ? items : []).find((item) => item && item.id === id) || null;
+  const identity = (d) => JSON.stringify([d.publisher, d.season, d.edition, d.market]);
+  const sameIdentity = (a, b) => !!a && !!b && identity(a) === identity(b);
+
+  function collection(input) {
+    if (definitions.has(input)) return definitions.get(input);
+    const checked = validate(input);
+    if (!checked.ok) throw new Error(checked.errors[0]);
+    const d = checked.value;
+    const sections = d.sections.map((s) => ({ id: s.id, name: s.name, codes: d.cards.filter((c) => c.section === s.id).map((c) => c.code), optional: s.kind === "optional" }));
+    const codes = sections.flatMap((s) => s.codes), fronts = Object.create(null);
+    for (const card of d.cards) fronts[card.code] = { name: card.name, club: card.club, file: card.image.url, readiness: card.image.status };
+    const baseTotal = sections.filter((s) => !s.optional).reduce((n, s) => n + s.codes.length, 0), optionalTotal = codes.length - baseTotal;
+    const example = codes.slice(0, 3).map((c) => JSON.stringify(c)).join("; ");
+    const col = freeze({ id: d.id, title: d.title, word: d.word, store: "colecao-" + d.id,
+      mark: "CAT" + d.id.slice(4).toUpperCase() + "R" + d.revision + "-TROCA",
+      total: codes.length, baseTotal, optionalTotal, catalogue: true, definition: d, codes, sections, fronts,
+      ask: "Códigos: " + example, example, lists: "Repetidas: " + example + "\nFaltam: " + example, copy: example });
+    if (input && typeof input === "object") definitions.set(input, col);
+    definitions.set(d, col);
+    return col;
+  }
+
+  function plan(input, items, reservedIds) {
+    const checked = validate(input);
+    if (!checked.ok) return { ...checked, action: "invalid", old: null, diff: null };
+    const d = checked.value, errors = [], old = find(d.id, items);
+    if ((reservedIds || []).includes(d.id)) issue(errors, "Este identificador já pertence a outra coleção e não pode ser substituído.");
+    const titleKey = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().replace(/\s+/g, " ").toUpperCase();
+    const similarEditions = (items || []).filter((x) => x.id !== d.id && sameIdentity(x, d));
+    const duplicateEdition = similarEditions.find((x) => titleKey(x.title) === titleKey(d.title));
+    if (duplicateEdition) issue(errors, "Esta edição já está guardada com outro identificador. Usa o ficheiro dessa coleção para a atualizar.");
+    else if (similarEditions.length) checked.warnings.push("Há outra coleção com a mesma editora, época, edição e mercado. Confirma que este título é uma coleção diferente.");
+    if (!old && (items || []).length >= MAX_CATALOGUES) issue(errors, "Já atingiste o limite de " + MAX_CATALOGUES + " catálogos neste telemóvel.");
+    const diff = { addedCodes: [], changedNames: [], changedImages: [], addedSections: [], before: old ? collection(old).total : 0, after: collection(d).total };
+    if (old) {
+      if (same(old, d) && !errors.length) return { ok: true, value: d, errors: [], warnings: checked.warnings, action: "duplicate", old, diff };
+      if (!sameIdentity(old, d)) issue(errors, "O mesmo identificador não pode passar para outra editora, época, edição ou mercado.");
+      if (d.revision <= old.revision) issue(errors, "Uma atualização precisa de uma revisão superior à que já está guardada.");
+      const nextCards = new Map(d.cards.map((c) => [c.code, c])), nextSections = new Map(d.sections.map((s) => [s.id, s]));
+      for (const before of old.sections) {
+        const after = nextSections.get(before.id);
+        if (!after || after.kind !== before.kind) issue(errors, "A atualização não pode remover uma secção nem trocar base por opcionais.");
+      }
+      for (const before of old.cards) {
+        const after = nextCards.get(before.code);
+        if (!after) { issue(errors, "A atualização remove o código «" + before.code + "». Mantém todos os códigos já guardados."); continue; }
+        if (after.section !== before.section) issue(errors, "A atualização muda a secção do código «" + before.code + "». A identidade anterior tem de ser preservada.");
+        if (after.name !== before.name || after.club !== before.club) diff.changedNames.push(before.code);
+        if (!same(after.image, before.image)) diff.changedImages.push(before.code);
+      }
+    }
+    const oldCodes = new Set(old ? old.cards.map((c) => c.code) : []), oldSections = new Set(old ? old.sections.map((s) => s.id) : []);
+    diff.addedCodes = d.cards.filter((c) => !oldCodes.has(c.code)).map((c) => c.code);
+    diff.addedSections = d.sections.filter((s) => !oldSections.has(s.id)).map((s) => s.id);
+    return { ok: !errors.length, value: d, errors, warnings: checked.warnings, action: errors.length ? "conflict" : old ? "update" : "add", old, diff };
+  }
+
+  const readers = new WeakMap();
+  function reader(col) {
+    if (readers.has(col)) return readers.get(col);
+    const exact = new Set(col.codes), aliases = new Map();
+    for (const code of col.codes) { const f = fold(code); aliases.set(f, aliases.has(f) ? null : code); }
+    const resolve = (raw) => exact.has(raw) ? raw : aliases.get(fold(raw)) || null;
+    const r = { exact, resolve }; readers.set(col, r); return r;
+  }
+  function resolveCode(col, raw) {
+    return typeof raw === "string" ? reader(col).resolve(raw.trim()) : null;
+  }
+
+  // Interpret natural lists against this collection's dictionary. A space or
+  // comma is a separator only if the complete input has one interpretation.
+  // Keeping at most two paths proves ambiguity without enumerating all ways
+  // of splitting overlapping printed codes such as "A", "A B" and "B C".
+  function naturalEntries(col, input) {
+    const part = input.normalize("NFC"), r = reader(col), size = part.length;
+    const paths = new Uint8Array(size + 1), previous = new Map();
+    const skip = (at) => { while (at < size && /[\s,]/u.test(part[at])) at++; return at; };
+    const begin = skip(0); paths[begin] = 1;
+    for (let at = begin; at < size; at++) {
+      if (!paths[at]) continue;
+      const edges = new Set();
+      const add = (code, count, end) => {
+        if (end < size && !/[\s,]/u.test(part[end])) return;
+        const next = skip(end), key = JSON.stringify([code, count, next]);
+        if (edges.has(key)) return;
+        edges.add(key);
+        if (!paths[next]) previous.set(next, { at, code, count });
+        paths[next] = Math.min(2, paths[next] + paths[at]);
+      };
+      const finish = (code, end) => {
+        add(code, 1, end);
+        const quantity = /^\s*[x×*]\s*(\d+)(?=$|[\s,])/iu.exec(part.slice(end));
+        if (quantity) add(code, Number(quantity[1]), end + quantity[0].length);
+      };
+      if (part[at] === '"') {
+        const quoted = /^"(?:[^"\\]|\\.)*"/u.exec(part.slice(at));
+        if (quoted) {
+          try {
+            const code = r.resolve(JSON.parse(quoted[0]));
+            if (code) finish(code, at + quoted[0].length);
+          } catch (_) {}
+        }
+        continue;
+      }
+      for (let end = at + 1; end <= Math.min(size, at + 64); end++) {
+        const code = r.resolve(part.slice(at, end));
+        if (code) finish(code, end);
+      }
+    }
+    if (paths[size] !== 1) return { entries: [], ambiguous: paths[size] > 1 };
+    const result = [];
+    for (let at = size; at !== begin;) {
+      const step = previous.get(at);
+      if (!step) return { entries: [], ambiguous: false };
+      result.push({ code: step.code, count: step.count }); at = step.at;
+      if (result.length > MAX_CARDS * 2) return { entries: [], ambiguous: false };
+    }
+    return { entries: result.reverse(), ambiguous: false };
+  }
+  function entries(col, input, maximum) {
+    const raw = String(input || "").trim(), r = reader(col), out = [], unknown = []; let cut = false;
+    const put = (rawCode, count) => {
+      const code = typeof rawCode === "string" ? r.resolve(rawCode) : null;
+      if (!code || !Number.isSafeInteger(count) || count < 1 || count > 9999) { unknown.push(String(rawCode)); return; }
+      if (count > maximum) cut = true;
+      out.push({ code, count: Math.min(maximum, count) });
+    };
+    if (!raw) return { entries: out, unknown, cut };
+    if (raw.length > MAX_BYTES) return { entries: [], unknown: ["texto demasiado longo"], cut: true };
+    // Quoted/list syntax has precedence so every printable raw code can be
+    // round-tripped, even when another code literally contains quote marks.
+    const entire = raw.startsWith('"') || raw.startsWith("[") ? null : r.resolve(raw);
+    if (entire) { put(entire, 1); return { entries: out, unknown, cut }; }
+    if (raw === "-") return { entries: out, unknown, cut };
+    if (raw.startsWith("[")) {
+      try {
+        const a = JSON.parse(raw);
+        if (Array.isArray(a) && a.length <= MAX_CARDS * 2) {
+          for (const item of a) typeof item === "string" ? put(item, 1) : record(item) && typeof item.code === "string" ? put(item.code, item.count) : unknown.push("entrada inválida");
+          return { entries: out, unknown, cut };
+        }
+      } catch (_) {}
+      return { entries: [], unknown: [raw.slice(0, 100)], cut: false };
+    }
+    const chunks = []; let chunk = "", quoted = false, escape = false;
+    for (const char of raw) {
+      if (quoted) {
+        chunk += char;
+        if (escape) escape = false; else if (char === "\\") escape = true; else if (char === '"') quoted = false;
+      } else if (char === '"') { quoted = true; chunk += char; }
+      else if (char === ";" || char === "\n" || char === "\r") { chunks.push(chunk); chunk = ""; }
+      else chunk += char;
+    }
+    chunks.push(chunk);
+    if (quoted) return { entries: [], unknown: ["aspas por fechar"], cut: false };
+    for (let part of chunks) {
+      part = part.trim(); if (!part) continue;
+      if (part === col.title && chunks.length > 1) continue;
+      const direct = part.startsWith('"') ? null : r.resolve(part);
+      if (direct) { put(direct, 1); continue; }
+      part = part.replace(HEADER, "").trim();
+      if (!part || part === "-") continue;
+      const afterHeader = part.startsWith('"') ? null : r.resolve(part);
+      if (afterHeader) { put(afterHeader, 1); continue; }
+      const parsed = naturalEntries(col, part);
+      if (parsed.entries.length) parsed.entries.forEach(({ code, count }) => put(code, count));
+      else unknown.push(parsed.ambiguous ? part + " — separação ambígua; separa os códigos com ponto e vírgula ou usa aspas" : part);
+    }
+    return { entries: out, unknown, cut };
+  }
+  function readCodes(col, text, keepRepeats) {
+    const parsed = entries(col, text, 99), codes = [];
+    for (const e of parsed.entries) for (let i = 0; i < (keepRepeats ? e.count : 1); i++) codes.push(e.code);
+    return { codes, unknown: parsed.unknown, cut: parsed.cut };
+  }
+  function formatCounts(col, counts) {
+    return col.codes.filter((code) => Number.isInteger(counts[code]) && counts[code] > 0).map((code) => JSON.stringify(code) + (counts[code] > 1 ? " ×" + counts[code] : "")).join("; ");
+  }
+  function writeCodes(col, codes) {
+    const counts = Object.create(null), allowed = reader(col).exact;
+    for (const code of codes) if (allowed.has(code)) counts[code] = (counts[code] || 0) + 1;
+    return formatCounts(col, counts);
+  }
+  function readCopyBody(col, text) {
+    const parsed = entries(col, text, 9999), target = Object.create(null), bad = parsed.unknown.slice();
+    for (const { code, count } of parsed.entries) { target[code] = (target[code] || 0) + count; if (target[code] > 9999) bad.push(code + ": quantidade superior a 9999"); }
+    return { target, bad };
+  }
+  function readFriend(col, text, fallback) {
+    const spares = new Set(), needs = new Set(), unknown = []; let mode = fallback;
+    for (const raw of String(text || "").split(/\r?\n/)) {
+      if (!raw.trim() || raw.trim() === col.title) continue;
+      const header = HEADER.exec(raw.trim());
+      if (header) mode = /^(falt|miss|need)/i.test(header[1]) ? "needs" : "spares";
+      const body = raw.trim().replace(HEADER, "");
+      if (header && /^(?:none|nenhum|nenhuma|-)$/i.test(body.trim())) continue;
+      const parsed = readCodes(col, body);
+      parsed.codes.forEach((code) => (mode === "needs" ? needs : spares).add(code));
+      unknown.push(...parsed.unknown);
+    }
+    return { spares, needs, unknown };
+  }
+  function releaseLabel(definition) {
+    const r = definition.release;
+    return r.precision === "unknown" ? "Data desconhecida" : r.precision === "year" ? "Ano indicado: " + r.value : r.precision === "month" ? "Mês indicado: " + r.value : "Dia indicado: " + r.value;
+  }
+
+  return Object.freeze({ KEY, MAX_BYTES, MAX_CARDS, MAX_CATALOGUES, validate, parse, registry, list, find, identity, sameIdentity, collection, plan,
+    resolveCode, readCodes, writeCodes, formatCounts, readCopyBody, readFriend, releaseLabel });
+})();
+
+// The same SET interface as numberSet/worldCupSet. The definition never holds
+// quantities; existing movement, promise and photo keys retain their identity.
+function catalogueSet(c) {
+  const cleanInput = (input) => {
+    const raw = String(input || "");
+    if (Catalogues.resolveCode(c, raw)) return raw;
+    const marks = new Set([c.mark, c.mark.replace(/TROCA$/, "LISTA"), c.mark.replace(/TROCA$/, "COPIA")]);
+    return raw.split(/\r?\n/).filter((line) => !marks.has(line.trim())).map((line) =>
+      line.replace(/^(\s*(?:repetid[ao]s?|spares?|faltam|missing)(?:\s*\([^)]*\))?\s*:)\s*(?:none|nenhum[ao]?|-)\s*$/i, "$1 -")
+    ).join("\n");
+  };
+  const readCodes = (text, repeats) => ({ ...Catalogues.readCodes(c, cleanInput(text), repeats), sections: [] });
+  const cards = Object.fromEntries(c.definition.cards.map((card) => [card.code, { name: card.name, club: card.club }]));
+  return {
+    sections: c.sections.map((s) => ({ ...s, ...(s.optional ? { note: "opcional" } : {}) })), cards,
+    readCodes,
+    text: (counts) => Catalogues.formatCounts(c, counts),
+    ranges: (codes) => Catalogues.writeCodes(c, codes),
+    readCopyBody: (text) => Catalogues.readCopyBody(c, text),
+    readFriend: (text, fallback) => Catalogues.readFriend(c, cleanInput(text), fallback),
+    codeLike: { test: (text) => !!Catalogues.resolveCode(c, text) || /\d/.test(text) },
+    exactCode: (text) => Catalogues.resolveCode(c, text),
+    acceptsInput: (text) => { const r = readCodes(text, true); return r.codes.length > 0 && !r.unknown.length && !r.cut; },
+    // A printed prefix alone does not establish an autograph trading rule.
+    isAuto: () => false
+  };
 }
 
 // ---- The Ídolos cards: number -> name and club (and picture file, in the family copy). Filled in by construir.py ----
@@ -816,7 +1260,13 @@ const ownOk = (o) => !!o && /^c[a-z0-9]{4,20}$/.test(o.id) && typeof o.title ===
 const ownCollection = (o) => ({ id: o.id, title: o.title, word: o.word === "cromo" ? "cromo" : "carta", store: "colecao-" + o.id, mark: (plain(o.title).replace(/[^A-Z0-9]/g, "") || "COLECAO") + "N" + o.total + "-TROCA", total: o.total, own: true,
   ask: "Escreve números: 5 10 26x2", example: "12 45 77-80", lists: "Repetidas: 12, 45, 77-80\nFaltam: 1-4, 132", copy: "5x2 12 77" });
 const ownList = () => { const l = readJson(OWN_KEY, []); return (Array.isArray(l) ? l : []).filter(ownOk); };
-const collections = () => [...BUILT_IN, ...ownList().map(ownCollection)];
+const CATALOGUE_KEY = Catalogues.KEY;
+let catalogueReadError = "";
+function catalogueDefinitions() {
+  try { const list = Catalogues.registry(localStorage.getItem(CATALOGUE_KEY)); catalogueReadError = ""; return list; }
+  catch (e) { catalogueReadError = e.message || "Não consegui ler os catálogos guardados. Nenhum dado foi alterado."; return []; }
+}
+const collections = () => [...BUILT_IN, ...ownList().map(ownCollection), ...catalogueDefinitions().map(Catalogues.collection)];
 const movesKey = (c) => c.store + "-moves";
 const promisesKey = (c) => c.store + "-prometidas";
 
@@ -827,19 +1277,23 @@ const idolosSet = () => ({ ...numberSet([
   { id: "power", name: "Power", codes: [...range(1, 18, (n) => n + "P"), ...range(208, 225, (n) => n + "P")] },
   { id: "auto", name: "Autógrafos", codes: range(1, 13, (n) => "AU-" + n), note: "só se troca por outro autógrafo" }
 ]), cards: IDOLOS_CARDS });
-const setOf = (c) => c.id === "idolos" ? idolosSet() : c.id === "mundial26" ? worldCupSet()
+const setOf = (c) => c.catalogue ? catalogueSet(c) : c.id === "idolos" ? idolosSet() : c.id === "mundial26" ? worldCupSet()
   : numberSet([{ id: "all", name: c.word === "cromo" ? "Todos os cromos" : "Todas as cartas", codes: range(1, c.total, String) }]);
 
 // A link to somebody's collection says which one it is ("&c=mundial26"); links made before that are all Ídolos.
-const linkTail = (c) => c.id === "idolos" ? "" : c.own ? "&c=outra&t=" + c.total + "&p=" + c.word + "&n=" + encodeURIComponent(c.title) : "&c=" + c.id;
+const linkTail = (c) => c.catalogue ? "&c=" + c.id + "&r=" + c.definition.revision : c.id === "idolos" ? "" : c.own ? "&c=outra&t=" + c.total + "&p=" + c.word + "&n=" + encodeURIComponent(c.title) : "&c=" + c.id;
+const catalogueLinkRequested = location.hash.startsWith("#ver=") && /^cat_/.test(new URLSearchParams(location.hash.slice(1)).get("c") || "");
 function collectionOfLink(hash) {
   const q = new URLSearchParams(hash.slice(1)), id = q.get("c"), total = Number(q.get("t")), title = (q.get("n") || "").trim().slice(0, 40);
+  if (/^cat_/.test(id || "")) return collections().find((c) => c.catalogue && c.id === id && String(c.definition.revision) === q.get("r")) || null;
   if (id !== "outra" || !sizeOk(total) || !title) return BUILT_IN.find((x) => x.id === id) || BUILT_IN[0];
   const seen = ownCollection({ id: "vista", title, total, word: q.get("p") });
   return collections().find((x) => x.own && x.mark === seen.mark) || seen;
 }
 function chosenCollection() {
-  if (CONFIG.sync && location.hash.startsWith("#ver=")) return collectionOfLink(location.hash);
+  // Imported catalogues use local lists and QR, not the family-link service.
+  // An unrecognised catalogue link must not be interpreted as an Ídolos view.
+  if (CONFIG.sync && location.hash.startsWith("#ver=") && !catalogueLinkRequested) return collectionOfLink(location.hash);
   let id = null; try { id = localStorage.getItem(CHOICE_KEY); } catch (e) {}
   return collections().find((x) => x.id === id) || BUILT_IN[0];
 }
@@ -852,7 +1306,7 @@ const SECTION_OF = new Map(SET.sections.flatMap((s) => s.codes.map((c) => [c, s.
 const byOrder = (a, b) => ORDER.get(a) - ORDER.get(b);
 const readCodes = SET.readCodes, spell = SET.text;
 const writeCodes = (codes) => SET.text(countOf(codes), { times: "x", comma: " " });     // for the boxes of a swap: read back by readCodes
-const isAuto = (c) => c.startsWith("AU-");
+const isAuto = (c) => SET.isAuto ? SET.isAuto(c) : c.startsWith("AU-");
 
 // The page is written for "a carta". In a collection of stickers the same sentences are said with "o cromo".
 const MALE = [[/\bA tua carta está escondida\b/g, "O teu cromo está escondido"], [/\bpara a (pôr|ver)\b/g, "para o $1"], [/\bpara as pôr\b/g, "para os pôr"], [/\bde as juntar\b/g, "de os juntar"], [/\bAdiciona-as\b/g, "Adiciona-os"], [/\bToca numa(?= para)/g, "Toca num"], [/\bcartas partilhadas\b/g, "cromos partilhados"], [/\betiqueta são as\b/g, "etiqueta são os"], [/^Não tens a $/, "Não tens o "], [/^ da $/, " do "],
@@ -862,6 +1316,110 @@ const MALE = [[/\bA tua carta está escondida\b/g, "O teu cromo está escondido"
   [/\bJuntadas\b/g, "Juntados"], [/\bjuntadas\b/g, "juntados"], [/\bAdicionadas\b/g, "Adicionados"], [/\badicionadas\b/g, "adicionados"], [/\bRetiradas\b/g, "Retirados"], [/\bretiradas\b/g, "retirados"], [/\bmarcadas\b/g, "marcados"], [/\bmarcada\b/g, "marcado"], [/\bTodas\b/g, "Todos"], [/\bescondidas\b/g, "escondidos"], [/\bda (?=cromo)/g, "do "], [/\bdas (?=cromos)/g, "dos "], [/\bna (?=cromo)/g, "no "], [/\bnas (?=cromos)/g, "nos "], [/\bnuma (?=cromo|repetid)/g, "num "], [/\ba (?=cromo)/g, "o "], [/\besta (?=cromo)/g, "este "], [/\bdesta (?=cromo)/g, "deste "], [/\boutra (?=cromo)/g, "outro "]];
 const caseLike = (from, to) => /^[A-ZÀ-Ý]/.test(from) ? to[0].toUpperCase() + to.slice(1) : to;
 const W = COL.word !== "cromo" ? (s) => s : (s) => MALE.reduce((x, [re, to]) => x.replace(re, (...a) => { const v = typeof to === "function" ? to(a[0]) : to.replace("$1", a[1]); return caseLike(a[0], v); }), s);
+
+// ---- Advanced writes: one lock for promises, catalogue changes and complete restores ----
+// Ordinary tap saves keep their synchronous path. This lock does not serialize every legacy writer.
+const COLLECTION_WRITE_LOCK = "colecoes-write-v1";
+const COLLECTION_WRITE_JOURNAL = "colecoes-gravacao-pendente-v1";
+const WRITE_NO_LOCKS = "Para usar a cópia completa, importar catálogos, guardar prometidas ou confirmar trocas em segurança, atualiza este navegador. Podes continuar a juntar cartas.";
+const WRITE_RECOVERY = "Há uma gravação com recuperação pendente. Fecha os outros separadores e volta a abrir esta página antes de alterar o álbum. Os dados de recuperação foram conservados.";
+const WRITE_RELOAD = "A gravação anterior foi recuperada. Volta a abrir esta página para ler as coleções e quantidades recuperadas antes de alterar o álbum.";
+const WRITE_FAILED = "Não foi possível guardar: pode faltar espaço neste telemóvel. Nada foi alterado. Tenta outra vez.";
+let collectionWriteProblem = "";
+let collectionWriteRecovered = false;
+const collectionWriteMessage = (fallback = "") => collectionWriteProblem === WRITE_FAILED && fallback ? fallback : collectionWriteProblem || fallback;
+function writeProblem(message) {
+  collectionWriteProblem = message;
+  if (message === WRITE_RECOVERY || message === WRITE_RELOAD) { canSave = false; $("updated").textContent = message === WRITE_RECOVERY ? "recuperação pendente" : "reabrir página"; }
+  say(message); return false;
+}
+const putStoredEntry = (key, value) => value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value);
+
+// Restore only keys this transaction actually changed. A different writer's value is never overwritten.
+function rollBackEntries(entries) {
+  let complete = true;
+  for (const [key, before, after] of entries.slice().reverse()) {
+    try {
+      const current = localStorage.getItem(key);
+      if (current === before) continue;
+      if (current !== after) { complete = false; continue; }
+      putStoredEntry(key, before);
+    } catch (_) { complete = false; }
+  }
+  return complete;
+}
+function recoverCollectionWrite() {
+  const text = localStorage.getItem(COLLECTION_WRITE_JOURNAL);
+  if (text === null) return true;
+  let journal;
+  try { journal = JSON.parse(text); } catch (_) { return writeProblem(WRITE_RECOVERY); }
+  const keys = new Set();
+  if (!journal || journal.version !== 1 || !Array.isArray(journal.entries) || !journal.entries.every((entry) => {
+    if (!Array.isArray(entry) || entry.length !== 3) return false;
+    const [key, before, after] = entry;
+    if (typeof key !== "string" || !key || key === COLLECTION_WRITE_JOURNAL || keys.has(key) ||
+      ![before, after].every((value) => value === null || typeof value === "string")) return false;
+    keys.add(key); return true;
+  })) return writeProblem(WRITE_RECOVERY);
+  if (!rollBackEntries(journal.entries)) return writeProblem(WRITE_RECOVERY);
+  try { localStorage.removeItem(COLLECTION_WRITE_JOURNAL); }
+  catch (_) { return writeProblem(WRITE_RECOVERY); }
+  collectionWriteRecovered = true;
+  return true;
+}
+
+// Call inside withCollectionWrite. No awaits: all changed entries either commit or have before-images to recover.
+function writeAll(entries) {
+  collectionWriteProblem = "";
+  let changes = [], changed = [], prepared = false;
+  try {
+    if (localStorage.getItem(COLLECTION_WRITE_JOURNAL) !== null) return writeProblem(WRITE_RECOVERY);
+    changes = Object.entries(entries).map(([key, after]) => {
+      if (!key || key === COLLECTION_WRITE_JOURNAL || (after !== null && typeof after !== "string")) throw new Error("invalid storage entry");
+      return [key, localStorage.getItem(key), after];
+    }).filter(([, before, after]) => before !== after);
+    if (!changes.length) return true;
+    localStorage.setItem(COLLECTION_WRITE_JOURNAL, JSON.stringify({ version: 1, entries: changes }));
+    prepared = true;
+    for (const entry of changes) { putStoredEntry(entry[0], entry[2]); changed.push(entry); }
+    localStorage.removeItem(COLLECTION_WRITE_JOURNAL);
+    return true;
+  } catch (_) {
+    if (!prepared) return writeProblem(WRITE_FAILED);
+    if (!rollBackEntries(changed)) return writeProblem(WRITE_RECOVERY);
+    try { localStorage.removeItem(COLLECTION_WRITE_JOURNAL); }
+    catch (_) { return writeProblem(WRITE_RECOVERY); }
+    return writeProblem(WRITE_FAILED);
+  }
+}
+
+async function runCollectionWrite(fn, opening) {
+  collectionWriteProblem = "";
+  if (!navigator.locks || typeof navigator.locks.request !== "function") {
+    try { if (localStorage.getItem(COLLECTION_WRITE_JOURNAL) !== null) return writeProblem(WRITE_RECOVERY); }
+    catch (_) { return writeProblem(WRITE_RECOVERY); }
+    return writeProblem(WRITE_NO_LOCKS);
+  }
+  try {
+    return await navigator.locks.request(COLLECTION_WRITE_LOCK, () => {
+      if (!recoverCollectionWrite()) return false;
+      // COL/SET and cached moves were resolved before recovery. Never continue an advanced operation with those values.
+      if (collectionWriteRecovered && !opening) return writeProblem(WRITE_RELOAD);
+      return fn();                         // callers keep fresh reads, validation and writing in this synchronous callback
+    });
+  } catch (_) {
+    try { if (localStorage.getItem(COLLECTION_WRITE_JOURNAL) === null) return writeProblem(WRITE_FAILED); }
+    catch (_) { /* unreadable storage cannot prove that recovery is unnecessary */ }
+    return writeProblem(WRITE_RECOVERY);
+  }
+}
+const withCollectionWrite = (fn) => runCollectionWrite(fn, false);
+// Startup calls this before reading the album. A normal page without a journal needs no Web Locks.
+async function recoverPendingCollectionWrite() {
+  try { if (localStorage.getItem(COLLECTION_WRITE_JOURNAL) === null) return true; }
+  catch (_) { return writeProblem(WRITE_RECOVERY); }
+  return runCollectionWrite(() => true, true);
+}
 
 // ---- What you hold: worked out from every saved add, removal and swap of this collection ----
 const MOVES_KEY = movesKey(COL);
@@ -1087,10 +1645,18 @@ $("sections").addEventListener("error", (e) => {
 // ---- Texts that travel between people: lists of spares and missing cards, swap receipts, backup copies ----
 const NEED = /FALT|MISS|NEED|PRECIS|PROCUR|QUERO|WANT|BUSCO/;
 const SPARE = /REPET|SPARE|DUPL|TENHO|TROCO|SOBR|HAVE|DISPON/;
+// Quoted printed codes may themselves contain words that look like a marker.
+// Mask them without changing character offsets used by the copy parser.
+const textOutsideCodes = (text) => String(text).replace(/"(?:[^"\\]|\\.)*"/g, (part) => " ".repeat(part.length));
 // Text that belongs to another collection is never read as numbers of this one.
 function otherCollection(text) {
-  const t = plain(text), mark = t.match(/([A-Z0-9]+)-(?:TROCA|LISTA)\b/), go = " Muda de coleção no título, em cima.";
-  if (mark) return mark[1] + "-TROCA" === COL.mark ? "" : "Isto é de outra coleção." + go;
+  if (SET.exactCode?.(String(text).trim())) return "";
+  const t = plain(text), marks = [...plain(textOutsideCodes(text)).matchAll(/([A-Z0-9]+)-(?:TROCA|LISTA|COPIA)\b/g)], go = " Muda de coleção no título, em cima.";
+  if (marks.length) return marks.every((m) => m[1] + "-TROCA" === COL.mark) ? "" : "Isto é de outra coleção ou revisão." + go;
+  // A whole valid input in the open catalogue wins over title/team guesses.
+  // Explicit receipt/list identifiers above still identify their own edition.
+  if (SET.acceptsInput?.(text)) return "";
+  if (COL.catalogue && /c[oó]pia\s*:/i.test(textOutsideCodes(text))) return "Esta cópia precisa do identificador e da revisão do catálogo. Usa a mensagem completa ou a cópia completa das coleções.";
   const titled = (c) => { const n = plain(c.title); return /[A-Z]/.test(n) && new RegExp("(^|[^A-Z0-9])" + n.replace(/[^A-Z0-9 ]/g, "\\$&") + "\\s*(·|\\n|$)").test(t); };
   if (titled(COL)) return "";
   const other = collections().find((c) => c.id !== COL.id && titled(c)) || (!SET.grouped && WORLD_CUP_CODE.test(t) && BUILT_IN[1]);   // "POR 15"
@@ -1099,7 +1665,7 @@ function otherCollection(text) {
 // The list inside a QR code. Ídolos keeps the plain text, that any camera can read; the others use one bit per card
 // for "missing" and one for "spare", so 980 stickers fit in a small code.
 const LIST_MARK = COL.mark.replace(/TROCA$/, "LISTA");
-const plainQr = COL.id === "idolos";
+const plainQr = COL.id === "idolos" || !!COL.catalogue;
 const bits = (has) => { const b = new Uint8Array(Math.ceil(ALL.length / 8)); ALL.forEach((c, i) => { if (has(c)) b[i >> 3] |= 1 << (i & 7); }); return btoa(String.fromCharCode(...b)); };
 const unbits = (s) => { const b = atob(s); return ALL.filter((c, i) => b.charCodeAt(i >> 3) & (1 << (i & 7))); };
 const packList = () => plainQr ? swapText() : [LIST_MARK, bits((c) => held(c) === 0), bits((c) => freeSpares(c) > 0)].join(" ");
@@ -1110,6 +1676,7 @@ function unpackList(text) {
 }
 // Somebody's list, as they wrote it: which cards they have to give and which they miss.
 function readFriend(text, fallback) {
+  if (SET.readFriend) return SET.readFriend(text, fallback);
   const spares = new Set(), needs = new Set(), unknown = [];
   let mode = fallback;
   const parts = text.replace(/n[ãa]o\s+tenho/gi, "faltam").split(new RegExp("\\n|(?=" + NEED.source + "|" + SPARE.source + ")", "i"));   // both lists may come in one line
@@ -1124,12 +1691,20 @@ function readFriend(text, fallback) {
 }
 // A swap receipt from the other phone: "Recebes: …" is what you get, "Dás: …" what you give.
 function readReceipt(text) {
-  if (!text.includes(COL.mark)) return null;
+  if (SET.exactCode?.(String(text).trim())) return null;
+  if (!textOutsideCodes(text).includes(COL.mark)) return null;
   const out = { get: [], give: [] };
   for (const raw of text.split("\n")) {
     const side = /^\s*(RECEBES|YOU GET)/i.test(raw) ? "get" : /^\s*(DÁS|DAS|YOU GIVE)/i.test(raw) ? "give" : "";
-    if (side) out[side].push(...readCodes(raw.replace(/^[^:]*:/, " "), true).codes);
+    if (side) {
+      const body = raw.replace(/^[^:]*:/, " ");
+      if (/^\s*(?:nada|nothing|none|nenhuma|-)\s*$/i.test(body)) continue;
+      const r = readCodes(body, true);
+      if (COL.catalogue && (r.unknown.length || r.cut)) return { refuse: "O recibo contém códigos ou quantidades que não pertencem a este catálogo. Confirma a edição e a revisão nos dois telemóveis." };
+      out[side].push(...r.codes);
+    }
   }
+  if (COL.catalogue && (out.get.length > 200 || out.give.length > 200)) return { refuse: "Este recibo é demasiado grande. Divide a troca em entregas de até 200 exemplares de cada lado." };
   return { get: out.get.slice(0, 200), give: out.give.slice(0, 200) };   // no real swap is bigger; a made-up code cannot flood the page
 }
 // The same swap already saved on this phone in the last day (the other phone's receipt read back, or read twice).
@@ -1153,14 +1728,15 @@ function swapText() {
   return [COL.title,
     (pt ? W("Repetidas: ") : "Spares: ") + (line(spares.filter((c) => !isAuto(c))) || none),
     autos && (pt ? "Autógrafos repetidos (só troco por autógrafo): " : "Spare autographs (swapped only for an autograph): ") + autos,
-    (pt ? "Faltam (" : "Missing (") + missing.length + (pt ? " de " : " of ") + ALL.length + "): " + (SET.ranges(missing, "-") || none)
+    (pt ? "Faltam (" : "Missing (") + missing.length + (pt ? " de " : " of ") + ALL.length + "): " + (SET.ranges(missing, "-") || none),
+    COL.catalogue ? LIST_MARK : ""
   ].filter(Boolean).join("\n");
 }
-const copyLine = (count) => COL.title + " · cópia: " + (SET.text(Object.fromEntries(ALL.map((c) => [c, count(c)])), { times: "x", comma: " " }) || "-");
-const looksLikeCopy = (t) => /c[oó]pia\s*:/i.test(t);
+const copyLine = (count) => COL.title + (COL.catalogue ? " · " + COL.mark.replace(/TROCA$/, "COPIA") : "") + " · cópia: " + (SET.text(Object.fromEntries(ALL.map((c) => [c, count(c)])), { times: "x", comma: " " }) || "-");
+const looksLikeCopy = (t) => !SET.exactCode?.(String(t).trim()) && /c[oó]pia\s*:/i.test(textOutsideCodes(t));
 // Why a pasted text is not a list of new cards ("" when it can be one).
-const notNewCards = (t) => otherCollection(t) || (t.includes(COL.mark) ? W("Isto é um recibo de troca. Lê o código QR em Trocar, para não juntar cartas a mais.")
-  : /(repetidas|faltam|spares|missing)\s*[:(]/i.test(t) ? W("Isto é uma lista de trocas de outra pessoa. Cola-a em Trocar, para não juntar cartas a mais.") : "");
+const notNewCards = (t) => SET.exactCode?.(String(t).trim()) ? "" : otherCollection(t) || (textOutsideCodes(t).includes(COL.mark) ? W("Isto é um recibo de troca. Lê o código QR em Trocar, para não juntar cartas a mais.")
+  : /(repetidas|faltam|spares|missing)\s*[:(]/i.test(textOutsideCodes(t)) ? W("Isto é uma lista de trocas de outra pessoa. Cola-a em Trocar, para não juntar cartas a mais.") : "");
 
 // ---- Spares promised to somebody ----
 // Kept apart from the album, in its own entry of the phone's storage: [{ who, code, n }]. The names never leave the phone:
@@ -1169,10 +1745,22 @@ const PROMISES_KEY = promisesKey(COL);
 let PROMISES = [];
 const promiseOk = (p, known) => !!p && typeof p.who === "string" && !!p.who.trim() && p.who.length <= 30 && known.has(p.code) && Number.isInteger(p.n) && p.n > 0 && p.n <= 999;
 function loadPromises() { const l = VIEW ? [] : readJson(PROMISES_KEY, []); PROMISES = (Array.isArray(l) ? l : []).filter((p) => promiseOk(p, ORDER)); }
-function savePromises(list) {
-  const next = list.filter((p) => p.n > 0);
-  if (!tryWrite(PROMISES_KEY, next)) { say("Não ficou guardado. Tenta outra vez."); return false; }
-  PROMISES = next; return true;
+// The storage event may not have reached this tab yet. Read both lists again inside the shared write lock.
+function refreshPromiseState() { MOVES = mergeMoves(readStoredMoves(), MOVES || []); applyMoves(); loadPromises(); }
+async function updatePromises(change) {
+  if (VIEW || !canSave) { say("Esta página não consegue guardar."); return false; }
+  if (!(await settleTaps())) { say("Há cartas por guardar. A promessa não foi alterada. Tenta outra vez."); return false; }
+  return withCollectionWrite(() => {
+    if (VIEW || !canSave) { say("Esta página não consegue guardar."); return false; }
+    if (Object.keys(TAP).length) { say("Há novos toques por guardar. Tenta guardar a promessa outra vez."); return false; }
+    refreshPromiseState();
+    const list = change(PROMISES);
+    if (!list) return false;
+    const next = list.filter((p) => p.n > 0);
+    if (!next.every((p) => promiseOk(p, ORDER))) return false;
+    if (!writeAll({ [PROMISES_KEY]: JSON.stringify(next) })) return false;
+    PROMISES = next; render(); return true;
+  });
 }
 const promisedOf = (c, except) => PROMISES.reduce((n, p) => n + (p.code === c && p.who !== except ? p.n : 0), 0);
 const promisedTo = (c, except) => PROMISES.filter((p) => p.code === c && p.who !== except).map((p) => p.who).join(", ");
@@ -1181,15 +1769,16 @@ const freeSpares = (c) => Math.max(0, held(c) - 1 - promisedOf(c));
 const isPromised = (c) => promisedOf(c) > 0 && promisedOf(c) > held(c) - 2;
 const promisedText = (c) => W("A ") + c + W(" está prometida a ") + promisedTo(c) + W(". Tira primeiro a promessa, em Trocar.");
 // After quantities went down some other way (a restored copy): keep only what there are spares for.
-function trimPromises() {
+function clampedPromises(list, counts) {
   const left = {};
-  savePromises(PROMISES.map((p) => { const free = left[p.code] ?? Math.max(0, held(p.code) - 1), n = Math.min(p.n, free); left[p.code] = free - n; return { ...p, n }; }));
+  return list.map((p) => { const free = left[p.code] ?? Math.max(0, (counts[p.code] || 0) - 1), n = Math.min(p.n, free); left[p.code] = free - n; return { ...p, n }; }).filter((p) => p.n > 0);
 }
 // Takes `counts` off what was promised to somebody: the cards were handed over, or the promise ended.
-function endPromise(who, counts) {
+function remainingPromises(list, who, counts) {
   const left = { ...counts };
-  return savePromises(PROMISES.map((p) => { if (p.who !== who || !left[p.code]) return p; const n = Math.min(p.n, left[p.code]); left[p.code] -= n; return { ...p, n: p.n - n }; }));
+  return list.map((p) => { if (p.who !== who || !left[p.code]) return p; const n = Math.min(p.n, left[p.code]); left[p.code] -= n; return { ...p, n: p.n - n }; }).filter((p) => p.n > 0);
 }
+const endPromise = (who, counts) => updatePromises((list) => remainingPromises(list, who, counts));
 function renderPromises() {
   const people = [...new Set(PROMISES.map((p) => p.who))];
   $("promised").querySelector("summary").textContent = W("Prometidas") + (PROMISES.length ? " (" + PROMISES.reduce((n, p) => n + p.n, 0) + ")" : "");
@@ -1197,26 +1786,31 @@ function renderPromises() {
     PROMISES.filter((p) => p.who === who).sort((a, b) => byOrder(a.code, b.code)).map((p) => '<button type="button" class="chip" data-code="' + esc(p.code) + '" data-who="' + esc(who) + '" aria-label="' + esc(W("Tirar a promessa da ") + p.code + " a " + who) + '"><b>' + esc(p.code) + "</b>" + (p.n > 1 ? "×" + p.n + " · " : "") + "tirar</button>").join("") +
     '</div><div class="row"><button type="button" class="alt" data-swap="' + esc(who) + '">Trocar com ' + esc(who) + "</button></div></li>").join("");
 }
-$("pform").addEventListener("submit", (e) => {
+$("pform").addEventListener("submit", async (e) => {
   e.preventDefault();
   const r = readCodes($("pcodes").value, true), who = $("pwho").value.trim().replace(/\s+/g, " ").slice(0, 30), want = countOf(r.codes);
   const tell = (text) => { $("pmsg").textContent = text; };
   if (r.unknown.length) return tell("Não são desta coleção: " + r.unknown.join(", ") + ".");
   if (!r.codes.length) return tell(W("Escreve os números das repetidas."));
   if (!who) return tell("Escreve o nome da pessoa.");
-  const short = Object.entries(want).filter(([c, n]) => n > freeSpares(c)).map(([c]) => c);
-  if (short.length) return tell(W("Sem repetidas livres: ") + short.join(", ") + ".");
-  const next = PROMISES.map((p) => { const n = p.who === who ? want[p.code] || 0 : 0; if (n) delete want[p.code]; return { ...p, n: p.n + n }; });
-  if (!savePromises([...next, ...Object.entries(want).map(([code, n]) => ({ who, code, n }))])) return;
-  $("pcodes").value = ""; tell(""); render();
+  const saved = await updatePromises((list) => {
+    const short = Object.entries(want).filter(([c, n]) => n > freeSpares(c)).map(([c]) => c);
+    if (short.length) { tell(W("Sem repetidas livres: ") + short.join(", ") + "."); return null; }
+    const remaining = { ...want };
+    const next = list.map((p) => { const n = p.who === who ? remaining[p.code] || 0 : 0; if (n) delete remaining[p.code]; return { ...p, n: p.n + n }; });
+    return [...next, ...Object.entries(remaining).map(([code, n]) => ({ who, code, n }))];
+  });
+  if (!saved) { if (collectionWriteMessage()) tell(collectionWriteMessage()); return; }
+  $("pcodes").value = ""; tell("");
 });
-$("plist").addEventListener("click", (e) => {
+$("plist").addEventListener("click", async (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.swap) {                                     // opens the swap with their cards already in "Dou"
+    loadPromises();
     state.para = b.dataset.swap;
     setDeal("give", PROMISES.filter((p) => p.who === state.para).flatMap((p) => Array(p.n).fill(p.code)));
     $("dget").scrollIntoView({ block: "center" });
-  } else { endPromise(b.dataset.who, { [b.dataset.code]: Infinity }); render(); }
+  } else await endPromise(b.dataset.who, { [b.dataset.code]: Infinity });
 });
 
 // ---- Swapping. "Dou" and "Recebo" are the two sides of the deal; they are filled by tapping cards in the album, by
@@ -1224,6 +1818,7 @@ $("plist").addEventListener("click", (e) => {
 let SWAP = false;               // swap mode: taps in the album fill the deal
 let offer = { get: [], give: [] };
 let pendingSwap = null;
+let confirmingSwap = false;
 const BOX = { get: "dget", give: "dgive" };
 const dealMemo = {};
 function dealCodes(side) {
@@ -1299,7 +1894,8 @@ function checkDeal() {
     else if (n === held(c)) warns.push(c);
   }
   if (unknown.length) errors.push("Não são desta coleção: " + unknown.join(", ") + ".");
-  return { get, give, add, remove, errors, warns, uneven: get.codes.filter(isAuto).length !== give.codes.filter(isAuto).length };
+  const promiseState = JSON.stringify(PROMISES.filter((p) => p.who === state.para).map((p) => [p.code, p.n]).sort());
+  return { get, give, add, remove, errors, warns, promiseState, uneven: get.codes.filter(isAuto).length !== give.codes.filter(isAuto).length };
 }
 function renderDeal() {
   const d = checkDeal(), a = d.get.codes.length, b = d.give.codes.length;
@@ -1338,27 +1934,47 @@ function tick(tile) {
   $("swapyes").disabled = n !== total;
 }
 async function confirmSwap() {
-  if (!pendingSwap) return;
+  if (!pendingSwap || confirmingSwap) return false;
   const agreed = pendingSwap, who = state.para;
-  await settleTaps();
-  const now = checkDeal();                                  // the album may have changed since the list was shown
-  if (now.errors.length || !sameCounts(now.add, agreed.add) || !sameCounts(now.remove, agreed.remove) || now.warns.join() !== agreed.warns.join()) {
-    startSwap(); $("swapout").insertAdjacentHTML("afterbegin", '<p class="err">O álbum ou a troca mudaram. Vê a lista outra vez.</p>'); return;
-  }
-  if (!canSave) { say("Esta página não consegue guardar."); return; }
-  let id;
-  try { id = await saveMove({ type: "swap", add: agreed.add, remove: agreed.remove, note: "" }); }
-  catch (e) { $("swapout").innerHTML = '<div class="confirm"><p class="err">Não foi possível guardar a troca. Nada foi alterado. Tenta outra vez.</p></div>'; pendingSwap = null; return; }
-  if (who) endPromise(who, agreed.remove);
-  clearDeal();
-  const text = receiptText(agreed.add, agreed.remove);
-  $("swapout").innerHTML = '<div class="done"><p class="sum">Troca feita. O teu álbum está atualizado.</p>' +
-    '<p class="muted">A outra pessoa pode ler este código com a página do álbum dela para atualizar o seu, ou podes enviá-lo por WhatsApp.</p>' +
-    '<div class="qr on" id="qr3" role="img" aria-label="Código QR da troca"></div>' +
-    '<div class="copy"><textarea id="rmsg" readonly aria-label="Mensagem da troca">' + esc(text) + '</textarea><button type="button" id="rcopy">Copiar</button><a class="wa" href="' + esc(waLink(text)) + '" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>' +
-    '<button type="button" class="alt" data-undo="' + esc(id) + '">Desfazer esta troca</button><span id="rcopied" class="muted" aria-live="polite"></span></div></div>';
-  drawQr(text, $("qr3"), "Lê com a página do álbum no outro telemóvel para o atualizar.");
-  render();
+  confirmingSwap = true;
+  try {
+    if (!(await settleTaps())) { say("Há cartas por guardar. A troca não foi guardada. Tenta outra vez."); return false; }
+    let reviewChanged = false;
+    const id = await withCollectionWrite(() => {
+      if (VIEW || !canSave) { say("Esta página não consegue guardar."); return false; }
+      if (pendingSwap !== agreed || state.para !== who) return false;
+      if (Object.keys(TAP).length) { say("Há novos toques por guardar. Confirma a troca outra vez."); return false; }
+      refreshPromiseState();
+      const now = checkDeal();                              // check saved quantities and promises, even before a storage event arrives
+      if (now.errors.length || !sameCounts(now.add, agreed.add) || !sameCounts(now.remove, agreed.remove) ||
+        now.warns.join() !== agreed.warns.join() || now.promiseState !== agreed.promiseState) {
+        reviewChanged = true; startSwap();
+        $("swapout").insertAdjacentHTML("afterbegin", '<p class="err">O álbum, as prometidas ou a troca mudaram. Vê a lista outra vez.</p>');
+        return false;
+      }
+      const moveId = newId(), moves = [...baseMoves(), { type: "swap", add: agreed.add, remove: agreed.remove, note: "", id: moveId, at: new Date().toISOString(), undone: false }];
+      const promises = who ? remainingPromises(PROMISES, who, agreed.remove) : PROMISES;
+      const entries = { [MOVES_KEY]: JSON.stringify(moves) };
+      if (who) entries[PROMISES_KEY] = JSON.stringify(promises);
+      if (!writeAll(entries)) return false;
+      MOVES = moves; PROMISES = promises; applyMoves();
+      return moveId;
+    });
+    if (!id) {
+      if (!reviewChanged && collectionWriteMessage()) $("swapout").insertAdjacentHTML("afterbegin", '<p class="err">' + esc(collectionWriteMessage()) + '</p>');
+      return false;
+    }
+    // The confirmed ledger and promise reduction are both durable before success or a receipt is shown.
+    schedulePush(); clearDeal();
+    const text = receiptText(agreed.add, agreed.remove);
+    $("swapout").innerHTML = '<div class="done"><p class="sum">Troca feita. O teu álbum está atualizado.</p>' +
+      '<p class="muted">A outra pessoa pode ler este código com a página do álbum dela para atualizar o seu, ou podes enviá-lo por WhatsApp.</p>' +
+      '<div class="qr on" id="qr3" role="img" aria-label="Código QR da troca"></div>' +
+      '<div class="copy"><textarea id="rmsg" readonly aria-label="Mensagem da troca">' + esc(text) + '</textarea><button type="button" id="rcopy">Copiar</button><a class="wa" href="' + esc(waLink(text)) + '" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>' +
+      '<button type="button" class="alt" data-undo="' + esc(id) + '">Desfazer esta troca</button><span id="rcopied" class="muted" aria-live="polite"></span></div></div>';
+    drawQr(text, $("qr3"), "Lê com a página do álbum no outro telemóvel para o atualizar.");
+    render(); return true;
+  } finally { confirmingSwap = false; }
 }
 $("doswap").addEventListener("click", startSwap);
 $("swapout").addEventListener("click", async (e) => {
@@ -1429,6 +2045,7 @@ function takeText(text) {
   if (other) { $("qrstatus").textContent = other; return; }
   text = unpackList(text);
   const rc = readReceipt(text);
+  if (rc?.refuse) { $("qrstatus").textContent = rc.refuse; return; }
   if (rc && swapDone(rc)) {
     clearDeal();
     $("qrstatus").textContent = "Esta troca já está no teu álbum. Não é preciso fazer mais nada.";
@@ -1601,7 +2218,9 @@ $("addgo").addEventListener("click", addFound);
 $("addcancel").addEventListener("click", () => { clearFound(); $("readstatus").textContent = ""; $("addout").innerHTML = ""; });
 
 // ---- Sharing with another phone: the owner sends a copy with a secret key; others read it with an id made from that key ----
-const SYNC = CONFIG.sync ? location.origin : "";
+// The family service knows the built-in/numbered sets. Imported catalogues
+// keep exact codes in local text/QR; do not coerce those codes into this wire format.
+const SYNC = CONFIG.sync && !COL.catalogue && !catalogueLinkRequested ? location.origin : "";
 let VIEW = null;               // set when this page shows somebody else's album
 const wire = (c) => c.replace(" ", "-"), WIRE = new Map(ALL.map((c) => [wire(c), c]));   // codes as they travel: no spaces
 const SHARE_KEY = MOVES_KEY + "-share";
@@ -1651,6 +2270,7 @@ async function renderShare() {
   drawQr(link, $("shareqr"), "");
 }
 $("sharebtn").addEventListener("click", async () => {
+  if (!SYNC) return;
   if (!shareKey()) {
     const b = crypto.getRandomValues(new Uint8Array(32));
     const key = btoa(String.fromCharCode(...b)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -1862,6 +2482,15 @@ function dressPage() {
   $("colbtn").setAttribute("aria-label", COL.title + ": mudar ou juntar coleção");
   $("quickadd").placeholder = COL.ask; $("q").placeholder = "Escreve números: " + COL.example; $("addtype").placeholder = COL.ask;
   $("dget").placeholder = $("dgive").placeholder = COL.ask; $("friend").placeholder = COL.lists; $("rsttext").placeholder = COL.title + " · cópia: " + COL.copy;
+  if (COL.catalogue) {
+    $("q").placeholder = "Código ou nome: " + COL.example;
+    $("pcodes").placeholder = COL.ask;
+    $("rsttext").placeholder = COL.title + " · " + COL.mark.replace(/TROCA$/, "COPIA") + " · cópia: " + COL.copy;
+  }
+  $("catalogue-info").hidden = !COL.catalogue && !catalogueLinkRequested;
+  $("catalogue-info").textContent = COL.catalogue
+    ? COL.baseTotal + " de base" + (COL.optionalTotal ? " + " + COL.optionalTotal + " opcionais" : "") + " · " + COL.total + " códigos no total. Troca por texto ou QR com a mesma revisão do catálogo nos dois telemóveis. Os catálogos importados ainda não usam o link familiar em direto."
+    : catalogueLinkRequested ? "Este link refere-se a um catálogo importado. Estes catálogos usam listas e QR dentro da app; ainda não têm link familiar em direto. O teu álbum local continua aberto." : "";
   if (COL.id !== "idolos") {                                            // the photo reader only knows the Ídolos cards
     $("photos").closest(".row").hidden = true;
     $("add-how").textContent = "Escreve os números das cartas novas e confirma antes de as juntar.";
@@ -1886,6 +2515,8 @@ function drawCollections() {
   $("collist").innerHTML = collections().map((c) => { const n = progressOf(c);
     return '<div class="colrow"><button type="button" class="pick" data-pick="' + esc(c.id) + '"' + (c.id === COL.id ? ' aria-current="true"' : "") + "><span>" + esc(c.title) + "</span><small>" + (n ? n + " de " + c.total : "começar · " + c.total) + '</small><span class="meter" aria-hidden="true"><i style="width:' + (100 * n / c.total) + '%"></i></span></button>' +
       (c.own ? '<button type="button" class="alt" data-edit="' + esc(c.id) + '" aria-label="Mudar ' + esc(c.title) + '">Mudar</button>' : "") + "</div>"; }).join("");
+  $("catstatus").textContent = catalogueReadError;
+  $("catfile").disabled = !!catalogueReadError;
 }
 function editCollection(id) {
   const o = ownList().find((x) => x.id === id); editing = o ? id : "";
@@ -1900,7 +2531,7 @@ async function openCollection(id) {
   try { localStorage.setItem(CHOICE_KEY, id); } catch (e) { $("cols").close(); say("Este telemóvel não está a deixar guardar."); return; }
   location.reload();
 }
-$("colbtn").addEventListener("click", () => { editCollection(""); drawCollections(); $("cols").showModal(); });
+$("colbtn").addEventListener("click", () => { clearCatalogueReview(); editCollection(""); drawCollections(); $("cols").showModal(); });
 $("colclose").addEventListener("click", () => $("cols").close());
 $("cols").addEventListener("click", (e) => {
   if (e.target === $("cols")) { $("cols").close(); return; }
@@ -1925,6 +2556,97 @@ $("colform").addEventListener("submit", (e) => {
   if (!old) { openCollection(id); return; }
   if (id === COL.id) { settleTaps().then(() => location.reload()); return; }
   editCollection(""); drawCollections();
+});
+
+// ---- Review a catalogue file, then register it without writing any inventory ----
+let catalogueReview = null, catalogueFileGeneration = 0;
+function clearCatalogueReview() {
+  catalogueReview = null; catalogueFileGeneration++;
+  $("catfile").value = ""; $("catreview").innerHTML = "";
+}
+function catalogueReviewError(message) {
+  catalogueReview = null;
+  $("catreview").innerHTML = '<p class="err">' + esc(message) + "</p>";
+}
+function catalogueSnapshot(c) {
+  return {
+    registry: localStorage.getItem(CATALOGUE_KEY), own: localStorage.getItem(OWN_KEY),
+    moves: localStorage.getItem(movesKey(c)), promises: localStorage.getItem(promisesKey(c))
+  };
+}
+function reviewCatalogue(text) {
+  catalogueReview = null;
+  try {
+    const checked = Catalogues.parse(text);
+    if (!checked.ok) { catalogueReviewError(checked.errors.join(" ")); return; }
+    const definitions = Catalogues.registry(localStorage.getItem(CATALOGUE_KEY));
+    const plan = Catalogues.plan(checked.value, definitions, [...BUILT_IN, ...ownList()].map((c) => c.id));
+    if (!plan.ok) { catalogueReviewError(plan.errors.join(" ")); return; }
+    if (plan.action === "duplicate") { $("catreview").innerHTML = '<p class="sum">Este catálogo já está guardado com a mesma revisão.</p>'; return; }
+    const c = Catalogues.collection(plan.value), d = c.definition;
+    const source = d.source.url ? '<a href="' + esc(d.source.url) + '" target="_blank" rel="noopener noreferrer">' + esc(d.source.label) + "</a>" : esc(d.source.label);
+    const rows = [["Editora", d.publisher], ["Época", d.season], ["Edição", d.edition], ["Mercado", d.market], ["Lançamento", Catalogues.releaseLabel(d)]];
+    const named = d.cards.filter((card) => card.name).length, images = d.cards.filter((card) => card.image.status === "provided").length;
+    const warnings = [...new Set([...checked.warnings, ...plan.warnings])].filter((text) => !text.startsWith("Fonte, data e imagens"));
+    $("catreview").innerHTML = '<div class="confirm"><h4>' + esc(d.title) + '</h4><p class="sum">' + c.baseTotal + ' de base' +
+      (c.optionalTotal ? " + " + c.optionalTotal + " opcionais" : "") + " · " + c.total + " códigos</p>" +
+      '<dl class="catmeta">' + rows.map(([label, value]) => "<dt>" + esc(label) + "</dt><dd>" + esc(value) + "</dd>").join("") +
+      "<dt>Fonte indicada</dt><dd>" + source + "</dd></dl>" +
+      "<p>" + named + " com nome · " + images + " referências de imagem. Nesta versão, os catálogos importados mostram códigos e nomes; não carregam essas imagens.</p>" +
+      '<p class="muted">Fonte, edição, lançamento e imagens são informações do ficheiro. A aplicação ainda não as verificou.</p>' +
+      (plan.action === "update" ? "<p>Revisão " + plan.old.revision + " → " + d.revision + ": " + plan.diff.addedCodes.length + " códigos novos, " + plan.diff.changedNames.length + " nomes ou assuntos alterados.</p>" : "") +
+      (warnings.length ? '<p class="muted">' + warnings.map(esc).join(" ") + "</p>" : "") +
+      "<p>As quantidades e as prometidas que já tens são preservadas.</p>" +
+      '<div class="row"><button type="button" class="btn gold" id="catconfirm">' + (plan.action === "update" ? "Atualizar catálogo" : "Adicionar coleção") +
+      '</button><button type="button" class="alt" id="catcancel">Cancelar</button></div></div>';
+    catalogueReview = { definition: plan.value, action: plan.action, snapshot: catalogueSnapshot(c), generation: catalogueFileGeneration };
+  } catch (e) { catalogueReviewError(e.message || "Não consegui preparar este catálogo. Nenhuma coleção foi alterada."); }
+}
+async function readCatalogueFile() {
+  const generation = ++catalogueFileGeneration, file = $("catfile").files?.[0];
+  // Capture the File, then clear the chooser on every attempt (even bad files).
+  $("catfile").value = ""; catalogueReview = null; $("catreview").innerHTML = "";
+  if (!file) return;
+  if (file.size > Catalogues.MAX_BYTES) { catalogueReviewError("Escolhe um catálogo JSON até 2 MB."); return; }
+  try {
+    if (canSave && !(await settleTaps())) throw new Error("Há alterações por guardar. Guarda-as e volta a escolher o ficheiro.");
+    const text = await file.text();
+    if (generation === catalogueFileGeneration) reviewCatalogue(text);
+  } catch (e) {
+    if (generation === catalogueFileGeneration) catalogueReviewError(e.message || "Não consegui abrir esse ficheiro. Escolhe-o novamente.");
+  } finally { if (generation === catalogueFileGeneration) $("catfile").value = ""; }
+}
+async function confirmCatalogue(button) {
+  const reviewed = catalogueReview;
+  if (!reviewed) return;
+  catalogueReview = null; button.disabled = true;
+  try {
+    if (!canSave) throw new Error("Este telemóvel ainda não consegue guardar. Reabre a página antes de importar.");
+    if (!(await settleTaps())) throw new Error("Há alterações por guardar. Guarda-as e volta a escolher o ficheiro.");
+    const result = await withCollectionWrite(() => {
+      if (reviewed.generation !== catalogueFileGeneration) return { cancelled: true };
+      if (Object.keys(TAP).length) return { refuse: "Há novos toques por guardar. Guarda-os e volta a escolher o ficheiro." };
+      const c = Catalogues.collection(reviewed.definition), current = catalogueSnapshot(c);
+      if (JSON.stringify(current) !== JSON.stringify(reviewed.snapshot)) return { refuse: "A coleção mudou desde a revisão. Escolhe novamente o ficheiro para rever as diferenças." };
+      const definitions = Catalogues.registry(current.registry);
+      const fresh = Catalogues.plan(reviewed.definition, definitions, [...BUILT_IN, ...ownList()].map((c) => c.id));
+      if (!fresh.ok || fresh.action !== reviewed.action) return { refuse: fresh.errors.join(" ") || "O catálogo mudou. Volta a rever o ficheiro." };
+      const next = fresh.action === "update" ? definitions.map((d) => d.id === fresh.value.id ? fresh.value : d) : [...definitions, fresh.value];
+      if (!writeAll({ [CATALOGUE_KEY]: JSON.stringify(next), [CHOICE_KEY]: c.id })) return false;
+      return { committed: true };
+    });
+    if (result?.committed) { location.reload(); return; }
+    if (result?.cancelled || reviewed.generation !== catalogueFileGeneration) return;
+    if (result?.refuse) { catalogueReviewError(result.refuse); return; }
+    catalogueReviewError(collectionWriteMessage("Não consegui guardar o catálogo. Nada foi alterado. Verifica o espaço disponível e volta a escolher o ficheiro."));
+  } catch (e) {
+    if (reviewed.generation === catalogueFileGeneration) catalogueReviewError(e.message || "Não consegui guardar o catálogo. Nenhuma quantidade foi alterada.");
+  }
+}
+$("catfile").addEventListener("change", readCatalogueFile);
+$("catreview").addEventListener("click", (e) => {
+  if (e.target.id === "catcancel") clearCatalogueReview();
+  if (e.target.id === "catconfirm") confirmCatalogue(e.target);
 });
 
 // ---- Backup copy of the open collection, as one line of text for a message; and the reminder to send it ----
@@ -1953,8 +2675,9 @@ $("bkwa").addEventListener("click", copyMade);
 
 // Restoring: the album becomes exactly the copy. First the differences are shown; then they are confirmed.
 let pendingRestore = null;
+let restoringCopy = false;
 function parseCopy(text) {
-  const refuse = otherCollection(text), marks = [...text.matchAll(/c[oó]pia\s*:/gi)];
+  const refuse = otherCollection(text), marks = [...textOutsideCodes(text).matchAll(/c[oó]pia\s*:/gi)];
   if (refuse) return { refuse };
   if (marks.length > 1) return { refuse: "Há mais de uma cópia neste texto. Cola só uma." };
   if (!marks.length) return { refuse: text.includes(COL.mark) ? "Isto é um recibo de troca, não é uma cópia de segurança."
@@ -1972,7 +2695,7 @@ function showRestore(changed) {
   if (plan.refuse) { out.innerHTML = '<p class="err">' + esc(plan.refuse) + "</p>"; return; }
   const more = sumOf(plan.add), less = sumOf(plan.remove);
   if (!more && !less) { out.innerHTML = '<p class="sum">O álbum já está igual a esta cópia. Não há nada a mudar.</p>'; return; }
-  pendingRestore = plan;
+  pendingRestore = { ...plan, promisesSnapshot: JSON.stringify(PROMISES) };
   out.innerHTML = '<div class="confirm">' + (changed ? '<p class="err">O álbum mudou desde que viste as diferenças. Vê outra vez.</p>' : "") +
     '<p class="sum">Agora: ' + size(plan.now) + ". Depois de repor: " + size(plan.target) + ".</p>" +
     (more ? "<p><b>Juntar " + more + ":</b> " + esc(spell(plan.add)) + "</p>" : "") +
@@ -1985,16 +2708,31 @@ function offerRestore(text) {
   say(W("Isto é uma cópia de segurança: confirma em Repor uma cópia, para não somar cartas."));
 }
 async function restoreCopy() {
-  if (!canSave) { say("Esta página ainda não consegue guardar."); return; }
+  if (!canSave) { say("Esta página ainda não consegue guardar."); return false; }
   const seen = pendingRestore;
-  await settleTaps();
-  const plan = parseCopy($("rsttext").value);
-  if (plan.refuse || !sameCounts(plan.add, seen.add) || !sameCounts(plan.remove, seen.remove)) { showRestore(true); return; }
-  try { await saveMove({ type: "restore", add: plan.add, remove: plan.remove, note: "cópia reposta" }); }
-  catch (e) { say("Não ficou guardado. Tenta outra vez."); return; }
-  trimPromises(); render();
-  pendingRestore = null; $("rsttext").value = "";
-  $("rstout").innerHTML = '<p class="sum">Cópia reposta: o álbum tem agora ' + sumOf(plan.target) + W(" cartas (") + Object.keys(plan.target).length + " diferentes). Se não era isto, toca em Desfazer no Histórico.</p>";
+  if (!seen || restoringCopy) return false;
+  restoringCopy = true;
+  try {
+    if (!(await settleTaps())) { say("Há cartas por guardar. A cópia não foi reposta. Tenta outra vez."); return false; }
+    let plan;
+    const saved = await withCollectionWrite(() => {
+      if (VIEW || !canSave || pendingRestore !== seen) return false;
+      if (Object.keys(TAP).length) { say("Há novos toques por guardar. Revê a cópia antes de a repor."); return false; }
+      refreshPromiseState();
+      plan = parseCopy($("rsttext").value);
+      if (plan.refuse || !sameCounts(plan.add, seen.add) || !sameCounts(plan.remove, seen.remove) || JSON.stringify(PROMISES) !== seen.promisesSnapshot) { showRestore(true); return false; }
+      const moves = [...baseMoves(), { type: "restore", add: plan.add, remove: plan.remove, note: "cópia reposta", id: newId(), at: new Date().toISOString(), undone: false }];
+      const promises = clampedPromises(PROMISES, plan.target);
+      if (!writeAll({ [MOVES_KEY]: JSON.stringify(moves), [PROMISES_KEY]: JSON.stringify(promises) })) return false;
+      MOVES = moves; PROMISES = promises; applyMoves();
+      return true;
+    });
+    if (!saved) return false;
+    schedulePush(); render();
+    pendingRestore = null; $("rsttext").value = "";
+    $("rstout").innerHTML = '<p class="sum">Cópia reposta: o álbum tem agora ' + sumOf(plan.target) + W(" cartas (") + Object.keys(plan.target).length + " diferentes). Se não era isto, toca em Desfazer no Histórico.</p>";
+    return true;
+  } finally { restoringCopy = false; }
 }
 $("rstcheck").addEventListener("click", () => showRestore());
 $("rsttext").addEventListener("input", () => { pendingRestore = null; $("rstout").innerHTML = ""; });
@@ -2011,11 +2749,14 @@ const cleanCounts = (counts, known) => Object.fromEntries(Object.entries(qty(cou
 const damagedList = (key) => { const raw = localStorage.getItem(key); return !!raw && !Array.isArray(readJson(key, null)); };   // there is something, but it cannot be read
 const storedList = (key) => { const l = readJson(key, []); return Array.isArray(l) ? l.filter((x) => x && typeof x === "object") : []; };
 function makeFullCopy() {
+  const catalogues = Catalogues.registry(localStorage.getItem(CATALOGUE_KEY));
   const parts = collections().map((c) => {
     const known = codesOf(c), moves = storedList(movesKey(c)).map((m) => ({ ...m, ...(m.add && { add: cleanCounts(m.add, known) }), ...(m.remove && { remove: cleanCounts(m.remove, known) }), id: typeof m.id === "string" ? m.id : newId(), at: String(m.at || "") }));
-    return { id: c.id, title: c.title, total: c.total, word: c.word, cards: sumOf(positive(tally(moves, known))), moves, promises: storedList(promisesKey(c)).filter((p) => promiseOk(p, known)) };
+    const catalogue = c.catalogue && catalogues.find((d) => d.id === c.id);
+    if (c.catalogue && !catalogue) throw new Error("Falta o catálogo desta coleção. Nada foi exportado.");
+    return { id: c.id, title: c.title, total: c.total, word: c.word, cards: sumOf(positive(tally(moves, known))), moves, promises: storedList(promisesKey(c)).filter((p) => promiseOk(p, known)), ...(catalogue && { catalogue }) };
   });
-  return { format: FULL_FORMAT, version: 1, at: new Date().toISOString(), collections: parts.filter((p) => p.moves.length || ownOk(p)) };
+  return { format: FULL_FORMAT, version: 1, at: new Date().toISOString(), collections: parts.filter((p) => p.moves.length || ownOk(p) || p.catalogue) };
 }
 // Reads a file without changing anything. Whatever is not exactly right refuses the whole file.
 function readFullCopy(text) {
@@ -2024,26 +2765,34 @@ function readFullCopy(text) {
   if (!file || file.format !== FULL_FORMAT) return /"format"\s*:\s*"colecoes-copia-completa"/.test(text) ? broken : { refuse: "Este ficheiro não é uma cópia completa das coleções. Nada foi mudado." };
   if (file.version !== 1) return { refuse: "Esta cópia foi feita por uma versão mais recente da app. Atualiza a página e tenta outra vez." };
   if (!Array.isArray(file.collections) || !file.collections.length || new Set(file.collections.map((p) => p?.id)).size !== file.collections.length) return broken;
+  let catalogues;
+  try { catalogues = Catalogues.registry(localStorage.getItem(CATALOGUE_KEY)); }
+  catch (e) { return { refuse: e.message }; }
   const parts = [], count = (o, known) => o == null || (typeof o === "object" && !Array.isArray(o) && Object.keys(qty(o)).length === Object.keys(o).length && Object.keys(o).every((c) => known.has(c)));
   for (const p of file.collections) {
     const built = BUILT_IN.find((c) => c.id === p?.id);
-    if (!p || !(built || ownOk(p)) || !Array.isArray(p.moves) || !Array.isArray(p.promises)) return broken;
+    let catalogue = null, existingCatalogue = null;
+    if (p?.catalogue !== undefined) {
+      const checked = Catalogues.validate(p.catalogue);
+      if (built || !checked.ok || checked.value.id !== p.id) return broken;
+      catalogue = checked.value; existingCatalogue = catalogues.find((d) => d.id === p.id);
+      if (existingCatalogue && JSON.stringify(existingCatalogue) !== JSON.stringify(catalogue)) return { refuse: "O catálogo de «" + catalogue.title + "» é diferente do que está neste telemóvel. Usa uma cópia com o mesmo catálogo. Nada foi mudado." };
+    }
+    if (!p || !(built || ownOk(p) || catalogue) || !Array.isArray(p.moves) || !Array.isArray(p.promises)) return broken;
     // The same collection may already be on this phone, added by hand: same name and size.
-    const mark = built ? "" : ownCollection(p).mark, c = built || collections().find((x) => x.own && x.id === p.id) || collections().find((x) => x.own && x.mark === mark) || ownCollection(p);
-    const size = built ? c : ownCollection({ ...c, total: Math.max(c.total, p.total) }), known = codesOf(built ? c : { ...size, id: "" });
+    const mark = built || catalogue ? "" : ownCollection(p).mark, c = built || (catalogue && Catalogues.collection(catalogue)) || collections().find((x) => x.own && x.id === p.id) || collections().find((x) => x.own && x.mark === mark) || ownCollection(p);
+    const size = built || catalogue ? c : ownCollection({ ...c, total: Math.max(c.total, p.total) }), known = codesOf(built ? c : { ...size, id: "" });
     if (!p.moves.every((m) => m && typeof m === "object" && typeof m.id === "string" && typeof m.at === "string" && count(m.add, known) && count(m.remove, known))) return broken;
-    const target = positive(tally(p.moves, known));
+    const raw = tally(p.moves, known), target = positive(raw);
+    if (Object.values(raw).some((n) => !Number.isSafeInteger(n) || n < 0)) return broken;
     if (sumOf(target) !== p.cards || !p.promises.every((x) => promiseOk(x, known))) return broken;
-    parts.push({ c: size, known, target, moves: p.moves, promises: p.promises, isNew: !built && !ownList().some((x) => x.id === c.id) });
+    const promised = new Map();
+    for (const promise of p.promises) promised.set(promise.code, (promised.get(promise.code) || 0) + promise.n);
+    if ([...promised].some(([code, n]) => n > Math.max(0, (target[code] || 0) - 1))) return broken;
+    parts.push({ c: size, known, target, moves: p.moves, promises: p.promises, ...(catalogue && { catalogue }), isNew: catalogue ? !existingCatalogue : !built && !ownList().some((x) => x.id === c.id) });
   }
-  return { at: file.at, parts };
-}
-// All or nothing: if one entry does not fit, the ones already written go back to what they were.
-function writeAll(entries) {
-  const before = Object.keys(entries).map((k) => [k, localStorage.getItem(k)]);
-  const put = ([k, v]) => { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); };
-  try { Object.entries(entries).forEach(put); return true; }
-  catch (e) { for (const [k] of before) localStorage.removeItem(k); before.forEach(put); return false; }
+  if (new Set([...catalogues.map((d) => d.id), ...parts.filter((p) => p.catalogue).map((p) => p.c.id)]).size > Catalogues.MAX_CATALOGUES) return { refuse: "Esta cópia ultrapassa o limite de catálogos neste telemóvel. Nada foi mudado." };
+  return { at: file.at, parts, source: text };
 }
 // Histories are joined, never replaced, and one more entry brings the quantities to exactly `target`.
 function movesToReach(c, known, target, extra) {
@@ -2054,13 +2803,17 @@ function movesToReach(c, known, target, extra) {
 const ownEntry = ({ id, title, total, word }) => ({ id, title, total, word });
 function restoreFull(copy) {
   const entries = {}, before = { at: new Date().toISOString(), own: ownList(), parts: [] }, own = new Map(ownList().map((o) => [o.id, o]));
+  const catalogueRaw = localStorage.getItem(CATALOGUE_KEY), catalogues = new Map(Catalogues.registry(catalogueRaw).map((d) => [d.id, d]));
+  if (copy.parts.some((p) => p.catalogue)) before.catalogues = catalogueRaw;
   for (const p of copy.parts) {
-    before.parts.push({ id: p.c.id, owned: positive(tally(storedList(movesKey(p.c)), p.known)), promises: storedList(promisesKey(p.c)) });
+    before.parts.push({ id: p.c.id, owned: positive(tally(storedList(movesKey(p.c)), p.known)), promises: storedList(promisesKey(p.c)), ...(p.catalogue && { catalogueNew: !catalogues.has(p.c.id) }) });
     entries[movesKey(p.c)] = movesToReach(p.c, p.known, p.target, p.moves);
     entries[promisesKey(p.c)] = p.promises.length ? JSON.stringify(p.promises) : null;
     if (p.c.own) own.set(p.c.id, ownEntry(p.c));
+    if (p.catalogue) catalogues.set(p.c.id, p.catalogue);
   }
   if (own.size) entries[OWN_KEY] = JSON.stringify([...own.values()]);
+  if (copy.parts.some((p) => p.catalogue)) entries[CATALOGUE_KEY] = JSON.stringify([...catalogues.values()]);
   entries[BEFORE_KEY] = JSON.stringify(before);
   return writeAll(entries);
 }
@@ -2075,15 +2828,53 @@ function undoFull() {
   }
   const came = before.parts.filter((p) => !Object.keys(p.owned).length && !before.own.some((o) => o.id === p.id)).map((p) => p.id);
   entries[OWN_KEY] = JSON.stringify(ownList().filter((o) => !came.includes(o.id)));
+  if (Object.prototype.hasOwnProperty.call(before, "catalogues")) {
+    const previous = new Map(Catalogues.registry(before.catalogues).map((d) => [d.id, d]));
+    const current = new Map(Catalogues.registry(localStorage.getItem(CATALOGUE_KEY)).map((d) => [d.id, d]));
+    for (const p of before.parts) if (p.catalogueNew) current.delete(p.id); else if (previous.has(p.id)) current.set(p.id, previous.get(p.id));
+    entries[CATALOGUE_KEY] = current.size ? JSON.stringify([...current.values()]) : before.catalogues;
+  }
   return writeAll(entries);
 }
 
 const NO_ROOM = "Não há espaço neste telemóvel para repor a cópia. Nada foi mudado.";
-let fullCopy = null;
+const FULL_PENDING = "Há toques por guardar. A cópia não foi criada nem reposta. Espera que fiquem guardados e tenta outra vez.";
+let fullCopy = null, fullBusy = false, fullRead = 0;
+const fullError = (text) => { $("fullout").innerHTML = '<p class="err">' + esc(text) + "</p>"; };
+// The review describes a particular saved state, not just the quantities visible in one collection.
+function fullStateStamp() {
+  Catalogues.registry(localStorage.getItem(CATALOGUE_KEY));
+  const keys = new Set([OWN_KEY, CATALOGUE_KEY, BEFORE_KEY]);
+  for (const c of collections()) { keys.add(movesKey(c)); keys.add(promisesKey(c)); }
+  return JSON.stringify([...keys].sort().map((k) => [k, localStorage.getItem(k)]));
+}
+// A tap may arrive while waiting for the writer lock. Settle outside it, then only run a synchronous callback.
+async function withSettledFullState(fn) {
+  const pending = {};
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (!(await settleTaps())) { fullError(FULL_PENDING); return false; }
+    const result = await withCollectionWrite(() => Object.keys(TAP).length ? pending : fn());
+    if (result !== pending) {
+      if (result === false) fullError(collectionWriteMessage("Não foi possível preparar a cópia. Tenta outra vez."));
+      return result;
+    }
+  }
+  fullError(FULL_PENDING); return false;
+}
+function showFullReview(copy, changed = false) {
+  fullCopy = { ...copy, stamp: fullStateStamp() };
+  $("fullout").innerHTML = '<div class="confirm">' + (changed ? '<p class="err">O álbum mudou desde que viste a cópia. Revê as quantidades e confirma outra vez.</p>' : "") + '<p class="sum">Cópia de ' + esc(shortTime(copy.at)) + '. As coleções ficam assim:</p><ul class="log">' + copy.parts.map((p) => {
+    const now = positive(tally(storedList(movesKey(p.c)), p.known)), a = sumOf(now), b = sumOf(p.target);
+    return "<li><b>" + esc(p.c.title) + "</b>: " + (sameCounts(now, p.target) ? b + ", igual ao que tens" : p.isNew ? b + ", coleção nova neste telemóvel" : "de " + a + " para " + b) + "</li>";
+  }).join("") + '</ul><div class="row"><button type="button" id="fullgo" class="btn gold big">Repor tudo</button><button type="button" id="fullno" class="alt">Cancelar</button></div></div>';
+}
 $("fullsave").addEventListener("click", async () => {
-  await settleTaps();
-  if (collections().some((c) => damagedList(movesKey(c)))) { say(DAMAGED); return; }
-  const copy = makeFullCopy();
+  const result = await withSettledFullState(() => {
+    if (collections().some((c) => damagedList(movesKey(c)))) { say(DAMAGED); return { refuse: DAMAGED }; }
+    return { copy: makeFullCopy() };
+  });
+  if (!result || result.refuse) { if (result?.refuse) fullError(result.refuse); return; }
+  const copy = result.copy;
   if (!copy.collections.length) { $("fullout").innerHTML = '<p class="sum">Ainda não há nada para guardar.</p>'; return; }
   const name = "colecoes-" + new Date().toISOString().slice(0, 10) + ".txt", file = new File([JSON.stringify(copy)], name, { type: "text/plain" });   // .txt: phones let it be sent by WhatsApp or kept in Files
   if (navigator.canShare?.({ files: [file] }) && matchMedia("(pointer: coarse)").matches) {
@@ -2094,24 +2885,44 @@ $("fullsave").addEventListener("click", async () => {
   copyMade(); $("fullout").innerHTML = '<p class="sum">Ficheiro ' + esc(name) + " guardado nas transferências.</p>";
 });
 $("fullfile").addEventListener("change", async () => {
-  const f = $("fullfile").files[0]; $("fullfile").value = ""; fullCopy = null;      // emptied, so the same file can be chosen again
+  const f = $("fullfile").files[0], request = ++fullRead; $("fullfile").value = ""; fullCopy = null;      // emptied, so the same file can be chosen again
+  $("fullout").innerHTML = "";
   if (!f) return;
-  await settleTaps();
-  const copy = collections().some((c) => damagedList(movesKey(c))) ? { refuse: DAMAGED } : f.size > 20e6 ? { refuse: "Este ficheiro é grande demais para ser uma cópia das coleções." } : readFullCopy(await f.text());
-  if (copy.refuse) { $("fullout").innerHTML = '<p class="err">' + esc(copy.refuse) + "</p>"; return; }
-  fullCopy = copy;
-  $("fullout").innerHTML = '<div class="confirm"><p class="sum">Cópia de ' + esc(shortTime(copy.at)) + '. As coleções ficam assim:</p><ul class="log">' + copy.parts.map((p) => {
-    const now = positive(tally(storedList(movesKey(p.c)), p.known)), a = sumOf(now), b = sumOf(p.target);
-    return "<li><b>" + esc(p.c.title) + "</b>: " + (sameCounts(now, p.target) ? b + ", igual ao que tens" : p.isNew ? b + ", coleção nova neste telemóvel" : "de " + a + " para " + b) + "</li>";
-  }).join("") + '</ul><div class="row"><button type="button" id="fullgo" class="btn gold big">Repor tudo</button><button type="button" id="fullno" class="alt">Cancelar</button></div></div>';
+  if (f.size > 20e6) { fullError("Este ficheiro é grande demais para ser uma cópia das coleções."); return; }
+  if (!(await settleTaps())) { fullError(FULL_PENDING); return; }
+  let text;
+  try { text = await f.text(); } catch (e) { if (request === fullRead) fullError("Não foi possível ler o ficheiro. Escolhe-o outra vez."); return; }
+  if (request !== fullRead) return;
+  await withSettledFullState(() => {
+    if (request !== fullRead) return { cancelled: true };
+    const copy = collections().some((c) => damagedList(movesKey(c))) ? { refuse: DAMAGED } : readFullCopy(text);
+    if (copy.refuse) { fullError(copy.refuse); return { refused: true }; }
+    showFullReview(copy); return { reviewed: true };
+  });
 });
-$("fullout").addEventListener("click", (e) => {
-  if (e.target.id === "fullno") { fullCopy = null; $("fullout").innerHTML = ""; }
+$("fullout").addEventListener("click", async (e) => {
+  if (e.target.id === "fullno") { fullRead++; fullCopy = null; $("fullout").innerHTML = ""; }
   if (e.target.id !== "fullgo" && e.target.id !== "fullundo") return;
-  if (!canSave || (e.target.id === "fullgo" && !fullCopy)) return;
-  if (!(e.target.id === "fullgo" ? restoreFull(fullCopy) : undoFull())) { $("fullout").innerHTML = '<p class="err">' + NO_ROOM + "</p>"; return; }
-  tryWrite(NOTICE_KEY, e.target.id === "fullgo" ? "Cópia completa reposta." : "Reposição desfeita: as coleções estão como antes.");
-  location.reload();                                        // everything is read again from what is saved
+  if (fullBusy || !canSave || (e.target.id === "fullgo" && !fullCopy)) return;
+  fullBusy = true;
+  const restoring = e.target.id === "fullgo", reviewed = fullCopy;
+  try {
+    const result = await withSettledFullState(() => {
+      if (collections().some((c) => damagedList(movesKey(c)))) { fullError(DAMAGED); return { refused: true }; }
+      if (restoring) {
+        if (fullCopy !== reviewed) return { cancelled: true };
+        const fresh = readFullCopy(reviewed.source);
+        if (fresh.refuse) { fullCopy = null; fullError(fresh.refuse); return { refused: true }; }
+        if (reviewed.stamp !== fullStateStamp()) { showFullReview(fresh, true); return { changed: true }; }
+        if (!restoreFull(fresh)) return { failed: true };
+      } else if (!undoFull()) return { failed: true };
+      return { applied: true };
+    });
+    if (result?.failed) { fullError(collectionWriteMessage(NO_ROOM)); return; }
+    if (!result?.applied) return;
+    tryWrite(NOTICE_KEY, restoring ? "Cópia completa reposta." : "Reposição desfeita: as coleções estão como antes.");
+    location.reload();                                      // pending taps were settled before the transaction
+  } finally { fullBusy = false; }
 });
 // After the page opens again: what happened, and the way back.
 function showFullNotice() {
@@ -2320,6 +3131,14 @@ function openAlbum() {
   if (MOVES.length) navigator.storage?.persist?.().catch(() => {});      // ask the browser not to clear the album
 }
 async function openPage() {
+  if (!(await recoverPendingCollectionWrite())) {
+    canSave = false;
+    $("updated").textContent = "recuperação pendente";
+    say(collectionWriteMessage());
+    return;
+  }
+  // COL/SET were resolved before recovery. Rebuild them from the restored registry and choice.
+  if (collectionWriteRecovered) { location.reload(); return; }
   dressPage();
   const kept = readJson(COL.store, {});
   if (kept && typeof kept === "object") state = { ...state, ...kept };
@@ -2346,7 +3165,7 @@ document.querySelector(".dock").addEventListener("click", (e) => {
 let messageTimer = null;
 new MutationObserver(() => {
   clearTimeout(messageTimer);
-  if ($("live").textContent && !/danificados|não está a deixar guardar|link de partilha/.test($("live").textContent)) messageTimer = setTimeout(() => say(""), 3500);
+  if ($("live").textContent && !/danificados|não está a deixar guardar|recuperação pendente|volta a abrir|link de partilha/.test($("live").textContent)) messageTimer = setTimeout(() => say(""), 3500);
 }).observe($("live"), { childList: true, characterData: true, subtree: true });
 // Leaving: what is not saved yet is saved now.
 const leaving = () => { flushTaps(); pushIfPending(); };

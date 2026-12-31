@@ -5,6 +5,15 @@ function dressPage() {
   $("colbtn").setAttribute("aria-label", COL.title + ": mudar ou juntar coleção");
   $("quickadd").placeholder = COL.ask; $("q").placeholder = "Escreve números: " + COL.example; $("addtype").placeholder = COL.ask;
   $("dget").placeholder = $("dgive").placeholder = COL.ask; $("friend").placeholder = COL.lists; $("rsttext").placeholder = COL.title + " · cópia: " + COL.copy;
+  if (COL.catalogue) {
+    $("q").placeholder = "Código ou nome: " + COL.example;
+    $("pcodes").placeholder = COL.ask;
+    $("rsttext").placeholder = COL.title + " · " + COL.mark.replace(/TROCA$/, "COPIA") + " · cópia: " + COL.copy;
+  }
+  $("catalogue-info").hidden = !COL.catalogue && !catalogueLinkRequested;
+  $("catalogue-info").textContent = COL.catalogue
+    ? COL.baseTotal + " de base" + (COL.optionalTotal ? " + " + COL.optionalTotal + " opcionais" : "") + " · " + COL.total + " códigos no total. Troca por texto ou QR com a mesma revisão do catálogo nos dois telemóveis. Os catálogos importados ainda não usam o link familiar em direto."
+    : catalogueLinkRequested ? "Este link refere-se a um catálogo importado. Estes catálogos usam listas e QR dentro da app; ainda não têm link familiar em direto. O teu álbum local continua aberto." : "";
   if (COL.id !== "idolos") {                                            // the photo reader only knows the Ídolos cards
     $("photos").closest(".row").hidden = true;
     $("add-how").textContent = "Escreve os números das cartas novas e confirma antes de as juntar.";
@@ -29,6 +38,8 @@ function drawCollections() {
   $("collist").innerHTML = collections().map((c) => { const n = progressOf(c);
     return '<div class="colrow"><button type="button" class="pick" data-pick="' + esc(c.id) + '"' + (c.id === COL.id ? ' aria-current="true"' : "") + "><span>" + esc(c.title) + "</span><small>" + (n ? n + " de " + c.total : "começar · " + c.total) + '</small><span class="meter" aria-hidden="true"><i style="width:' + (100 * n / c.total) + '%"></i></span></button>' +
       (c.own ? '<button type="button" class="alt" data-edit="' + esc(c.id) + '" aria-label="Mudar ' + esc(c.title) + '">Mudar</button>' : "") + "</div>"; }).join("");
+  $("catstatus").textContent = catalogueReadError;
+  $("catfile").disabled = !!catalogueReadError;
 }
 function editCollection(id) {
   const o = ownList().find((x) => x.id === id); editing = o ? id : "";
@@ -43,7 +54,7 @@ async function openCollection(id) {
   try { localStorage.setItem(CHOICE_KEY, id); } catch (e) { $("cols").close(); say("Este telemóvel não está a deixar guardar."); return; }
   location.reload();
 }
-$("colbtn").addEventListener("click", () => { editCollection(""); drawCollections(); $("cols").showModal(); });
+$("colbtn").addEventListener("click", () => { clearCatalogueReview(); editCollection(""); drawCollections(); $("cols").showModal(); });
 $("colclose").addEventListener("click", () => $("cols").close());
 $("cols").addEventListener("click", (e) => {
   if (e.target === $("cols")) { $("cols").close(); return; }

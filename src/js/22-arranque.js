@@ -20,6 +20,14 @@ function openAlbum() {
   if (MOVES.length) navigator.storage?.persist?.().catch(() => {});      // ask the browser not to clear the album
 }
 async function openPage() {
+  if (!(await recoverPendingCollectionWrite())) {
+    canSave = false;
+    $("updated").textContent = "recuperação pendente";
+    say(collectionWriteMessage());
+    return;
+  }
+  // COL/SET were resolved before recovery. Rebuild them from the restored registry and choice.
+  if (collectionWriteRecovered) { location.reload(); return; }
   dressPage();
   const kept = readJson(COL.store, {});
   if (kept && typeof kept === "object") state = { ...state, ...kept };
@@ -46,7 +54,7 @@ document.querySelector(".dock").addEventListener("click", (e) => {
 let messageTimer = null;
 new MutationObserver(() => {
   clearTimeout(messageTimer);
-  if ($("live").textContent && !/danificados|não está a deixar guardar|link de partilha/.test($("live").textContent)) messageTimer = setTimeout(() => say(""), 3500);
+  if ($("live").textContent && !/danificados|não está a deixar guardar|recuperação pendente|volta a abrir|link de partilha/.test($("live").textContent)) messageTimer = setTimeout(() => say(""), 3500);
 }).observe($("live"), { childList: true, characterData: true, subtree: true });
 // Leaving: what is not saved yet is saved now.
 const leaving = () => { flushTaps(); pushIfPending(); };

@@ -3,6 +3,7 @@
 let SWAP = false;               // swap mode: taps in the album fill the deal
 let offer = { get: [], give: [] };
 let pendingSwap = null;
+let confirmingSwap = false;
 const BOX = { get: "dget", give: "dgive" };
 const dealMemo = {};
 function dealCodes(side) {
@@ -78,7 +79,8 @@ function checkDeal() {
     else if (n === held(c)) warns.push(c);
   }
   if (unknown.length) errors.push("Não são desta coleção: " + unknown.join(", ") + ".");
-  return { get, give, add, remove, errors, warns, uneven: get.codes.filter(isAuto).length !== give.codes.filter(isAuto).length };
+  const promiseState = JSON.stringify(PROMISES.filter((p) => p.who === state.para).map((p) => [p.code, p.n]).sort());
+  return { get, give, add, remove, errors, warns, promiseState, uneven: get.codes.filter(isAuto).length !== give.codes.filter(isAuto).length };
 }
 function renderDeal() {
   const d = checkDeal(), a = d.get.codes.length, b = d.give.codes.length;
@@ -117,27 +119,47 @@ function tick(tile) {
   $("swapyes").disabled = n !== total;
 }
 async function confirmSwap() {
-  if (!pendingSwap) return;
+  if (!pendingSwap || confirmingSwap) return false;
   const agreed = pendingSwap, who = state.para;
-  await settleTaps();
-  const now = checkDeal();                                  // the album may have changed since the list was shown
-  if (now.errors.length || !sameCounts(now.add, agreed.add) || !sameCounts(now.remove, agreed.remove) || now.warns.join() !== agreed.warns.join()) {
-    startSwap(); $("swapout").insertAdjacentHTML("afterbegin", '<p class="err">O álbum ou a troca mudaram. Vê a lista outra vez.</p>'); return;
-  }
-  if (!canSave) { say("Esta página não consegue guardar."); return; }
-  let id;
-  try { id = await saveMove({ type: "swap", add: agreed.add, remove: agreed.remove, note: "" }); }
-  catch (e) { $("swapout").innerHTML = '<div class="confirm"><p class="err">Não foi possível guardar a troca. Nada foi alterado. Tenta outra vez.</p></div>'; pendingSwap = null; return; }
-  if (who) endPromise(who, agreed.remove);
-  clearDeal();
-  const text = receiptText(agreed.add, agreed.remove);
-  $("swapout").innerHTML = '<div class="done"><p class="sum">Troca feita. O teu álbum está atualizado.</p>' +
-    '<p class="muted">A outra pessoa pode ler este código com a página do álbum dela para atualizar o seu, ou podes enviá-lo por WhatsApp.</p>' +
-    '<div class="qr on" id="qr3" role="img" aria-label="Código QR da troca"></div>' +
-    '<div class="copy"><textarea id="rmsg" readonly aria-label="Mensagem da troca">' + esc(text) + '</textarea><button type="button" id="rcopy">Copiar</button><a class="wa" href="' + esc(waLink(text)) + '" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>' +
-    '<button type="button" class="alt" data-undo="' + esc(id) + '">Desfazer esta troca</button><span id="rcopied" class="muted" aria-live="polite"></span></div></div>';
-  drawQr(text, $("qr3"), "Lê com a página do álbum no outro telemóvel para o atualizar.");
-  render();
+  confirmingSwap = true;
+  try {
+    if (!(await settleTaps())) { say("Há cartas por guardar. A troca não foi guardada. Tenta outra vez."); return false; }
+    let reviewChanged = false;
+    const id = await withCollectionWrite(() => {
+      if (VIEW || !canSave) { say("Esta página não consegue guardar."); return false; }
+      if (pendingSwap !== agreed || state.para !== who) return false;
+      if (Object.keys(TAP).length) { say("Há novos toques por guardar. Confirma a troca outra vez."); return false; }
+      refreshPromiseState();
+      const now = checkDeal();                              // check saved quantities and promises, even before a storage event arrives
+      if (now.errors.length || !sameCounts(now.add, agreed.add) || !sameCounts(now.remove, agreed.remove) ||
+        now.warns.join() !== agreed.warns.join() || now.promiseState !== agreed.promiseState) {
+        reviewChanged = true; startSwap();
+        $("swapout").insertAdjacentHTML("afterbegin", '<p class="err">O álbum, as prometidas ou a troca mudaram. Vê a lista outra vez.</p>');
+        return false;
+      }
+      const moveId = newId(), moves = [...baseMoves(), { type: "swap", add: agreed.add, remove: agreed.remove, note: "", id: moveId, at: new Date().toISOString(), undone: false }];
+      const promises = who ? remainingPromises(PROMISES, who, agreed.remove) : PROMISES;
+      const entries = { [MOVES_KEY]: JSON.stringify(moves) };
+      if (who) entries[PROMISES_KEY] = JSON.stringify(promises);
+      if (!writeAll(entries)) return false;
+      MOVES = moves; PROMISES = promises; applyMoves();
+      return moveId;
+    });
+    if (!id) {
+      if (!reviewChanged && collectionWriteMessage()) $("swapout").insertAdjacentHTML("afterbegin", '<p class="err">' + esc(collectionWriteMessage()) + '</p>');
+      return false;
+    }
+    // The confirmed ledger and promise reduction are both durable before success or a receipt is shown.
+    schedulePush(); clearDeal();
+    const text = receiptText(agreed.add, agreed.remove);
+    $("swapout").innerHTML = '<div class="done"><p class="sum">Troca feita. O teu álbum está atualizado.</p>' +
+      '<p class="muted">A outra pessoa pode ler este código com a página do álbum dela para atualizar o seu, ou podes enviá-lo por WhatsApp.</p>' +
+      '<div class="qr on" id="qr3" role="img" aria-label="Código QR da troca"></div>' +
+      '<div class="copy"><textarea id="rmsg" readonly aria-label="Mensagem da troca">' + esc(text) + '</textarea><button type="button" id="rcopy">Copiar</button><a class="wa" href="' + esc(waLink(text)) + '" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>' +
+      '<button type="button" class="alt" data-undo="' + esc(id) + '">Desfazer esta troca</button><span id="rcopied" class="muted" aria-live="polite"></span></div></div>';
+    drawQr(text, $("qr3"), "Lê com a página do álbum no outro telemóvel para o atualizar.");
+    render(); return true;
+  } finally { confirmingSwap = false; }
 }
 $("doswap").addEventListener("click", startSwap);
 $("swapout").addEventListener("click", async (e) => {

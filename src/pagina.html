@@ -16,6 +16,7 @@
 <main class="band">
   <div class="wrap">
     <p id="live" class="status muted" aria-live="polite"></p>
+    <p id="catalogue-info" class="catalogue-info muted" hidden></p>
     <div id="viewbar" class="viewbar" hidden>
       <p><b>Estás a ver uma coleção partilhada.</b> Atualiza-se sozinha. <span id="viewwhen"></span></p>
       <div class="row"><label class="vname">Nome (só neste telemóvel)<input id="viewname" type="text" maxlength="30"></label><button type="button" id="viewback" class="alt">Voltar ao meu álbum</button><button type="button" id="viewcopy" class="alt">Copiar cópia de segurança</button><span id="viewcopied" class="muted" aria-live="polite"></span></div>
@@ -156,6 +157,14 @@
 <dialog id="cols" aria-labelledby="cols-h">
   <div class="colhead"><h2 id="cols-h">As tuas coleções</h2><button type="button" id="colclose" class="alt">Fechar</button></div>
   <div id="collist"></div>
+  <details id="catimport"><summary>Importar catálogo</summary>
+    <p>Códigos impressos, nomes e secções de uma coleção num ficheiro JSON. As quantidades continuam guardadas no teu álbum.</p>
+    <p><a href="catalogue-template.json" download="catalogue-template.json">Descarregar modelo fictício</a></p>
+    <label class="catfile">Escolher catálogo JSON<input id="catfile" type="file" accept="application/json,.json"></label>
+    <p class="muted">Na caixa de códigos, espaços e vírgulas separam quando não há dúvida. Para códigos com separadores, usa aspas e ponto e vírgula como no exemplo da coleção.</p>
+    <p id="catstatus" class="err" aria-live="polite"></p>
+    <div id="catreview" aria-live="polite"></div>
+  </details>
   <details id="colnew"><summary>Juntar outra coleção</summary>
     <form id="colform">
       <label>Nome da coleção<input id="colname" type="text" maxlength="40" required autocomplete="off" placeholder="Liga 2025-26"></label>

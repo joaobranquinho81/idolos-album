@@ -1,5 +1,7 @@
 // ---- Sharing with another phone: the owner sends a copy with a secret key; others read it with an id made from that key ----
-const SYNC = CONFIG.sync ? location.origin : "";
+// The family service knows the built-in/numbered sets. Imported catalogues
+// keep exact codes in local text/QR; do not coerce those codes into this wire format.
+const SYNC = CONFIG.sync && !COL.catalogue && !catalogueLinkRequested ? location.origin : "";
 let VIEW = null;               // set when this page shows somebody else's album
 const wire = (c) => c.replace(" ", "-"), WIRE = new Map(ALL.map((c) => [wire(c), c]));   // codes as they travel: no spaces
 const SHARE_KEY = MOVES_KEY + "-share";
@@ -49,6 +51,7 @@ async function renderShare() {
   drawQr(link, $("shareqr"), "");
 }
 $("sharebtn").addEventListener("click", async () => {
+  if (!SYNC) return;
   if (!shareKey()) {
     const b = crypto.getRandomValues(new Uint8Array(32));
     const key = btoa(String.fromCharCode(...b)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");

@@ -8,10 +8,10 @@
 //    so a changed file arrives without having to remember to rename a cache; an HTML answer is never stored as a file.
 // GitHub Pages projects share an origin. Cache names and cleanup belong only to this app's scope.
 const CACHE_PREFIX = "idolos:" + new URL(self.registration.scope).pathname + ":";
-const CACHE = CACHE_PREFIX + "shell-20261231-v6";
+const CACHE = CACHE_PREFIX + "shell-20261231-v7-pr";
 const FRONTS = CACHE_PREFIX + "fronts-20261230-v2";   // kept between shell releases
 const READER = CACHE_PREFIX + "reader-7";
-const CORE = ["icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "lib/LICENSES/jsQR-Apache-2.0.txt", "lib/jsQR.js", "lib/qrcode.js", "manifest.webmanifest", "reader/reader.js"];
+const CORE = ["catalogue-template.json", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "lib/LICENSES/jsQR-Apache-2.0.txt", "lib/jsQR.js", "lib/qrcode.js", "manifest.webmanifest", "reader/reader.js"];
 const SLOW_MS = 2500;
 const type = (r) => ((r && r.headers.get("Content-Type")) || "").trim();
 const isHtml = (r) => /^text\/html/i.test(type(r));

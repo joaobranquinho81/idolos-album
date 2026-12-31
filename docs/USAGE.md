@@ -14,6 +14,16 @@ Toca no título, no topo da app, para ver **As tuas coleções**. Escolhe Ídolo
 
 No Mundial 2026 os cromos estão por seleção. Toca numa seleção para a abrir, ou escreve o nome dela no campo do topo.
 
+### Importar uma coleção com os códigos impressos
+
+No candidato em revisão, a janela **As tuas coleções** inclui **Importar catálogo**. O link **Descarregar modelo fictício** dá um JSON de exemplo, com os códigos `00`, `AU-1` e `POR 15`. Preenche uma coleção a partir de uma lista verificada, mantendo cada código exatamente como está impresso. Não adivinhes nomes ou numeração.
+
+O ficheiro indica a edição, o mercado, a fonte, a data com a precisão disponível e as secções base e opcionais. Depois de o escolheres, revê o resumo e só então confirma em **Adicionar coleção**. Uma atualização usa o mesmo identificador e uma revisão superior; não pode retirar códigos existentes nem mudar a edição dessa coleção. Podes corrigir e escolher novamente o mesmo ficheiro.
+
+Nesta coleção, tanto `00, AU-1, POR 15` como `00 AU-1 POR 15` funcionam quando há uma única interpretação. Se os próprios códigos tornarem a separação ambígua, a app pede ponto e vírgula ou aspas. Os exemplos da caixa passam a usar os códigos dessa coleção. Nomes de cartas servem para procurar; escrever um nome não adiciona uma carta.
+
+A cópia completa inclui a definição importada, para a coleção poder abrir num telemóvel vazio. Para trocas por QR, os dois telemóveis precisam do mesmo catálogo e revisão. O servidor opcional de partilha familiar ainda não aceita estes catálogos; listas e QR continuam disponíveis. Referências a imagens no ficheiro ficam como metadados e não são descarregadas nem mostradas nesta implementação.
+
 ## Adicionar cartas por número
 
 No campo do topo, escreve os códigos e toca em **Juntar**.
@@ -66,6 +76,8 @@ Nesta versão estática, a fotografia serve para ajudar a obter os números. Nã
 Abre **Cópia de segurança e histórico** e toca em **Guardar tudo**. O ficheiro leva as quantidades, o histórico, as coleções que criaste e as cartas prometidas, **incluindo os nomes que escreveste**. Guarda-o num local teu.
 
 Para repor, usa **Repor de um ficheiro** no telemóvel de destino. Vês primeiro como fica cada coleção e só depois confirmas em **Repor tudo**. As quantidades ficam iguais às do ficheiro, nada é somado, e podes desfazer. Um ficheiro estragado ou incompleto é recusado sem mudar nada.
+
+Se houver cartas por guardar, a operação espera que a gravação tenha sucesso. Se alterares o álbum depois de ver a pré-visualização, a app mostra as diferenças atualizadas e pede nova confirmação. Faz a reposição sem editar o mesmo álbum noutros separadores. Se aparecer **recuperação pendente**, conserva os dados do navegador e segue a indicação apresentada antes de continuar.
 
 ### Só uma coleção, numa mensagem
 
