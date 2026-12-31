@@ -17,7 +17,7 @@ function used() {
   const found = new Map(), add = (text, where) => { for (const p of pieces(text)) if (!found.has(p)) found.set(p, where); };
   for (const f of files) {
     const code = read("js/" + f);
-    for (const m of code.matchAll(/(?<![\w.$])(?:L|W|say|showState)\((?=((?:[^()"']|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')*))/g)) for (const t of m[1].match(TEXT) || []) add(decode(t), f);
+    for (const m of code.matchAll(/(?<![\w.$])(?:L|W|say|showState|fullError)\((?=((?:[^()"']|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')*))/g)) for (const t of m[1].match(TEXT) || []) add(decode(t), f);
     for (const m of code.matchAll(/^const (?:WRITE_\w+|DAMAGED|PROMISE_READ_FAILED|NO_ROOM|FULL_PENDING) = ("(?:[^"\\]|\\.)*")/gm)) add(decode(m[1]), f);
     for (const m of code.matchAll(/(?<![\w.$])inPortuguese\(([^;]*?)\) \}/g)) for (const t of m[1].match(TEXT) || []) add(decode(t), f);
   }
@@ -38,7 +38,7 @@ test("no sentence of the source escapes the translation", () => {
   const loose = [];
   for (const f of files.filter((f) => !/^(00-base|02-|03-|04-|2[3-8]-)/.test(f))) read("js/" + f).split("\n").forEach((line, i) => {
     if (/^const (?:WRITE_\w+|DAMAGED|PROMISE_READ_FAILED|NO_ROOM|FULL_PENDING) = /.test(line)) return;      // shown through say() or L()
-    const code = line.replace(/(?<!:)\/\/.*$/, "").replace(/note: "[^"]*"/g, "").replace(/(?<![\w.$])(?:L|W|say|showState|inPortuguese|tx|catalogueReviewText|Error)\((?:[^()"']|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\((?:[^()"']|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')*\))*\)/g, "");
+    const code = line.replace(/(?<!:)\/\/.*$/, "").replace(/note: "[^"]*"/g, "").replace(/(?<![\w.$])(?:L|W|say|showState|fullError|inPortuguese|tx|catalogueReviewText|Error)\((?:[^()"']|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\((?:[^()"']|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')*\))*\)/g, "");
     for (const t of code.match(TEXT) || []) if (/[ãõçáéíóúâêô]|\b(?:não|para|com|desta|que|uma|carta|falta|tens|outra)\b/i.test(decode(t))) loose.push(f + ":" + (i + 1) + " " + t);
   });
   assert.deepEqual(loose.filter((x) => !KEPT.test(x)), []);

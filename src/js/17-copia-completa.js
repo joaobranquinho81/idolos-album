@@ -18,7 +18,7 @@ function readFullPromises(c, known) {
   error.code = "FULL_PROMISES_UNREADABLE";
   throw error;
 }
-function makeFullCopy() {
+function makeFullCopy(photos = {}) {
   const catalogues = Catalogues.registry(localStorage.getItem(CATALOGUE_KEY));
   const parts = collections().map((c) => {
     const known = codesOf(c), moves = storedList(movesKey(c)).map((m) => ({ ...m, ...(m.add && { add: cleanCounts(m.add, known) }), ...(m.remove && { remove: cleanCounts(m.remove, known) }), id: typeof m.id === "string" ? m.id : newId(), at: String(m.at || "") }));
@@ -26,7 +26,7 @@ function makeFullCopy() {
     if (c.catalogue && !catalogue) throw new Error(L("Falta o catálogo desta coleção. Nada foi exportado."));
     return { id: c.id, title: c.title, total: c.total, word: c.word, cards: sumOf(positive(tally(moves, known))), moves, promises: readFullPromises(c, known), ...(catalogue && { catalogue }) };
   });
-  return { format: FULL_FORMAT, version: 1, at: new Date().toISOString(), collections: parts.filter((p) => p.moves.length || ownOk(p) || p.catalogue) };
+  return { format: FULL_FORMAT, version: 1, at: new Date().toISOString(), collections: parts.filter((p) => p.moves.length || ownOk(p) || p.catalogue || photos[p.id]), ...(Object.keys(photos).length && { photos }) };
 }
 // Reads a file without changing anything. Whatever is not exactly right refuses the whole file.
 function readFullCopy(text) {
@@ -35,6 +35,8 @@ function readFullCopy(text) {
   if (!file || file.format !== FULL_FORMAT) return /"format"\s*:\s*"colecoes-copia-completa"/.test(text) ? broken : { refuse: L("Este ficheiro não é uma cópia completa das coleções. Nada foi mudado.") };
   if (file.version !== 1) return { refuse: L("Esta cópia foi feita por uma versão mais recente da app. Atualiza a página e tenta outra vez.") };
   if (!Array.isArray(file.collections) || !file.collections.length || new Set(file.collections.map((p) => p?.id)).size !== file.collections.length) return broken;
+  const isMap = (o) => !!o && typeof o === "object" && !Array.isArray(o), photos = file.photos === undefined ? {} : file.photos;   // copies made before the photographs have none
+  if (!isMap(photos) || !Object.entries(photos).every(([id, x]) => isMap(x) && file.collections.some((p) => p?.id === id))) return broken;
   let catalogues;
   try { catalogues = Catalogues.registry(localStorage.getItem(CATALOGUE_KEY)); }
   catch (e) { return { refuse: e.message }; }
@@ -59,7 +61,9 @@ function readFullCopy(text) {
     const promised = new Map();
     for (const promise of p.promises) promised.set(promise.code, (promised.get(promise.code) || 0) + promise.n);
     if ([...promised].some(([code, n]) => n > Math.max(0, (target[code] || 0) - 1))) return broken;
-    parts.push({ c: size, known, target, moves: p.moves, promises: p.promises, ...(catalogue && { catalogue }), isNew: catalogue ? !existingCatalogue : !built && !ownList().some((x) => x.id === c.id) });
+    const pictures = Object.hasOwn(photos, p.id) ? photos[p.id] : {};
+    if (!Object.entries(pictures).every(([c, x]) => known.has(c) && photoTextOk(x))) return broken;
+    parts.push({ c: size, known, target, moves: p.moves, promises: p.promises, photos: pictures, ...(catalogue && { catalogue }), isNew: catalogue ? !existingCatalogue : !built && !ownList().some((x) => x.id === c.id) });
   }
   if (new Set([...catalogues.map((d) => d.id), ...parts.filter((p) => p.catalogue).map((p) => p.c.id)]).size > Catalogues.MAX_CATALOGUES) return { refuse: L("Esta cópia ultrapassa o limite de catálogos neste telemóvel. Nada foi mudado.") };
   return { at: file.at, parts, source: text };
@@ -71,8 +75,8 @@ function movesToReach(c, known, target, extra) {
   return JSON.stringify(moves);
 }
 const ownEntry = ({ id, title, total, word }) => ({ id, title, total, word });
-function restoreFull(copy) {
-  const entries = {}, before = { at: new Date().toISOString(), own: ownList(), parts: [] }, own = new Map(ownList().map((o) => [o.id, o]));
+function restoreFull(copy, photoNote = "") {
+  const entries = {}, before = { at: new Date().toISOString(), own: ownList(), parts: [], ...(photoNote && { photos: photoNote }) }, own = new Map(ownList().map((o) => [o.id, o]));
   const catalogueRaw = localStorage.getItem(CATALOGUE_KEY), catalogues = new Map(Catalogues.registry(catalogueRaw).map((d) => [d.id, d]));
   if (copy.parts.some((p) => p.catalogue)) before.catalogues = catalogueRaw;
   for (const p of copy.parts) {
@@ -136,21 +140,28 @@ async function withSettledFullState(fn) {
   }
   fullError(FULL_PENDING); return false;
 }
+function photosInCopy(copy) {
+  const n = copy.parts.reduce((sum, p) => sum + Object.keys(p.photos || {}).length, 0);
+  return !n ? "" : "<li>" + plural(n, L("fotografia"), L("fotografias")) + (CONFIG.photos ? L(": ficam no lugar das que tens das mesmas cartas; as outras não mudam") : L(": esta página não as usa")) + "</li>";
+}
 function showFullReview(copy, changed = false) {
   fullCopy = { ...copy, stamp: fullStateStamp() };
   $("fullout").innerHTML = '<div class="confirm">' + (changed ? L('<p class="err">O álbum mudou desde que viste a cópia. Revê as quantidades e confirma outra vez.</p>') : "") + L('<p class="sum">Cópia de ') + esc(shortTime(copy.at)) + L('. As coleções ficam assim:</p><ul class="log">') + copy.parts.map((p) => {
     const now = positive(tally(storedList(movesKey(p.c)), p.known)), a = sumOf(now), b = sumOf(p.target);
     return "<li><b>" + esc(titleOf(p.c)) + "</b>: " + (sameCounts(now, p.target) ? b + L(", igual ao que tens") : p.isNew ? b + L(", coleção nova neste telemóvel") : (LANGUAGE === "en" ? "from " + a + " to " + b : "de " + a + " para " + b)) + "</li>";
-  }).join("") + L('</ul><div class="row"><button type="button" id="fullgo" class="btn gold big">Repor tudo</button><button type="button" id="fullno" class="alt">Cancelar</button></div></div>');
+  }).join("") + photosInCopy(copy) + L('</ul><div class="row"><button type="button" id="fullgo" class="btn gold big">Repor tudo</button><button type="button" id="fullno" class="alt">Cancelar</button></div></div>');
 }
 $("fullsave").addEventListener("click", async () => {
   // Refuse known damage before settling pending taps. makeFullCopy reads again under
   // the writer lock, because another tab may change promises while this one waits.
   try { for (const c of collections()) readFullPromises(c, codesOf(c)); }
   catch (e) { if (e.code !== "FULL_PROMISES_UNREADABLE") throw e; fullError(e.message); return; }
+  if (!(await settleTaps())) { fullError(FULL_PENDING); return; }
+  let photos;
+  try { photos = await photosToCopy(); } catch (e) { fullError("Não foi possível ler as tuas fotografias. A cópia não foi criada, para não ficar incompleta. Tenta outra vez."); return; }
   const result = await withSettledFullState(() => {
     if (collections().some((c) => damagedList(movesKey(c)))) { say(DAMAGED); return { refuse: DAMAGED }; }
-    try { return { copy: makeFullCopy() }; }
+    try { return { copy: makeFullCopy(photos) }; }
     catch (e) { if (e.code !== "FULL_PROMISES_UNREADABLE") throw e; return { refuse: e.message }; }
   });
   if (!result || result.refuse) { if (result?.refuse) fullError(result.refuse); return; }
@@ -168,7 +179,7 @@ $("fullfile").addEventListener("change", async () => {
   const f = $("fullfile").files[0], request = ++fullRead; $("fullfile").value = ""; fullCopy = null;      // emptied, so the same file can be chosen again
   $("fullout").innerHTML = "";
   if (!f) return;
-  if (f.size > 20e6) { fullError(L("Este ficheiro é grande demais para ser uma cópia das coleções.")); return; }
+  if (f.size > 150e6) { fullError(L("Este ficheiro é grande demais para ser uma cópia das coleções.")); return; }
   if (!(await settleTaps())) { fullError(FULL_PENDING); return; }
   let text;
   try { text = await f.text(); } catch (e) { if (request === fullRead) fullError(L("Não foi possível ler o ficheiro. Escolhe-o outra vez.")); return; }
@@ -187,6 +198,10 @@ $("fullout").addEventListener("click", async (e) => {
   fullBusy = true;
   const restoring = e.target.id === "fullgo", reviewed = fullCopy;
   try {
+    // The photographs go first; if anything after them does not happen, settlePhotos() takes them back.
+    const outcome = await withPhotoLock(async () => {
+    let note = "";
+    if (restoring) try { note = await bringPhotos(reviewed.parts); } catch (e) { fullError(NO_ROOM); return null; }
     const result = await withSettledFullState(() => {
       if (collections().some((c) => damagedList(movesKey(c)))) { fullError(DAMAGED); return { refused: true }; }
       if (restoring) {
@@ -194,10 +209,14 @@ $("fullout").addEventListener("click", async (e) => {
         const fresh = readFullCopy(reviewed.source);
         if (fresh.refuse) { fullCopy = null; fullError(fresh.refuse); return { refused: true }; }
         if (reviewed.stamp !== fullStateStamp()) { showFullReview(fresh, true); return { changed: true }; }
-        if (!restoreFull(fresh)) return { failed: true };
+        if (!restoreFull(fresh, note)) return { failed: true };
       } else if (!undoFull()) return { failed: true };
       return { applied: true };
     });
+    if (note || !restoring) await settlePhotos().catch(() => {});        // tried again when the page opens
+    return result;
+    });
+    const result = outcome;
     if (result?.failed) { fullError(collectionWriteMessage(NO_ROOM)); return; }
     if (!result?.applied) return;
     tryWrite(NOTICE_KEY, restoring ? L("Cópia completa reposta.") : L("Reposição desfeita: as coleções estão como antes."));

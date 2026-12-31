@@ -37,7 +37,7 @@ async function openPage() {
   const mine = linked && !!shareKey() && (await idOf(shareKey()).catch(() => "")) === asked;
   if (linked && !mine) { startViewer(asked); return; }
   if (mine) history.replaceState(null, "", location.pathname);           // your own link on your own phone: your album
-  openAlbum(); render(); remindCopy(); showFullNotice(); updateAddBar(); renderShare(); renderFollows(); schedulePush();
+  openAlbum(); render(); loadMyPhotos(); remindCopy(); showFullNotice(); updateAddBar(); renderShare(); renderFollows(); schedulePush();
   if (mine) say("Este link de partilha é o da tua coleção: é para enviares a outra pessoa.");
   else if (asked) say("Este link de partilha não está completo. Pede o link ou o código QR outra vez.");
 }

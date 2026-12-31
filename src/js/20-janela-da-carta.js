@@ -1,10 +1,10 @@
 // ---- The card's window: one card, big, with − and + ----
 let vcode = "", opener = null;         // the card shown, and what opened it
 function openViewer(c, from) {
-  vcode = c; opener = from || null;
+  endShot(); vcode = c; opener = from || null;
   $("vimg").alt = W("Carta ") + c + (cardLabel(c) ? " · " + cardLabel(c) : "");
   $("vnone").innerHTML = drawnCard(c); $("vnone").style = cardColours(c);
-  showPicture(pictureOf(c)); $("vstat").textContent = "";
+  showShot(); $("vstat").textContent = "";
   $("viewer").hidden = false; viewCount();
   for (const el of document.body.children) if (el !== $("viewer")) el.inert = true;      // the keyboard stays inside the window
   $("vclose").focus();
@@ -41,7 +41,7 @@ async function changeOne(d) {
 }
 function closeViewer(fromBack) {
   if (fromBack !== true && history.state?.idolosCard) history.back();
-  $("viewer").hidden = true; showPicture("");
+  endShot(); showShot(); $("viewer").hidden = true; showPicture("");
   for (const el of document.body.children) el.inert = false;
   clearTimeout(pressTimer); longPressed = false;
   (tileOf(vcode) || opener)?.focus({ preventScroll: true });

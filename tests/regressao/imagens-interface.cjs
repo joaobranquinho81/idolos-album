@@ -78,7 +78,8 @@ function fixture({ idolos = false, pictureOff = false } = {}) {
     const SECTION_OF=new Map(SET.sections.flatMap(s=>s.codes.map(c=>[c,s.id])));
     const CLUB_COLOURS={}, W=s=>s, held=c=>counts[c]||0, newest=new Set();
     const promisedTo=()=>'', freeSpares=c=>Math.max(0,held(c)-1), inDeal=()=>false;
-    let SWAP=false, VIEW=false, canSave=true, state={open:{POR:true}}, pressTimer=null, longPressed=false;`);
+    let SWAP=false, VIEW=false, canSave=true, state={open:{POR:true}}, pressTimer=null, longPressed=false;
+    const endShot=()=>{}, showShot=()=>showPicture(pictureOf(vcode));`);
   load('07-bundles.js'); load('07-imagens.js'); load('14-desenhar.js'); load('20-janela-da-carta.js');
   run('render = () => { renderCount++; };');
   return { run, node, tile, visible, counts, requests, writes, reads, historyCalls, focusCalls, document,

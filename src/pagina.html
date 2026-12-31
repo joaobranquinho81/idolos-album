@@ -124,7 +124,7 @@
     </details>
     <details class="panel fold" id="history"><summary><h3>Cópia de segurança e histórico</h3></summary>
       <h4>Todas as coleções, num ficheiro</h4>
-      <p class="muted">Leva quantidades, histórico, coleções que criaste e cartas prometidas (com os nomes). O link de partilha não vai: noutro telemóvel, cria um novo.</p>
+      <p class="muted">Leva quantidades, histórico, coleções que criaste e cartas prometidas (com os nomes).<span class="own-photos"> Leva também as tuas fotografias das cartas.</span> O link de partilha não vai: noutro telemóvel, cria um novo.</p>
       <div class="row"><button type="button" id="fullsave" class="btn">Guardar tudo</button><label class="btn alt" for="fullfile">Repor de um ficheiro<input type="file" id="fullfile"></label></div>
       <div id="fullout" aria-live="polite"></div>
       <h4>Só esta coleção, numa mensagem</h4>
@@ -183,13 +183,18 @@
     </form>
   </details>
 </dialog>
-<div id="viewer" hidden role="dialog" aria-modal="true" aria-label="Fotografia da carta"><img id="vimg" alt="" draggable="false"><div id="vnone" class="front-drawn"></div><p id="vcap"></p><div class="vcount"><button type="button" id="vminus" aria-label="Tirar uma">−</button><b id="vn" aria-live="polite"></b><button type="button" id="vplus" aria-label="Juntar uma">+</button></div><p id="vstat" aria-live="polite"></p><div class="row"><button id="vclose" type="button">Fechar</button></div></div>
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-label="Fotografia da carta"><img id="vimg" alt="" draggable="false"><div id="vnone" class="front-drawn"></div>
+  <div id="vfit" hidden><canvas id="vcrop" width="430" height="600" aria-label="Fotografia dentro do quadro"></canvas>
+    <p class="vhint">Arrasta com um dedo. Aproxima com dois.</p>
+    <label class="vzoom"><span>Aproximar</span><input type="range" id="vzoom" min="100" max="500" value="100"></label>
+    <div class="row"><button type="button" id="vkeep">Guardar</button><button type="button" id="vturn" class="ghost">Rodar</button><button type="button" id="vcancel" class="ghost">Cancelar</button></div></div>
+  <p id="vcap"></p><div class="vcount"><button type="button" id="vminus" aria-label="Tirar uma">−</button><b id="vn" aria-live="polite"></b><button type="button" id="vplus" aria-label="Juntar uma">+</button></div><p id="vstat" aria-live="polite"></p><button type="button" id="vnext" hidden></button><input type="file" id="vfile" accept="image/*" hidden><div class="row"><button type="button" id="vphoto" class="ghost"></button><button type="button" id="vunphoto" class="ghost" hidden>Tirar foto</button><button id="vclose" type="button">Fechar</button></div></div>
 
 <footer class="band foot">
   <div class="wrap">
     <details><summary>Não oficial · Privacidade e licenças</summary>
     <p>Não oficial · sem ligação à Panini, à Liga Portugal, à FIFA, ao Sindicato dos Jogadores, a federações, a clubes ou a jogadores.</p>
-    <p id="privacy">O teu álbum fica guardado só neste telemóvel. Se o partilhares com a família, só os números das cartas e as quantidades vão para o servidor desta página. Não há contas, nomes nem anúncios.</p>
+    <p id="privacy">O teu álbum fica guardado só neste telemóvel. Se o partilhares com a família, só os números das cartas e as quantidades vão para o servidor desta página. Não há contas, nomes nem anúncios.<span class="own-photos"> As fotografias que tirares às cartas ficam só neste telemóvel.</span></p>
     <p>Licenças: tesseract.js (Apache-2.0), qrcode-generator (MIT), jsQR (Apache-2.0) — nos ficheiros da página.</p>
     </details>
   </div>

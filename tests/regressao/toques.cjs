@@ -40,7 +40,7 @@ async function phone(recovery = false) {
       updateTile = () => {}, scheduleRender = () => {}, loadPromises = () => {},
       isPromised = () => false, promisedOf = () => 0, dressPage = () => {},
       remindCopy = () => {}, showFullNotice = () => {}, updateAddBar = () => {},
-      renderShare = () => {}, renderFollows = () => {};`);
+      renderShare = () => {}, renderFollows = () => {}, loadMyPhotos = () => {};`);
   load('05-transacoes.js');
   load('06-album.js');
   load('19-tocar.js');

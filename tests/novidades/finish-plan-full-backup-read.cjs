@@ -59,6 +59,7 @@ function fixture(seed = {}) {
     run(fs.readFileSync(path.join(root, 'src/js', name), 'utf8'));
   }
   run('let VIEW = false; let state = {}; function schedulePush() {} function render() {} function setDeal() {}');
+  run('const photosToCopy = async () => ({}), withPhotoLock = (fn) => fn(), bringPhotos = async () => "", settlePhotos = async () => {};');      // photographs have their own journeys (41, 42)
   for (const name of ['06-album.js', '09-prometidas.js', '17-copia-completa.js']) run(fs.readFileSync(path.join(root, 'src/js', name), 'utf8'));
   run('MOVES=readStoredMoves();applyMoves();loadPromises();canSave=true;');
   writes.length = 0;

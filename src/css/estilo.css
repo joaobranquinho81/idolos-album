@@ -402,3 +402,21 @@ h1 #colbtn { white-space: normal; line-height: 1.1 }
 .front-media:has(.front-drawn:not([hidden]) small)+.front-caption .front-code { display: none }
 .front-media:has(.front-drawn:not([hidden]) small)+.front-caption:not(:has(.front-player)) { display: none }
 .lang { min-width: 32px; min-height: 24px; margin: 0; padding: 2px 8px; border: 1px solid currentColor; border-radius: 12px; background: none; color: inherit; font: 700 11px/1.4 Barlow,system-ui,sans-serif }
+
+/* ---- My own photographs ---- */
+#vfit { display: flex; flex-direction: column; align-items: center; gap: 10px }
+#vfit[hidden],.fitting #vimg,.fitting #vnone,.fitting .vcount,.fitting #vnext,.fitting #vphoto,.fitting #vunphoto,.fitting #vclose { display: none!important }
+#vcrop { width: min(68vw,300px,38vh); aspect-ratio: 43/60; border-radius: 12px; outline: 2px solid #fff; touch-action: none; cursor: grab }
+#viewer .vhint { font-weight: 500; font-size: 14px; color: #cfd6d1 }
+.vzoom { display: flex; align-items: center; gap: 10px; color: #fff; font-size: 14px }
+.vzoom input { width: min(48vw,220px); accent-color: var(--gold,#f2b705) }
+#viewer button.ghost { background: transparent; color: #fff; border: 1.5px solid #888 }
+#viewer .row { flex-wrap: wrap; gap: 8px }
+#viewer button[hidden] { display: none }
+@media (max-height: 680px) {
+  #viewer { gap: 8px; padding: 10px }
+  #viewer #vimg { max-height: calc(100vh - 290px) }
+  #vnone.front-drawn:not([hidden]) { width: min(62vw,280px,calc((100vh - 290px) * .716)) }
+  #viewer .vcount button { width: 48px; height: 48px }
+  #viewer button { padding: 0 16px }
+}

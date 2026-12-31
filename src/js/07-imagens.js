@@ -38,7 +38,9 @@ function refreshPicturePresentation() {
   }
   refreshViewerPicture();
 }
+let ownPicture = () => "";                 // the collector's own photograph, when there is one, comes first
 function pictureOf(c) {
+  const own = ownPicture(c); if (own) return own;
   if (bundlePictures) return bundlePictures.picture(c);
   const file = cardInfo(c)?.file, state = pictures.get(c);
   return !file || picturesDown || state?.failed ? "" : state?.url || FRONTS + file;
@@ -57,6 +59,7 @@ async function checkPicturesExist() {
 function pictureFailed(image, c, giveUp) {
   const src = image.getAttribute("src") || "", state = pictures.get(c) || { tries: 0 };
   if (!src) return;
+  if (src.startsWith("blob:")) { giveUp(); return; }
   if (bundlePictures) {
     const current = bundlePictures.picture(c);
     // Both the grid and viewer may fail the same JPEG. The first removes its
@@ -73,7 +76,7 @@ function pictureFailed(image, c, giveUp) {
   }, 450 * n + Math.floor(Math.random() * 250));
 }
 function pictureLoaded(image, c) {
-  if (bundlePictures) return;
+  if (bundlePictures || image.src.startsWith("blob:")) return;
   if (pictures.has(c) && image.naturalWidth) pictures.set(c, { tries: 0, url: image.getAttribute("src") });
 }
 // The connection is back, or the app is looked at again: give failed pictures another chance.
