@@ -1,51 +1,39 @@
-# Verificação da publicação
+# Verificação da versão 2.0
 
-**Data:** 30 de dezembro de 2026 · Europe/Lisbon  
-**Versão da apresentação verificada:** [`c56a74b`](https://github.com/joaobranquinho81/idolos-album/commit/c56a74bcce1147d13393de2bd8c056b56970e48b)  
-**Correções da app:** [`5de1f1c`](https://github.com/joaobranquinho81/idolos-album/commit/5de1f1c67277aa3e2ad92d1dfedc90b450056647)
+**Data:** 31 de dezembro de 2026  
+**Versão verificada:** [`6daf770`](https://github.com/joaobranquinho81/idolos-album/commit/6daf770) · app `20261231-v6`
 
-[Apresentação pública](https://joaobranquinho81.github.io/idolos-album/) · [Abrir a app](https://joaobranquinho81.github.io/idolos-album/app/) · [Voltar ao projeto](../README.md)
+[Apresentação](https://joaobranquinho81.github.io/idolos-album/) · [Abrir a app](https://joaobranquinho81.github.io/idolos-album/app/) · [Voltar ao projeto](../README.md)
 
-## Publicação
+## Percursos automáticos
 
-O GitHub Pages foi ativado a partir de `main`, na raiz do repositório, com HTTPS. A [publicação da apresentação](https://github.com/joaobranquinho81/idolos-album/actions/runs/52832182743) terminou com sucesso. A descrição, o endereço do site e os tópicos `javascript`, `local-first`, `pwa` e `qr-code` foram guardados e confirmados no repositório.
+São 36 percursos no Chromium, em ecrãs com tamanho de telemóvel e com coleções de exemplo.
 
-Foram obtidas respostas HTTP 200 para 12 recursos: apresentação, app, CSS, JavaScript da apresentação, três capturas, CSV, JSON, service worker, manifesto e ícone de 192 px. Os bytes publicados correspondiam aos ficheiros locais verificados.
-
-## Percursos executados no site público
-
-Foi usada uma sessão de teste no Chrome da nuvem, com uma coleção inicialmente vazia. A janela observada tinha 1363 × 936 píxeis CSS. Não foi um teste num telemóvel físico.
-
-| Percurso | Resultado observado |
+| Onde correram | Resultado |
 | --- | --- |
-| Abrir a app | Coleção vazia, 314 códigos e partilha familiar indisponível nesta edição. |
-| Escrever `5 10 26x2` | Pré-visualização de quatro exemplares; gravação de três códigos distintos, quatro exemplares e uma repetida. |
-| Recarregar a página | Quantidades preservadas. |
-| Consultar `5 26 77` em **Preciso desta?** | 5 existente, 26 existente com uma repetida e 77 em falta. |
-| Mostrar o QR da coleção | Código SVG gerado e visível. |
-| Dar 26 e receber 77 | Pré-visualização correta; confirmação só disponível depois de marcar ambas as cartas; inventário atualizado para quatro códigos e quatro exemplares. |
-| Consultar a cópia em texto | Códigos e quantidades correspondiam ao inventário observado. |
-| Desfazer a troca e a adição de teste | Inventário regressou à coleção vazia inicial. |
-| Apresentação em português e inglês | Conteúdo e rótulos mudaram; o botão inglês atualizou também o título e o endereço para `?lang=en`. |
-| Navegação, perguntas e botão principal | Âncoras funcionaram; a resposta sobre partilha familiar abriu; **Abrir o meu álbum** levou à app. |
-| Apresentação no ecrã observado | Hero e galeria inspecionados; quatro imagens carregadas; sem transbordo horizontal do documento. |
+| App publicada | 34 passaram, incluindo a leitura de uma fotografia real do verso de uma carta (que não está no repositório). |
+| Partilha familiar | Os outros 2 passaram numa cópia com a partilha ligada e uma base de dados simulada em memória. A app publicada não tem partilha. |
+| Modo sem internet | `node tests/service-worker.cjs`: 7 verificações passaram. |
 
-Não foi enviada nenhuma mensagem nem partilhada qualquer coleção durante os testes.
+Sem a fotografia, o percurso da leitura é saltado e o próprio teste avisa.
 
-## Verificações locais
+O que os percursos cobrem: juntar e tirar cartas, escrever números, gravações que falham, dois separadores abertos, dados danificados, sair logo a seguir a um toque, trocas completas entre dois telemóveis por QR, coleções separadas, cópia completa e reposição, procura por nome, cartas prometidas e ecrãs de 320 a 412 píxeis de largura.
 
-`node tests/service-worker.cjs` passou os sete grupos de verificação: sintaxe e, para três âmbitos distintos, preservação das caches existentes e não interceção de pedidos externos, pedidos à API ou pedidos POST. São testes com APIs de navegador simuladas em memória, sem rede.
+## No site público
 
-O teste foi também executado com o service worker anterior, apenas em memória. Detetou a eliminação indevida da cache de outro projeto, demonstrando que cobre a regressão corrigida.
+| Verificação | Resultado |
+| --- | --- |
+| Ficheiros | 11 ficheiros publicados iguais, byte a byte, aos do repositório. |
+| Abrir a app pela apresentação | 314 cartas, sem erros e sem pedidos a outros sites. |
+| Juntar cartas, cortar a rede e recarregar | A coleção abriu com as mesmas quantidades, e a lista de coleções também. |
+| Apresentação a 360, 390, 768 e 1280 píxeis, em português e inglês | Sem nada fora do ecrã, todas as imagens carregadas. |
 
-A sintaxe de `assets/site.js`, as ligações locais da documentação e a consistência CSV/JSON foram verificadas. A lista contém 314 códigos distintos: 252 numerados, 13 especiais, 36 Power e 13 autógrafos.
+## Passar da versão 1.0 para a 2.0
 
-## Limites desta verificação
+Um álbum de exemplo criado na versão 1.0 foi aberto na 2.0 no mesmo endereço local: os dados guardados ficaram exatamente iguais e o total também.
 
-- Não foram executados testes em Safari de iPhone ou Chrome de Android físicos, nem um teste interativo a 390 × 844 píxeis CSS. As regras responsivas foram revistas no código; a inspeção visual executada foi em desktop.
-- Não foi repetida a abertura com a rede realmente desligada. O teste em memória do service worker não substitui esse percurso.
-- A leitura de fotografias, a precisão do OCR e a descodificação de uma imagem QR não foram testadas de ponta a ponta neste passe. A geração do QR foi testada.
-- A cópia em texto foi observada; a reposição completa de uma cópia não foi exercitada neste passe.
-- As contagens e a igualdade dos ficheiros de dados foram verificadas. Isso não constitui validação independente dos nomes e clubes contra uma fonte oficial.
+## O que não foi verificado
 
-O navegador Playwright local não estava instalado e a transferência do runtime oficial foi bloqueada por HTTP 403. Por isso, os percursos acima foram verificados no navegador da nuvem disponível, sem apresentar o trabalho como certificação de dispositivos.
+- Telemóveis físicos: nem Safari num iPhone, nem Chrome num Android. Os ecrãs foram simulados.
+- A precisão da leitura por fotografia em geral. O teste usa uma só fotografia; confirma sempre os números.
+- Os nomes e clubes da lista Ídolos contra uma fonte oficial. As contagens foram verificadas: 252 numeradas, 13 especiais, 36 Power e 13 autógrafos.
