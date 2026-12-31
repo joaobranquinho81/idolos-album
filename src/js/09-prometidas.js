@@ -46,22 +46,36 @@ function renderPromises() {
     PROMISES.filter((p) => p.who === who).sort((a, b) => byOrder(a.code, b.code)).map((p) => '<button type="button" class="chip" data-code="' + esc(p.code) + '" data-who="' + esc(who) + '" aria-label="' + esc(W("Tirar a promessa da ") + p.code + " a " + who) + '"><b>' + esc(p.code) + "</b>" + (p.n > 1 ? "×" + p.n + " · " : "") + "tirar</button>").join("") +
     '</div><div class="row"><button type="button" class="alt" data-swap="' + esc(who) + '">Trocar com ' + esc(who) + "</button></div></li>").join("");
 }
+let promiseFormBusy = false;
 $("pform").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const r = readCodes($("pcodes").value, true), who = $("pwho").value.trim().replace(/\s+/g, " ").slice(0, 30), want = countOf(r.codes);
+  if (promiseFormBusy) return;
+  const submittedCodes = $("pcodes").value, submittedWho = $("pwho").value;
+  const r = readCodes(submittedCodes, true), who = submittedWho.trim().replace(/\s+/g, " ").slice(0, 30), want = countOf(r.codes);
   const tell = (text) => { $("pmsg").textContent = text; };
   if (r.unknown.length) return tell("Não são desta coleção: " + r.unknown.join(", ") + ".");
   if (!r.codes.length) return tell(W("Escreve os números das repetidas."));
   if (!who) return tell("Escreve o nome da pessoa.");
-  const saved = await updatePromises((list) => {
-    const short = Object.entries(want).filter(([c, n]) => n > freeSpares(c)).map(([c]) => c);
-    if (short.length) { tell(W("Sem repetidas livres: ") + short.join(", ") + "."); return null; }
-    const remaining = { ...want };
-    const next = list.map((p) => { const n = p.who === who ? remaining[p.code] || 0 : 0; if (n) delete remaining[p.code]; return { ...p, n: p.n + n }; });
-    return [...next, ...Object.entries(remaining).map(([code, n]) => ({ who, code, n }))];
-  });
-  if (!saved) { if (collectionWriteMessage()) tell(collectionWriteMessage()); return; }
-  $("pcodes").value = ""; tell("");
+  const submit = $("pform").querySelector('[type="submit"]'), wasDisabled = submit ? submit.disabled : false;
+  // Claim this intention before updatePromises can yield while settling taps or waiting for the writer lock.
+  promiseFormBusy = true;
+  try {
+    if (submit) submit.disabled = true;
+    const saved = await updatePromises((list) => {
+      const short = Object.entries(want).filter(([c, n]) => n > freeSpares(c)).map(([c]) => c);
+      if (short.length) { tell(W("Sem repetidas livres: ") + short.join(", ") + "."); return null; }
+      const remaining = { ...want };
+      const next = list.map((p) => { const n = p.who === who ? remaining[p.code] || 0 : 0; if (n) delete remaining[p.code]; return { ...p, n: p.n + n }; });
+      return [...next, ...Object.entries(remaining).map(([code, n]) => ({ who, code, n }))];
+    });
+    if (!saved) { if (collectionWriteMessage()) tell(collectionWriteMessage()); return; }
+    // Typing the next promise while this one saves must not discard that new draft.
+    if ($("pcodes").value === submittedCodes && $("pwho").value === submittedWho) $("pcodes").value = "";
+    tell("");
+  } finally {
+    promiseFormBusy = false;
+    if (submit) submit.disabled = wasDisabled;
+  }
 });
 $("plist").addEventListener("click", async (e) => {
   const b = e.target.closest("button"); if (!b) return;

@@ -13,6 +13,8 @@
   </div>
 </header>
 
+<nav class="community-entry" aria-label="Explorar a comunidade"><div class="wrap"><span>O teu álbum. A próxima troca.</span><button type="button" id="community-open" aria-haspopup="dialog" aria-controls="community">Comunidade <span aria-hidden="true">·</span> eventos e novidades</button></div></nav>
+
 <main class="band">
   <div class="wrap">
     <p id="live" class="status muted" aria-live="polite"></p>
@@ -31,7 +33,7 @@
         <div class="row"><button type="button" id="swapgo" class="btn gold big">Ver a troca</button><button type="button" id="swapoff" class="alt">Sair</button></div>
       </div>
     </div>
-    <div class="row" id="modebtns"><button type="button" id="gridbtn" class="alt">Grelha compacta</button></div>
+    <div class="row" id="modebtns"><button type="button" id="gridbtn" class="alt">Grelha compacta</button><button type="button" id="finish-open" aria-haspopup="dialog" aria-controls="finish-plan">Concluir este álbum</button></div>
     <p id="nag" class="nag" hidden><span id="nagtext"></span><a id="nagwa" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Enviar</a><button type="button" id="nagx" aria-label="Agora não">×</button></p>
     <div id="sections"></div>
     <h2 class="toolsh">Ferramentas</h2>
@@ -154,9 +156,13 @@
   <a href="#needit">Preciso?</a>
 </nav>
 
+<!--COMUNIDADE-->
+<!--CONCLUIR-->
+
 <dialog id="cols" aria-labelledby="cols-h">
   <div class="colhead"><h2 id="cols-h">As tuas coleções</h2><button type="button" id="colclose" class="alt">Fechar</button></div>
   <div id="collist"></div>
+  <button type="button" id="community-from-cols" class="community-secondary" aria-haspopup="dialog" aria-controls="community">Explorar eventos e novidades</button>
   <details id="catimport"><summary>Importar catálogo</summary>
     <p>Códigos impressos, nomes e secções de uma coleção num ficheiro JSON. As quantidades continuam guardadas no teu álbum.</p>
     <p><a href="catalogue-template.json" download="catalogue-template.json">Descarregar modelo fictício</a></p>

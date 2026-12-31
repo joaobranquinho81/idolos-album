@@ -30,7 +30,7 @@ function sectionMarkup(s) {
 }
 const setText = (el, text) => { if (el.textContent !== text) el.textContent = text; };
 function updateHead(head) {
-  const s = SET.sections.find((x) => x.id === head.dataset.id), done = s.codes.filter((c) => held(c) > 0).length, pct = Math.round((100 * done) / s.codes.length);
+  const s = SET.sections.find((x) => x.id === head.dataset.id), done = s.codes.filter((c) => held(c) > 0).length, pct = s.codes.length ? (done === s.codes.length ? 100 : Math.floor((100 * done) / s.codes.length)) : 0;
   head.querySelectorAll("circle")[1].setAttribute("stroke-dasharray", (1.3823 * pct).toFixed(1) + " 200");
   setText(head.querySelector("text"), pct + "%");
   setText(head.querySelector("small"), (s.group ? "Grupo " + s.group + " · " : "") + done + " / " + s.codes.length + (s.note ? " · " + s.note : ""));
@@ -91,6 +91,7 @@ function render() {
   renderNeeded(); renderTrade(); renderDeal(); renderPromises();
   if (qrShown || mineShown) renderQr();
   if ($("history").open) renderLog();                       // built only while it can be seen
+  document.dispatchEvent(new Event("collectibles-album-rendered"));
 }
 let renderTimer = null;
 function scheduleRender() { clearTimeout(renderTimer); renderTimer = setTimeout(render, 350); }

@@ -7,7 +7,10 @@
   "scripts": {
     "build": "python3 construir.py",
     "test:regressao": "node tests/regressao/run.cjs",
-    "test": "python3 construir.py --verificar && node tests/service-worker.cjs && npm run test:regressao && node tests/navegador/apoio/run.mjs"
+    "test": "python3 construir.py --verificar && node tests/service-worker.cjs && npm run test:regressao && npm run test:novidades && node tests/navegador/apoio/run.mjs",
+    "test:novidades": "node tests/novidades/community-model.cjs && node tests/novidades/community-language.cjs && node tests/novidades/finish-plan-model.cjs && node tests/novidades/finish-plan-sharing.cjs && node tests/novidades/finish-plan-core-guards.cjs"
   },
-  "devDependencies": { "playwright": "^1.56.0" }
+  "devDependencies": {
+    "playwright": "^1.56.0"
+  }
 }

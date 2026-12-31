@@ -20,7 +20,7 @@ function dressPage() {
   }
   if (SET.grouped) $("gridbtn").hidden = true;                    // the teams already open and close one by one
   if (COL.word === "cromo") {
-    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: (n) => /^(SCRIPT|STYLE)$/.test(n.nodeName) || n.id === "cols" ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: (n) => /^(SCRIPT|STYLE)$/.test(n.nodeName) || ["cols", "community", "finish-plan"].includes(n.id) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
     for (let n = walk.nextNode(); n; n = walk.nextNode()) {
       if (n.nodeType === 3) { const v = W(n.data); if (v !== n.data) n.data = v; }
       else for (const a of ["aria-label", "placeholder"]) if (n.hasAttribute(a)) n.setAttribute(a, W(n.getAttribute(a)));

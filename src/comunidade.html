@@ -1,0 +1,53 @@
+<dialog id="community" aria-labelledby="community-title">
+  <div class="community-shell">
+    <div class="community-top">
+      <div><p class="community-eyebrow" data-ci18n="eyebrow">COLECIONAR, JUNTOS</p><h2 id="community-title" data-ci18n="communityTitle">Comunidade</h2></div>
+      <label class="community-language"><span data-ci18n="languageLabel">Idioma da comunidade</span><select id="community-language" aria-label="Idioma da comunidade" data-ci18n-label="languageLabel"><option value="auto" data-ci18n="languageAuto">Automático</option><option value="pt" data-ci18n="languagePortuguese">Português</option><option value="en" data-ci18n="languageEnglish">English</option></select></label>
+      <button type="button" id="community-close" class="community-button" data-ci18n="backToAlbum" autofocus>Voltar ao álbum</button>
+    </div>
+    <div class="community-hero">
+      <div><span class="community-tag" data-ci18n="heroTag">Encontros · coleções · novidades</span><h3><span data-ci18n="heroTitleStart">A próxima troca</span><br><span data-ci18n="heroTitleEnd">começa aqui.</span></h3><p data-ci18n="heroIntro">Descobre encontros, acompanha as novidades e leva a tua lista de trocas.</p></div>
+      <div class="community-hero-note"><b data-ci18n="scopeLabel">UK + Portugal</b><span><span data-ci18n="heroNoteDates">Datas com fonte.</span><br><span data-ci18n="heroNoteSharing">Partilhas à tua escolha.</span></span><small id="community-checked"></small></div>
+    </div>
+    <nav class="community-nav" aria-label="Secções da comunidade" data-ci18n-label="communitySections">
+      <button type="button" data-community-page="events" aria-pressed="true" aria-controls="community-events" data-ci18n="navEvents">Encontros</button>
+      <button type="button" data-community-page="releases" aria-pressed="false" aria-controls="community-releases" data-ci18n="navReleases">Lançamentos</button>
+      <button type="button" data-community-page="updates" aria-pressed="false" aria-controls="community-updates" data-ci18n="navUpdates">Novidades da app</button>
+      <button type="button" data-community-page="guide" aria-pressed="false" aria-controls="community-guide" data-ci18n="navGuide">Preparar uma troca</button>
+    </nav>
+    <p id="community-message" class="community-message" role="status" aria-live="polite" hidden></p>
+    <section id="community-events" class="community-page" aria-labelledby="community-events-title">
+      <div class="community-heading"><div><h3 id="community-events-title" data-ci18n="eventsTitle">Próximos encontros</h3><p data-ci18n="eventsIntro">Feiras e encontros de colecionadores. Consulta o organizador antes de te deslocares.</p></div></div>
+      <div class="community-filters">
+        <div class="community-country" role="group" aria-label="País dos encontros" data-ci18n-label="countryFilter">
+          <button type="button" data-community-country="all" aria-pressed="true" data-ci18n="countryAll">Todos</button>
+          <button type="button" data-community-country="GB" aria-pressed="false" data-ci18n="countryUK">Reino Unido</button>
+          <button type="button" data-community-country="PT" aria-pressed="false" data-ci18n="countryPortugal">Portugal</button>
+        </div>
+        <label class="community-search"><span data-ci18n="searchLabel">Procurar encontro</span><input id="community-query" type="search" placeholder="Cidade, local ou nome" data-ci18n-placeholder="searchPlaceholder" autocomplete="off"></label>
+        <label class="community-check"><input id="community-saved" type="checkbox"><span data-ci18n="savedOnly">Só os meus guardados</span></label>
+      </div>
+      <div class="community-count-row"><p id="community-result-count" aria-live="polite"></p><label class="community-check"><input id="community-past" type="checkbox"><span data-ci18n="includePast">Incluir anteriores</span></label></div>
+      <div id="community-event-list" class="community-grid"></div>
+      <p class="community-footnote" data-ci18n="calendarFootnote">Guardar aqui marca um favorito neste navegador. O ficheiro de calendário guarda a data, sem reservar entrada nem confirmar presença. As datas guardadas não se atualizam automaticamente.</p>
+    </section>
+    <section id="community-releases" class="community-page" aria-labelledby="community-releases-title" hidden>
+      <div class="community-heading"><div><h3 id="community-releases-title" data-ci18n="releasesTitle">Coleções e lançamentos</h3><p data-ci18n="releasesIntro">Confirma o país e a edição antes de começar uma coleção.</p></div><span class="community-tag light" data-ci18n="sourceTag">Fontes de consulta</span></div>
+      <p class="community-notice" data-ci18n="releasesNotice">Ainda não há novos catálogos aprovados para juntar nesta pré-visualização. Estas fontes ajudam a descobrir o que vem a seguir.</p>
+      <div id="community-source-list" class="community-source-grid"></div>
+      <div class="community-explainer"><h4 data-ci18n="releaseExplainerTitle">Do anúncio ao teu álbum</h4><dl><div><dt data-ci18n="statusAnnounced">Anunciada</dt><dd data-ci18n="statusAnnouncedHelp">A editora apresentou a coleção. A data pode ainda estar por confirmar.</dd></div><div><dt data-ci18n="statusReleased">Já lançada</dt><dd data-ci18n="statusReleasedHelp">Há evidência do lançamento para esse país e edição.</dd></div><div><dt data-ci18n="statusChecklist">Lista pronta</dt><dd data-ci18n="statusChecklistHelp">Os códigos e o total da coleção foram confirmados.</dd></div><div><dt data-ci18n="statusImages">Imagens disponíveis</dt><dd data-ci18n="statusImagesHelp">As fotografias dessa edição estão prontas para aparecer no álbum.</dd></div></dl><p data-ci18n="editionNote">A disponibilidade varia entre países e edições. Uma coleção encontrada hoje pode ser antiga.</p></div>
+    </section>
+    <section id="community-updates" class="community-page" aria-labelledby="community-updates-title" hidden>
+      <div class="community-heading"><div><h3 id="community-updates-title" data-ci18n="updatesTitle">O que mudou na app</h3><p data-ci18n="updatesIntro">Notas desta pré-visualização privada. Não significam uma atualização da página do Martim.</p></div><span class="community-tag light" data-ci18n="previewDate">31 dez. 2026</span></div>
+      <div id="community-update-list" class="community-update-list"></div>
+    </section>
+    <section id="community-guide" class="community-page" aria-labelledby="community-guide-title" hidden>
+      <div class="community-heading"><div><h3 id="community-guide-title" data-ci18n="guideTitle">Uma troca sem enganos</h3><p data-ci18n="guideIntro">Uma boa lista torna o encontro mais simples.</p></div></div>
+      <div class="community-guide-grid">
+        <div class="community-guide-card"><h4 data-ci18n="beforeArrange">Antes de combinar</h4><ol><li><b data-ci18n="guideStep1Title">Abre a coleção certa.</b> <span data-ci18n="guideStep1Body">Confirma também o país e a edição.</span></li><li><b data-ci18n="guideStep2Title">Vê o que tens disponível.</b> <span data-ci18n="guideStep2Body">As repetidas prometidas a outra pessoa ficam fora da lista.</span></li><li><b data-ci18n="guideStep3Title">Compara os códigos.</b> <span data-ci18n="guideStep3Body">Usa a lista ou o QR da mesma coleção.</span></li><li><b data-ci18n="guideStep4Title">Confirmem as quantidades.</b> <span data-ci18n="guideStep4Body">Combinem o que cada pessoa entrega antes de alterar o álbum.</span></li></ol><button type="button" class="community-button primary" data-community-action="mylist" data-ci18n="mySwapList">Abrir a minha lista de trocas</button></div>
+        <div class="community-guide-card"><h4 data-ci18n="socialGuideTitle">Leva a comunidade contigo</h4><p data-ci18n="socialShareInfo">Partilha um encontro pelo WhatsApp ou pela aplicação que preferires. A mensagem leva a data, o local e a ligação do organizador.</p><p data-ci18n="socialChooseInfo">Podes partilhar a tua lista de trocas a partir do álbum. Escolhes a conversa e confirmas o envio.</p><button type="button" class="community-button" data-community-action="events" data-ci18n="chooseEvent">Escolher um encontro</button><div class="community-guide-aside"><h4 data-ci18n="beforePhoneChange">Antes de mudar de telemóvel</h4><p data-ci18n="backupReminder">Guarda uma cópia completa das tuas coleções.</p><button type="button" class="community-button" data-community-action="backup" data-ci18n="openBackup">Abrir cópia de segurança</button></div></div>
+      </div>
+    </section>
+    <div class="community-footer"><span data-ci18n="footerSource">Informação com fonte · sem contas de colecionador</span><span data-ci18n="languageScopeNote">Esta escolha de idioma aplica-se à Comunidade. Nesta fase, o álbum continua em português.</span><span id="community-offline"></span></div>
+  </div>
+</dialog>

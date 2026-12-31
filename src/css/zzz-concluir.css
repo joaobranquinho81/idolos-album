@@ -1,0 +1,52 @@
+#finish-open { min-height: 44px; border: 1px solid var(--line); border-radius: 22px; padding: 8px 16px; background: var(--bg); color: var(--ink); font: 700 16px Barlow,system-ui,sans-serif; cursor: pointer }
+body.viewing #finish-open { display: none!important }
+#finish-plan { width: min(760px,calc(100vw - 24px)); max-width: calc(100vw - 24px); max-height: min(92dvh,980px); padding: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--bg); color: var(--ink); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 20px 65px #0005 }
+#finish-plan::backdrop { background: #07180fd1 }
+body.finish-plan-is-open { overflow: hidden }
+#finish-plan .finish-header { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; gap: 18px; align-items: center; padding: 18px 22px; background: var(--band); color: #fff }
+#finish-plan .finish-header p { margin: 0 0 3px; color: #d5e9de; font-size: 13px; font-weight: 600 }
+#finish-plan .finish-header h2 { margin: 0; color: #fff; font-size: 30px; line-height: 1.1 }
+#finish-plan #finish-close { width: 44px; height: 44px; flex: none; padding: 0; border: 1px solid #ffffff70; border-radius: 50%; background: transparent; color: #fff; font: 32px/1 system-ui,sans-serif; cursor: pointer }
+#finish-plan .finish-body { padding: 20px 24px 24px }
+#finish-plan p { overflow-wrap: anywhere }
+#finish-plan .finish-album { margin: 0 0 5px; font-size: 21px; font-weight: 750; line-height: 1.25 }
+#finish-plan .finish-note { margin: 8px 0; color: var(--soft); font-size: 14px; line-height: 1.5 }
+#finish-plan .finish-pending { padding: 12px 14px; border: 1px solid #9b7300; border-radius: 12px; background: #fff5d2; color: #493500; font-size: 14px }
+#finish-plan .finish-problem { padding: 12px 14px; border: 2px solid var(--own); border-radius: 12px; font-weight: 650 }
+#finish-plan .finish-scope { margin: 20px 0; padding: 0; border: 0 }
+#finish-plan .finish-scope legend { margin-bottom: 7px; font-weight: 700 }
+#finish-plan .finish-scope>div { display: flex; gap: 8px; flex-wrap: wrap }
+#finish-plan .finish-scope button { min-height: 44px; padding: 8px 15px; border-radius: 22px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 600 15px Barlow,system-ui,sans-serif; cursor: pointer }
+#finish-plan .finish-scope button[aria-pressed=true] { border-color: var(--band); background: var(--band); color: #fff }
+#finish-plan .finish-overview { margin-top: 20px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel) }
+#finish-plan h3 { margin: 0 0 7px; font-size: 18px; line-height: 1.3 }
+#finish-plan .finish-progress-text { margin: 2px 0 8px; font-size: 15px; font-weight: 600 }
+#finish-plan progress { display: block; width: 100%; height: 12px; accent-color: var(--ok) }
+#finish-plan .finish-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-top: 14px }
+#finish-plan .finish-metrics p { margin: 0; line-height: 1.25 }
+#finish-plan .finish-metrics strong { display: block; font-size: 28px; font-weight: 750 }
+#finish-plan .finish-metrics span { display: block; margin-top: 3px; color: var(--soft); font-size: 13px }
+#finish-plan .finish-complete { margin: 15px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-weight: 700 }
+#finish-plan .finish-section { margin-top: 25px }
+#finish-plan .finish-nearest-card { margin-top: 9px; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--bg) }
+#finish-plan .finish-nearest-card summary { padding: 12px 14px; cursor: pointer; font-weight: 700; overflow-wrap: anywhere }
+#finish-plan .finish-nearest-card summary span { display: inline; margin-left: 8px; color: var(--soft); font-size: 13px; font-weight: 500 }
+#finish-plan .finish-nearest-card p { margin: 0; padding: 0 14px 14px; color: var(--soft); font: 14px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace; white-space: pre-wrap }
+#finish-plan #finish-list { display: block; width: 100%; min-height: 170px; max-height: 380px; resize: vertical; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--bg); color: var(--ink); font: 16px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; overflow-wrap: anywhere; white-space: pre-wrap }
+#finish-plan .finish-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px }
+#finish-plan .finish-actions button { flex: 1 1 200px; min-height: 46px; padding: 10px 14px; border: 1px solid var(--band); border-radius: 23px; background: var(--band); color: #fff; font: 650 15px Barlow,system-ui,sans-serif; cursor: pointer }
+#finish-plan .finish-actions #finish-swap { background: var(--bg); border-color: var(--line); color: var(--ink) }
+#finish-plan .finish-actions button:disabled { cursor: default; opacity: .55 }
+#finish-plan .finish-status { margin: 12px 0 0; font-size: 14px; font-weight: 650 }
+#finish-plan .finish-status:empty { display: none }
+#finish-plan #finish-footnote { margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--line) }
+@media (max-width:480px) {
+  #finish-plan { width: calc(100vw - 16px); max-width: calc(100vw - 16px); max-height: calc(100dvh - 20px); border-radius: 15px }
+  #finish-plan .finish-header { gap: 12px; padding: 15px 16px }
+  #finish-plan .finish-header h2 { font-size: 27px }
+  #finish-plan .finish-body { padding: 17px 16px 20px }
+  #finish-plan .finish-overview { padding: 14px }
+  #finish-plan .finish-metrics { gap: 10px }
+  #finish-plan .finish-metrics strong { font-size: 26px }
+  #finish-plan .finish-metrics span { font-size: 14px }
+}

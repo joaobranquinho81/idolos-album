@@ -1,0 +1,57 @@
+<dialog id="finish-plan" aria-labelledby="finish-title" aria-describedby="finish-intro">
+  <header class="finish-header">
+    <div>
+      <p id="finish-kicker">A tua próxima troca</p>
+      <h2 id="finish-title">Concluir este álbum</h2>
+    </div>
+    <button type="button" id="finish-close" aria-label="Fechar">×</button>
+  </header>
+  <div class="finish-body">
+    <p id="finish-album" class="finish-album"></p>
+    <p id="finish-edition" class="finish-note"></p>
+    <p id="finish-intro" class="finish-note">Vê o que te falta e as repetidas disponíveis na coleção aberta.</p>
+    <p id="finish-pending" class="finish-pending" role="status" hidden></p>
+    <p id="finish-problem" class="finish-problem" role="alert" hidden></p>
+    <div id="finish-content">
+      <fieldset id="finish-scope" class="finish-scope" hidden>
+        <legend id="finish-goal-label">O meu objetivo</legend>
+        <div>
+          <button type="button" id="finish-all" aria-pressed="true">Todos os códigos</button>
+          <button type="button" id="finish-base" aria-pressed="false">Só a coleção base</button>
+        </div>
+      </fieldset>
+      <section class="finish-overview" aria-labelledby="finish-progress-label">
+        <h3 id="finish-progress-label">O teu progresso</h3>
+        <p id="finish-progress-text" class="finish-progress-text"></p>
+        <progress id="finish-progress" max="100" value="0" aria-labelledby="finish-progress-label finish-progress-text"></progress>
+        <div class="finish-metrics">
+          <p><strong id="finish-missing-count">0</strong><span id="finish-missing-label">em falta</span></p>
+          <p><strong id="finish-available-count">0</strong><span id="finish-available-label">repetidas disponíveis</span></p>
+          <p><strong id="finish-promised-count">0</strong><span id="finish-promised-label">repetidas prometidas</span></p>
+        </div>
+        <p id="finish-scope-note" class="finish-note"></p>
+        <p id="finish-distinct-note" class="finish-note"></p>
+        <p id="finish-autographs" class="finish-note" hidden></p>
+        <p id="finish-complete" class="finish-complete" hidden></p>
+      </section>
+      <section id="finish-nearest-section" class="finish-section" aria-labelledby="finish-nearest-title">
+        <h3 id="finish-nearest-title">Secções com menos códigos em falta</h3>
+        <p id="finish-nearest-note" class="finish-note">Escolhe uma secção para ver os códigos que te faltam.</p>
+        <div id="finish-nearest"></div>
+      </section>
+      <section class="finish-section" aria-labelledby="finish-list-label">
+        <h3 id="finish-list-label">A tua lista de códigos em falta</h3>
+        <p id="finish-list-note" class="finish-note">Copia esta lista para a leres ou enviares a outra pessoa. Confirma a mesma coleção e edição antes de trocar.</p>
+        <textarea id="finish-list" readonly rows="8" aria-labelledby="finish-list-label" spellcheck="false"></textarea>
+        <div class="finish-actions">
+          <button type="button" id="finish-copy">Copiar os códigos em falta</button>
+          <button type="button" id="finish-swap">Abrir modo de troca</button>
+        </div>
+        <p id="finish-tool-language" class="finish-note" hidden></p>
+        <p id="finish-draft" class="finish-note" hidden></p>
+      </section>
+    </div>
+    <p id="finish-status" class="finish-status" aria-live="polite"></p>
+    <p id="finish-footnote" class="finish-note">Este plano usa as quantidades e promessas que já estão no teu álbum. A disponibilidade da outra pessoa precisa de confirmação.</p>
+  </div>
+</dialog>

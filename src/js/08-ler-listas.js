@@ -35,6 +35,10 @@ function readFriend(text, fallback) {
   if (SET.readFriend) return SET.readFriend(text, fallback);
   const spares = new Set(), needs = new Set(), unknown = [];
   let mode = fallback;
+  // In a marked list, the exact first line is a title, even if it contains a card number.
+  // Unmarked plain-number input keeps its existing interpretation.
+  const lines = text.split("\n");
+  if (lines[0]?.trim() === COL.title && lines.some((line) => line.trim() === LIST_MARK)) text = lines.slice(1).join("\n");
   const parts = text.replace(/n[ãa]o\s+tenho/gi, "faltam").split(new RegExp("\\n|(?=" + NEED.source + "|" + SPARE.source + ")", "i"));   // both lists may come in one line
   for (const raw of parts) {
     const u = raw.toUpperCase(), n = u.search(NEED), s = u.search(SPARE);

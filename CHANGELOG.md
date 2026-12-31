@@ -1,5 +1,17 @@
 # Alterações
 
+## Em revisão · candidato `20261231-v10-finish-plan`
+
+Este incremento parte do ramo de revisão da versão 2, no commit `1d5530bfd1b8ab48360774ec4f39cc0d5421fcb8`. Não atualiza o `main` nem a página familiar.
+
+- Plano **Concluir este álbum / Finish this album**, com códigos em falta, objetivo completo ou base quando o catálogo o permite, repetidas livres depois das promessas e secções com menos códigos em falta.
+- Listas copiadas com o formato e a identidade da coleção existentes. O plano abre o modo de troca e não altera o inventário.
+- Comunidade em português e inglês, com cinco eventos verificados, favoritos locais, calendário e partilha escolhida pela pessoa.
+- Duplo envio simultâneo de uma promessa passa a gravar uma só vez. Secções incompletas nunca mostram 100%.
+- Testes 33 e 35 aguardam o resultado da gravação, mantendo as mesmas verificações. Os testes 01–32, incluindo o teste 02, não foram alterados neste incremento. Novo percurso 37 para o plano de conclusão.
+
+Resultados e limites: [verificação do plano](docs/VERIFICATION-FINISH-PLAN-2026-12-31.md) e [plano de colaboração](docs/COLLECTIBLES-COLLABORATION.md).
+
 ## Em revisão · candidato `20261231-v7-pr`
 
 Base: commit `0a2d7594d60f78cb8a308aef700594579d8e8730`. Estas alterações estão num ramo de revisão; não representam uma atualização dos sites publicados.
