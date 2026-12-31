@@ -2,6 +2,8 @@
 
 Adds an optional PT/EN release directory, reviewed catalogue installation, separate editorial release metadata, and safe unknown-availability handling in shared lists/QR. Current new release entries remain checklist-pending; no automatic installation or family deployment.
 
+Final review corrections: edited list-like headings that cannot be parsed now produce a warning instead of silently hiding their codes. A fresh reservation failure during QR generation clears both QR displays and refreshes all visible availability text without a recursive draw or storage write. Final Node checks: 12 service-worker, 123 regressions and 162 feature checks. Exact-commit browser scope is recorded in docs/COLLECTION-LIBRARY-2026-12-31.md.
+
 # Alterações
 
 ## Em revisão · candidato `20261231-v10-finish-plan`

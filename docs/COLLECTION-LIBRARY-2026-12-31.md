@@ -32,14 +32,14 @@ This increment also resolves PR2 follow-ups N2/N3. Recognised decorated headings
 
 ## Verification
 
-Public generated index SHA256: `cf36c48c925c085d07c1d8c84f588eded4c74210fe59e3c546f1b2ce6d0cc792`.
+Public generated index SHA256: `ebb49e0324200aa99d6bd8da5355e4697b930fe2799e528c272c808106042d97`.
 
 - Reproducible build and 12 service-worker checks passed.
 - All 123 existing Node regressions passed.
-- All 147 Community/completion/library feature checks passed: the previous 104, plus 19 directory-model, 14 actual UI/importer-integration and 10 sharing-status groups.
+- All 162 Community/completion/library feature checks passed: the previous 104, plus 19 directory-model, 14 actual UI/importer-integration, 10 sharing-status, 10 edited-heading and 5 QR read-failure groups.
 - All 39 browser test files parse. Original journeys 01–38 remain byte-identical to PR2; test02 remains `131c9fa787dfda91a9565cae7b7689a4f124ca7cc47808b35e0b9e02f109fdd6`.
 - New journey39 uses the real five-entry seed and invented existing holdings. It checks both entry points, PT/EN, filters, source/details, absence of Add for pending entries, unchanged raw saved records, focus, mobile width and built-in opening.
 
-At preparation time the local automated browser executable is unavailable. Journey39 is awaiting an independent run at the new exact commit; this document does not claim that result in advance. Node tests exercise the actual ready-catalogue installer with invented exact-code definitions, without presenting those examples as real publisher collections.
+Independent Claude review at f1539d33287740e3b601ba613edc22575f900b77 passed journey39 once, all 12/123/147 Node checks at that head, and browser probes for PT/EN review/cancel/add/update, preservation, pending-state refusal, damaged registry, 320/360/390px widths and QR failures. The review found two low-severity issues. This increment reports suspicious skipped edited headings through the existing warning path and refreshes the header/copy/share/reservation status on a late QR read failure, without another QR redraw or storage write. Its 15 added Node checks pass. A bounded final L1/L2 browser check is pending; the earlier browser result is not transferred to this changed source. The local automated browser executable remains unavailable. Real-image, physical-phone and offline-upgrade coverage is not claimed.
 
 Physical Android/iPhone, photo-reader fixture, final full public/sharing suites and offline upgrade remain production gates. Main and existing family deployments are outside this draft change. Capacity for millions of users has not been demonstrated or load-tested.

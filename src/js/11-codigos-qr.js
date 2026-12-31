@@ -32,16 +32,27 @@ function renderQr() {
   const payload = qrShown || mineShown ? packList() : null;
   const unavailable = "A disponibilidade para troca está por confirmar. O código QR não está disponível até ser possível ler as cartas prometidas.";
   const message = (box, text) => { cancelQrDraw(box); box.innerHTML = "<p>" + esc(text) + "</p>"; };
-  for (const [on, box, btn, label] of [[qrShown, "qr", "qrbtn", "código QR"], [mineShown, "qr2", "showmine", "o meu código QR"]]) {
+  const displays = [[qrShown, "qr", "qrbtn", "código QR"], [mineShown, "qr2", "showmine", "o meu código QR"]];
+  const showUnavailable = () => {
+    // A fresh read can fail after render() has finished, while the QR library loads.
+    // Update these status surfaces directly: render() would start another QR draw.
+    for (const [on, box] of displays) if (on) message($(box), unavailable);
+    if (typeof renderTop === "function") renderTop();
+    $("swap").value = swapText(); $("wa").href = waLink($("swap").value);
+    renderPromises();
+  };
+  if (payload === null && (qrShown || mineShown)) showUnavailable();
+  for (const [on, box, btn, label] of displays) {
     $(box).classList.toggle("on", on);
     $(btn).textContent = (on ? "Esconder " : "Mostrar ") + label;
     $(btn).setAttribute("aria-expanded", String(on));
     if (!on) { cancelQrDraw($(box)); continue; }
-    if (payload === null) { message($(box), unavailable); continue; }
+    if (payload === null) continue;
     drawQr(payload, $(box), plainQr ? "Lê com a câmara do telemóvel, ou com a página do álbum, para ver esta lista de trocas." : "No outro telemóvel: abre esta coleção, toca em Trocar e em Ler o código QR do outro.", () => {
       const latest = packList();
       if (latest === payload) return true;
-      message($(box), latest === null ? unavailable : "A lista mudou. Fecha e volta a mostrar o código QR.");
+      if (latest === null) showUnavailable();
+      else message($(box), "A lista mudou. Fecha e volta a mostrar o código QR.");
       return false;
     });
   }
