@@ -6,16 +6,16 @@ The current candidate passes the local build, service-worker and Node checks bel
 
 Generated `app/index.html` SHA256:
 
-`4e0c802223662723bfc11778fb4a5e4cb4cfce3127181706cdb055a49a5a54af`
+`e6d86754cdc049fe25af597719c1e7f4e2206d16478d3a6919b423819167b7ef`
 
 | Check | Result | Local evidence |
 |---|---:|---|
-| Generated app matches source | Passed | `build-and-sw-final.log` |
-| Service-worker checks | 12 passed | `build-and-sw-final.log` |
-| Existing Node regressions | 123 passed | `regression-final.log` |
-| Community and completion checks | 101 passed | `features-final.log` |
+| Generated app matches source | Passed | `build-n1.log` |
+| Service-worker checks | 12 passed | `service-worker-n1.log` |
+| Existing Node regressions | 123 passed | `regression-n1.log` |
+| Community and completion checks | 104 passed | `features-n1.log` |
 
-All three commands completed with exit code 0. The regression total includes five original synchronous-save/recovery checks and 118 Node test cases. The 101 new-feature checks comprise 12 Community model, 4 language, 15 completion model, 14 actual-parser sharing, 8 form/percentage guards, 8 save-state/UI, 18 reservation-read, 11 trust-status/parser and 11 full-backup-read checks. These tests execute actual source modules.
+All four commands completed with exit code 0. The regression total includes five original synchronous-save/recovery checks and 118 Node test cases. The 104 new-feature checks comprise 12 Community model, 4 language, 15 completion model, 14 actual-parser sharing, 8 form/percentage guards, 8 save-state/UI, 18 reservation-read, 11 trust-status/parser and 14 full-backup-read checks. These tests execute actual source modules.
 
 Original browser journeys **01–32 are byte-identical** to the existing PR 1 source. Test 02 remains unchanged, with SHA256:
 
@@ -74,3 +74,11 @@ Physical Android/Chrome and iPhone/Safari remain unverified, including immediate
 Community currently contains **five existing event records: four GB and one PT**, with the existing source, date, language, filtering and calendar rules. The global-events pilot, event-candidate schema and trust/postal-swap documents are separate proposals; they do not add runtime countries, live matching, identity verification, payments, authentication services or automatic publishing.
 
 Main-album translation, generic imported photographs, a reviewed catalogue installation directory and quantity-aware group swaps remain planned work. Existing QR size limits and the copy-text fallback remain relevant; Mundial's compact QR carries missing/spare flags rather than exact available-copy quantities.
+
+## Subsequent exact-commit review and recovery-undo correction
+
+Claude independently ran build, 12 service-worker checks, 123 regressions, 101 feature checks and browser journeys 02/33/35/37/38 once at `bd43c703cecaa8e4105a0e60d7d7e7f7772f4f0c`: all passed. Its probes confirmed R1–R6 fixed, but found a pre-existing recovery-undo defect: restoring a good full backup over unreadable reservations, then undoing, discarded the original unreadable bytes.
+
+The current source preserves the exact raw reservation string (including absence) in the local before-image and restores it on undo. Legacy before-images remain supported. Three new source tests cover corrupt bytes/unknown availability, exact valid bytes/absence, and legacy before-images. The current build, 12 service-worker checks, 123 regressions and 104 feature checks pass. The limited browser check of this N1 amendment remains pending; earlier browser results apply only to their pinned commits.
+
+Known lower-priority follow-up: decorated spares headings in marked messages may be skipped; unknown availability is not carried consistently by Mundial QR and imported-catalogue wording. These do not authorise public release. Physical phones, photo-reader fixtures, offline upgrade and final full public/sharing runs remain release gates.

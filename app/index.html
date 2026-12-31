@@ -3351,7 +3351,7 @@ function restoreFull(copy) {
   const catalogueRaw = localStorage.getItem(CATALOGUE_KEY), catalogues = new Map(Catalogues.registry(catalogueRaw).map((d) => [d.id, d]));
   if (copy.parts.some((p) => p.catalogue)) before.catalogues = catalogueRaw;
   for (const p of copy.parts) {
-    before.parts.push({ id: p.c.id, owned: positive(tally(storedList(movesKey(p.c)), p.known)), promises: storedList(promisesKey(p.c)), ...(p.catalogue && { catalogueNew: !catalogues.has(p.c.id) }) });
+    before.parts.push({ id: p.c.id, owned: positive(tally(storedList(movesKey(p.c)), p.known)), promises: storedList(promisesKey(p.c)), promisesRaw: localStorage.getItem(promisesKey(p.c)), ...(p.catalogue && { catalogueNew: !catalogues.has(p.c.id) }) });
     entries[movesKey(p.c)] = movesToReach(p.c, p.known, p.target, p.moves);
     entries[promisesKey(p.c)] = p.promises.length ? JSON.stringify(p.promises) : null;
     if (p.c.own) own.set(p.c.id, ownEntry(p.c));
@@ -3368,7 +3368,12 @@ function undoFull() {
   for (const p of before.parts) {
     const c = collections().find((x) => x.id === p.id); if (!c) continue;
     entries[movesKey(c)] = movesToReach(c, codesOf(c), p.owned, []);
-    entries[promisesKey(c)] = p.promises.length ? JSON.stringify(p.promises) : null;
+    // A recovery may replace damaged data. Undo must restore those exact unknown
+    // bytes, not reinterpret them as no promises. Older undo snapshots stay valid.
+    if (Object.prototype.hasOwnProperty.call(p, "promisesRaw")) {
+      if (p.promisesRaw !== null && typeof p.promisesRaw !== "string") return writeProblem("A cópia anterior à reposição está estragada. Nada foi mudado.");
+      entries[promisesKey(c)] = p.promisesRaw;
+    } else entries[promisesKey(c)] = p.promises.length ? JSON.stringify(p.promises) : null;
     // a collection that only came with the copy leaves the list again; its history stays saved
   }
   const came = before.parts.filter((p) => !Object.keys(p.owned).length && !before.own.some((o) => o.id === p.id)).map((p) => p.id);

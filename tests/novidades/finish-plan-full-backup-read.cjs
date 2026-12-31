@@ -226,3 +226,47 @@ test('valid complete restore and undo still recover the original quantities and 
   assert.deepEqual(JSON.parse(f.values.get(PROMISE)), original);
   assert.equal(f.values.has('colecoes-antes-da-reposicao'), false);
 });
+
+test('undo of a recovery restores every original unreadable promise byte and unknown availability', async () => {
+  const source = fixture({ [MOVE]: JSON.stringify([move('saved', { '5': 3 })]), [PROMISE]: JSON.stringify([{ who: 'Saved', code: '5', n: 1 }]), [WC_MOVE]: JSON.stringify([move('saved-w', { 'POR 15': 2 })]), [WC_PROMISE]: '[]' });
+  for (const raw of ['{broken', 'null', '{}', '[{"who":"","code":"5","n":1}]']) {
+    const f = fixture({ [MOVE]: JSON.stringify([move('current', { '7': 4 })]), [PROMISE]: raw, [WC_PROMISE]: raw });
+    await f.choose(source.run('JSON.stringify(makeFullCopy())')); await f.confirm();
+    const before = JSON.parse(f.values.get('colecoes-antes-da-reposicao'));
+    assert.equal(before.parts.find(p => p.id === 'idolos').promisesRaw, raw);
+    assert.equal(before.parts.find(p => p.id === 'mundial26').promisesRaw, raw);
+    await f.undo();
+    assert.equal(f.values.get(PROMISE), raw); assert.equal(f.values.get(WC_PROMISE), raw);
+    assert.deepEqual(f.json('positive(tally(readStoredMoves()))'), { '7': 4 });
+    f.run('MOVES=readStoredMoves();applyMoves();loadPromises();');
+    assert.equal(f.run('readPromiseSnapshot().ok'), false);
+    assert.ok(f.run('promiseReadProblem'));
+    assert.equal(f.run('freeSpares("7")'), 0, 'unknown availability must not be shown as three free copies');
+    assert.equal(f.values.has('colecoes-antes-da-reposicao'), false);
+  }
+});
+
+test('undo preserves absence and exact whitespace of valid promise storage', async () => {
+  const source = fixture({ [MOVE]: JSON.stringify([move('saved', { '5': 2 })]), [PROMISE]: '[]' });
+  for (const raw of [undefined, '[]', '  [ { "who": "Original", "code": "7", "n": 1 } ]\n']) {
+    const seed = { [MOVE]: JSON.stringify([move('current', { '7': 3 })]) };
+    if (raw !== undefined) seed[PROMISE] = raw;
+    const f = fixture(seed); await f.choose(source.run('JSON.stringify(makeFullCopy())')); await f.confirm(); await f.undo();
+    assert.equal(f.values.get(PROMISE), raw);
+    f.run('MOVES=readStoredMoves();applyMoves();loadPromises();');
+    assert.equal(f.run('readPromiseSnapshot().ok'), true);
+    assert.equal(f.run('freeSpares("7")'), raw?.includes('Original') ? 1 : 2);
+  }
+});
+
+test('legacy undo snapshots without a raw promise field remain supported', async () => {
+  const original = [{ who: 'Original', code: '7', n: 1 }];
+  const f = fixture({ [MOVE]: JSON.stringify([move('current', { '7': 3 })]), [PROMISE]: JSON.stringify(original) });
+  const source = fixture({ [MOVE]: JSON.stringify([move('saved', { '5': 2 })]), [PROMISE]: '[]' });
+  await f.choose(source.run('JSON.stringify(makeFullCopy())')); await f.confirm();
+  const before = JSON.parse(f.values.get('colecoes-antes-da-reposicao'));
+  for (const part of before.parts) delete part.promisesRaw;
+  f.values.set('colecoes-antes-da-reposicao', JSON.stringify(before)); await f.undo();
+  assert.deepEqual(f.json('positive(tally(readStoredMoves()))'), { '7': 3 });
+  assert.deepEqual(JSON.parse(f.values.get(PROMISE)), original);
+});
