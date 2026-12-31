@@ -2,7 +2,7 @@
   "schema": "collectibles.community/1",
   "contentRevision": 1,
   "checkedOn": "2026-12-31",
-  "audience": "owner-private-preview",
+  "audience": "public-source-review",
   "events": [
     {
       "id": "evt-local-ukcs-norwich-009",

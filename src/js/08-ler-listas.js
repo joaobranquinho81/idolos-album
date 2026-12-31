@@ -35,10 +35,15 @@ function readFriend(text, fallback) {
   if (SET.readFriend) return SET.readFriend(text, fallback);
   const spares = new Set(), needs = new Set(), unknown = [];
   let mode = fallback;
-  // In a marked list, the exact first line is a title, even if it contains a card number.
-  // Unmarked plain-number input keeps its existing interpretation.
+  // A marked list can have a greeting before its title. Remove only the first
+  // exact title before a list header; the same number inside the items is a card.
+  // Unmarked input or a marker without a header keeps its existing interpretation.
   const lines = text.split("\n");
-  if (lines[0]?.trim() === COL.title && lines.some((line) => line.trim() === LIST_MARK)) text = lines.slice(1).join("\n");
+  if (lines.some((line) => line.trim() === LIST_MARK)) {
+    const header = lines.findIndex((line) => line.trim() !== COL.title && /^\s*(?:repetid[ao]s?|spares?|duplicates?|faltam|faltas?|missing|needs?)(?:\s*\([^)]*\))?\s*:/i.test(line));
+    const title = lines.findIndex((line, index) => index < header && line.trim() === COL.title);
+    if (title >= 0) { lines.splice(title, 1); text = lines.join("\n"); }
+  }
   const parts = text.replace(/n[ãa]o\s+tenho/gi, "faltam").split(new RegExp("\\n|(?=" + NEED.source + "|" + SPARE.source + ")", "i"));   // both lists may come in one line
   for (const raw of parts) {
     const u = raw.toUpperCase(), n = u.search(NEED), s = u.search(SPARE);
@@ -89,7 +94,7 @@ function swapText() {
     (pt ? W("Repetidas: ") : "Spares: ") + (line(spares.filter((c) => !isAuto(c))) || none),
     autos && (pt ? "Autógrafos repetidos (só troco por autógrafo): " : "Spare autographs (swapped only for an autograph): ") + autos,
     (pt ? "Faltam (" : "Missing (") + missing.length + (pt ? " de " : " of ") + ALL.length + "): " + (SET.ranges(missing, "-") || none),
-    COL.catalogue ? LIST_MARK : ""
+    COL.catalogue || COL.own ? LIST_MARK : ""
   ].filter(Boolean).join("\n");
 }
 const copyLine = (count) => COL.title + (COL.catalogue ? " · " + COL.mark.replace(/TROCA$/, "COPIA") : "") + " · cópia: " + (SET.text(Object.fromEntries(ALL.map((c) => [c, count(c)])), { times: "x", comma: " " }) || "-");

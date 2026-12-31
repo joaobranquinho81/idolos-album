@@ -8,7 +8,9 @@ Este incremento parte do ramo de revisão da versão 2, no commit `1d5530bfd1b8a
 - Listas copiadas com o formato e a identidade da coleção existentes. O plano abre o modo de troca e não altera o inventário.
 - Comunidade em português e inglês, com cinco eventos verificados, favoritos locais, calendário e partilha escolhida pela pessoa.
 - Duplo envio simultâneo de uma promessa passa a gravar uma só vez. Secções incompletas nunca mostram 100%.
-- Testes 33 e 35 aguardam o resultado da gravação, mantendo as mesmas verificações. Os testes 01–32, incluindo o teste 02, não foram alterados neste incremento. Novo percurso 37 para o plano de conclusão.
+- O aviso do plano desaparece quando uma gravação recupera. Promessas ilegíveis deixam de aparecer como repetidas livres e não são substituídas por uma nova promessa.
+- As mensagens das coleções próprias levam a identidade da lista. Números no título, mesmo depois de uma saudação, não viram cromos numa lista identificada.
+- Testes 33 e 35 aguardam o resultado da gravação, mantendo as mesmas verificações. Os testes 01–32, incluindo o teste 02, não foram alterados neste incremento. Novos percursos 37 e 38 para o plano de conclusão e as correções da revisão independente.
 
 Resultados e limites: [verificação do plano](docs/VERIFICATION-FINISH-PLAN-2026-12-31.md) e [plano de colaboração](docs/COLLECTIBLES-COLLABORATION.md).
 

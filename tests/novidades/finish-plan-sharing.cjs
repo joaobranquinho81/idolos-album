@@ -39,11 +39,15 @@ function fixture(options = {}) {
     if (name === '02-idolos.js') code = code.replace('{/*CARTAS*/}', fs.readFileSync(path.join(root, 'src/dados/idolos.json'), 'utf8'));
     run(code);
   }
-  run('let state={lang:"pt",para:"PRIVATE_RECIPIENT_71bf",friend:"PRIVATE_FRIEND_TEXT_19dd"}; let PROMISES=[{who:"PRIVATE_RECIPIENT_71bf",code:ALL[0],n:1}];');
+  run('let state={lang:"pt",para:"PRIVATE_RECIPIENT_71bf",friend:"PRIVATE_FRIEND_TEXT_19dd"}; let PROMISES=[{who:"PRIVATE_RECIPIENT_71bf",code:ALL[0],n:1}]; let fixtureQuantities={}; const held=code=>fixtureQuantities[code]||0; const freeSpares=code=>Math.max(0,held(code)-1);');
   const json = (expression) => JSON.parse(run('JSON.stringify(' + expression + ')'));
   return {
     get writes() { return writes; },
     codes: json('ALL'),
+    marker: run('LIST_MARK'),
+    share(quantities, language) {
+      return run(`fixtureQuantities=${quote(quantities)}; state.lang=${quote(language)}; swapText()`);
+    },
     make(missing, language, includeOptional = true, promised = {}) {
       return run(`(() => {
         const missing = new Set(${quote(missing)});
@@ -146,6 +150,43 @@ test('Marked custom lists do not turn title numbers or list-like title words int
       assertNeeds(f, f.make([], language), []);
     }
   }
+});
+
+test('Normal custom swap text marks its identity and does not create a spare from Euro 24', () => {
+  for (const title of ['Euro 24', '7', 'Missing spares album 24']) {
+    const f = fixture({ custom: { id: 'ctestfixture', title, total: 30, word: 'carta' } });
+    const quantities = Object.fromEntries(f.codes.map(code => [code, code === '7' ? 2 : 1]));
+    for (const language of ['pt', 'en']) {
+      const text = f.share(quantities, language);
+      assert.ok(text.endsWith('\n' + f.marker), 'custom text includes its canonical list marker');
+      for (const greeting of ['', 'Olá!\n', 'Hello!\n\n']) {
+        assert.deepEqual(f.read(greeting + text), { wrongCollection: '', needs: [], spares: ['7'], unknown: [] });
+      }
+    }
+    assert.equal(f.writes, 0);
+  }
+});
+
+test('A greeting before a marked PT/EN completion plan does not turn the custom title into a card', () => {
+  for (const title of ['Euro 24', '7', 'Missing spares album 24']) {
+    const f = fixture({ custom: { id: 'ctestfixture', title, total: 30, word: 'carta' } });
+    for (const language of ['pt', 'en']) {
+      const text = f.make(['5', '9'], language);
+      for (const greeting of ['Olá!\n', 'Hello!\n\n']) assertNeeds(f, greeting + text, ['5', '9']);
+    }
+  }
+});
+
+test('Only a title before the first list header is removed; a matching code inside the list remains', () => {
+  const f = fixture({ custom: { id: 'ctestfixture', title: '7', total: 30, word: 'carta' } });
+  for (const header of ['Faltam:', 'Missing:']) {
+    // The second 7 is an item, even though it is also the collection title.
+    assertNeeds(f, 'Olá!\n7\n' + header + '\n7\n5\n' + f.marker, ['7', '5']);
+    // There is no title before this header: the first matching 7 is an item.
+    assertNeeds(f, 'Olá!\n' + header + '\n7\n5\n' + f.marker, ['7', '5']);
+  }
+  // A marker without a header is insufficient evidence to remove a number.
+  assert.deepEqual(f.read('7\n' + f.marker), { wrongCollection: '', needs: [], spares: ['7'], unknown: [] });
 });
 
 test('A custom numeric title does not suppress an ordinary unmarked standalone card input', () => {

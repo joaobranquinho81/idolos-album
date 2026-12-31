@@ -30,7 +30,7 @@ The family deployment needs its actual current source, configuration and binding
 
 ## How ChatGPT and Claude collaborate
 
-João authorised direct collaboration using his existing Claude subscription. A real independent review was requested and received through his signed-in Claude session; no new API subscription or billed gateway request was used. Claude's PR 1 review concerns the pinned public source baseline identified above. Its findings and subsequent completion-plan feedback informed this candidate; that is not approval of a later commit or a claim that Claude has tested the final deployment.
+João authorised direct collaboration using his existing Claude subscription. Real independent reviews were requested and received through his signed-in Claude session; no new API subscription or billed gateway request was used. The first review concerned the PR 1 baseline. The second checked PR 2 at `8e90f3552d1bc925ebd2dfdc4e95ffd382c5fcf7`, including full browser runs. Each result remains tied to the tested source, rather than being treated as approval of a later commit or the family deployment.
 
 The shared source and review record should be GitHub. Work in small increments:
 
@@ -71,8 +71,18 @@ These corrections do not constitute a release approval. In particular, a passing
 
 - A proposed plain-text `Missing: 2` heading could be parsed as sticker number 2. The new export uses the existing parenthesised-count header, collection formatter and canonical list marker.
 - The proposed Portuguese `Em falta:` heading was not a recognised imported-catalogue list header. It now uses the existing `Faltam (...)` grammar.
-- A number in a custom collection's title could enter the legacy list parser. Marked lists now remove their exact first-line title before reading codes. Unmarked number input keeps its previous interpretation.
+- A number in a custom collection's title could enter the legacy list parser. Custom swap messages now include their canonical list marker. In a marked list, the first exact title before a recognised list header is removed, including after a greeting; matching numbers inside the item list and unmarked input retain their interpretation.
 - A language change that could not be saved in local storage initially applied only to Community. The effective language now also travels in a page event, so the completion plan can use the current visit's choice.
+
+### Second independent review
+
+At commit `8e90f3552d1bc925ebd2dfdc4e95ffd382c5fcf7`, Claude reported 123 existing regression checks, 12 service-worker groups and 50 Community/completion groups passing. Its desktop Chromium runs reported 35 public-build journeys passing with two sharing cases skipped, and 37 passing in the scratch sharing build. Journey 18 exits without its missing photo fixture, so exercised coverage is 34 and 36 journeys respectively. Journeys 02, 33, 35 and 37 passed five repeated runs. Browser clipboard and the explicit manual-selection fallback were exercised there.
+
+Extra probes caught four issues beyond that suite: a failed-save warning remaining after successful retry; unreadable reservations interpreted as zero; a number in an unmarked custom-title line becoming a spare; and a greeting defeating first-line title removal. These were accepted and amended with focused tests. The amended source still requires its own focused browser result; the earlier green suite is not used to certify a later change.
+
+The conservative reservation failure behaviour hides the entire completion plan and disables copying until the reservations are readable. This is stricter than Claude's suggestion to retain the otherwise-valid missing list. Ordinary album display and additions remain available; the unreadable reservation bytes must not be overwritten by a new reservation. No automatic repair is attempted.
+
+The Community JSON `audience` value now says `public-source-review`: it contains public organiser listings and source links, not private collector records. This corrects development metadata from the earlier owner-only preview. It does not change any Site access settings or authorise a family/public deployment.
 
 ## Acceptance criteria
 
@@ -85,7 +95,9 @@ These corrections do not constitute a release approval. In particular, a passing
 - Opening, filtering, copying or closing the plan does not create or modify an inventory movement.
 - Include pending taps in the displayed snapshot and visibly distinguish changes still awaiting a successful save.
 - Recompute the open view after the existing album render. Do not interfere with synchronous exit saving.
+- Refresh the open view when a save fails or recovers, without requiring a user action or an unrelated render.
 - If inventory is unreadable or recovery is pending, show an unavailable plan rather than treating unknown quantities as zero.
+- Fresh-read reservations for each visible plan snapshot; unreadable reservations must never be advertised as zero or as available duplicates.
 
 ### Sharing and edition
 

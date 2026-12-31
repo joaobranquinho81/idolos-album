@@ -1,41 +1,65 @@
 # Completion-plan candidate verification — 31 December 2026
 
-This records a development candidate based on public PR 1 commit `1d5530bfd1b8ab48360774ec4f39cc0d5421fcb8`. It is not a production or physical-phone acceptance certificate.
+This records draft PR 2, based on PR 1 commit `1d5530bfd1b8ab48360774ec4f39cc0d5421fcb8`. It is not a production or physical-phone acceptance certificate. Main and the family deployment are outside this change.
 
-## Executed in the implementation workspace
+## Latest amended source: locally executed
 
-- Reproducible generated HTML/service worker: `python3 construir.py --verificar` passed.
-- Existing Node regression suite: 123 checks passed.
-- Service-worker suite: 12 checks passed.
-- Community and completion suites: 50 test groups passed, including the actual existing list parsers and the promise-form handlers.
-- Syntax checks for repaired browser tests 33/35 and new journey 37 passed.
-- Test 02 is byte-identical to the PR 1 source, SHA256 `131c9fa787dfda91a9565cae7b7689a4f124ca7cc47808b35e0b9e02f109fdd6`.
+Generated public app/index.html SHA256: `5dd06bebafefe1ad56b621aa4395f3790bf8bc6547d398d44ab210d0b35d27d5`.
 
-## Independent review of the previous PR 1 head
+| Check | Result |
+|---|---:|
+| Reproducible build verification | Passed |
+| Existing Node regressions | 123 passed |
+| Service-worker groups | 12 passed |
+| Community and completion checks | 76 passed |
+| New browser journey 38 syntax | Passed |
 
-Claude inspected public source at `1d5530bfd1b8ab48360774ec4f39cc0d5421fcb8` in the user's existing subscription session. Claude reported build, all 123 Node and all 12 service-worker checks passing. Its original browser run reported 32 passing, 2 failing (33 and 35), and 2 sharing cases skipped; a separate sharing build passed journeys 16, 17 and 32. These are results for the previous PR 1 head, not this candidate.
+The 76 checks comprise 12 Community model, 4 language, 15 completion-model, 14 real-parser sharing, 8 core-form/percentage, 8 save-state/UI and 15 strict-reservation checks. Node tests call actual source functions, including the original synchronous tap write and the guarded undo, swap and reservation paths.
 
-Claude reproduced overlapping promise submissions producing two reservations and a 251/252 section displaying 100%. Both have been independently reproduced and corrected in this candidate, with eight targeted tests. Tests 33/35 now wait for the completed persistence operation or visible result; all their original assertions are unchanged. Tests 01–32, including the immediate-reload test 02, are unchanged in this increment.
+Browser journeys 01–32 remain byte-identical to the PR 1 source. Test 02 SHA256 remains `131c9fa787dfda91a9565cae7b7689a4f124ca7cc47808b35e0b9e02f109fdd6`. Journeys 33/35 retain all original assertions and now wait for persisted data or visible results. Journey 37 tests the completion workflow; new journey 38 covers review defects and their recovery.
 
-## Managed-browser observations of the current preview
+## Independent execution at the previous PR 2 head
 
-A real browser at 390px iframe width showed the completion plan in English and Portuguese, correct counts for invented local data (6/314 unique, 10 copies, 3 available duplicate copies, 1 promised), the exact marked missing-list format, and the existing duplicate-selection swap mode. The dialog had no horizontal overflow. The main album remains Portuguese.
+Claude used the user's existing paid subscription session to inspect and run public commit `8e90f3552d1bc925ebd2dfdc4e95ffd382c5fcf7` (generated index SHA256 `9f3d12d857b7e170105fe9e45539625da36fa4a3dc3584155910c10bb7c1cff6`). Its environment was Node 22.24.0, Playwright 1.63.0 and headless desktop Chromium 159.
 
-The copy button reported success, but a remote-browser keyboard paste inserted the session's previous native clipboard text. That does not establish a successful end-to-end system clipboard test. Journey 37 checks the browser clipboard or explicit manual selection fallback in a standard Playwright environment. No claim of physical-device validation is made.
+| Reported execution | Result |
+|---|---:|
+| Build verification | Passed |
+| Existing regressions / service worker / new-feature groups | 123 / 12 / 50 passed |
+| Public build browser harness | 35 passed, 0 failed, 2 sharing cases skipped |
+| Scratch sharing build browser harness | 37 passed, 0 failed, 0 skipped |
+| Journeys 02, 33, 35, 37 repeated five times | All passed |
 
-## Full browser suite still required on this candidate
+Journey 18 exits early because its back-5.jpg fixture is absent. Actual exercised coverage was therefore **34 public journeys and 36 sharing journeys**, not all harness-labelled passes. Claude also exercised exact browser clipboard contents and the explicit manual-selection fallback. Its extra probes found issues not covered by that green suite.
 
-The local runner stops before tests execute because the installed Playwright browser executable is absent. The system Chromium path is only a launcher for a missing executable. One normal official Playwright download attempt received HTTP 403 and was stopped. No alternate network route was used. Therefore this workspace has executed zero automated browser journeys for this candidate, and does not claim all 37 passed.
+These are received independent results for the pinned previous head. They do not certify the amended source above, a real phone, the private photograph pack or Martim's deployment.
 
-Run in an environment with the declared Playwright browser installed:
+## Findings corrected after that review
 
-```bash
-npm test
-node tests/navegador/apoio/run.mjs --only=02,33,35,37 --json=finish-browser-results.json
-```
+| Finding | Amended behaviour | Focused evidence |
+|---|---|---|
+| D1: an open plan retained the failed-save warning after a successful automatic retry | Save-state transitions notify the plan after state and header changes. The movement write stays synchronous before the first await. | Actual-source status tests; browser journey 38 keeps the plan open throughout failure and retry. |
+| D2: unreadable reservations appeared as zero promised and available duplicates | Strict reservation reads distinguish absent/empty data from corruption or denied reads. Each plan snapshot reads fresh data. Unknown data hides the plan and disables copying. Reservation changes, swap/text-restore callbacks, minus handlers and undo refuse unknown reservation state without overwriting it. | Strict-reservation and status suites; journey 38 covers damaged JSON, wrong types, invalid entries, read failures, second-tab changes and restoration. |
+| D3: a numeric custom title became a spare in ordinary swap text | Custom swap messages include the canonical collection list marker. | Real-parser round trips in Portuguese/English and journey 38. |
+| D4: a greeting before the title defeated title removal | In a marked list, remove the first exact title before the first recognised list header. Matching card numbers inside the list and unmarked inputs stay intact. | Real-parser greeting, numeric-title and ambiguity cases; journey 38. |
 
-Journey 18 currently exits early because its `back-5.jpg` fixture is absent; do not count that as exercised photo-reader verification. Sharing journeys need a separate build created with `construir.py --partilha --para` and the existing local server harness. Real Android/iPhone use, offline upgrade and actual family-deployment preservation remain release checks.
+One older reservation regression was deliberately corrected: keeping the album readable after corrupt reservation data must not mean permitting a new reservation to overwrite those bytes. It still checks HTML-name escaping after a valid empty list is restored. No original browser journey 01–32 was changed.
 
-## Scope
+Community JSON now labels its public organiser/source snapshot `public-source-review`. It contains no private collector records. This corrects metadata, not Site access permissions. The owner-private preview remains owner-private.
 
-This increment adds a read-only completion view and reviewed Community snapshot, repairs the two reproduced correctness defects, and adjusts waits in two newer browser tests. It does not merge main, deploy the family page, introduce a global matching service, translate the entire app, or make imported image references render automatically. Private photograph assets are not in this public source change.
+## Implementation-workspace browser limits
+
+The local automated runner cannot launch: its Playwright browser executable is absent and the system Chromium path is only a launcher for a missing executable. One normal official Playwright download attempt returned HTTP 403; no alternate route or bypass was used. This workspace therefore does not claim an automated browser pass. The amended source is being sent for a focused independent run at its exact new commit.
+
+The managed browser previously showed the candidate at 390px with correct invented holdings, Portuguese/English completion views, no horizontal overflow and the existing duplicate-selection swap mode. World Cup missing photographs remained faded and the owned photograph remained full-colour. The remote keyboard paste inserted the host session's old clipboard text despite the app reporting copy success; that observation remains separate from Claude's successful standard-browser clipboard test.
+
+## Release checks and known follow-up
+
+- Run the amended candidate's journeys 02, 33, 35, 37 and 38, plus affected reservation/swap paths, in a browser-equipped environment. Keep the exact tested commit and index hash with the results.
+- Test real Android/Chrome and iPhone/Safari, including immediate close/reload, offline use and an upgrade with existing holdings.
+- Supply an invented or authorised photo fixture for journey 18 before claiming photo-reader acceptance.
+- Verify the actual current family source, storage key, sharing bindings and rollback before any Martim deployment. The preview configuration is not a replacement family bundle.
+- Older full-backup extraction can filter corrupt reservation records. This bounded change does not repair that separate path; review it before treating a backup made from damaged reservation storage as complete.
+- Long imported-catalogue QR payloads can exceed the QR capacity; the existing copy fallback remains necessary. The Mundial compact QR records missing/spare flags, not exact free-copy quantities.
+
+Main-album translation, a verified catalogue installation directory, generic imported photographs and quantity-aware group swaps remain planned work. No global matching service, automatic publishing or permanent inter-assistant bridge is claimed.

@@ -179,9 +179,13 @@ test('without Locks an existing recovery journal is preserved and blocks changes
   assert.equal(await f.run('recoverPendingCollectionWrite()'), false); assert.equal(f.shared.data.get(JK), journal);
   assert.equal(f.run('canSave'), false); assert.match(f.node('live').textContent, /recuperação pendente/); assert.ok(!/Podes continuar/.test(f.node('live').textContent));
 });
-test('malformed promises do not break ordinary album loading; names remain escaped', async () => {
+test('malformed promises leave the album readable without being overwritten; valid restored names remain escaped', async () => {
   const f = fixture(); f.seed({ 1: 2 }); f.shared.data.set(PK, '{broken'); f.refresh(); assert.deepEqual(f.plain('OWNED'), { 1: 2 });
-  await f.form('Rui <b>X</b>', '1'); f.run('renderPromises()');
+  await f.form('Rui <b>X</b>', '1'); assert.equal(f.shared.data.get(PK), '{broken');
+  assert.match(f.node('pmsg').textContent, /Não foi possível ler as cartas prometidas/); assert.equal(f.run('freeSpares("1")'), 0);
+  // Only an explicit valid restoration permits the next reservation. Rendering
+  // names as text remains covered separately from recovering unreadable data.
+  f.shared.data.set(PK, '[]'); f.refresh(); await f.form('Rui <b>X</b>', '1'); f.run('renderPromises()');
   assert.ok(f.node('plist').innerHTML.includes('Rui &lt;b&gt;X&lt;/b&gt;')); assert.ok(!f.node('plist').innerHTML.includes('<b>X</b>'));
 });
 test('legacy text restore commits ledger and clamped promises together; quota failure can be retried', async () => {

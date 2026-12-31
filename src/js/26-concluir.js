@@ -88,6 +88,14 @@
     target.replaceChildren(...cards);
     if (focusedId) [...target.querySelectorAll("details")].find((item) => item.dataset.finishSection === focusedId)?.querySelector("summary")?.focus({ preventScroll: true });
   }
+  function unavailable(message) {
+    currentPlan = null; byId("finish-content").hidden = true;
+    byId("finish-copy").disabled = true;
+    byId("finish-pending").hidden = true;
+    byId("finish-problem").hidden = false;
+    byId("finish-problem").textContent = message;
+    tell("");
+  }
   function render() {
     labels();
     if (!dialog.open) return;
@@ -96,8 +104,14 @@
           collectionWriteProblem === WRITE_RECOVERY || collectionWriteProblem === WRITE_RELOAD) {
         throw new Error("Album quantities are unreadable or awaiting recovery.");
       }
+      const reservations = readPromiseSnapshot();
+      if (!reservations.ok) {
+        unavailable(tx("Não foi possível ler as cartas prometidas. Não podemos confirmar as repetidas disponíveis. Este plano fica indisponível; o álbum não foi alterado.", "Your promised copies could not be read. Available duplicates cannot be confirmed. This plan is unavailable; the album has not been changed."));
+        return;
+      }
       const quantities = Object.fromEntries(ALL.map((code) => [code, held(code)]));
-      const promised = Object.fromEntries(ALL.map((code) => [code, promisedOf(code)]));
+      const promised = Object.fromEntries(ALL.map((code) => [code, 0]));
+      for (const reservation of reservations.promises) promised[reservation.code] += reservation.n;
       const hasOptional = SET.sections.some((section) => section.optional === true);
       if (!hasOptional) includeOptional = true;
       const plan = FinishPlanModel.build({ sections: SET.sections, quantities, promised }, { includeOptional });
@@ -109,7 +123,8 @@
       byId("finish-missing-count").textContent = String(plan.missingCodes.length);
       byId("finish-available-count").textContent = String(plan.availableCopies);
       byId("finish-promised-count").textContent = String(plan.promisedCopies);
-      byId("finish-distinct-note").textContent = tx("As repetidas disponíveis correspondem a " + plan.available.length + " códigos diferentes.", "Available duplicate copies cover " + plan.available.length + " different codes.");
+      const distinct = plan.available.length;
+      byId("finish-distinct-note").textContent = tx("As repetidas disponíveis correspondem a " + distinct + (distinct === 1 ? " código diferente." : " códigos diferentes."), "Available duplicate copies cover " + distinct + (distinct === 1 ? " different code." : " different codes."));
       byId("finish-progress-text").textContent = tx(plan.ownedUnique + " de " + plan.total + " códigos · " + plan.percent + "%", plan.ownedUnique + " of " + plan.total + " codes · " + plan.percent + "%");
       byId("finish-progress").value = plan.percent;
       byId("finish-scope-note").textContent = includeOptional
@@ -138,10 +153,7 @@
       }
       byId("finish-copy").disabled = !plan.total;
     } catch (_) {
-      currentPlan = null; byId("finish-content").hidden = true;
-      byId("finish-copy").disabled = true;
-      byId("finish-problem").hidden = false;
-      byId("finish-problem").textContent = tx("Não foi possível preparar este plano com os dados atuais. O álbum não foi alterado. Fecha esta janela e verifica a coleção.", "The plan could not be prepared from the current data. The album has not been changed. Close this window and check the collection.");
+      unavailable(tx("Não foi possível preparar este plano com os dados atuais. O álbum não foi alterado. Fecha esta janela e verifica a coleção.", "The plan could not be prepared from the current data. The album has not been changed. Close this window and check the collection."));
     }
   }
   function open() {
@@ -182,6 +194,7 @@
   byId("finish-copy").addEventListener("click", copyMissing);
   byId("finish-swap").addEventListener("click", openSwap);
   document.addEventListener("collectibles-album-rendered", render);
+  document.addEventListener("collectibles-save-state-change", render);
   document.addEventListener("collectibles-language-change", (event) => {
     sessionLanguage = ["pt", "en"].includes(event.detail?.language) ? event.detail.language : null;
     render();
