@@ -33,8 +33,25 @@ self.addEventListener("install", (e) => {
     await self.skipWaiting();
   })());
 });
+// The first releases used cache names without the address. What they kept for this address moves to the new names, so
+// pictures already on the phone are not downloaded again. Anything that belongs to another address is left alone.
+async function adoptOldCaches() {
+  const mine = self.registration.scope, names = await caches.keys();
+  for (const [old, name, folder] of [["idolos-fronts-20261230-v2", FRONTS, "assets/idolos-fronts/"], ["idolos-reader-7", READER, "vendor/tesseract/"]]) {
+    if (!names.includes(old)) continue;
+    const from = await caches.open(old), to = await caches.open(name);
+    for (const q of await from.keys()) {
+      if (!q.url.startsWith(mine)) continue;
+      if (q.url.startsWith(new URL(folder, mine).href) && !(await to.match(q.url))) await to.put(q.url, await from.match(q.url));
+      await from.delete(q.url);                            // one at a time: never two copies of everything
+    }
+    if (!(await from.keys()).length) await caches.delete(old);
+  }
+  for (const old of names) if (old.startsWith("idolos-shell-") && await (await caches.open(old)).match(mine)) await caches.delete(old);
+}
 self.addEventListener("activate", (e) => {
   e.waitUntil((async () => {
+    try { await adoptOldCaches(); } catch (x) {}           // no space: the old copies stay where they are
     for (const k of await caches.keys()) if (k.startsWith(CACHE_PREFIX) && ![CACHE, FRONTS, WORLD_FRONTS, READER].includes(k)) await caches.delete(k);
     // Keep only card-picture paths in this app's picture cache.
     const fronts = await caches.open(FRONTS);

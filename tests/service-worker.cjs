@@ -251,6 +251,26 @@ async function main() {
   assert.equal(app.network.length, beforeNetwork);
   assert.deepEqual(await worldStorage.snapshot(), beforeBoundaries);
   console.log('PASS World Cup: special code 00 is retained and unrelated or invalid paths do not enter caches');
+  // Releases before v2.0 used cache names without the address. An update must keep what the phone already has.
+  for (const home of ['/', '/album/']) {
+    const phone = new MemoryCacheStorage(), here = origin + home;
+    const fronts = await phone.open('idolos-fronts-20261230-v2', here), engine = await phone.open('idolos-reader-7', here), shell = await phone.open('idolos-shell-20261231-v8', here);
+    for (const n of [1, 2, 3]) await fronts.put(here + 'assets/idolos-fronts/' + n + '.jpg', new Response('picture ' + n, { headers: { 'Content-Type': 'image/jpeg' } }));
+    await engine.put(here + 'vendor/tesseract/worker.min.js', new Response('engine'));
+    await shell.put(here, new Response('old page'));
+    if (home !== '/') await fronts.put(origin + '/neighbour/assets/idolos-fronts/1.jpg', new Response('neighbour'));
+    const updated = worker(home, phone);
+    await updated.lifecycle('install');
+    await updated.lifecycle('activate');
+    updated.setNetwork(() => { throw new Error('offline'); });
+    for (const n of [1, 2, 3]) assert.equal(await (await updated.response(here + 'assets/idolos-fronts/' + n + '.jpg')).response.text(), 'picture ' + n, 'A picture already on the phone was lost by the update');
+    assert.equal(await (await updated.response(here + 'vendor/tesseract/worker.min.js')).response.text(), 'engine');
+    const names = await phone.keys();
+    assert(!names.includes('idolos-shell-20261231-v8') && !names.includes('idolos-reader-7'), 'The old copies still take up space');
+    if (home === '/') assert(!names.includes('idolos-fronts-20261230-v2'));
+    else assert.deepEqual((await phone.snapshot()).get('idolos-fronts-20261230-v2'), [[origin + '/neighbour/assets/idolos-fronts/1.jpg', 'neighbour']], 'Pictures of another address were touched');
+  }
+  console.log('PASS update from the first releases: pictures and reader already on the phone stay, old copies go, other addresses untouched');
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; });
