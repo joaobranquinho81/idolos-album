@@ -54,6 +54,8 @@ const Catalogues = (() => {
     if ((!optional && !out) || out.length > max || BAD_TEXT.test(out)) issue(errors, label + ": usa texto legível, até " + max + " caracteres.");
     return out;
   }
+  const printed = (code) => typeof code === "string" && !!code && code.length <= 64 && code.trim() === code && code.normalize("NFC") === code &&
+    !BAD_TEXT.test(code) && !/\p{Cf}/u.test(code) && !/[^\S ]/u.test(code) && !/ {2}/.test(code) && !RESERVED_CODES.has(code.toLowerCase());
   function validDay(value) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
     if (!m) return false;
@@ -131,16 +133,16 @@ const Catalogues = (() => {
       sections.set(s.id, section); value.sections.push(section);
     }
     if (!Array.isArray(input.cards) || !input.cards.length || input.cards.length > MAX_CARDS) issue(errors, "Inclui entre 1 e " + MAX_CARDS + " códigos de cartas ou cromos.");
-    const codes = new Set(), usage = new Map(), aliases = new Map();
+    const codes = new Set(), usage = new Map(), aliases = new Map(), halves = [];
     for (const c of Array.isArray(input.cards) ? input.cards.slice(0, MAX_CARDS + 1) : []) {
       if (!record(c)) { issue(errors, "Cada carta precisa de código e secção."); continue; }
       const code = c.code;
-      if (typeof code !== "string" || !code || code.length > 64 || code.trim() !== code || code.normalize("NFC") !== code ||
-          BAD_TEXT.test(code) || /\p{Cf}/u.test(code) || /[^\S ]/u.test(code) || / {2}/.test(code) || RESERVED_CODES.has(code.toLowerCase())) {
+      if (!printed(code)) {
         issue(errors, "Há um código inválido: usa o texto impresso, sem espaços repetidos, caracteres ocultos ou nomes reservados."); continue;
       }
       if (codes.has(code)) { issue(errors, "O código «" + code + "» aparece mais de uma vez."); continue; }
       codes.add(code);
+      if (c.aliases !== undefined) halves.push([code, c.aliases]);
       const alias = fold(code); aliases.set(alias, (aliases.get(alias) || 0) + 1);
       if (!sections.has(c.section)) issue(errors, "O código «" + code + "» indica uma secção que não existe.");
       usage.set(c.section, (usage.get(c.section) || 0) + 1);
@@ -155,6 +157,14 @@ const Catalogues = (() => {
         } else if (c.image.url != null) issue(errors, "Uma imagem sem disponibilidade indicada não pode incluir uma ligação.");
       }
       value.cards.push({ code, section: c.section, name: text(c.name, "Nome da carta", errors, 160, true), club: text(c.club, "Equipa ou assunto", errors, 120, true), image });
+    }
+    // A sticker that fills two places is one card with two printed halves ("678a" and "746a"): each half is another name for it, and of nothing else.
+    const byCode = new Map(value.cards.map((c) => [c.code, c]));
+    for (const [code, names] of halves) {
+      if (!Array.isArray(names) || !names.length || names.length > 4 || !names.every(printed)) { issue(errors, "O código «" + code + "» tem outros nomes que não são válidos: usa de 1 a 4 códigos impressos."); continue; }
+      const taken = names.find((n) => { const f = fold(n), used = aliases.has(f); aliases.set(f, 1); return used; });
+      if (taken) issue(errors, "O código «" + code + "» tem outro nome, «" + taken + "», que já está usado nesta coleção.");
+      else byCode.get(code).aliases = names.slice();
     }
     for (const section of value.sections) if (!usage.get(section.id)) issue(errors, "A secção «" + section.name + "» não tem códigos.");
     if (!value.sections.some((s) => s.kind === "base" && usage.get(s.id))) issue(errors, "Indica pelo menos um código da coleção base.");
@@ -232,6 +242,7 @@ const Catalogues = (() => {
         const after = nextCards.get(before.code);
         if (!after) { issue(errors, "A atualização remove o código «" + before.code + "». Mantém todos os códigos já guardados."); continue; }
         if (after.section !== before.section) issue(errors, "A atualização muda a secção do código «" + before.code + "». A identidade anterior tem de ser preservada.");
+        if ((before.aliases || []).some((n) => !(after.aliases || []).includes(n))) issue(errors, "A atualização muda os outros nomes do código «" + before.code + "». Mantém os que já estão guardados.");
         if (after.name !== before.name || after.club !== before.club) diff.changedNames.push(before.code);
         if (!same(after.image, before.image)) diff.changedImages.push(before.code);
       }
@@ -247,6 +258,7 @@ const Catalogues = (() => {
     if (readers.has(col)) return readers.get(col);
     const exact = new Set(col.codes), aliases = new Map();
     for (const code of col.codes) { const f = fold(code); aliases.set(f, aliases.has(f) ? null : code); }
+    for (const card of col.definition.cards) for (const name of card.aliases || []) aliases.set(fold(name), card.code);
     const resolve = (raw) => exact.has(raw) ? raw : aliases.get(fold(raw)) || null;
     const r = { exact, resolve }; readers.set(col, r); return r;
   }
@@ -407,10 +419,15 @@ function catalogueSet(c) {
       line.replace(/^(\s*(?:repetid[ao]s?|spares?|faltam|missing)(?:\s*\([^)]*\))?\s*:)\s*(?:none|nenhum[ao]?|-)\s*$/i, "$1 -")
     ).join("\n");
   };
-  const readCodes = (text, repeats) => ({ ...Catalogues.readCodes(c, cleanInput(text), repeats), sections: [] });
+  const sectionNamed = (text) => { const p = plain(text).trim(); return p ? c.sections.filter((s) => plain(s.name) === p).map((s) => s.id) : []; };
+  const readCodes = (text, repeats) => {
+    const read = Catalogues.readCodes(c, cleanInput(text), repeats), named = read.codes.length ? [] : sectionNamed(text);   // "Arsenal": a section, not a code
+    return { ...read, unknown: named.length ? [] : read.unknown, sections: named };
+  };
   const cards = Object.fromEntries(c.definition.cards.map((card) => [card.code, { name: card.name, club: card.club }]));
   return {
     sections: c.sections.map((s) => ({ ...s, ...(s.optional ? { note: "opcional" } : {}) })), cards,
+    ...(c.sections.length > 12 ? { grouped: true } : {}),                 // many clubs: closed until tapped, like the teams of the World Cup
     readCodes,
     text: (counts) => Catalogues.formatCounts(c, counts),
     ranges: (codes) => Catalogues.writeCodes(c, codes),

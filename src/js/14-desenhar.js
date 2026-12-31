@@ -58,7 +58,7 @@ function renderAlbum() {
   const box = $("sections"), key = JSON.stringify([SET.sections.map(isFolded), SWAP, !!VIEW, picturesDown, pictureRound]);
   if (key !== gridKey) {
     gridKey = key;
-    const help = VIEW ? W("Deixa o dedo em cima de uma carta para a ver.") : SWAP ? "" : (SET.grouped ? L("Toca numa seleção para a abrir. ") : "") + W("Toca numa carta para juntar uma. Toca no − para tirar uma. Deixa o dedo em cima para a ver.");
+    const help = VIEW ? W("Deixa o dedo em cima de uma carta para a ver.") : SWAP ? "" : (SET.grouped ? (SET.teams ? L("Toca numa seleção para a abrir. ") : L("Toca num clube ou numa secção para abrir. ")) : "") + W("Toca numa carta para juntar uma. Toca no − para tirar uma. Deixa o dedo em cima para a ver.");
     const made = document.createElement("template");        // filled in before it goes on the page: faster on slow phones
     made.innerHTML = '<p class="fronts-help">' + help + "</p>" + SET.sections.map(sectionMarkup).join("");
     made.content.querySelectorAll(".slot").forEach(updateTile);

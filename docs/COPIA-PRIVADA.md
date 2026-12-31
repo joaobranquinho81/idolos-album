@@ -17,6 +17,7 @@ Só o `config.json` é obrigatório.
 | `config.json` | As definições da cópia, em baixo. |
 | `cartas.json` | A lista Ídolos com o nome do ficheiro de imagem em `file`: `{"1": {"name": "…", "club": "…", "file": "1.jpg"}}`. Uma carta sem `file` aparece desenhada, com número e cores. |
 | `nomes.json` | Os nomes do Mundial, 20 por seleção e pela ordem dos números: `{"POR": ["Emblema", "…"]}`. |
+| `biblioteca.json` | A biblioteca de coleções desta cópia, em vez da pública. Serve para experimentar um catálogo completo que ainda não se pode publicar. |
 | `ingles.json` | Traduções extra para os textos que só existem nesses dados. |
 | `ficheiros/` | Tudo o que se junta ao lado da página, por exemplo `assets/idolos-fronts/1.jpg` e `assets/wc26-bundles/POR.json` ([formato](MUNDIAL-IMAGES.md)). |
 

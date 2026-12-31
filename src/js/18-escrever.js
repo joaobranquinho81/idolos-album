@@ -1,14 +1,14 @@
 // ---- Typing numbers, team names and players ----
 // "por", "Portu", "Brasil": no number yet, so offer to open the team.
 function teamsFor(text, r) {
-  if (!SET.grouped || r.codes.length || r.unknown.length) return [];
+  if (!SET.grouped || r.codes.length || (r.unknown.length && (SET.teams || /\d/.test(text)))) return [];
   const p = plain(text).trim(); if (p.length < 2) return [];
   const said = SET.sections.filter((s) => r.sections.includes(s.id));
-  return (said.length ? said : SET.sections.filter((s) => [s.id, plain(s.name), plain(L(s.name)), ...(SET.teams[s.id]?.also || [])].some((n) => n.startsWith(p) || n.includes(" " + p)))).slice(0, 6);
+  return (said.length ? said : SET.sections.filter((s) => [s.id, plain(s.name), plain(L(s.name)), ...(SET.teams?.[s.id]?.also || [])].some((n) => n.startsWith(p) || n.includes(" " + p)))).slice(0, 6);
 }
 // "aursnes", "joao mou": cards whose name has a word starting with each piece. Finding never adds anything.
 const plainName = (s) => plain(s).replace(/Ø/g, "O");
-const NAME_WORDS = Object.entries(SET.cards || {}).map(([c, f]) => [c, plainName(f.name + " " + (ENGLISH[f.name] || "")).split(/[^A-Z0-9]+/)]);
+const NAME_WORDS = Object.entries(SET.cards || {}).map(([c, f]) => [c, plainName(f.name + " " + (ENGLISH[f.name] || "") + (COL.catalogue ? " " + f.club : "")).split(/[^A-Z0-9]+/)]);
 function namesFor(text) {
   const pieces = plainName(text).split(/[^A-Z]+/).filter(Boolean);
   if (/\d/.test(text) || !pieces.some((p) => p.length >= 2)) return [];
@@ -18,16 +18,16 @@ const nameChips = (codes) => codes.map((c) => '<button type="button" class="chip
 
 // The box above the album: what it will do is shown while typing; "Juntar" does it.
 function quickPreview() {
-  const text = $("quickadd").value, r = readCodes(text, true);
+  const text = $("quickadd").value, r = readCodes(text, true), teams = teamsFor(text, r);
   document.querySelectorAll(".slot.preview").forEach((x) => x.classList.remove("preview"));
   const chip = (kind, c, words) => '<span class="chip ' + kind + '"><b>' + esc(c) + "</b>" + words + "</span>";
-  $("quickprev").innerHTML = r.unknown.filter((x) => !namesFor(text).length).map((x) => chip("bad", x, SET.codeLike.test(x) ? L("não existe nesta coleção") : L("não percebi"))).join("") +
+  $("quickprev").innerHTML = r.unknown.filter((x) => !namesFor(text).length && !teams.length).map((x) => chip("bad", x, SET.codeLike.test(x) ? L("não existe nesta coleção") : L("não percebi"))).join("") +
     (r.cut ? L('<span class="muted">no máximo 99 de cada vez</span>') : "") +
     Object.entries(countOf(r.codes)).sort((a, b) => byOrder(a[0], b[0])).map(([c, k]) => {
       tileOf(c)?.classList.add("preview");
       return held(c) ? chip("have", c, L("já tens · fica ×") + (held(c) + k)) : chip("newc", c, W("nova") + (k > 1 ? L(" · fica ×") + k : ""));
     }).join("") +
-    teamsFor(text, r).map((s) => '<button type="button" class="chip" data-team="' + s.id + '"><b>' + esc(L(s.name)) + L("</b>abrir</button>")).join("") + (r.codes.length ? "" : nameChips(namesFor(text)));
+    teams.map((s) => '<button type="button" class="chip" data-team="' + s.id + '"><b>' + esc(L(s.name)) + L("</b>abrir</button>")).join("") + (r.codes.length ? "" : nameChips(namesFor(text)));
   $("quickgo").textContent = r.codes.length ? L("Juntar ") + r.codes.length : L("Juntar");
 }
 $("quickadd").addEventListener("input", quickPreview);
@@ -53,7 +53,7 @@ $("quickform").addEventListener("submit", async (e) => {
   try { await saveMove({ type: "typed", add, note: inPortuguese("escritas") }); }
   catch (x) { say("Não ficou guardado. Tenta outra vez."); return; }
   $("quickadd").value = ""; quickPreview();
-  say(W("Juntadas: ") + spell(add) + (r.cut ? L(" (no máximo 99 de cada vez)") : "") + (r.unknown.length ? L(" · Não são desta coleção: ") + r.unknown.join(", ") : ""));
+  say(W("Juntadas: ") + (Object.keys(add).length > 20 ? plural(r.codes.length, W("carta"), W("cartas")) : spell(add)) + (r.cut ? L(" (no máximo 99 de cada vez)") : "") + (r.unknown.length ? L(" · Não são desta coleção: ") + r.unknown.join(", ") : ""));
 });
 
 // "Preciso?": numbers or a name, answered at once.

@@ -98,6 +98,7 @@ function cardColours(c) {
 // A number, or the team above its number.
 function drawnCard(c) {
   const [team, number] = c.split(" ");
+  if (c.length > 6) return '<i data-long="2">' + esc(c).replace("-", "-<br>") + "</i>";      // "678a-746a": one half above the other
   return number ? "<small>" + esc(team) + "</small><i>" + esc(number) + "</i>" : "<i" + (c.length > 3 ? " data-long" : "") + ">" + esc(c) + "</i>";
 }
 const longestWord = (name) => Math.max(6, ...name.split(/[\s-]+/).map((w) => w.length));

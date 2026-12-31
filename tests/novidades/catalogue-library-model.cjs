@@ -42,14 +42,16 @@ test("the pure browser API and Node export agree without storage, DOM or network
   assert.equal(externalReads, 0);
 });
 
-test("the real curated file opens only existing built-ins and never installs the three release records", () => {
+test("the real curated file opens only existing built-ins and never installs the five release records", () => {
   const input = clone(seed), before = JSON.stringify(input), result = model.build(input, options());
   assert.equal(result.ok, true, result.errors.join("\n"));
-  assert.equal(result.entries.length, 5);
-  assert.deepEqual(json(result.entries.map((entry) => entry.action.kind)), ["open_builtin", "open_builtin", "unavailable", "unavailable", "unavailable"]);
+  assert.equal(result.entries.length, 7);
+  assert.deepEqual(json(result.entries.map((entry) => entry.action.kind)), ["open_builtin", "open_builtin", ...Array(5).fill("unavailable")]);
   assert.deepEqual(json(result.entries.slice(0, 2).map((entry) => entry.action.collectionId)), ["idolos", "mundial26"]);
   assert.equal(result.entries.filter((entry) => entry.definition).length, 0);
-  assert.ok(result.entries.every((entry) => entry.edition === null && entry.market === null && entry.revision === null));
+  assert.ok(result.entries.slice(0, 5).every((entry) => entry.edition === null && entry.market === null));
+  assert.ok(result.entries.slice(5).every((entry) => entry.edition === "Official Sticker Collection" && entry.market === "UK"));
+  assert.ok(result.entries.every((entry) => entry.revision === null));
   assert.equal(JSON.stringify(input), before); assert.equal(Object.isFrozen(input), false);
   assert.equal(Object.isFrozen(result.entries[0].release), true); assert.equal(Object.isFrozen(result.entries), true);
   assert.equal(externalReads, 0);
@@ -262,9 +264,9 @@ test("filters are accent-insensitive, stable and nonmutating and do not create c
   assert.equal(model.filter(entries, { query: "idolos" })[0].id, "lib_idolos202627");
   assert.equal(model.filter(entries, { status: "available" }).length, 2);
   assert.deepEqual(json(model.filter(entries, { status: "checklist_pending" }).map((entry) => entry.id)),
-    ["lib_paninififa365stickers2027", "lib_paninififa365adrenalyn2027", "lib_toppsreddevils202627"]);
+    ["lib_paninififa365stickers2027", "lib_paninififa365adrenalyn2027", "lib_toppsreddevils202627", "lib_toppspremierleague202627", "lib_paniniefl202627"]);
   assert.equal(model.filter(entries, { status: "announced" }).length, 1);
-  assert.equal(model.filter(entries, { status: "released" }).length, 2);
+  assert.equal(model.filter(entries, { status: "released" }).length, 4);
   assert.equal(model.filter(entries, { status: "images_ready" }).length, 0);
   assert.equal(model.filter(entries, { query: "unmatched" }).length, 0);
   assert.equal(JSON.stringify(entries), before); assert.equal(Object.isFrozen(entries[0]), false);

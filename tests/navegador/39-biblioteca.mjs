@@ -4,6 +4,7 @@ const registry = 'colecoes-catalogos-v1', choice = 'colecao-aberta';
 const worldMoves = 'mundial-2026-album-moves', worldPromises = 'mundial-2026-album-prometidas';
 const ownId = 'clibrary39', ownMoves = 'colecao-' + ownId + '-moves', ownPromises = 'colecao-' + ownId + '-prometidas';
 const pendingIds = ['lib_paninififa365stickers2027', 'lib_paninififa365adrenalyn2027', 'lib_toppsreddevils202627'];
+const englishIds = ['lib_toppspremierleague202627', 'lib_paniniefl202627'];
 const move = (id, add) => JSON.stringify([{ id, type: 'typed', at: '2026-12-31T12:00:00.000Z', add, remove: {}, note: 'Invented holdings for browser test 39', undone: false }]);
 const inventory = (page) => page.evaluate(() => Object.fromEntries(Object.entries(localStorage).filter(([key]) => /-moves$|-prometidas$|^colecoes-catalogos-v1$|^colecoes-minhas$|^fixture-library-39-photo$/.test(key))));
 const ids = (page) => page.locator('#library-list [data-library-entry]').evaluateAll((cards) => cards.map((card) => card.dataset.libraryEntry));
@@ -27,7 +28,7 @@ async function language(page, value) {
 }
 
 export default {
-  title: 'Biblioteca: cinco entradas reais, escolha explícita, PT/EN e álbuns existentes intactos',
+  title: 'Biblioteca: sete entradas reais, escolha explícita, PT/EN e álbuns existentes intactos',
   timeout: 120000,
   async run(t) {
     const seed = {
@@ -53,7 +54,7 @@ export default {
     await openLibrary(page);
     t.eq(await page.textContent('#library-title'), 'Biblioteca de coleções', 'a biblioteca abre em português pelo botão principal');
     t.eq(await page.evaluate(() => document.activeElement.id), 'library-close', 'o foco entra na janela');
-    t.eq(await page.locator('#library-list [data-library-entry]').count(), 5, 'o catálogo real contém as cinco entradas desta versão');
+    t.eq(await page.locator('#library-list [data-library-entry]').count(), 7, 'o catálogo real contém as sete entradas desta versão');
     t.eq(await page.locator('#library [data-library-action="review_import"]').count(), 0, 'nenhum dos lançamentos pendentes oferece Adicionar');
     t.eq(await page.locator('#library [data-library-action="open_builtin"]').count(), 2, 'só os dois álbuns incluídos oferecem Abrir');
     for (const id of pendingIds) {
@@ -67,11 +68,17 @@ export default {
       t.eq(await card.locator('details').evaluate((details) => details.open), true, id + ': os detalhes podem ser consultados');
       t.ok(await card.locator('a').evaluateAll((links) => links.length > 0 && links.every((link) => link.protocol === 'https:' && link.rel.includes('noopener') && link.rel.includes('noreferrer'))), id + ': fonte HTTPS explícita, sem a visitar neste teste');
     }
+    for (const [id, total] of [[englishIds[0], /563/], [englishIds[1], /772.*789.*788/s]]) {
+      const card = page.locator('[data-library-entry="' + id + '"]');
+      t.eq(await card.locator('[data-library-action]').count(), 0, id + ': não instala uma lista por confirmar');
+      t.match(await card.textContent(), /Lista em preparação/, id + ': mostra que a lista está pendente');
+      t.match(await card.textContent(), total, id + ': diz quantos cromos indicam as fontes');
+    }
     t.eq(await inventory(page), before, 'abrir e consultar todas as fontes mantém registos, quantidades e prometidas byte a byte');
     t.eq(await page.evaluate((key) => localStorage.getItem(key), choice), 'idolos', 'consultar não muda o álbum escolhido');
 
     await page.selectOption('#library-status', 'released');
-    t.eq(await ids(page), pendingIds.slice(0, 2), 'Lançadas mostra só os dois produtos com esse estado declarado');
+    t.eq(await ids(page), [...pendingIds.slice(0, 2), ...englishIds], 'Lançadas mostra só os quatro produtos com esse estado declarado');
     await page.fill('#library-query', 'Adrenalyn');
     t.eq(await ids(page), [pendingIds[1]], 'a pesquisa filtra os registos existentes');
     await page.fill('#library-query', '');
@@ -134,6 +141,6 @@ export default {
     t.eq(await page.isEnabled('#quickadd'), true, 'o fluxo termina no álbum normal utilizável');
     t.eq(await page.evaluate(() => document.body.classList.contains('library-is-open')), false, 'não deixa o álbum preso ao estado de janela aberta');
     t.eq(await inventory(page), before, 'a verificação completa não acrescenta coleções nem altera quantidades, reservas ou a referência de fotografia');
-    t.note('Usa as cinco entradas reais da biblioteca; só os movimentos, as pessoas e o álbum numerado guardado são inventados. Não modifica o catálogo publicado nem visita fontes externas.');
+    t.note('Usa as sete entradas reais da biblioteca; só os movimentos, as pessoas e o álbum numerado guardado são inventados. Não modifica o catálogo publicado nem visita fontes externas.');
   },
 };

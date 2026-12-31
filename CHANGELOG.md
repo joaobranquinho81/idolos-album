@@ -1,5 +1,13 @@
 # Alterações
 
+## 3.1 · em revisão · app `20261231-v13`
+
+- **Cromos duplos:** um cromo que serve dois clubes conta uma vez, e qualquer das metades (`678a` ou `746a`) o encontra.
+- **Álbuns com muitos clubes:** as secções começam fechadas, e escrever o nome de um clube abre-o.
+- **Juntar muitos de uma vez:** o aviso ficou curto.
+- **Biblioteca:** entraram Topps Premier League 2026/27 e Panini EFL 2026/27, ainda por confirmar e sem botão para adicionar ([detalhes](docs/COLECOES-INGLESAS-2026-27.md)).
+- **Cópia privada:** pode levar a sua própria `biblioteca.json`.
+
 ## 3.0 · em revisão · app `20261231-v12`
 
 Junta num só ramo a revisão das cópias e das prometidas, o plano para concluir o álbum, a Comunidade, a biblioteca de coleções e o que se segue. Os álbuns já guardados abrem tal como estavam.

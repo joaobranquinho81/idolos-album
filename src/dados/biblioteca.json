@@ -161,6 +161,70 @@
       "catalogue": null,
       "note": "Lançamento previsto para 27 de janeiro de 2027, sujeito a alteração. Confirmado no texto oficial indexado; a página direta não ficou acessível. A lista completa e a edição ainda não foram validadas.",
       "note_en": "Scheduled for 27 January 2027, subject to change. Confirmed in indexed official text; the direct page could not be read. The full checklist and edition have not yet been validated."
+    },
+    {
+      "id": "lib_toppspremierleague202627",
+      "title": "Topps Premier League 2026/27",
+      "publisher": "Topps",
+      "season": "2026/27",
+      "edition": "Official Sticker Collection",
+      "market": "UK",
+      "release": {
+        "status": "released",
+        "precision": "unknown",
+        "value": null
+      },
+      "source": {
+        "label": "Topps UK — official sticker page",
+        "url": "https://uk.topps.com/pages/topps-premier-league-stickers",
+        "checkedOn": "2026-12-31"
+      },
+      "checklist": {
+        "status": "pending",
+        "baseTotal": 563,
+        "optionalTotal": null,
+        "sourceURL": null
+      },
+      "images": {
+        "status": "not_ready",
+        "sourceURL": null
+      },
+      "builtInId": null,
+      "catalogue": null,
+      "note": "563 cromos. Duas listas de colecionadores têm os mesmos 563 códigos. Falta conferir com a caderneta e confirmar que a lista pode ser publicada. Sem fotografias autorizadas.",
+      "note_en": "563 stickers. Two collector lists have the same 563 codes. They still need checking against the album, and permission to publish the list. No authorised photos."
+    },
+    {
+      "id": "lib_paniniefl202627",
+      "title": "Panini EFL 2026/27",
+      "publisher": "Panini",
+      "season": "2026/27",
+      "edition": "Official Sticker Collection",
+      "market": "UK",
+      "release": {
+        "status": "released",
+        "precision": "day",
+        "value": "2026-11-18"
+      },
+      "source": {
+        "label": "EFL — official announcement",
+        "url": "https://www.efl.com/news/2026/november/18/get-stuck-in--efl-s-official-panini-sticker-collection-returns-for-2026-27/",
+        "checkedOn": "2026-12-31"
+      },
+      "checklist": {
+        "status": "pending",
+        "baseTotal": 772,
+        "optionalTotal": null,
+        "sourceURL": null
+      },
+      "images": {
+        "status": "not_ready",
+        "sourceURL": null
+      },
+      "builtInId": null,
+      "catalogue": null,
+      "note": "A Panini indica 772 cromos na caderneta; a EFL fala em 789. As listas de colecionadores têm 772, mais 12 da revista Strike-It e 4 edições limitadas: 788. Falta explicar um. Na League Two, cada cromo duplo serve dois clubes e conta uma vez.",
+      "note_en": "Panini gives 772 stickers for the album; the EFL says 789. Collector lists have 772, plus 12 from Strike-It magazine and 4 limited editions: 788. One is still unexplained. In League Two, each double sticker serves two clubs and counts once."
     }
   ]
 }

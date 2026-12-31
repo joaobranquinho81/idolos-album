@@ -12,7 +12,7 @@ import argparse, json, pathlib, re, shutil, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 SRC, APP = HERE / "src", HERE / "app"
-VERSION = "20261231-v12"       # muda em cada versão: é o que diz aos telemóveis que há uma página nova
+VERSION = "20261231-v13"       # muda em cada versão: é o que diz aos telemóveis que há uma página nova
 CONFIG = {"storeKey": "idolos-album", "sync": False, "language": "auto", "photos": True}
 
 def read(path):
@@ -37,7 +37,7 @@ def page(config, private=None):
     data_folder = SRC / "dados"
     for place, path in (("CARTAS", own("cartas.json") or data_folder / "idolos.json"), ("INGLES", (data_folder / "ingles.json", own("ingles.json"))),
                         ("COMUNIDADE", data_folder / "comunidade.json"), ("COMUNIDADE_IDIOMAS", data_folder / "comunidade-traducoes.json"),
-                        ("BIBLIOTECA", data_folder / "biblioteca.json")):
+                        ("BIBLIOTECA", own("biblioteca.json") or data_folder / "biblioteca.json")):
         script = fill(script, "{/*" + place + "*/}", data(*path) if isinstance(path, tuple) else data(path))
     script = fill(script, "{/*NOMES*/}", data(own("nomes.json")) if own("nomes.json") else "{}")
     body = read(SRC / "pagina.html")
