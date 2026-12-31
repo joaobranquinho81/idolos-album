@@ -1,10 +1,25 @@
-# Collection-library review increment — 31 December 2026
+# Alterações
 
-Adds an optional PT/EN release directory, reviewed catalogue installation, separate editorial release metadata, and safe unknown-availability handling in shared lists/QR. Current new release entries remain checklist-pending; no automatic installation or family deployment.
+## 3.0 · em revisão · app `20261231-v12`
+
+Junta num só ramo a revisão das cópias e das prometidas, o plano para concluir o álbum, a Comunidade, a biblioteca de coleções e o que se segue. Os álbuns já guardados abrem tal como estavam.
+
+- **Português e inglês em toda a app.** Segue a língua do telemóvel e muda no botão do topo, sem recarregar. As cartas, o histórico e as listas partilhadas não mudam com a língua.
+- **As tuas fotografias das cartas.** Na janela de cada carta podes pôr a tua própria fotografia, ajustá-la ao quadro e passar logo à carta seguinte. Ficam só no telemóvel.
+- **Cópia completa com as fotografias.** O ficheiro de **Guardar tudo** leva-as e repõe-nas iguais noutro telemóvel. **Desfazer** traz também de volta as fotografias de antes. Se faltar espaço ou o ficheiro estiver estragado, nada muda. As cópias antigas continuam a servir.
+- Os dois botões do topo ficaram pequenos e lado a lado.
+- Escrever o nome de uma seleção abre-a, em português ou em inglês.
+- Quem já usa a app não volta a descarregar as imagens guardadas pelas primeiras versões.
+- `construir.py --privado` faz uma cópia com dados próprios fora do repositório: [como fazer](docs/COPIA-PRIVADA.md).
+- Saíram as ligações a outros sites de coleções.
+
+Resultados e limites: [verificação da versão 3.0](docs/VERIFICATION-3.0.md).
+
+## Collection library (review increment, 31 December 2026)
+
+Adds an optional PT/EN release directory, reviewed catalogue installation, separate editorial release metadata, and safe unknown-availability handling in shared lists/QR. Current new release entries remain checklist-pending; no automatic installation or deployment.
 
 Final review corrections: edited list-like headings that cannot be parsed now produce a warning instead of silently hiding their codes. A fresh reservation failure during QR generation clears both QR displays and refreshes all visible availability text without a recursive draw or storage write. Final Node checks: 12 service-worker, 123 regressions and 162 feature checks. Exact-commit browser scope is recorded in docs/COLLECTION-LIBRARY-2026-12-31.md.
-
-# Alterações
 
 ## Em revisão · candidato `20261231-v10-finish-plan`
 

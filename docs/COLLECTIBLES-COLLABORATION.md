@@ -1,6 +1,6 @@
 # Collectibles: completion plan and shared review
 
-Prepared on 31 December 2026. This is a development candidate. It does not publish or replace the family app.
+Prepared on 31 December 2026. This is a development candidate. It does not publish or replace any private copy.
 
 ## Product outcome
 
@@ -20,38 +20,17 @@ It does not identify a swap partner, promise that a trade is available, buy stic
 
 ## Source and deployment boundaries
 
-The source baseline is draft PR 1 at `1d5530bfd1b8ab48360774ec4f39cc0d5421fcb8`, based on main commit `0a2d7594d60f78cb8a308aef700594579d8e8730`. The Community modules subsequently tested in the owner's private preview are included in this candidate so reviewers can reproduce the whole increment from source.
+The source baseline is draft PR 1 at `1d5530bfd1b8ab48360774ec4f39cc0d5421fcb8`, based on main commit `0a2d7594d60f78cb8a308aef700594579d8e8730`. The Community modules subsequently tested in a private preview are included in this candidate so reviewers can reproduce the whole increment from source.
 
-Use a separate branch and draft pull request. Do not merge to main, replace the family deployment, or use a browser-saved page as source. The generated HTML must be rebuilt with `construir.py`.
+Use a separate branch and draft pull request. Do not merge to main, replace a private deployment, or use a browser-saved page as source. The generated HTML must be rebuilt with `construir.py`.
 
 Public source contains no new official sticker photograph pack. The authorised private preview uses a separate saved asset pack and mapping. Its source, image provenance and deployment configuration remain distinct. Preserve collection IDs, storage keys, ledger history, quantities, promises, personal photographs and exact code-to-image mappings.
 
-The family deployment needs its actual current source, configuration and bindings checked before integration. The private development configuration is not a ready-made replacement for that deployment.
+A private deployment needs its actual current source, configuration and bindings checked before integration. The private development configuration is not a ready-made replacement for that deployment.
 
-## How ChatGPT and Claude collaborate
+## How changes are reviewed
 
-João authorised direct collaboration using his existing Claude subscription. Real independent reviews were requested and received through his signed-in Claude session; no new API subscription or billed gateway request was used. The first review concerned the PR 1 baseline. The second checked PR 2 at `8e90f3552d1bc925ebd2dfdc4e95ffd382c5fcf7`, including full browser runs. Each result remains tied to the tested source, rather than being treated as approval of a later commit or the family deployment.
-
-The shared source and review record should be GitHub. Work in small increments:
-
-1. State the collector task and observable acceptance criteria in the PR.
-2. Pin the base commit. One implementer owns the files for that increment.
-3. The independent reviewer reads the exact candidate commit and runs relevant tests. A review of a previous commit is labelled as such.
-4. Record each finding, whether it was accepted, the correction and the test that demonstrates the outcome.
-5. The implementer fixes accepted findings. Recheck the affected behaviour and any required release gate.
-6. Keep the PR in draft until outstanding release checks are resolved. A passing unit suite is not a physical-phone or live-deployment result.
-
-Neither assistant may claim the other's approval without a received review. Requests in this workflow do not grant permission to merge main, publish private photographs publicly, spend money, or contact collectors. There is no claim of an unattended permanent connection between the assistants: each review is a real exchange tied to code and evidence.
-
-### Division of work
-
-| Area | Implementation | Independent review |
-|---|---|---|
-| Completion plan | Pure calculations and accessible PT/EN panel | Counts, scope, promises, list interoperability, no inventory writes |
-| Catalogue additions | Evidence and exact-code import preview | Market/edition, base versus optional codes, duplicate SKUs, revision compatibility |
-| Language coverage | Reviewed translation keys across full workflows | Mixed-language errors, plurals, screen-reader text, unchanged printed codes |
-| Swap planner | Suggestions from voluntarily shared local lists | No copy allocated twice; unknown quantities remain unknown |
-| Family integration | Current-source integration and rollback package | Offline use, upgrades, immediate save, real Android/iPhone evidence |
+Work moves in small increments: state the collector's task and what must be observable, pin the base commit, have someone other than the author read the exact commit and run the tests, record each finding with its correction and its test, and keep the pull request in draft until the remaining release checks are done. A review belongs to the commit it was made on. A passing suite is not a result on a physical phone, nor on a published site.
 
 ## Received review and adopted corrections
 
@@ -65,7 +44,7 @@ The following findings were accepted into this candidate. Reproductions use disp
 | **Copied scope was unclear:** a collector could copy a base-only goal and the recipient would not know that optional codes were excluded. | The parenthesised list header now says `só base` / `base only`, while retaining the exact-code formatter and catalogue revision marker. Counts and scope text cannot become codes. | Model and real-parser sharing checks cover scope, exact printed codes and compatibility markers. No new checklist revision is created by changing a personal goal. |
 | **An unfinished swap was silently resumed:** opening swap mode retains existing receive/give/friend/person fields, which could be mistaken for a fresh trade from the plan. | The plan now warns when an unfinished draft exists and tells the collector that swap mode will resume it. It preserves the draft and leaves confirmation to the established swap workflow. | The warning is derived from the existing draft fields. Browser verification of the warning and routing is still pending; no claim of automatic matching or a completed trade is made. |
 
-These corrections do not constitute a release approval. In particular, a passing model or lock fixture cannot establish physical-phone behaviour, offline upgrade safety or the outcome of a live family deployment.
+These corrections do not constitute a release approval. In particular, a passing model or lock fixture cannot establish physical-phone behaviour, offline upgrade safety or the outcome of a live private deployment.
 
 ### Additional integration issues caught in this increment
 
@@ -76,13 +55,13 @@ These corrections do not constitute a release approval. In particular, a passing
 
 ### Second independent review
 
-At commit `8e90f3552d1bc925ebd2dfdc4e95ffd382c5fcf7`, Claude reported 123 existing regression checks, 12 service-worker groups and 50 Community/completion groups passing. Its desktop Chromium runs reported 35 public-build journeys passing with two sharing cases skipped, and 37 passing in the scratch sharing build. Journey 18 exits without its missing photo fixture, so exercised coverage is 34 and 36 journeys respectively. Journeys 02, 33, 35 and 37 passed five repeated runs. Browser clipboard and the explicit manual-selection fallback were exercised there.
+At commit `8e90f3552d1bc925ebd2dfdc4e95ffd382c5fcf7`, the review reported 123 existing regression checks, 12 service-worker groups and 50 Community/completion groups passing. Its desktop Chromium runs reported 35 public-build journeys passing with two sharing cases skipped, and 37 passing in the scratch sharing build. Journey 18 exits without its missing photo fixture, so exercised coverage is 34 and 36 journeys respectively. Journeys 02, 33, 35 and 37 passed five repeated runs. Browser clipboard and the explicit manual-selection fallback were exercised there.
 
 Extra probes caught four issues beyond that suite: a failed-save warning remaining after successful retry; unreadable reservations interpreted as zero; a number in an unmarked custom-title line becoming a spare; and a greeting defeating first-line title removal. These were accepted and amended with focused tests. The amended source still requires its own focused browser result; the earlier green suite is not used to certify a later change.
 
-The conservative reservation failure behaviour hides the entire completion plan and disables copying until the reservations are readable. This is stricter than Claude's suggestion to retain the otherwise-valid missing list. Ordinary album display and additions remain available; the unreadable reservation bytes must not be overwritten by a new reservation. No automatic repair is attempted.
+The conservative reservation failure behaviour hides the entire completion plan and disables copying until the reservations are readable. This is stricter than the reviewer's suggestion to retain the otherwise-valid missing list. Ordinary album display and additions remain available; the unreadable reservation bytes must not be overwritten by a new reservation. No automatic repair is attempted.
 
-The Community JSON `audience` value now says `public-source-review`: it contains public organiser listings and source links, not private collector records. This corrects development metadata from the earlier owner-only preview. It does not change any Site access settings or authorise a family/public deployment.
+The Community JSON `audience` value now says `public-source-review`: it contains public organiser listings and source links, not private collector records. This corrects development metadata from the earlier owner-only preview. It does not change any Site access settings or authorise a deployment.
 
 ## Acceptance criteria
 
@@ -128,7 +107,7 @@ Tests 33 (`33-copia-completa.mjs`) and 35 (`35-prometidas.mjs`) previously could
 
 These changes replace timing assumptions with observable completion conditions. They do not change the expected quantities, privacy checks, error messages, restore guarantees or swap assertions.
 
-**The new browser suite, `37-concluir.mjs`, is pending at the time this record is written.** The current local evidence and the environment block affecting the full browser runner are recorded in [the candidate verification report](VERIFICATION-FINISH-PLAN-2026-12-31.md). Claude is to receive the exact candidate commit for the full-suite check. Do not describe that run as passed, or describe all browser acceptance checks as complete, until an execution result is recorded against the actual candidate. Physical Android/iPhone checks and family deployment integration remain separate outstanding checks.
+**The new browser suite, `37-concluir.mjs`, is pending at the time this record is written.** The current local evidence and the environment block affecting the full browser runner are recorded in [the candidate verification report](VERIFICATION-FINISH-PLAN-2026-12-31.md). The exact candidate commit goes to independent review for the full suite. Do not describe that run as passed, or describe all browser acceptance checks as complete, until an execution result is recorded against the actual candidate. Physical Android/iPhone checks and private deployment integration remain separate outstanding checks.
 
 ## Verification commands
 
@@ -179,7 +158,7 @@ Recruitment and contact are outside this development change. Suggested future ta
 - At least eight choose the correct album, add a mixed list, find a useful swap and make a backup successfully.
 - Observe zero lost changes across the specified reload, offline, restore and update scenarios.
 - Record actual completed swaps and voluntary return use, not follower counts or invented activity.
-- Collect physical iPhone and Android evidence before describing the candidate as family-release ready.
+- Collect physical iPhone and Android evidence before describing the candidate as ready for release.
 
 ## Market evidence and positioning
 

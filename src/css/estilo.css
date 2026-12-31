@@ -381,7 +381,7 @@ footer.foot .wrap { padding-block: 0!important; margin-block: 0!important }
 #vnone.front-drawn small { font-size: 26px; margin-bottom: 8px }
 .sechead.team .ring circle { stroke-linecap: butt }
 #coltitle { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal }
-h1 #colbtn { white-space: normal; line-height: 1.1 }
+h1 #colbtn { white-space: normal; line-height: 1.25 }
 .sechead.team small { white-space: nowrap }
 @media(max-width:375px) {
   h1 { font-size: 19px!important }
@@ -401,7 +401,8 @@ h1 #colbtn { white-space: normal; line-height: 1.1 }
 /* A drawn national-team card already says "POR 15"; with a photograph the code stays below it. */
 .front-media:has(.front-drawn:not([hidden]) small)+.front-caption .front-code { display: none }
 .front-media:has(.front-drawn:not([hidden]) small)+.front-caption:not(:has(.front-player)) { display: none }
-.lang { min-width: 32px; min-height: 24px; margin: 0; padding: 2px 8px; border: 1px solid currentColor; border-radius: 12px; background: none; color: inherit; font: 700 11px/1.4 Barlow,system-ui,sans-serif }
+header .wrap { position: relative }
+.lang { position: absolute; top: 4px; right: 0; min-width: 36px; min-height: 24px; margin: 0; padding: 2px 8px; border: 1px solid currentColor; border-radius: 12px; background: none; color: inherit; font: 700 11px/1.4 Barlow,system-ui,sans-serif }
 
 /* ---- My own photographs ---- */
 #vfit { display: flex; flex-direction: column; align-items: center; gap: 10px }

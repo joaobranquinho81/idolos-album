@@ -38,7 +38,7 @@ The general tolerant JSON reader and the complete-backup recovery capture were n
 
 ## Independent browser evidence: previous commit only
 
-The received independent review `Collectibles-Claude-PR2-Review-76cb475.json` applies specifically to public commit:
+The independent review of pull request 2 applies specifically to public commit:
 
 `76cb4755de016f9b14f4c2dc1061228885cfd878`
 
@@ -46,7 +46,7 @@ Its generated public index SHA256 was:
 
 `5dd06bebafefe1ad56b621aa4395f3790bf8bc6547d398d44ab210d0b35d27d5`
 
-Claude reported Node 22.24.0, Playwright 1.63.0 and headless desktop Chromium 159.
+It reported Node 22.24.0, Playwright 1.63.0 and headless desktop Chromium 159.
 
 | Independent execution at that commit | Reported result |
 |---|---:|
@@ -77,7 +77,7 @@ Main-album translation, generic imported photographs, a reviewed catalogue insta
 
 ## Subsequent exact-commit review and recovery-undo correction
 
-Claude independently ran build, 12 service-worker checks, 123 regressions, 101 feature checks and browser journeys 02/33/35/37/38 once at `bd43c703cecaa8e4105a0e60d7d7e7f7772f4f0c`: all passed. Its probes confirmed R1–R6 fixed, but found a pre-existing recovery-undo defect: restoring a good full backup over unreadable reservations, then undoing, discarded the original unreadable bytes.
+An independent review ran build, 12 service-worker checks, 123 regressions, 101 feature checks and browser journeys 02/33/35/37/38 once at `bd43c703cecaa8e4105a0e60d7d7e7f7772f4f0c`: all passed. Its probes confirmed R1–R6 fixed, but found a pre-existing recovery-undo defect: restoring a good full backup over unreadable reservations, then undoing, discarded the original unreadable bytes.
 
 The current source preserves the exact raw reservation string (including absence) in the local before-image and restores it on undo. Legacy before-images remain supported. Three new source tests cover corrupt bytes/unknown availability, exact valid bytes/absence, and legacy before-images. The current build, 12 service-worker checks, 123 regressions and 104 feature checks pass. The limited browser check of this N1 amendment remains pending; earlier browser results apply only to their pinned commits.
 

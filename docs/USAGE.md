@@ -69,11 +69,19 @@ O processamento é feito no dispositivo. Na primeira utilização, o leitor prec
 
 Nesta versão estática, a fotografia serve para ajudar a obter os números. Não é guardada como imagem permanente da tua coleção. O desempenho e a precisão variam com a imagem, o navegador e o dispositivo.
 
+## Pôr a tua fotografia numa carta
+
+Deixa o dedo em cima de uma carta e toca em **Pôr a minha fotografia**. Arrasta com um dedo e aproxima com dois até a carta encher o quadro, e toca em **Guardar**. O botão seguinte leva-te à próxima carta que tens sem fotografia. As fotografias ficam só neste telemóvel e não mudam as quantidades. **Tirar foto** volta à carta desenhada.
+
+## Mudar de língua
+
+A app segue a língua do telemóvel. O botão **EN** ou **PT**, no topo, muda tudo na hora.
+
 ## Guardar e repor a coleção
 
 ### Todas as coleções, num ficheiro
 
-Abre **Cópia de segurança e histórico** e toca em **Guardar tudo**. O ficheiro leva as quantidades, o histórico, as coleções que criaste e as cartas prometidas, **incluindo os nomes que escreveste**. Guarda-o num local teu.
+Abre **Cópia de segurança e histórico** e toca em **Guardar tudo**. O ficheiro leva as quantidades, o histórico, as coleções que criaste, as tuas fotografias das cartas e as cartas prometidas, **incluindo os nomes que escreveste**. Guarda-o num local teu.
 
 Para repor, usa **Repor de um ficheiro** no telemóvel de destino. Vês primeiro como fica cada coleção e só depois confirmas em **Repor tudo**. As quantidades ficam iguais às do ficheiro, nada é somado, e podes desfazer. Um ficheiro estragado ou incompleto é recusado sem mudar nada.
 

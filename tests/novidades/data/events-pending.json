@@ -42,7 +42,7 @@
       "recurrenceEvidence": {
         "rawText": "Todas as semanas",
         "observedOn": "2026-12-31",
-        "observedVia": "Parent agent live CUA accessibility tree for the Cromos events listing; absent from the saved link.innerText extraction.",
+        "observedVia": "Read on the live events page; absent from the saved text of its links.",
         "sourceURL": "https://www.cromos.pt/events",
         "sourceAuthority": "catalogue_listing",
         "organiserVerified": false

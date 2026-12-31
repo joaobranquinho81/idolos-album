@@ -174,7 +174,7 @@ const COMMUNITY_CONTENT = {/*COMUNIDADE*/};
     language = CommunityI18n.resolve(preference, phoneLanguages());
     CommunityI18n.apply(dialog, language);
     byId("community-language").value = preference;
-    byId("community-open").textContent = tx("Comunidade · eventos e novidades", "Community · events and updates");
+    byId("community-open").textContent = tx("Comunidade e eventos", "Community and events");
     byId("community-from-cols").textContent = tx("Explorar eventos e novidades", "Explore events and updates");
     byId("community-open").lang = byId("community-from-cols").lang = language;
     const entry = document.querySelector(".community-entry .wrap>span");
