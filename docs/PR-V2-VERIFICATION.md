@@ -3,7 +3,7 @@
 **Data:** 31 de dezembro de 2026  
 **Base:** `0a2d7594d60f78cb8a308aef700594579d8e8730`  
 **Ramo:** `fix/v2-copias-promessas-catalogos`  
-**Versão gerada:** `20261231-v7-pr`  
+**Versão gerada:** `20261231-v8-pr`  
 **Estado:** proposta para revisão; não publicada nos sites existentes.
 
 ## Alterações verificadas nos módulos
@@ -16,15 +16,21 @@ O importador usa a interface `SET` existente. Guarda a definição separada dos 
 
 Os catálogos importados usam listas e QR com identificador e revisão. O servidor opcional de partilha familiar mantém o seu contrato anterior; não recebe estes catálogos. Referências de imagem importadas ficam como metadados. O modelo contém apenas uma coleção inventada, sem nomes ou imagens oficiais.
 
+## Fotografias do Mundial
+
+O candidato inclui agora a ligação dos códigos exatos a pacotes opcionais de fotografias locais, com carregamento por seleção, recuperação de falhas e cache separada. A chegada de uma fotografia atualiza os elementos de imagem sem substituir o botão que está focado ou a receber um toque. A janela mostra sempre a carta atualmente aberta. Fotografias esbatidas, cores e quantidades usam os estilos e movimentos existentes.
+
+Não foram incluídos os ficheiros de imagem ou nomes novos. O pacote guardado tem 980 fotografias de origem Cromos; a autorização escrita ou as fotografias fornecidas pelo proprietário continuam por anexar, conforme o requisito da revisão de aceitação. A aprovação para prosseguir foi recebida no chat, sem ser apresentada como licença do terceiro. [Estado, formato e próximo passo](MUNDIAL-IMAGES.md).
+
 ## Resultado executado
 
 | Verificação | Resultado |
 | --- | --- |
 | `python3 construir.py --verificar` | Passou: HTML e service worker correspondem a `src/`. |
-| `node tests/service-worker.cjs` | 7 verificações passaram. Incluem análise sintática e isolamento das caches por âmbito. São testes em memória, não testes de utilização offline num telefone. |
-| `npm run test:regressao` | **77 passaram, 0 falharam**: 5 de ciclo de vida, 25 de prometidas/transações/reposição em texto, 20 de cópia completa e 27 de catálogos. |
-| 36 percursos em `tests/navegador/` | **Não executados:** o Chromium do Playwright não está instalado neste ambiente. O processo parou antes do primeiro caso. |
-| `npm test` completo | Código de saída **1**, devido à ausência do executável de navegador, depois de passarem a construção, as 7 verificações do service worker e as 77 regressões. Não é um resultado verde da suite completa. |
+| `node tests/service-worker.cjs` | 12 grupos de verificações passaram (os 7 anteriores e 5 do Mundial). Incluem análise sintática e isolamento das caches por âmbito. São testes em memória, não testes de utilização offline num telefone. |
+| `npm run test:regressao` | **123 passaram, 0 falharam**: 5 de ciclo de vida, 25 de prometidas/transações/reposição em texto, 20 de cópia completa, 27 de catálogos, 36 do carregador de imagens e 10 da apresentação de imagens. |
+| 36 percursos em `tests/navegador/` | **Não executados:** o Chromium do Playwright não está instalado neste ambiente. A tentativa de instalação recebeu HTTP 403. O processo parou antes do primeiro caso. |
+| `npm test` completo | Código de saída **1**, devido à ausência do executável de navegador, depois de passarem a construção, os 12 grupos de verificações do service worker e as 123 regressões. Não é um resultado verde da suite completa. |
 | iPhone/Safari e Android/Chrome físicos | Não testados neste candidato. |
 | Publicação ou atualização dos sites | Não efetuada. |
 
@@ -32,12 +38,12 @@ As regressões usam os módulos reais em contextos Node/VM isolados, armazenamen
 
 ### Integridade da base
 
-Os 36 ficheiros de casos e os 3 ficheiros de apoio do navegador estão iguais, byte a byte, aos do commit de base. O teste **02** não foi alterado. Também ficaram iguais `06-album.js`, `19-tocar.js`, a configuração original, os dados Ídolos, o Worker, os cabeçalhos e o teste do service worker. Mantêm-se `X-Frame-Options: DENY` e `frame-ancestors 'none'` no ficheiro de configuração Cloudflare; isto não prova a sua aplicação no GitHub Pages.
+Os 36 ficheiros de casos e os 3 ficheiros de apoio do navegador estão iguais, byte a byte, aos do commit de base. O teste **02** não foi alterado. Também ficaram iguais `06-album.js`, `19-tocar.js`, a configuração original, os dados Ídolos, o Worker, os cabeçalhos e os estilos de fotografias. O service worker e o seu teste receberam a cache opcional do Mundial. Mantêm-se `X-Frame-Options: DENY` e `frame-ancestors 'none'` no ficheiro de configuração Cloudflare; isto não prova a sua aplicação no GitHub Pages.
 
 O HTML é reconstruído a partir de `src/`; não é uma página guardada pelo navegador. SHA-256 de `app/index.html`:
 
 ```text
-82126879ab44f853e0072a3b6eb73e48e2103260318d1063a657dbd497691a4b
+ba6c81da31050ba9ec3dabd1f1da630750f5900277c1bc792d042f6843535611
 ```
 
 O resumo estruturado está em [PR-V2-VERIFICATION.json](PR-V2-VERIFICATION.json).

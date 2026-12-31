@@ -1,23 +1,28 @@
 {
   "baseCommit": "0a2d7594d60f78cb8a308aef700594579d8e8730",
-  "appVersion": "20261231-v7-pr",
-  "indexSha256": "82126879ab44f853e0072a3b6eb73e48e2103260318d1063a657dbd497691a4b",
+  "appVersion": "20261231-v8-pr",
+  "indexSha256": "ba6c81da31050ba9ec3dabd1f1da630750f5900277c1bc792d042f6843535611",
   "buildConsistent": true,
   "serviceWorkerChecks": {
-    "pass": 7,
-    "fail": 0
+    "pass": 12,
+    "fail": 0,
+    "unit": "VM test groups",
+    "worldCupGroups": 5,
+    "invalidWorldCupResponses": 14
   },
   "newModuleRegressions": {
     "lifecycle": 5,
     "promisesTransactions": 25,
     "fullBackup": 20,
     "catalogues": 27,
-    "pass": 77,
-    "fail": 0
+    "pass": 123,
+    "fail": 0,
+    "imageLoader": 36,
+    "imagePresentation": 10
   },
   "browser": {
     "status": "blocked before first case",
-    "reason": "Playwright Chromium headless executable is not installed",
+    "reason": "Playwright Chromium is not installed; installation download returned HTTP 403",
     "existingTestCasesUnchanged": 36,
     "existingSupportFilesUnchanged": 3,
     "test02Unchanged": true
@@ -30,8 +35,18 @@
     "src/dados/idolos.json",
     "app/_worker.js",
     "app/_headers",
-    "tests/service-worker.cjs"
+    "src/css/estilo.css"
   ],
   "physicalPhonesTested": false,
-  "deployed": false
+  "deployed": false,
+  "worldCupImages": {
+    "loaderImplemented": true,
+    "includedInRepository": false,
+    "savedPackCount": 980,
+    "savedPackSourceHost": "www.cromos.pt",
+    "writtenPermissionDocumentAttached": false,
+    "newPlayerNamesIncluded": false,
+    "liveDeploymentChanged": false,
+    "currentSourceUsed": true
+  }
 }

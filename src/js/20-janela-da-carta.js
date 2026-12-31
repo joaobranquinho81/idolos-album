@@ -12,7 +12,15 @@ function openViewer(c, from) {
 }
 function showPicture(src) {
   $("vimg").hidden = !src; $("vnone").hidden = !!src;
-  if (src) $("vimg").src = src; else $("vimg").removeAttribute("src");
+  if (src) { if ($("vimg").getAttribute("src") !== src) $("vimg").src = src; }
+  else $("vimg").removeAttribute("src");
+}
+// Photographs can arrive after this window opens. Refresh only the current card;
+// do not create a history entry, move focus, reopen the window or save quantities.
+function refreshViewerPicture() {
+  if (!vcode || $("viewer").hidden) return;
+  showPicture(pictureOf(vcode));
+  viewCount();
 }
 function viewCount() {
   const c = vcode, n = held(c), who = promisedTo(c);

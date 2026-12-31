@@ -7,8 +7,38 @@ const cardLabel = (c) => { const f = cardInfo(c); return f ? [f.name, f.club].fi
 const pictures = new Map();              // code -> { tries, url, failed }, only for pictures that failed at least once
 let picturesDown = false;                // this site does not have the pictures; remembered for a day, so the next visits do not ask again
 let pictureRound = 0, pictureProbe = null;
-try { picturesDown = Date.now() - Number(localStorage.getItem(FRONTS_OFF) || 0) < 86400000; } catch (e) {}
+const bundlePictures = SET.frontBundles ? createBundlePictures(SET.frontBundles, SET.sections, refreshPicturePresentation, pictureSectionVisible) : null;
+if (!bundlePictures) try { picturesDown = Date.now() - Number(localStorage.getItem(FRONTS_OFF) || 0) < 86400000; } catch (e) {}
+function pictureSectionVisible(id) {
+  if (document.visibilityState === "hidden") return false;
+  if (!$("viewer").hidden && SECTION_OF.get(vcode) === id) return true;
+  return !!SET.sections.find((s) => s.id === id)?.codes.some((c) => tileOf(c));
+}
+function refreshPicturePresentation() {
+  // Keep the button itself: an image may arrive between pointerdown and click,
+  // or while this card has keyboard focus. Only its photograph is replaced.
+  for (const tile of $("sections").querySelectorAll(".slot")) {
+    const c = tile.dataset.code, media = tile.querySelector(".front-media"), fallback = media?.querySelector(".front-fallback");
+    if (!media || !fallback) continue;
+    const pic = pictureOf(c);
+    let image = media.querySelector("img");
+    if (pic) {
+      if (!image) {
+        image = document.createElement("img");
+        image.dataset.cardFront = c; image.alt = ""; image.loading = "lazy"; image.decoding = "async";
+        image.width = 143; image.height = 200;
+        media.insertBefore(image, fallback);
+      }
+      image.hidden = false;
+      if (image.getAttribute("src") !== pic) image.src = pic;
+      fallback.hidden = true;
+    } else { image?.remove(); fallback.hidden = false; }
+    updateTile(tile);
+  }
+  refreshViewerPicture();
+}
 function pictureOf(c) {
+  if (bundlePictures) return bundlePictures.picture(c);
   const file = cardInfo(c)?.file, state = pictures.get(c);
   return !file || picturesDown || state?.failed ? "" : state?.url || FRONTS + file;
 }
@@ -26,6 +56,13 @@ async function checkPicturesExist() {
 function pictureFailed(image, c, giveUp) {
   const src = image.getAttribute("src") || "", state = pictures.get(c) || { tries: 0 };
   if (!src) return;
+  if (bundlePictures) {
+    const current = bundlePictures.picture(c);
+    // Both the grid and viewer may fail the same JPEG. The first removes its
+    // shared source; the second must still reveal its own fallback.
+    if (current && src !== current) return;
+    bundlePictures.failed(c, src); giveUp(); return;
+  }
   pictures.set(c, state); checkPicturesExist();
   if (picturesDown || state.tries >= 2) { state.failed = true; giveUp(); return; }
   const n = ++state.tries;
@@ -35,10 +72,12 @@ function pictureFailed(image, c, giveUp) {
   }, 450 * n + Math.floor(Math.random() * 250));
 }
 function pictureLoaded(image, c) {
+  if (bundlePictures) return;
   if (pictures.has(c) && image.naturalWidth) pictures.set(c, { tries: 0, url: image.getAttribute("src") });
 }
 // The connection is back, or the app is looked at again: give failed pictures another chance.
 async function retryPictures() {
+  if (bundlePictures) { bundlePictures.retry(); return; }
   if (picturesDown) {
     if ((await probePictures()) !== true) return;
     picturesDown = false; try { localStorage.removeItem(FRONTS_OFF); } catch (e) {}
@@ -63,7 +102,7 @@ function cardMarkup(c, n) {
   return '<span class="front-media">' +
     (pic ? '<img data-card-front="' + esc(c) + '" src="' + esc(pic) + '" alt="" loading="lazy" decoding="async" width="143" height="200">' : "") +
     '<span class="front-fallback front-drawn"' + (pic ? " hidden" : "") + ' style="' + cardColours(c) + '" aria-hidden="true">' + drawnCard(c) + "</span></span>" +
-    (SET.cards ? '<span class="front-caption"><span class="front-code">' + esc(c) + "</span>" +
+    (SET.cards || SET.frontBundles ? '<span class="front-caption"><span class="front-code">' + esc(c) + "</span>" +
       (f ? '<strong class="front-player" style="--len:' + longestWord(f.name) + '">' + esc(f.name) + "</strong>" + (f.club ? '<span class="front-club">' + esc(f.club) + "</span>" : "") : "") + "</span>" : "") +
     '<span class="front-state" aria-hidden="true">' + (n ? "Tenho" : "Falta") + "</span>";
 }

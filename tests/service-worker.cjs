@@ -45,15 +45,18 @@ function worker(scopePath, storage) {
   const scope = origin + scopePath;
   const listeners = new Map();
   const network = [];
+  let networkReply = null;
   class ScopedRequest {
     constructor(input, options = {}) {
       this.url = new URL(typeof input === 'string' ? input : input.url, scope).href;
       this.method = options.method || input.method || 'GET';
       this.mode = options.mode || 'cors';
+      this.cache = options.cache || input.cache || 'default';
     }
   }
   const context = {
-    URL, setTimeout, clearTimeout,
+    URL, setTimeout, clearTimeout, TextDecoder,
+    atob: value => Buffer.from(value, 'base64').toString('binary'),
     Request: ScopedRequest,
     location: { origin },
     caches: {
@@ -70,6 +73,7 @@ function worker(scopePath, storage) {
     fetch: async request => {
       const url = new URL(typeof request === 'string' ? request : request.url, scope);
       network.push(url.href);
+      if (networkReply) return networkReply(url, request);
       return new Response(url.pathname === scopePath ? '<!doctype html><title>Fixture album</title>' : 'fixture asset', {
         headers: { 'Content-Type': url.pathname === scopePath ? 'text/html' : 'application/javascript' },
       });
@@ -78,13 +82,14 @@ function worker(scopePath, storage) {
   vm.runInNewContext(source, context, { filename: 'app/sw.js' });
   return {
     network,
+    setNetwork(reply) { networkReply = reply; },
     async lifecycle(name) {
       const pending = [];
       assert(listeners.has(name), `Missing ${name} handler`);
       listeners.get(name)({ waitUntil: promise => pending.push(promise) });
       await Promise.all(pending);
     },
-    async fetch(url, options = {}) {
+    async response(url, options = {}) {
       const pending = [];
       let intercepted = false;
       let response;
@@ -93,12 +98,21 @@ function worker(scopePath, storage) {
         waitUntil: promise => pending.push(promise),
         respondWith: promise => { intercepted = true; response = promise; },
       });
-      if (intercepted) await response;
+      const value = intercepted ? await response : undefined;
       await Promise.all(pending);
-      return intercepted;
+      return { intercepted, response: value };
     },
+    async fetch(url, options) { return (await this.response(url, options)).intercepted; },
   };
 }
+
+// Synthetic marker bytes exercise the transport contract; this suite does not decode a photograph.
+const JPEG = Buffer.from([255, 216, 255, 224, 0, 16, 74, 70, 73, 70, 0, 1, 1, 0, 0, 1, 0, 1, 255, 217]).toString("base64");
+function bundle(section = "POR") {
+  const codes = section === "FWC" ? ["00", ...Array.from({ length: 19 }, (_, i) => "FWC " + (i + 1))] : Array.from({ length: 20 }, (_, i) => section + " " + (i + 1));
+  return { schema: "wc26.front-bundle/1", collection: "mundial26", version: "2026-12-31", section, images: Object.fromEntries(codes.map(code => [code, JPEG])) };
+}
+function jsonResponse(data, options = {}) { return new Response(JSON.stringify(data), { headers: { "Content-Type": "application/json", ...options.headers }, status: options.status || 200 }); }
 
 async function main() {
   let scripts = 0;
@@ -152,6 +166,91 @@ async function main() {
     assert.deepEqual(await storage.snapshot(), after, 'Excluded requests changed cache storage');
     console.log(`PASS ${scope}: external-origin, API and non-GET requests are left to the browser`);
   }
+
+  const scope = '/idolos-album/app/';
+  const url = section => origin + scope + 'assets/wc26-bundles/' + section + '.json';
+  const cacheName = 'idolos:' + scope + ':world-fronts-20261231-v1';
+  const worldStorage = new MemoryCacheStorage(), app = worker(scope, worldStorage);
+  await app.lifecycle('install');
+  await app.lifecycle('activate');
+  assert(app.network.every(path => !path.includes('/wc26-bundles/')), 'Install downloaded optional picture packs');
+  app.setNetwork(address => jsonResponse(bundle(address.pathname.endsWith('FWC.json') ? 'FWC' : 'POR')));
+  let result = await app.response(url('POR'));
+  assert(result.intercepted);
+  assert.deepEqual(await result.response.json(), bundle('POR'));
+  const worldCache = await worldStorage.open(cacheName);
+  assert.deepEqual((await worldCache.keys()).map(key => key.url), [url('POR')]);
+  const requests = app.network.length;
+  app.setNetwork(() => { throw new Error('offline'); });
+  result = await app.response(url('POR'));
+  assert.deepEqual(await result.response.json(), bundle('POR'));
+  assert.equal(app.network.length, requests, 'Cached section made an offline network request');
+  await assert.rejects(app.response(url('BRA')), /offline/, 'Unvisited section was falsely reported as available offline');
+  assert.deepEqual((await worldCache.keys()).map(key => key.url), [url('POR')]);
+  console.log('PASS World Cup: only requested sections are cached and visited sections work offline');
+
+  const ownOld = await worldStorage.open('idolos:' + scope + ':shell-older');
+  await ownOld.put('./', new Response('old page'));
+  const pictureCache = await worldStorage.open('idolos:' + scope + ':fronts-20261230-v2', origin + scope);
+  await pictureCache.put('assets/idolos-fronts/1.jpg', new Response('old picture', { headers: { 'Content-Type': 'image/jpeg' } }));
+  const otherWorld = await worldStorage.open('idolos:/different/:world-fronts-20261231-v1');
+  await otherWorld.put('/different/assets/wc26-bundles/POR.json', jsonResponse(bundle()));
+  const saved = await worldStorage.snapshot();
+  await app.lifecycle('activate');
+  const activated = await worldStorage.snapshot();
+  assert(!activated.has('idolos:' + scope + ':shell-older'));
+  for (const name of [cacheName, 'idolos:' + scope + ':fronts-20261230-v2', 'idolos:/different/:world-fronts-20261231-v1']) assert.deepEqual(activated.get(name), saved.get(name));
+  console.log('PASS World Cup: shell cleanup preserves World Cup, Ídolos and other-project pictures');
+
+  let invalidCases = 0;
+  const invalid = [
+    () => new Response('<html>missing</html>', { headers: { 'Content-Type': 'text/html' } }),
+    () => new Response('not json', { headers: { 'Content-Type': 'application/json' } }),
+    () => jsonResponse(bundle(), { status: 404 }),
+    () => jsonResponse({ ...bundle(), collection: 'idolos' }),
+    () => jsonResponse({ ...bundle(), version: 'unverified' }),
+    () => jsonResponse({ ...bundle(), section: 'BRA' }),
+    () => { const data = bundle(); delete data.images['POR 20']; return jsonResponse(data); },
+    () => { const data = bundle(); data.images['POR20'] = data.images['POR 20']; delete data.images['POR 20']; return jsonResponse(data); },
+    () => { const data = bundle(); data.images['POR 21'] = JPEG; return jsonResponse(data); },
+    () => { const data = bundle(); data.images['POR 1'] = 'data:image/jpeg;base64,' + JPEG; return jsonResponse(data); },
+    () => { const data = bundle(); data.images['POR 1'] = JPEG.replace('/9k=', 'AAAA'); return jsonResponse(data); },
+    () => { const data = bundle(); data.images['POR 1'] = '/9j/' + 'A'.repeat(262144); return jsonResponse(data); },
+    () => jsonResponse(bundle(), { headers: { 'Content-Length': String(4 * 1024 * 1024 + 1) } }),
+    () => new Response(' '.repeat(4 * 1024 * 1024 + 1), { headers: { 'Content-Type': 'application/json' } }),
+  ];
+  for (const reply of invalid) {
+    await worldCache.delete(url('POR'));
+    app.setNetwork(reply);
+    await app.response(url('POR'));
+    assert.equal(await worldCache.match(url('POR')), undefined, 'Invalid bundle entered World Cup cache');
+    invalidCases++;
+  }
+  console.log(`PASS World Cup: ${invalidCases} malformed, wrong-code, HTML, missing and oversized replies are not cached`);
+
+  await worldCache.put(url('POR'), new Response('<html>old bad cache</html>', { headers: { 'Content-Type': 'text/html' } }));
+  app.setNetwork(() => { throw new Error('offline'); });
+  await assert.rejects(app.response(url('POR')), /offline/);
+  assert.equal(await worldCache.match(url('POR')), undefined);
+  app.setNetwork(() => jsonResponse(bundle()));
+  await app.response(url('POR'));
+  const fresh = bundle();
+  fresh.images['POR 1'] = Buffer.from([255, 216, 255, 224, 0, 16, 74, 70, 73, 70, 0, 1, 1, 0, 1, 1, 0, 1, 255, 217]).toString('base64');
+  app.setNetwork(() => jsonResponse(fresh));
+  result = await app.response(url('POR'), { cache: 'reload' });
+  assert.deepEqual(await result.response.json(), fresh);
+  assert.deepEqual(await (await worldCache.match(url('POR'))).json(), fresh);
+  console.log('PASS World Cup: invalid cache is evicted and an explicit reload replaces a cached bundle');
+
+  app.setNetwork(() => jsonResponse(bundle('FWC')));
+  result = await app.response(url('FWC'));
+  assert.deepEqual(await result.response.json(), bundle('FWC'));
+  assert(await worldCache.match(url('FWC')));
+  const beforeBoundaries = await worldStorage.snapshot(), beforeNetwork = app.network.length;
+  for (const address of [origin + '/different/assets/wc26-bundles/POR.json', 'https://other.example/assets/wc26-bundles/POR.json', origin + scope + 'assets/wc26-bundles/POR/extra.json', origin + scope + 'assets/wc26-bundles/por.json']) assert.equal(await app.fetch(address), false);
+  assert.equal(app.network.length, beforeNetwork);
+  assert.deepEqual(await worldStorage.snapshot(), beforeBoundaries);
+  console.log('PASS World Cup: special code 00 is retained and unrelated or invalid paths do not enter caches');
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; });

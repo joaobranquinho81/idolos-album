@@ -1241,7 +1241,10 @@ function worldCupSet() {
     return { target, bad };
   }
 
-  return { sections: SECTIONS, grouped: true, teams: Object.fromEntries(TEAMS.map((t) => [t.code, t])), readCodes, text, ranges, readCopyBody, codeLike: /^[A-Z]{2,} \d+(-\d+)?$/ };
+  // Optional local photographs, independent of names, quantities and the printed codes.
+  // The public repository does not distribute the photograph pack.
+  const frontBundles = { collection: "mundial26", version: "2026-12-31", base: "assets/wc26-bundles/" };
+  return { sections: SECTIONS, grouped: true, teams: Object.fromEntries(TEAMS.map((t) => [t.code, t])), frontBundles, readCodes, text, ranges, readCopyBody, codeLike: /^[A-Z]{2,} \d+(-\d+)?$/ };
 }
 // A text that starts with a team and a number: only this collection writes codes that way.
 const WORLD_CUP_CODE = new RegExp("^\\s*(" + worldCupSet().sections.map((s) => s.id).join("|") + ")[ .:-]*\\d");
@@ -1567,6 +1570,126 @@ async function flushTaps() {
   }
 }
 
+// Optional, same-site JPEG bundles. This source supplies pictures only: it never
+// reads or writes an album, a player name, a personal photo or a collection code.
+function createBundlePictures(config, sections, onChange, isVisible = () => true, environment = {}) {
+  const request = environment.fetch || ((...args) => fetch(...args));
+  const later = environment.setTimeout || setTimeout, cancel = environment.clearTimeout || clearTimeout;
+  const Abort = environment.AbortController || AbortController, decode = environment.atob || atob;
+  const MAX_BODY = 4 * 1024 * 1024, MAX_IMAGE = 262144, ATTEMPTS = 3;
+  if (!config || !/^[A-Za-z0-9_-]+$/.test(config.collection || "") ||
+      typeof config.version !== "string" || !config.version || config.version.length > 80 ||
+      !/^assets\/(?:[A-Za-z0-9_-]+\/)+$/.test(config.base || "")) throw new Error("Invalid picture source");
+  const groups = new Map(), groupOf = new Map(), images = new Map();
+  for (const section of sections) {
+    if (!/^[A-Za-z0-9_-]+$/.test(section.id) || groups.has(section.id) ||
+        !Array.isArray(section.codes) || !section.codes.length) throw new Error("Invalid picture section");
+    const codes = section.codes.slice();
+    for (const code of codes) {
+      if (typeof code !== "string" || !code || groupOf.has(code)) throw new Error("Invalid picture code");
+      groupOf.set(code, section.id);
+    }
+    groups.set(section.id, { id: section.id, codes, status: "idle", attempts: 0,
+      generation: 0, promise: null, timer: null, reload: false });
+  }
+  const invalid = () => Object.assign(new Error("Invalid picture bundle"), { permanent: true });
+  function jpeg(value) {
+    if (typeof value !== "string" || value.length <= 16 || value.length > MAX_IMAGE ||
+        value.length % 4 || !value.startsWith("/9j/") || !/^[A-Za-z0-9+/]+={0,2}$/.test(value)) return false;
+    try { const bytes = decode(value); return bytes.startsWith("\xff\xd8\xff") && bytes.endsWith("\xff\xd9"); }
+    catch (e) { return false; }
+  }
+  async function read(response, state) {
+    if (!response.ok) throw Object.assign(new Error("Picture request failed"), { permanent: response.status === 404 });
+    if (!/^application\/(?:[\w.-]+\+)?json(?:\s*;|$)/i.test(response.headers.get("Content-Type") || "") ||
+        Number(response.headers.get("Content-Length") || 0) > MAX_BODY) throw invalid();
+    let text;
+    if (response.body?.getReader) {
+      const reader = response.body.getReader(), chunks = []; let size = 0;
+      try {
+        for (;;) {
+          const part = await reader.read();
+          if (part.done) break;
+          size += part.value.byteLength;
+          if (size > MAX_BODY) { await reader.cancel(); throw invalid(); }
+          chunks.push(part.value);
+        }
+      } finally { reader.releaseLock(); }
+      const bytes = new Uint8Array(size); let offset = 0;
+      for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+      text = new TextDecoder().decode(bytes);
+    } else text = await response.text();
+    if (text.length > MAX_BODY) throw invalid();
+    let data;
+    try { data = JSON.parse(text); } catch (e) { throw invalid(); }
+    if (!data || data.schema !== "wc26.front-bundle/1" || data.collection !== config.collection ||
+        data.version !== config.version || data.section !== state.id || !data.images ||
+        typeof data.images !== "object" || Array.isArray(data.images) ||
+        Object.keys(data.images).length !== state.codes.length || !state.codes.every((code) =>
+          Object.hasOwn(data.images, code) && jpeg(data.images[code]))) throw invalid();
+    return data.images;
+  }
+  function load(state) {
+    if (!state || state.promise || state.timer || state.attempts >= ATTEMPTS ||
+        !["idle", "paused"].includes(state.status)) return;
+    const generation = state.generation, current = () => state.generation === generation;
+    const controller = new Abort(); let timeout;
+    state.status = "loading"; state.attempts++;
+    const expired = new Promise((resolve, reject) => {
+      timeout = later(() => { controller.abort(); reject(new Error("Picture request timed out")); }, 15000);
+    });
+    // The race also covers a stalled response body. A late server response cannot
+    // replace a later recovery, even when a test/fetch implementation ignores abort.
+    const pending = Promise.resolve().then(() => request(config.base + state.id + ".json", {
+      signal: controller.signal, cache: state.reload ? "reload" : "default"
+    })).then((response) => read(response, state));
+    state.promise = Promise.race([pending, expired]).then((data) => {
+      if (!current()) return;
+      for (const code of state.codes) images.set(code, "data:image/jpeg;base64," + data[code]);
+      state.status = "ready"; state.reload = false;
+      if (isVisible(state.id)) onChange();
+    }, (error) => {
+      if (!current()) return;
+      state.status = "failed"; state.reload = true;
+      if (error.permanent || state.attempts >= ATTEMPTS) return;
+      if (!isVisible(state.id)) { state.status = "paused"; return; }
+      state.timer = later(() => {
+        state.timer = null;
+        if (!current()) return;
+        state.status = "paused";
+        if (isVisible(state.id)) load(state);
+      }, 500 * state.attempts);
+    }).finally(() => {
+      cancel(timeout);
+      if (current()) state.promise = null;
+    });
+  }
+  return {
+    picture(code) {
+      const state = groups.get(groupOf.get(code));
+      if (!state) return "";
+      if (!images.has(code)) load(state);
+      return images.get(code) || "";
+    },
+    failed(code, source) {
+      const state = groups.get(groupOf.get(code));
+      if (!state || !source || images.get(code) !== source) return;
+      images.delete(code); state.status = "damaged"; state.reload = true;
+    },
+    retry() {
+      let changed = false;
+      for (const state of groups.values()) {
+        if (state.promise || !["failed", "paused", "damaged"].includes(state.status)) continue;
+        if (state.timer) cancel(state.timer);
+        state.timer = null; state.generation++; state.attempts = 0; state.status = "idle";
+        for (const code of state.codes) images.delete(code);
+        changed = true;
+      }
+      if (changed) onChange();
+    }
+  };
+}
+
 // ---- The picture of each card: only what is shown, never part of what is saved ----
 // The family copy has catalogue pictures beside the page. Everywhere else, and while a picture is missing,
 // the card is drawn as its number on the colours of the club or team: no crest, logo or photograph.
@@ -1576,8 +1699,38 @@ const cardLabel = (c) => { const f = cardInfo(c); return f ? [f.name, f.club].fi
 const pictures = new Map();              // code -> { tries, url, failed }, only for pictures that failed at least once
 let picturesDown = false;                // this site does not have the pictures; remembered for a day, so the next visits do not ask again
 let pictureRound = 0, pictureProbe = null;
-try { picturesDown = Date.now() - Number(localStorage.getItem(FRONTS_OFF) || 0) < 86400000; } catch (e) {}
+const bundlePictures = SET.frontBundles ? createBundlePictures(SET.frontBundles, SET.sections, refreshPicturePresentation, pictureSectionVisible) : null;
+if (!bundlePictures) try { picturesDown = Date.now() - Number(localStorage.getItem(FRONTS_OFF) || 0) < 86400000; } catch (e) {}
+function pictureSectionVisible(id) {
+  if (document.visibilityState === "hidden") return false;
+  if (!$("viewer").hidden && SECTION_OF.get(vcode) === id) return true;
+  return !!SET.sections.find((s) => s.id === id)?.codes.some((c) => tileOf(c));
+}
+function refreshPicturePresentation() {
+  // Keep the button itself: an image may arrive between pointerdown and click,
+  // or while this card has keyboard focus. Only its photograph is replaced.
+  for (const tile of $("sections").querySelectorAll(".slot")) {
+    const c = tile.dataset.code, media = tile.querySelector(".front-media"), fallback = media?.querySelector(".front-fallback");
+    if (!media || !fallback) continue;
+    const pic = pictureOf(c);
+    let image = media.querySelector("img");
+    if (pic) {
+      if (!image) {
+        image = document.createElement("img");
+        image.dataset.cardFront = c; image.alt = ""; image.loading = "lazy"; image.decoding = "async";
+        image.width = 143; image.height = 200;
+        media.insertBefore(image, fallback);
+      }
+      image.hidden = false;
+      if (image.getAttribute("src") !== pic) image.src = pic;
+      fallback.hidden = true;
+    } else { image?.remove(); fallback.hidden = false; }
+    updateTile(tile);
+  }
+  refreshViewerPicture();
+}
 function pictureOf(c) {
+  if (bundlePictures) return bundlePictures.picture(c);
   const file = cardInfo(c)?.file, state = pictures.get(c);
   return !file || picturesDown || state?.failed ? "" : state?.url || FRONTS + file;
 }
@@ -1595,6 +1748,13 @@ async function checkPicturesExist() {
 function pictureFailed(image, c, giveUp) {
   const src = image.getAttribute("src") || "", state = pictures.get(c) || { tries: 0 };
   if (!src) return;
+  if (bundlePictures) {
+    const current = bundlePictures.picture(c);
+    // Both the grid and viewer may fail the same JPEG. The first removes its
+    // shared source; the second must still reveal its own fallback.
+    if (current && src !== current) return;
+    bundlePictures.failed(c, src); giveUp(); return;
+  }
   pictures.set(c, state); checkPicturesExist();
   if (picturesDown || state.tries >= 2) { state.failed = true; giveUp(); return; }
   const n = ++state.tries;
@@ -1604,10 +1764,12 @@ function pictureFailed(image, c, giveUp) {
   }, 450 * n + Math.floor(Math.random() * 250));
 }
 function pictureLoaded(image, c) {
+  if (bundlePictures) return;
   if (pictures.has(c) && image.naturalWidth) pictures.set(c, { tries: 0, url: image.getAttribute("src") });
 }
 // The connection is back, or the app is looked at again: give failed pictures another chance.
 async function retryPictures() {
+  if (bundlePictures) { bundlePictures.retry(); return; }
   if (picturesDown) {
     if ((await probePictures()) !== true) return;
     picturesDown = false; try { localStorage.removeItem(FRONTS_OFF); } catch (e) {}
@@ -1632,7 +1794,7 @@ function cardMarkup(c, n) {
   return '<span class="front-media">' +
     (pic ? '<img data-card-front="' + esc(c) + '" src="' + esc(pic) + '" alt="" loading="lazy" decoding="async" width="143" height="200">' : "") +
     '<span class="front-fallback front-drawn"' + (pic ? " hidden" : "") + ' style="' + cardColours(c) + '" aria-hidden="true">' + drawnCard(c) + "</span></span>" +
-    (SET.cards ? '<span class="front-caption"><span class="front-code">' + esc(c) + "</span>" +
+    (SET.cards || SET.frontBundles ? '<span class="front-caption"><span class="front-code">' + esc(c) + "</span>" +
       (f ? '<strong class="front-player" style="--len:' + longestWord(f.name) + '">' + esc(f.name) + "</strong>" + (f.club ? '<span class="front-club">' + esc(f.club) + "</span>" : "") : "") + "</span>" : "") +
     '<span class="front-state" aria-hidden="true">' + (n ? "Tenho" : "Falta") + "</span>";
 }
@@ -3059,7 +3221,15 @@ function openViewer(c, from) {
 }
 function showPicture(src) {
   $("vimg").hidden = !src; $("vnone").hidden = !!src;
-  if (src) $("vimg").src = src; else $("vimg").removeAttribute("src");
+  if (src) { if ($("vimg").getAttribute("src") !== src) $("vimg").src = src; }
+  else $("vimg").removeAttribute("src");
+}
+// Photographs can arrive after this window opens. Refresh only the current card;
+// do not create a history entry, move focus, reopen the window or save quantities.
+function refreshViewerPicture() {
+  if (!vcode || $("viewer").hidden) return;
+  showPicture(pictureOf(vcode));
+  viewCount();
 }
 function viewCount() {
   const c = vcode, n = held(c), who = promisedTo(c);

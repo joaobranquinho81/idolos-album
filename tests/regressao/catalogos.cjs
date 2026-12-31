@@ -52,7 +52,7 @@ function fixture(options = {}) {
     queue = result.catch(() => {}); return result;
   } };
   const context = vm.createContext({
-    console, URL, URLSearchParams, TextEncoder, TextDecoder, Uint8Array, File, Blob,
+    console, URL, URLSearchParams, TextEncoder, TextDecoder, Uint8Array, File, Blob, AbortController,
     localStorage, navigator: { locks }, setTimeout: () => 1, clearTimeout() {},
     location: { origin: 'https://album.example.org', pathname: '/app/', hash: options.hash || '', reload() { reloads++; } },
     document: { getElementById: node, querySelectorAll: () => [], createTreeWalker: () => ({ nextNode: () => null }), addEventListener: (event, fn) => handler('document', event, fn) },
@@ -71,7 +71,7 @@ function fixture(options = {}) {
     run(code);
   }
   run('let state = {lang:"pt", q:"", friend:"", fm:"spares", dget:"", dgive:"", para:""}; function render(){} function save(){} function tileOf(){return null;} function dealChanged(){} function clearDeal(){state.dget="";state.dgive="";} function setDeal(side,codes){state[side==="get"?"dget":"dgive"]=writeCodes(codes);} function addToDeal(side,codes){setDeal(side,codes);} function openViewer(c){viewed.push(c);} function openTeam(c){teams.push(c);}');
-  for (const name of ['06-album.js', '07-imagens.js', '08-ler-listas.js', '09-prometidas.js', '11-codigos-qr.js', '13-partilhar.js', '15-colecoes.js', '15-importar-catalogo.js', '16-copia.js', '18-escrever.js']) run(source(name));
+  for (const name of ['06-album.js', '07-bundles.js', '07-imagens.js', '08-ler-listas.js', '09-prometidas.js', '11-codigos-qr.js', '13-partilhar.js', '15-colecoes.js', '15-importar-catalogo.js', '16-copia.js', '18-escrever.js']) run(source(name));
   run('MOVES=readStoredMoves(); applyMoves(); loadPromises(); canSave=true;');
   const json = (expression) => JSON.parse(run('JSON.stringify(' + expression + ')'));
   const event = (id, name = 'click', details = {}) => handlers.get(id + ':' + name)?.({ target: node(id), preventDefault() {}, ...details });

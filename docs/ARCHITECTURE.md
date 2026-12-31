@@ -54,6 +54,12 @@ O service worker mantém caches separadas para a página, para imagens quando ex
 
 Os ficheiros pequenos são preparados durante a instalação. Os ficheiros maiores do leitor são guardados à medida que são utilizados. Por isso, visitar a página não significa que o reconhecimento por fotografia já esteja disponível sem internet.
 
+### Fotografias do Mundial
+
+O tipo de coleção Mundial declara uma origem opcional de fotografias locais, separada dos nomes e dos movimentos. `07-bundles.js` pede apenas a seleção aberta e valida os vinte códigos exatos antes de apresentar qualquer imagem. A janela de uma carta atualiza a fotografia que está aberta nesse momento, mesmo se outro pedido terminar depois. Os estilos existentes mostram fotografias esbatidas nos cromos em falta e a cores nos adquiridos.
+
+O service worker guarda estes ficheiros numa cache própria, mantida entre versões da página. Só as seleções já descarregadas ficam disponíveis sem internet; uma resposta inválida ou uma página de erro não é guardada como fotografia. Os ficheiros de imagem não fazem parte deste repositório. O formato, a origem do pacote guardado e a condição ainda pendente para o incluir estão em [MUNDIAL-IMAGES.md](MUNDIAL-IMAGES.md).
+
 ### Leitura por fotografia
 
 O leitor inclui o cliente Tesseract.js, um worker, variantes do motor WebAssembly e dados de língua. Os caminhos do motor são configurados para os ficheiros locais da app. A adaptação de transporte dos dados de língua está registada em [`PAGE-NOTE.txt`](../app/vendor/tesseract/PAGE-NOTE.txt).

@@ -105,7 +105,10 @@ function worldCupSet() {
     return { target, bad };
   }
 
-  return { sections: SECTIONS, grouped: true, teams: Object.fromEntries(TEAMS.map((t) => [t.code, t])), readCodes, text, ranges, readCopyBody, codeLike: /^[A-Z]{2,} \d+(-\d+)?$/ };
+  // Optional local photographs, independent of names, quantities and the printed codes.
+  // The public repository does not distribute the photograph pack.
+  const frontBundles = { collection: "mundial26", version: "2026-12-31", base: "assets/wc26-bundles/" };
+  return { sections: SECTIONS, grouped: true, teams: Object.fromEntries(TEAMS.map((t) => [t.code, t])), frontBundles, readCodes, text, ranges, readCopyBody, codeLike: /^[A-Z]{2,} \d+(-\d+)?$/ };
 }
 // A text that starts with a team and a number: only this collection writes codes that way.
 const WORLD_CUP_CODE = new RegExp("^\\s*(" + worldCupSet().sections.map((s) => s.id).join("|") + ")[ .:-]*\\d");
