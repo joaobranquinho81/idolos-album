@@ -1,0 +1,3 @@
+// ---- The Ídolos cards: number -> name and club (and picture file, in the family copy). Filled in by construir.py ----
+const IDOLOS_CARDS = Object.freeze({/*CARTAS*/});
+const CLUB_COLOURS = { "Sporting CP": "#0a7a43 #fff", "Porto": "#1b4fa0 #fff", "Benfica": "#d0202a #fff", "Braga": "#c4202b #fff", "Gil Vicente": "#c8262c #1d3f8f", "Vitória Guimarães": "#22252a #fff", "Moreirense": "#0f7a4a #fff", "Estrela da Amadora": "#c22a30 #0f7a45", "Académico Viseu": "#22252a #fff", "Estoril": "#c79a00 #1c4a9c", "Famalicão": "#1f4b9b #fff", "Rio Ave": "#0f7f49 #fff", "Alverca": "#b4232d #1d3f8f", "Marítimo": "#0e7040 #c8232c", "Arouca": "#b38600 #1c4595", "Santa Clara": "#c1222b #fff", "Nacional": "#26292e #fff", "Casa Pia": "#26292e #fff" };

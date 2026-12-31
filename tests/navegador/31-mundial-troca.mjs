@@ -1,0 +1,24 @@
+import fs from 'node:fs'; import path from 'node:path';
+import { typeAdd } from './apoio/lib.mjs';
+import { pick, until } from './29-colecoes-separadas.mjs';
+const WC = 'mundial-2026-album-moves';
+const shotQr = async (p, sel, f) => { await p.waitForSelector(sel + ' svg'); await p.addStyleTag({ content: '.dock,.tapbar,#live{visibility:hidden!important}' }); await p.locator(sel + ' svg').screenshot({ path: f }); return f; };
+export default { title: 'Mundial: troca completa entre dois telemóveis, só com códigos QR', async run(t) {
+  const a = await t.open({ width: 390, dpr: 2 }), b = await t.open({ width: 390, dpr: 2 }), dir = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'qr-'));
+  a.setDefaultTimeout(6000); b.setDefaultTimeout(6000); await pick(a, 'mundial26'); await pick(b, 'mundial26');
+ await typeAdd(a, 'POR 1x2 2 BRA 7x3 ARG 1-20'); await typeAdd(b, 'POR 2x2 9x2 BRA 8 MEX 1-20');
+  await a.waitForTimeout(400); await b.waitForTimeout(400);
+  for (const p of [a, b]) await p.evaluate(() => { document.querySelector('#swapper').open = true; });
+  await b.click('#showmine'); const f = await shotQr(b, '#qr2', dir + '/lista.png');
+  await a.setInputFiles('#qrfile', f); await a.waitForSelector('#tout .chip').catch(async () => t.note(await a.textContent('#qrstatus') + ' | ' + (await a.inputValue('#friend')).slice(0, 200))); 
+  t.eq(await a.locator('#tout [data-get]').evaluateAll((x) => x.map((y) => y.dataset.get)), ['POR 9'], 'posso receber só o que me falta'); t.eq(await a.locator('#tout [data-give]').evaluateAll((x) => x.map((y) => y.dataset.give)), ['BRA 7', 'POR 1'], 'posso dar as repetidas que lhe faltam');
+  await a.click('#tout [data-get="POR 9"]'); await a.click('#tout [data-give="BRA 7"]'); await a.click('#doswap'); for (const x of await a.locator('#swapout .tile').all()) await x.click(); await a.click('#swapyes');
+  const g = await shotQr(a, '#qr3', dir + '/recibo.png'); await b.setInputFiles('#qrfile', g); await b.waitForFunction(() => /outro telemóvel/.test(document.getElementById('qrstatus').textContent));
+  t.eq([await b.inputValue('#dget'), await b.inputValue('#dgive')], ['BRA 7', 'POR 9'], 'o recibo chega trocado'); await b.click('#doswap'); for (const x of await b.locator('#swapout .tile').all()) await x.click(); await b.click('#swapyes');
+  const arg = (c) => Object.fromEntries([...Array(20)].map((_, i) => [c + ' ' + (i + 1), 1])); const ea = { ...arg('ARG'), 'POR 1': 2, 'POR 2': 1, 'POR 9': 1, 'BRA 7': 2 }, eb = { ...arg('MEX'), 'POR 2': 2, 'POR 9': 1, 'BRA 7': 1, 'BRA 8': 1 };
+  t.eq(await until(a, WC, ea), ea, 'telemóvel A'); t.eq(await until(b, WC, eb), eb, 'telemóvel B');
+  await b.setInputFiles('#qrfile', g); await b.waitForFunction(() => /já está no teu álbum/.test(document.getElementById('qrstatus').textContent)); 
+  await a.evaluate(() => document.querySelector('.dock a[href="#swapper"]').click()); t.eq(await a.locator('.sechead.team[aria-expanded=true]').evaluateAll((x) => x.map((y) => y.dataset.fold)), ['BRA', 'POR'], 'no modo de troca abrem as seleções com repetidas');
+  const c = await t.open({ width: 390, dpr: 2 }); await c.setInputFiles('#qrfile', f); await c.waitForFunction(() => /outra coleção/.test(document.getElementById('qrstatus').textContent)); t.ok(true, 'o QR do Mundial é recusado no Ídolos');
+  fs.rmSync(dir, { recursive: true });
+} };

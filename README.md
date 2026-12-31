@@ -1,66 +1,88 @@
 # Álbum Ídolos 2026–27
 
-**A tua coleção organizada. A próxima troca mais simples.**
+**Todas as tuas coleções no telemóvel. A próxima troca à vista.**
 
-Regista as cartas que tens, encontra as que faltam e compara as tuas repetidas com as de um amigo. Uma app gratuita para a coleção portuguesa Ídolos 2026–27, com o álbum guardado no teu navegador, sem conta na app e sem anúncios.
+Uma app gratuita para colecionadores: regista o que tens, vê o que te falta e combina trocas cara a cara com um código QR. Sem conta, sem anúncios e sem instalar nada de uma loja. Inclui a coleção portuguesa Ídolos 2026–27 e o Mundial 2026, e podes juntar as tuas.
 
-**[Abrir a app →](https://joaobranquinho81.github.io/idolos-album/app/)** · [Conhecer o projeto](https://joaobranquinho81.github.io/idolos-album/) · [Guia de utilização](docs/USAGE.md) · [English](#in-english)
+**[Abrir a app →](https://joaobranquinho81.github.io/idolos-album/app/)** · [Conhecer o projeto](https://joaobranquinho81.github.io/idolos-album/) · [Guia de utilização](docs/USAGE.md) · [Colaborar com marcas](#colaborar-com-marcas) · [English](#in-english)
 
-> **Projeto independente, não oficial.** Sem ligação à Panini, à Liga Portugal, ao Sindicato dos Jogadores, a clubes ou a jogadores. A versão pública apresenta números, nomes e cores; não distribui imagens das cartas, fotografias de jogadores, emblemas ou logótipos oficiais.
+> **Projeto independente, não oficial.** Sem ligação à Panini, à FIFA, à Liga Portugal, ao Sindicato dos Jogadores, a clubes ou a jogadores. A versão pública usa números, nomes e cores; não distribui imagens das cartas, fotografias, emblemas ou logótipos oficiais.
 
 <p>
-  <img src="imagens/03-cartas.png" width="32%" alt="Grelha da coleção com cartas desenhadas por número, nome e cores do clube">
-  <img src="imagens/02-escrever.png" width="32%" alt="Introdução de números com indicação das cartas novas e repetidas">
-  <img src="imagens/05-trocar.png" width="32%" alt="Ferramenta de trocas para comparar o que dás e recebes">
+  <img src="imagens/01-album.png" width="24%" alt="Álbum com 91 de 314 cartas, cartas desenhadas com número, nome e cores do clube">
+  <img src="imagens/05-trocar.png" width="24%" alt="Modo de troca: repetidas a destacar, com duas cartas a dar e duas a receber">
+  <img src="imagens/06-colecoes.png" width="24%" alt="Escolha de coleção: Ídolos 2026-27, Mundial 2026 e juntar outra">
+  <img src="imagens/09-copia.png" width="24%" alt="Cópia de segurança de todas as coleções num ficheiro">
 </p>
 
 *Ecrãs de demonstração. Cada pessoa começa com a sua própria coleção vazia.*
 
+## O que foi conseguido
+
+O objetivo é simples: **ser a melhor app gratuita para quem coleciona e troca cartas e cromos.** Em vez de o prometer, mostramos o que já faz e como o confirmar.
+
+| Resultado | Como se confirma |
+| --- | --- |
+| **Várias coleções na mesma app**, sem misturar nada: Ídolos 2026–27 (314 cartas), Mundial 2026 (980 cromos) e as que cada pessoa criar. | Toca no título da app. |
+| **Troca completa entre dois telemóveis só com códigos QR**, com lista de entrega antes de confirmar. | [Guia: combinar uma troca](docs/USAGE.md#combinar-uma-troca) |
+| **Um toque junta uma carta**, e o toque fica guardado mesmo que se feche a página logo a seguir. | Teste [`36-sair-logo`](tests/navegador/36-sair-logo.mjs) |
+| **Cópia completa num ficheiro**, com pré-visualização, reposição exata e forma de voltar atrás. Um ficheiro estragado é recusado sem mexer no álbum. | Teste [`33-copia-completa`](tests/navegador/33-copia-completa.mjs) |
+| **Privacidade por construção:** a coleção fica no telemóvel. Sem contas, sem publicidade e sem ferramentas de análise. | O código está todo aqui. |
+| **Funciona sem internet** depois da primeira visita. | [Registo de verificação](docs/VERIFICATION.md) |
+| **36 percursos automáticos** no navegador, além do teste do modo sem internet. | [`tests/`](tests/) |
+| **Sem custos de servidor** nesta edição: são só ficheiros estáticos. | [Arquitetura](docs/ARCHITECTURE.md) |
+
+Os limites também estão escritos: a [verificação](docs/VERIFICATION.md) diz o que ainda não foi testado em telemóveis físicos.
+
 ## Começar em três passos
 
 1. **Junta as tuas cartas.** Escreve `5 10 26x2` e toca em **Juntar**: uma carta 5, uma 10 e duas 26. Também podes tocar nas cartas da grelha.
-2. **Confirma o que te falta.** Abre **Preciso desta?** e escreve os números que te estão a oferecer.
-3. **Prepara a troca.** Em **Trocar**, lê o QR da outra pessoa ou cola a lista dela. Revê **Recebo** e **Dou** antes de confirmar.
-
-Guarda uma cópia em **Cópia de segurança e histórico**. O link da app abre uma coleção individual; não transfere o teu álbum para outra pessoa.
+2. **Confirma o que te falta.** Em **Preciso?**, escreve os números que te estão a oferecer ou o nome de um jogador.
+3. **Faz a troca.** Em **Trocar**, toca nas repetidas que dás e nas cartas que recebes, ou lê o QR da outra pessoa.
 
 ## O que podes fazer
 
 | Ferramenta | Para que serve |
 | --- | --- |
-| Introdução por números | Registar várias cartas de uma vez, incluindo quantidades como `26x2`. |
-| Grelha de cartas | Juntar exemplares com um toque e retirar com **−**; escolher uma apresentação compacta. |
-| Preciso desta? | Verificar números antes de aceitar uma troca. |
-| Trocas por QR ou texto | Comparar repetidas e faltas; rever e registar o que dás e recebes. |
-| Histórico e cópia de segurança | Consultar movimentos, desfazer alterações e repor quantidades a partir de uma cópia em texto. |
-| Leitura por fotografia | Propor números a partir de fotografias do verso, processadas no dispositivo. Revê sempre a leitura antes de adicionar. |
-| Acesso sem internet | Reabrir o álbum depois de a app ter carregado e guardado os ficheiros necessários no navegador. |
+| Várias coleções | Mudar de coleção no título, ou juntar outra com um nome e um total. Cada uma tem o seu álbum, histórico e trocas. |
+| Introdução por números | Registar várias cartas de uma vez: `26x2`, `10-15`, `S3 AU-2`, ou `POR 5 10` no Mundial. |
+| Grelha de cartas | Juntar com um toque, tirar com **−**, ver a carta em grande deixando o dedo em cima. |
+| Procurar pelo nome | Encontrar as cartas de um jogador, com ou sem acentos. Procurar nunca junta cartas. Só no Ídolos. |
+| Trocas por QR ou texto | Destacar as repetidas, comparar listas, rever e confirmar. Um autógrafo só é proposto por outro autógrafo. |
+| Prometidas | Guardar uma repetida para alguém. Sai da lista de trocas até ser entregue. |
+| Cópias de segurança | Todas as coleções num ficheiro, ou uma só numa mensagem de texto. |
+| Histórico | Consultar e desfazer movimentos. |
+| Leitura por fotografia | Propor números a partir do verso das cartas Ídolos, no próprio telemóvel. Confirmas sempre antes de adicionar. |
+| Acesso sem internet | Reabrir o álbum depois da primeira visita completa. |
 
-### O que muda na versão pública
+O **link familiar que se atualiza sozinho** existe no código, mas está desligado nesta edição porque precisa de um servidor. Quem quiser pode ligá-lo na sua própria instalação: ver [Arquitetura e alojamento](docs/ARCHITECTURE.md).
 
-A app publicada no **GitHub Pages** guarda a coleção neste navegador. O QR e a lista de trocas representam uma cópia desse momento: não sincronizam duas coleções em direto.
+## Colaborar com marcas
 
-| Função | GitHub Pages |
+**O projeto está aberto a colaborar com qualquer marca:** editoras de cromos e cartas, clubes, ligas, federações, lojas, eventos e outras marcas ligadas ao desporto ou às coleções.
+
+| O que a marca pode trazer | O que o projeto já tem |
 | --- | --- |
-| Coleção, quantidades, comparações, trocas e cópias em texto | Disponíveis no navegador. |
-| Leitura por fotografia | Processamento local; a primeira utilização precisa de descarregar o leitor. A precisão depende da fotografia. |
-| Link familiar que se atualiza sozinho | Desativado: precisa do serviço de partilha e de uma base de dados. |
-| Guardar fotografias pessoais como imagens do álbum | Não disponível nesta versão. As fotografias escolhidas podem ajudar a ler os números, mas não ficam guardadas como álbum de imagens. |
-| Criar encontros de trocas na app | Não disponível nesta versão; os anúncios incluídos são informativos e devem ser confirmados com o organizador. |
+| Lista oficial de uma coleção, com códigos e nomes | Uma app onde várias coleções convivem, com regras próprias para cada uma |
+| Autorização para usar imagens, nomes e logótipos | Um álbum preparado para mostrar imagens, hoje sem nenhuma por respeito pelos direitos |
+| Uma nova coleção, campanha ou encontro de trocas | Trocas cara a cara por QR, pensadas para o recreio, a loja ou o evento |
+| Requisitos de privacidade, acessibilidade ou marca | Código aberto que pode ser revisto, sem recolha de dados nesta edição |
 
-As diferenças e a configuração opcional do servidor estão em [Arquitetura e alojamento](docs/ARCHITECTURE.md).
+Também faz sentido uma edição própria, com as cores e a coleção da marca. Qualquer uso de imagens ou marcas depende sempre de autorização escrita de quem tem os direitos, e uma colaboração será sempre identificada como tal. Hoje não existe nenhuma parceria ou patrocínio.
+
+**[Propor uma colaboração →](https://github.com/joaobranquinho81/idolos-album/issues/new?template=colaboracao.yml)** As mensagens no GitHub são públicas: descreve só a ideia geral e deixa um contacto profissional. Os pormenores combinam-se depois em privado.
 
 ## Os teus dados
 
-A coleção e o histórico ficam no armazenamento local do navegador. A versão pública não envia automaticamente o inventário para um serviço de sincronização. Limpar os dados do navegador, mudar de dispositivo ou abrir a app noutro navegador pode deixar-te sem acesso à coleção anterior.
+A coleção e o histórico ficam no armazenamento local do navegador. Esta edição não envia o inventário para nenhum serviço. Limpar os dados do navegador, mudar de telemóvel ou abrir a app noutro navegador mostra um álbum diferente.
 
-**Faz uma cópia antes de mudar de navegador, dispositivo ou endereço da app.** Em **Cópia de segurança e histórico**, toca em **Copiar** e guarda o texto num local teu. A cópia contém códigos e quantidades; não inclui fotografias nem o histórico completo.
+**Faz uma cópia antes de mudar de navegador, telemóvel ou endereço da app.** Em **Cópia de segurança e histórico**, **Guardar tudo** cria um ficheiro com todas as coleções, o histórico e as cartas prometidas, incluindo os nomes que escreveste. Guarda-o num local teu.
 
-Os botões de WhatsApp só abrem o serviço quando os escolhes. O alojamento e os sites externos têm as suas próprias condições de utilização e tratamento de dados. Consulta o [guia](docs/USAGE.md#guardar-e-repor-a-coleção) para repor uma cópia sem duplicar cartas.
+Os botões de WhatsApp só abrem o serviço quando os escolhes. O alojamento e os sites externos têm as suas próprias condições.
 
 ## Lista de cartas
 
-A lista do projeto contém **314 códigos distintos**, com código, nome, clube e tipo. Está disponível em [CSV](dados/idolos-2026-27.csv) e [JSON](dados/idolos-2026-27.json).
+A lista Ídolos 2026–27 do projeto contém **314 códigos distintos**, com código, nome, clube e tipo. Está disponível em [CSV](dados/idolos-2026-27.csv) e [JSON](dados/idolos-2026-27.json).
 
 | Tipo | Códigos | Registos |
 | --- | --- | ---: |
@@ -72,53 +94,53 @@ A lista do projeto contém **314 códigos distintos**, com código, nome, clube 
 
 Encontraste um erro? [Abre uma issue](https://github.com/joaobranquinho81/idolos-album/issues/new) com o código, a correção proposta e uma referência que a sustente. Esta é uma lista mantida pelo projeto, não uma publicação oficial do titular da coleção.
 
+O **Mundial 2026** tem os 980 códigos da coleção, por seleção e número (`POR 5`), sem nomes nem imagens de jogadores.
+
 ## Como foi construída
 
-O projeto usa **HTML, CSS e JavaScript**, com ficheiros estáticos prontos a servir. As escolhas técnicas respondem a necessidades concretas:
+**HTML, CSS e JavaScript**, sem frameworks. O código está dividido em partes pequenas em [`src/`](src/), por assunto, e um programa curto junta-as numa só página:
 
-- **Guardar primeiro no dispositivo:** a utilização principal não depende de contas ou de uma base de dados remota.
-- **PWA e service worker:** permitem adicionar a app ao ecrã principal, quando o navegador o suporta, e manter uma cópia para acesso sem internet.
-- **QR e texto interoperáveis:** a mesma lista pode ser mostrada num ecrã, copiada ou enviada para combinar uma troca.
-- **Reconhecimento local com confirmação:** o leitor propõe números; a pessoa revê-os antes de alterar o álbum.
-- **Dependências incluídas no repositório:** o leitor e as bibliotecas QR são servidos com a app. Os caminhos relativos permitem alojá-la numa subpasta.
-- **Dados exportáveis e histórico de movimentos:** cópias legíveis em texto e registo de alterações ajudam a corrigir erros e a mudar de dispositivo.
+- **Guardar primeiro no telemóvel.** A utilização principal não depende de contas nem de uma base de dados.
+- **Uma só página entregue.** O telemóvel nunca fica com metade de uma versão antiga e metade de uma nova.
+- **Uma interface comum para cada tipo de coleção.** Juntar uma coleção não obriga a mexer no resto da app.
+- **Histórico de movimentos.** As quantidades são sempre recalculadas a partir dele, por isso tudo se pode desfazer.
+- **Dependências incluídas.** O leitor de fotografias e as bibliotecas QR são servidos com a app.
 
-Não é necessária uma etapa de compilação para executar esta versão. Consulta [Arquitetura e alojamento](docs/ARCHITECTURE.md) para os componentes, os limites e a configuração do servidor opcional.
+## Executar e testar
 
-## Executar localmente
-
-Com Python 3 instalado, na raiz do repositório:
+Com Python 3, na raiz do repositório:
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000      # abre http://localhost:8000/app/
+python3 construir.py             # depois de alterar src/
 ```
 
-Abre **[localhost:8000/app/](http://localhost:8000/app/)** para a app ou **[localhost:8000](http://localhost:8000/)** para a apresentação. Usa um servidor HTTP; abrir o ficheiro HTML diretamente não reproduz o funcionamento do service worker.
-
-O teste de regressão do service worker não precisa de dependências npm. Com Node.js 18 ou superior:
+Para os testes, com Node.js 20 ou superior:
 
 ```bash
-node tests/service-worker.cjs
+npm install && npx playwright install chromium
+npm test
 ```
 
-Consulta o [registo da publicação e dos testes](docs/VERIFICATION.md) para os percursos executados e os limites da verificação.
+O teste do modo sem internet não precisa de instalar nada: `node tests/service-worker.cjs`.
 
 ## Organização do projeto
 
 | Local | Conteúdo |
 | --- | --- |
-| [`index.html`](index.html) e [`assets/`](assets/) | Apresentação pública do projeto. |
-| [`app/`](app/) | App, manifesto PWA, service worker, ícones e bibliotecas locais. |
-| [`dados/`](dados/) | Lista de cartas em CSV e JSON. |
-| [`imagens/`](imagens/) | Capturas de demonstração da interface pública. |
-| [`docs/USAGE.md`](docs/USAGE.md) | Utilização, trocas, cópias e resolução de dúvidas. |
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Decisões técnicas, alojamento e limitações. |
-| [`tests/`](tests/) | Verificações de regressão. |
+| [`app/`](app/) | A app pronta a servir. `index.html` e `sw.js` são gerados: altera-os em `src/`. |
+| [`src/`](src/) | Código-fonte: página, estilos, dados e JavaScript por assunto. |
+| [`construir.py`](construir.py) | Junta `src/` em `app/`. |
+| [`tests/`](tests/) | Testes no navegador e do modo sem internet. |
+| [`dados/`](dados/) | Lista Ídolos em CSV e JSON. |
+| [`CHANGELOG.md`](CHANGELOG.md) | O que mudou em cada versão. |
+| [`docs/`](docs/) | [Guia](docs/USAGE.md), [arquitetura](docs/ARCHITECTURE.md) e [verificação](docs/VERIFICATION.md). |
 | [`servidor/`](servidor/) | Esquema do serviço opcional de partilha familiar. |
+| [`index.html`](index.html), [`assets/`](assets/), [`imagens/`](imagens/) | Apresentação pública e capturas de demonstração. |
 
 ## Contribuir
 
-São bem-vindas correções da lista, melhorias de acessibilidade e relatos de problemas reproduzíveis. Começa por [CONTRIBUTING.md](CONTRIBUTING.md). Não publiques coleções pessoais, links familiares privados ou dados de terceiros numa issue.
+São bem-vindas correções das listas, melhorias de acessibilidade e relatos de problemas reproduzíveis. Começa por [CONTRIBUTING.md](CONTRIBUTING.md). Não publiques coleções pessoais, links familiares privados ou dados de terceiros numa issue.
 
 Criado e mantido por **[João Branquinho](https://github.com/joaobranquinho81)**.
 
@@ -135,10 +157,22 @@ O código original do projeto está disponível sob a [licença MIT](LICENSE). E
 
 ## In English
 
-**A free, unofficial collection companion for Portugal’s Ídolos 2026–27 football cards.** Track what you own, check what is missing and compare swaps through QR codes or text. The project includes a 314-code checklist and a mobile browser app with no app account or advertising.
+**A free companion for people who collect and swap football cards and stickers.** Track what you own, see what is missing and complete a face-to-face swap between two phones using only QR codes. No account, no advertising, no app store. It includes Portugal’s Ídolos 2026–27 (314 cards) and World Cup 2026 (980 stickers), and you can add your own collections.
 
-The public GitHub Pages edition stores your inventory in your browser. Make a text backup before changing devices, browsers or the app’s address. Live family sharing, permanent photo storage and creating events are not available in this static edition. Photo recognition runs locally and requires you to confirm the proposed numbers; its engine must load online before it can be used offline.
+**What has been achieved**
 
-The public app does not distribute official card images, player photographs, club crests or logos. It is not affiliated with Panini or any league, club or player.
+- Several collections in one app, each with its own album, history and swaps, never mixed.
+- One tap adds a card, and the tap is saved even if the page is closed straight away.
+- Full backup of every collection in one file, with a preview, an exact restore and an undo. Damaged files are refused and nothing changes.
+- Player search with or without accents, and spares that can be set aside for someone.
+- Private by design: in this edition the collection stays on the phone. No accounts, adverts or analytics.
+- Works offline after the first full visit, with no server costs.
+- 36 automated browser journeys, open source under the MIT licence.
 
-**[Open the app](https://joaobranquinho81.github.io/idolos-album/app/)** · [Project overview](https://joaobranquinho81.github.io/idolos-album/) · [Report an issue](https://github.com/joaobranquinho81/idolos-album/issues)
+The goal is to be the best free app for collectors. The [verification record](docs/VERIFICATION.md) shows what has been tested and what has not.
+
+**Open to collaborating with any brand.** Sticker and card publishers, clubs, leagues, federations, shops and events are welcome: an official checklist, licensed artwork, a new collection, a swap event or a branded edition. Rights holders’ written permission always comes first, and any collaboration will be clearly labelled. There are no partnerships or sponsorships today. **[Propose a collaboration →](https://github.com/joaobranquinho81/idolos-album/issues/new?template=colaboracao.yml)** (GitHub issues are public, so share only the general idea and a business contact.)
+
+The app interface is in Portuguese. It is an independent, unofficial project with no affiliation to Panini, FIFA or any league, club or player, and it does not distribute official card images, photographs, crests or logos.
+
+**[Open the app](https://joaobranquinho81.github.io/idolos-album/app/)** · [Project overview](https://joaobranquinho81.github.io/idolos-album/?lang=en) · [Report an issue](https://github.com/joaobranquinho81/idolos-album/issues)

@@ -38,7 +38,7 @@ export default {
         if (!CODE.test(c) || !Number.isInteger(n) || n < 1 || n > 99) return json(req, { error: "bad card" }, 400);
         owned[c] = n;
       }
-      if (Object.keys(owned).length > 400) return json(req, { error: "too many" }, 400);
+      if (Object.keys(owned).length > 1000) return json(req, { error: "too many" }, 400);
       const stopped = !!(body && body.stopped === true);   // "Parar de partilhar": keep a marker instead of an empty album
       const id = await readId(p);
       const updated = new Date().toISOString();

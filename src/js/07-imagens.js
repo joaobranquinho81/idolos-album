@@ -1,0 +1,74 @@
+// ---- The picture of each card: only what is shown, never part of what is saved ----
+// The family copy has catalogue pictures beside the page. Everywhere else, and while a picture is missing,
+// the card is drawn as its number on the colours of the club or team: no crest, logo or photograph.
+const FRONTS = "assets/idolos-fronts/", FRONTS_OFF = "idolos-fronts-off";
+const cardInfo = (c) => SET.cards?.[c] || null;                          // { name, club, file }
+const cardLabel = (c) => { const f = cardInfo(c); return f ? [f.name, f.club].filter(Boolean).join(" · ") : ""; };
+const pictures = new Map();              // code -> { tries, url, failed }, only for pictures that failed at least once
+let picturesDown = false;                // this site does not have the pictures; remembered for a day, so the next visits do not ask again
+let pictureRound = 0, pictureProbe = null;
+try { picturesDown = Date.now() - Number(localStorage.getItem(FRONTS_OFF) || 0) < 86400000; } catch (e) {}
+function pictureOf(c) {
+  const file = cardInfo(c)?.file, state = pictures.get(c);
+  return !file || picturesDown || state?.failed ? "" : state?.url || FRONTS + file;
+}
+// One small request (headers only): is a catalogue picture really a picture? true / false / null = cannot tell.
+function probePictures() {
+  return pictureProbe ??= fetch(FRONTS + "1.jpg", { method: "HEAD", cache: "no-store" })
+    .then((r) => (r.ok ? /^image\//i.test(r.headers.get("Content-Type") || "") : r.status === 404 ? false : null), () => null)
+    .finally(() => { setTimeout(() => { pictureProbe = null; }, 5000); });
+}
+async function checkPicturesExist() {
+  if (picturesDown || (await probePictures()) !== false || picturesDown) return;
+  picturesDown = true; tryWrite(FRONTS_OFF, Date.now()); render();
+}
+// A picture that fails is tried twice more; then the drawn card takes its place.
+function pictureFailed(image, c, giveUp) {
+  const src = image.getAttribute("src") || "", state = pictures.get(c) || { tries: 0 };
+  if (!src) return;
+  pictures.set(c, state); checkPicturesExist();
+  if (picturesDown || state.tries >= 2) { state.failed = true; giveUp(); return; }
+  const n = ++state.tries;
+  setTimeout(() => {
+    if (!image.isConnected || image.getAttribute("src") !== src) return;      // meanwhile it shows something else
+    if (picturesDown) giveUp(); else image.src = FRONTS + cardInfo(c).file + "?front_retry=20261230-" + n;
+  }, 450 * n + Math.floor(Math.random() * 250));
+}
+function pictureLoaded(image, c) {
+  if (pictures.has(c) && image.naturalWidth) pictures.set(c, { tries: 0, url: image.getAttribute("src") });
+}
+// The connection is back, or the app is looked at again: give failed pictures another chance.
+async function retryPictures() {
+  if (picturesDown) {
+    if ((await probePictures()) !== true) return;
+    picturesDown = false; try { localStorage.removeItem(FRONTS_OFF); } catch (e) {}
+  } else if (![...pictures.values()].some((s) => s.failed)) return;
+  pictures.clear(); pictureRound++; render();
+}
+addEventListener("online", retryPictures);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") retryPictures(); });
+
+function cardColours(c) {
+  const [club, trim] = (SET.teams?.[SECTION_OF.get(c)]?.colours || CLUB_COLOURS[cardInfo(c)?.club] || "#0e3b2e #f2b705").split(" ");
+  return "--club:" + club + ";--trim:" + trim;
+}
+// A number, or the team above its number.
+function drawnCard(c) {
+  const [team, number] = c.split(" ");
+  return number ? "<small>" + esc(team) + "</small><i>" + esc(number) + "</i>" : "<i" + (c.length > 3 ? " data-long" : "") + ">" + esc(c) + "</i>";
+}
+const longestWord = (name) => Math.max(6, ...name.split(/[\s-]+/).map((w) => w.length));
+function cardMarkup(c, n) {
+  const f = cardInfo(c), pic = pictureOf(c);
+  return '<span class="front-media">' +
+    (pic ? '<img data-card-front="' + esc(c) + '" src="' + esc(pic) + '" alt="" loading="lazy" decoding="async" width="143" height="200">' : "") +
+    '<span class="front-fallback front-drawn"' + (pic ? " hidden" : "") + ' style="' + cardColours(c) + '" aria-hidden="true">' + drawnCard(c) + "</span></span>" +
+    (SET.cards ? '<span class="front-caption"><span class="front-code">' + esc(c) + "</span>" +
+      (f ? '<strong class="front-player" style="--len:' + longestWord(f.name) + '">' + esc(f.name) + "</strong>" + (f.club ? '<span class="front-club">' + esc(f.club) + "</span>" : "") : "") + "</span>" : "") +
+    '<span class="front-state" aria-hidden="true">' + (n ? "Tenho" : "Falta") + "</span>";
+}
+$("sections").addEventListener("load", (e) => { const c = e.target.dataset?.cardFront; if (c) pictureLoaded(e.target, c); }, true);
+$("sections").addEventListener("error", (e) => {
+  const image = e.target, c = image.dataset?.cardFront;
+  if (c) pictureFailed(image, c, () => { image.hidden = true; image.nextElementSibling.hidden = false; });
+}, true);

@@ -23,9 +23,15 @@ Usa exemplos fictícios. Não publiques cópias de segurança, links familiares 
 
 Explica o problema e a mudança proposta. Para alterações de comportamento, descreve os percursos que testaste e os limites desses testes. Dá preferência a mudanças pequenas e legíveis, com rótulos claros, utilização por teclado e apresentação funcional em ecrãs pequenos.
 
-Mantém os caminhos relativos, a coleção local e a cópia de segurança em texto. Uma alteração ao armazenamento deve preservar as coleções existentes. Confirma que a versão estática não depende de um serviço remoto para as funções principais.
+Altera os ficheiros em `src/` e corre `python3 construir.py`; `app/index.html` e `app/sw.js` são gerados. Muda `VERSION` em `construir.py` quando a app mudar, e corre `npm test`.
+
+Mantém os caminhos relativos, a coleção local e as cópias de segurança. Uma alteração ao armazenamento deve preservar as coleções existentes. Confirma que a versão estática não depende de um serviço remoto para as funções principais.
 
 Consulta [Arquitetura e alojamento](docs/ARCHITECTURE.md) para executar e verificar o projeto. Não alteres dependências incluídas no repositório sem atualizar as respetivas atribuições e documentar a origem da alteração.
+
+## Propor uma colaboração
+
+Marcas, editoras, clubes, lojas e eventos podem usar o [formulário de colaboração](https://github.com/joaobranquinho81/idolos-album/issues/new?template=colaboracao.yml). As mensagens são públicas: não incluas informação confidencial.
 
 ## Direitos e atribuição
 

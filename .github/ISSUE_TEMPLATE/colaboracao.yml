@@ -1,0 +1,29 @@
+name: Proposta de colaboração · Collaboration proposal
+description: Para marcas, editoras, clubes, lojas e eventos · For brands, publishers, clubs, shops and events
+title: "[Colaboração] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Esta mensagem é pública.** Partilha só a ideia geral e um contacto profissional; os pormenores combinam-se depois em privado.
+        **This message is public.** Share only the general idea and a business contact; details can follow in private.
+  - type: input
+    id: organizacao
+    attributes:
+      label: Organização · Organisation
+    validations:
+      required: true
+  - type: textarea
+    id: ideia
+    attributes:
+      label: A ideia · The idea
+      description: Uma coleção nova, uma lista oficial, imagens autorizadas, um evento, uma edição própria… · A new collection, an official checklist, licensed artwork, an event, a branded edition…
+    validations:
+      required: true
+  - type: input
+    id: contacto
+    attributes:
+      label: Contacto profissional · Business contact
+      description: Página ou endereço da organização que possa ser público · A page or address that can be public
+    validations:
+      required: true

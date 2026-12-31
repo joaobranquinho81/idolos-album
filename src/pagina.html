@@ -1,0 +1,179 @@
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1><button type="button" id="colbtn" aria-haspopup="dialog" aria-controls="cols"><span id="coltitle">Ídolos 2026-27</span><i aria-hidden="true"></i></button></h1>
+        <p><span id="who">A minha coleção</span> · <span id="updated">atualizado</span></p>
+      </div>
+      <div class="big" id="count"><span>0</span> <small>de 314</small></div>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="fill" style="width:0"></i></div>
+    <p class="subline" id="subline"></p>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <p id="live" class="status muted" aria-live="polite"></p>
+    <div id="viewbar" class="viewbar" hidden>
+      <p><b>Estás a ver uma coleção partilhada.</b> Atualiza-se sozinha. <span id="viewwhen"></span></p>
+      <div class="row"><label class="vname">Nome (só neste telemóvel)<input id="viewname" type="text" maxlength="30"></label><button type="button" id="viewback" class="alt">Voltar ao meu álbum</button><button type="button" id="viewcopy" class="alt">Copiar cópia de segurança</button><span id="viewcopied" class="muted" aria-live="polite"></span></div>
+    </div>
+    <div id="follows" class="follows" hidden></div>
+    <div class="tapbar" id="tapbar">
+      <form class="quick" id="quickform"><input class="q" id="quickadd" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Escreve números: 5 10 26x2" aria-label="Números das cartas a juntar" aria-describedby="quickprev"><button type="submit" class="btn gold" id="quickgo">Juntar</button></form>
+      <div class="chips quickprev" id="quickprev" aria-live="polite"></div>
+      <div id="swapmode" hidden>
+        <p class="taphelp">As tuas repetidas estão a amarelo. Toca numa para a pôr em <b>Dou</b>. Toca numa carta em falta para a pôr em <b>Recebo</b>.</p>
+        <p class="sum" id="swapcount"></p>
+        <div class="row"><button type="button" id="swapgo" class="btn gold big">Ver a troca</button><button type="button" id="swapoff" class="alt">Sair</button></div>
+      </div>
+    </div>
+    <div class="row" id="modebtns"><button type="button" id="gridbtn" class="alt">Grelha compacta</button></div>
+    <p id="nag" class="nag" hidden><span id="nagtext"></span><a id="nagwa" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Enviar</a><button type="button" id="nagx" aria-label="Agora não">×</button></p>
+    <div id="sections"></div>
+    <h2 class="toolsh">Ferramentas</h2>
+    <div id="toolgrid">
+    <details class="panel fold" id="needit"><summary><h3>Preciso desta?</h3></summary>
+    <div class="tool">
+      <label for="q" class="sr">Números das cartas a verificar, ou o nome de um jogador</label>
+      <input class="q" id="q" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="Escreve números: 12 45 77-80 S3 AU-2">
+      <div id="qout" aria-live="polite"></div>
+    </div>
+    </details>
+
+    <details class="panel fold" id="add"><summary><h3 id="add-h">Adicionar cartas</h3></summary>
+      <p class="muted" id="add-how">Fotografa o verso das tuas cartas, até 4 de cada vez numa superfície escura. A página lê cada número no teu telemóvel e confirmas antes de se adicionar alguma coisa. Também podes fotografar a frente de uma carta: escreve o número.</p>
+      <div class="row">
+        <label class="btn gold big" for="photos">Tirar ou escolher fotografias<input type="file" id="photos" accept="image/*" multiple></label>
+      </div>
+      <div class="row">
+        <input class="q" id="addtype" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ou escreve números: 5 10 26" aria-label="Números das cartas a adicionar" style="flex:1 1 220px">
+        <button type="button" id="addtypebtn" class="alt">Adicionar</button>
+      </div>
+      <p id="readstatus" class="status" aria-live="polite"></p>
+      <ul class="found" id="found"></ul>
+      <div class="row" id="addbar" hidden>
+        <button type="button" id="addgo" class="btn gold big">Adicionar</button>
+        <button type="button" id="addcancel" class="alt">Cancelar</button>
+      </div>
+      <div id="addout" aria-live="polite"></div>
+    </details>
+
+    <details class="panel fold" id="swapper"><summary><h3 id="swap-h">Trocar</h3></summary>
+      <p class="muted">Cara a cara: lê o código QR da outra pessoa ou mostra-lhe o teu. Ou escreve só as cartas que combinaram. Confirma e o teu álbum fica atualizado.</p>
+      <div class="row">
+        <label class="btn big" for="qrfile">Ler o código QR do outro<input type="file" id="qrfile" accept="image/*"></label>
+        <button type="button" id="showmine" class="alt" aria-expanded="false" aria-controls="qr2">Mostrar o meu código QR</button>
+      </div>
+      <p id="qrstatus" class="status" aria-live="polite"></p>
+      <div class="qr" id="qr2" role="img" aria-label="Código QR da tua lista de trocas"></div>
+      <details id="pastebox">
+        <summary>Colar a lista do outro</summary>
+        <div class="copy"><textarea id="friend" aria-label="A lista do outro" placeholder="Repetidas: 12, 45, 77-80&#10;Faltam: 1-4, 132"></textarea></div>
+        <div class="row">
+          <span id="fm-l">Números sem etiqueta são as</span>
+          <div class="seg" role="radiogroup" aria-labelledby="fm-l">
+            <label for="fm-spares"><input type="radio" name="fm" id="fm-spares" value="spares">repetidas</label>
+            <label for="fm-needs"><input type="radio" name="fm" id="fm-needs" value="needs">em falta</label>
+          </div>
+        </div>
+      </details>
+      <div id="tout" aria-live="polite"></div>
+      <div class="deal">
+        <div><label for="dget">Recebo</label><input class="q" id="dget" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="As cartas dele: 5 10 26"><div id="dgetout"></div></div>
+        <div><label for="dgive">Dou</label><input class="q" id="dgive" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="As tuas repetidas: 11 13 17"><div id="dgiveout"></div></div>
+      </div>
+      <p id="dealsum" class="sum" aria-live="polite"></p>
+      <div class="row">
+        <button type="button" id="doswap" class="btn gold big">Fazer a troca</button>
+        <button type="button" id="clearswap" class="alt">Limpar</button>
+      </div>
+      <div id="swapout" aria-live="polite"></div>
+      <details id="promised">
+        <summary>Prometidas</summary>
+        <p class="muted">Guarda uma repetida para alguém: sai da tua lista de trocas até a entregares. O nome fica só neste telemóvel.</p>
+        <form id="pform"><input class="q" id="pcodes" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Números das repetidas" aria-label="Números das repetidas a prometer"><input class="q" id="pwho" type="text" maxlength="30" autocomplete="off" placeholder="A quem?" aria-label="Nome da pessoa"><button type="submit" class="btn">Prometer</button></form>
+        <p id="pmsg" class="err" aria-live="polite"></p>
+        <ul class="log" id="plist"></ul>
+      </details>
+      <details id="mylist">
+        <summary>A minha lista de trocas</summary>
+      <p class="muted">As tuas repetidas e as cartas que ainda te faltam. Copia, envia para uma conversa ou grupo do WhatsApp, ou mostra o código QR para um amigo ler.</p>
+      <div class="copy">
+        <textarea id="swap" readonly aria-label="Lista de trocas"></textarea>
+        <select id="lang" aria-label="Língua das mensagens"><option value="pt">Português</option><option value="en">English</option></select>
+        <button id="copy" type="button">Copiar</button>
+        <a id="wa" class="wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>
+        <button id="qrbtn" type="button" class="alt" aria-expanded="false" aria-controls="qr">Mostrar código QR</button>
+        <span id="copied" class="muted" aria-live="polite"></span>
+      </div>
+      <div class="qr" id="qr" role="img" aria-label="Código QR da tua lista de trocas"></div>
+    </details>
+    </details>
+
+
+    <details class="panel fold" id="share" hidden><summary><h3>Partilhar com a família</h3></summary>
+      <p class="muted">Quem tiver o link vê a tua coleção sempre atualizada, mas não a pode mudar. Só ficam guardados os números das cartas, sem nomes nem fotografias.</p>
+      <div class="row"><button type="button" id="sharebtn" class="btn gold">Criar o link</button></div>
+      <div id="shareout"></div>
+    </details>
+    <details class="panel fold" id="history"><summary><h3>Cópia de segurança e histórico</h3></summary>
+      <h4>Todas as coleções, num ficheiro</h4>
+      <p class="muted">Leva quantidades, histórico, coleções que criaste e cartas prometidas (com os nomes). O link de partilha não vai: noutro telemóvel, cria um novo.</p>
+      <div class="row"><button type="button" id="fullsave" class="btn">Guardar tudo</button><label class="btn alt" for="fullfile">Repor de um ficheiro<input type="file" id="fullfile"></label></div>
+      <div id="fullout" aria-live="polite"></div>
+      <h4>Só esta coleção, numa mensagem</h4>
+      <div class="copy"><textarea id="bktext" readonly aria-label="Cópia do teu álbum"></textarea><button type="button" id="bkcopy">Copiar</button><a id="bkwa" class="wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a><span id="bkcopied" class="muted" aria-live="polite"></span></div>
+      <h4>Repor uma mensagem</h4>
+      <p class="muted">Cola aqui a cópia. O álbum fica igual a ela, sem somar nada. Primeiro vês as diferenças; depois confirmas.</p>
+      <div class="copy"><textarea id="rsttext" aria-label="Cópia a repor"></textarea></div>
+      <div class="row"><button type="button" id="rstcheck" class="btn">Ver diferenças</button></div>
+      <div id="rstout" aria-live="polite"></div>
+      <h4>O que mudou no álbum</h4>
+      <ul class="log" id="log"></ul>
+    </details>
+    <details class="panel fold" id="install"><summary><h3>Instalar e enviar a app</h3></summary>
+      <div class="row"><button type="button" id="installgo" class="btn" hidden>Pôr no ecrã principal</button></div>
+      <p id="insinapp" class="err" hidden>Estás a ver a página dentro de outra aplicação. Abre-a primeiro no navegador (menu <b>⋮</b> ou <b>•••</b>, abrir no navegador), senão o álbum fica só aqui dentro.</p>
+      <p><b>Android (Chrome):</b> toca em <b>⋮</b>, em cima à direita, e em <b>Adicionar ao ecrã principal</b> ou <b>Instalar app</b>.</p>
+      <p><b>iPhone (Safari):</b> toca em <b>Partilhar</b> (o quadrado com a seta) e em <b>Adicionar ao ecrã principal</b>. Faz isto antes de juntar cartas: o álbum aberto pelo ícone é separado do álbum do Safari.</p>
+      <h4>Enviar a app a outra pessoa</h4>
+      <p class="muted">Cada pessoa começa com um álbum vazio, só dela. Não vê o teu.</p>
+      <div class="copy"><button type="button" id="appcopy">Copiar link</button><a id="appwa" class="wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a><span id="appcopied" class="muted" aria-live="polite"></span></div>
+    </details>
+    </div>
+  </div>
+</main>
+
+<nav class="dock" aria-label="Ações rápidas">
+  <a href="#add" class="main">Adicionar</a>
+  <a href="#swapper" class="main">Trocar</a>
+  <a href="#needit">Preciso?</a>
+</nav>
+
+<dialog id="cols" aria-labelledby="cols-h">
+  <div class="colhead"><h2 id="cols-h">As tuas coleções</h2><button type="button" id="colclose" class="alt">Fechar</button></div>
+  <div id="collist"></div>
+  <details id="colnew"><summary>Juntar outra coleção</summary>
+    <form id="colform">
+      <label>Nome da coleção<input id="colname" type="text" maxlength="40" required autocomplete="off" placeholder="Liga 2025-26"></label>
+      <label>Último número<input id="colsize" type="number" min="1" max="999" required inputmode="numeric" placeholder="300"></label>
+      <div class="seg" role="radiogroup" aria-label="São cartas ou cromos?"><label for="colw-c"><input type="radio" name="colw" id="colw-c" value="carta" checked>Cartas</label><label for="colw-s"><input type="radio" name="colw" id="colw-s" value="cromo">Cromos</label></div>
+      <div class="row"><button type="submit" class="btn gold">Juntar</button><button type="button" id="colcancel" class="alt" hidden>Cancelar</button></div>
+      <p id="colmsg" class="err" aria-live="polite"></p>
+    </form>
+  </details>
+</dialog>
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-label="Fotografia da carta"><img id="vimg" alt="" draggable="false"><div id="vnone" class="front-drawn"></div><p id="vcap"></p><div class="vcount"><button type="button" id="vminus" aria-label="Tirar uma">−</button><b id="vn" aria-live="polite"></b><button type="button" id="vplus" aria-label="Juntar uma">+</button></div><p id="vstat" aria-live="polite"></p><div class="row"><button id="vclose" type="button">Fechar</button></div></div>
+
+<footer class="band foot">
+  <div class="wrap">
+    <details><summary>Não oficial · Privacidade e licenças</summary>
+    <p>Não oficial · sem ligação à Panini, à Liga Portugal, à FIFA, ao Sindicato dos Jogadores, a federações, a clubes ou a jogadores.</p>
+    <p id="privacy">O teu álbum fica guardado só neste telemóvel. Se o partilhares com a família, só os números das cartas e as quantidades vão para o servidor desta página. Não há contas, nomes nem anúncios.</p>
+    <p>Licenças: tesseract.js (Apache-2.0), qrcode-generator (MIT), jsQR (Apache-2.0) — nos ficheiros da página.</p>
+    </details>
+  </div>
+</footer>

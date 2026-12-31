@@ -1,0 +1,2 @@
+if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+if ("serviceWorker" in navigator && !navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () => { for (const i of document.querySelectorAll("#sections img")) if (i.complete && i.naturalWidth) fetch(i.currentSrc || i.src).catch(() => {}); }, { once: true });

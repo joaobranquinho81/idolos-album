@@ -13,3 +13,5 @@
 @media(max-width:360px){.hero{padding-inline:22px}.hero h1{font-size:47px}.hero-actions{gap:14px}.hero-actions .text-link{font-size:10px}.facts strong{font-size:12px}.screen-window{height:330px}.swap-screen img{top:-139px}.add-screen img{top:-105px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.button-gold:hover{transform:none}}
 @media print{body{background:#fff}.site-header,.language-switch,.hero-visual,.hero-actions,.closing,.skip-link{display:none}.shell{width:100%}.hero{display:block;color:#172a23;background:#fff;min-height:0;padding:0}.hero h1{font-size:40px}.hero h1 em,.hero-intro,.hero-promise,.hero-note,.hero .eyebrow{color:#172a23}.section{padding-block:25px}.screen-window{height:240px}.faq-list details>p{display:block}.site-footer{padding-top:20px}.feature-card,.steps li,.care-list article{break-inside:avoid}}
+
+.collections-screen img{transform:translateY(-33%)}
