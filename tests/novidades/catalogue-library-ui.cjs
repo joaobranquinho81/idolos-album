@@ -1,0 +1,284 @@
+'use strict';
+// Actual directory/controller/importer/transaction modules with disposable DOM
+// and storage. These checks do not replace browser or physical-phone testing.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const root = path.resolve(__dirname, '../..');
+const source = (name) => fs.readFileSync(path.join(root, 'src/js', name), 'utf8');
+const directory = JSON.parse(fs.readFileSync(path.join(root, 'src/dados/biblioteca.json'), 'utf8'));
+const CATS = 'colecoes-catalogos-v1', CHOICE = 'colecao-aberta', LANGUAGE = 'collectibles.language.v1';
+const clone = (value) => JSON.parse(JSON.stringify(value));
+const move = (id, add) => ({ id, at: '2026-12-31T12:00:00.000Z', type: 'typed', add, remove: {}, undone: false });
+function readyDefinition() {
+  return {
+    schemaVersion: 1, id: 'cat_libraryfixture', revision: 1, title: 'Invented collection', word: 'cromo', publisher: 'Invented Publisher', season: '2027', edition: 'UK fixture edition', market: 'GB',
+    release: { precision: 'month', value: '2027-02' }, source: { label: 'Synthetic checklist', url: 'https://publisher.example.org/checklist', recordedOn: '2026-12-31' },
+    sections: [{ id: 'base', name: 'Base', kind: 'base' }, { id: 'extras', name: 'Extra', kind: 'optional' }],
+    cards: [{ code: '00', section: 'base', name: 'Zero' }, { code: 'POR 15', section: 'base', name: 'Named fixture' }, { code: 'AU-1', section: 'extras', name: 'Optional fixture' }]
+  };
+}
+function readyEntry(definition = readyDefinition()) {
+  return {
+    id: 'lib_ready_fixture', title: definition.title, publisher: definition.publisher, season: definition.season, edition: definition.edition, market: definition.market,
+    release: { status: 'announced', ...definition.release }, source: { label: definition.source.label, url: definition.source.url, checkedOn: '2026-12-31' },
+    checklist: { status: 'ready', baseTotal: definition.cards.filter((c) => c.section === 'base').length, optionalTotal: definition.cards.filter((c) => c.section === 'extras').length, sourceURL: definition.source.url },
+    images: { status: 'not_ready', sourceURL: null }, builtInId: null, catalogue: definition,
+    note: 'Dados inventados apenas para testes.', note_en: 'Invented data for tests only.'
+  };
+}
+const withReady = (definition = readyDefinition()) => ({ ...clone(directory), entries: [...clone(directory.entries), readyEntry(definition)] });
+
+function fixture({ data = directory, seed = {}, language = 'pt', noLocks = false, viewing = false } = {}) {
+  const values = new Map(Object.entries({ [LANGUAGE]: language, ...seed }));
+  const nodes = new Map(), documentHandlers = new Map(), windowHandlers = new Map(), writes = [];
+  let failure = null, readFailure = null, queue = Promise.resolve(), reloads = 0, requests = 0;
+  const document = { activeElement: null };
+  class Element {
+    constructor(tag = 'div', id = '') {
+      this.tagName = tag.toUpperCase(); this.id = id; this.dataset = {}; this.attributes = {}; this.children = []; this.handlers = new Map();
+      this.parentElement = null; this.value = ''; this._text = ''; this.innerHTML = ''; this.files = []; this.style = {};
+      this.hidden = false; this.disabled = false; this.open = false; this.scrollTop = 0;
+      const classes = new Set(); this.classList = { add: (name) => classes.add(name), remove: (name) => classes.delete(name), contains: (name) => classes.has(name) };
+    }
+    set textContent(value) { this._text = String(value); this.children = []; }
+    get textContent() { return this._text + this.children.map((c) => c.textContent).join(' '); }
+    addEventListener(name, fn) { const handlers = this.handlers.get(name) || []; handlers.push(fn); this.handlers.set(name, handlers); }
+    async fire(name, extra = {}) { for (const fn of this.handlers.get(name) || []) await fn({ type: name, target: this, currentTarget: this, preventDefault() {}, ...extra }); }
+    click() { return this.fire('click'); }
+    append(...children) { for (const child of children) { child.parentElement = this; this.children.push(child); } }
+    replaceChildren(...children) { this._text = ''; this.children = []; this.append(...children); }
+    setAttribute(name, value) { this.attributes[name] = String(value); }
+    getAttribute(name) { return this.attributes[name] ?? null; }
+    hasAttribute(name) { return Object.hasOwn(this.attributes, name); }
+    querySelectorAll(selector) {
+      const all = this.children.flatMap((child) => [child, ...child.querySelectorAll('*')]);
+      if (selector === '*') return all;
+      if (selector === '[data-library-action]') return all.filter((child) => child.dataset.libraryAction);
+      return all.filter((child) => child.tagName.toLowerCase() === selector);
+    }
+    querySelector(selector) {
+      const found = this.querySelectorAll(selector)[0];
+      if (found) return found;
+      if (['colnew', 'colform', 'promised'].includes(this.id)) return node(this.id + ':' + selector);
+      return null;
+    }
+    closest() { return this; }
+    focus() { document.activeElement = this; }
+    scrollIntoView() {}
+    showModal() { this.open = true; }
+    close() { this.open = false; return this.fire('close'); }
+  }
+  const node = (id) => { if (!nodes.has(id)) nodes.set(id, new Element(['library', 'cols', 'community'].includes(id) ? 'dialog' : 'div', id)); return nodes.get(id); };
+  for (const value of ['all', 'available', 'announced', 'released', 'checklist_pending']) { const option = new Element('option'); option.value = value; node('library-status').append(option); }
+  node('library-status').value = 'all';
+  Object.assign(document, {
+    body: new Element('body'), getElementById: node, createElement: (tag) => new Element(tag),
+    querySelectorAll: () => [], querySelector: () => null,
+    createTreeWalker: () => ({ nextNode: () => null }),
+    addEventListener(name, fn) { const handlers = documentHandlers.get(name) || []; handlers.push(fn); documentHandlers.set(name, handlers); },
+    dispatchEvent(event) { for (const fn of documentHandlers.get(event.type) || []) fn(event); return true; }
+  });
+  const localStorage = {
+    get length() { return values.size; }, key: (i) => [...values.keys()][i] ?? null,
+    getItem(key) { if (readFailure) readFailure(key); return values.has(key) ? values.get(key) : null; },
+    setItem(key, value) { if (failure) failure(key, String(value)); values.set(key, String(value)); writes.push([key, String(value)]); },
+    removeItem(key) { if (failure) failure(key, null); values.delete(key); writes.push([key, null]); }
+  };
+  const context = vm.createContext({
+    console, document, localStorage, URL, URLSearchParams, TextEncoder, TextDecoder, Intl, File, Blob,
+    navigator: { languages: [language === 'auto' ? 'en-GB' : language], locks: noLocks ? undefined : { request(...args) {
+      const fn = args[args.length - 1], result = queue.then(fn); queue = result.catch(() => {}); return result;
+    } } },
+    setTimeout: () => 1, clearTimeout() {},
+    addEventListener(name, fn) { const handlers = windowHandlers.get(name) || []; handlers.push(fn); windowHandlers.set(name, handlers); },
+    location: { hash: '', reload() { reloads++; } },
+    NodeFilter: { SHOW_ELEMENT: 1, SHOW_TEXT: 4, FILTER_REJECT: 2, FILTER_ACCEPT: 1 },
+    fetch() { requests++; throw new Error('The directory must not fetch or install external data.'); }
+  });
+  context.window = context;
+  const run = (code) => vm.runInContext(code, context);
+  for (const name of ['00-base.js', '00-config.js', '01-numeros.js', '02-catalogos.js', '02-idolos.js', '02-mundial.js', '03-colecoes.js', '04-cartas-ou-cromos.js', '05-transacoes.js']) run(source(name));
+  run('let VIEW=' + viewing + ';const SYNC=false;let state={};function render(){}function schedulePush(){}function setDeal(){}');
+  for (const name of ['06-album.js', '09-prometidas.js', '15-colecoes.js', '15-importar-catalogo.js', '17-copia-completa.js', '23-comunidade-idioma.js', '27-biblioteca-modelo.js']) run(source(name));
+  run('MOVES=readStoredMoves();applyMoves();loadPromises();canSave=true;');
+  run(source('28-biblioteca.js').replace('{/*BIBLIOTECA*/}', JSON.stringify(data)));
+  return {
+    run, node, values, writes, document, snapshot: () => Object.fromEntries(values),
+    json: (expression) => JSON.parse(run('JSON.stringify(' + expression + ')')),
+    get reloads() { return reloads; }, get requests() { return requests; },
+    open: () => node('library-open').click(),
+    cards: () => node('library-list').children.filter((child) => child.dataset.libraryEntry),
+    card: (id) => node('library-list').children.find((child) => child.dataset.libraryEntry === id),
+    async query(text) { node('library-query').value = text; await node('library-query').fire('input'); },
+    async filter(value) { node('library-status').value = value; await node('library-status').fire('change'); },
+    confirm: () => run('confirmCatalogue(document.getElementById("catconfirm"))'),
+    cancel: () => run('clearCatalogueReview()'),
+    fail: (fn) => { failure = fn; }, failRead: (fn) => { readFailure = fn; },
+    language(value) { document.dispatchEvent({ type: 'collectibles-language-change', detail: { language: value } }); }
+  };
+}
+const readyButton = (f) => f.card('lib_ready_fixture')?.querySelector('[data-library-action]');
+const inventorySeed = () => ({
+  'idolos-album-moves': JSON.stringify([move('existing-idolos', { '5': 2 })]),
+  'mundial-2026-album-moves': JSON.stringify([move('existing-mundial', { 'POR 15': 3 })]),
+  'mundial-2026-album-prometidas': JSON.stringify([{ who: 'Private fixture', code: 'POR 15', n: 1 }]),
+  'colecao-cat_libraryfixture-moves': JSON.stringify([move('existing-catalogue', { '00': 2 })]),
+  'colecao-cat_libraryfixture-prometidas': JSON.stringify([{ who: 'Another fixture', code: '00', n: 1 }]),
+  'fixture-personal-photo': 'unchanged-image-reference'
+});
+
+test('opening, searching, filtering and selecting directory details never adds an album or writes storage', async () => {
+  const f = fixture({ seed: inventorySeed() }), before = f.snapshot();
+  await f.open(); assert.equal(f.node('library').open, true); assert.equal(f.cards().length, 5);
+  for (const card of f.cards()) { card.querySelector('details').open = true; await card.querySelector('summary').click(); }
+  await f.query('panini'); assert.ok(f.cards().length >= 2);
+  await f.query(''); await f.filter('available'); assert.equal(f.cards().length, 2);
+  await f.filter('announced'); assert.equal(f.cards().length, 1);
+  await f.node('library-close').click();
+  assert.deepEqual(f.snapshot(), before); assert.deepEqual(f.writes, []); assert.equal(f.requests, 0);
+  assert.equal(f.run('collections().length'), 2);
+});
+
+test('the three real release entries cannot be added before their exact checklists are ready', async () => {
+  const f = fixture({ language: 'en' }); await f.open();
+  const pending = f.cards().filter((card) => !card.querySelector('[data-library-action]'));
+  assert.equal(pending.length, 3);
+  for (const card of pending) {
+    assert.match(card.textContent, /Checklist pending/); assert.match(card.textContent, /Edition unconfirmed/); assert.match(card.textContent, /Market unconfirmed/);
+    assert.ok(card.querySelectorAll('a').every((a) => a.href.startsWith('https:') && a.rel === 'noopener noreferrer'));
+  }
+  const panini = pending.filter((card) => card.textContent.includes('Panini'));
+  for (const card of panini) assert.match(card.textContent, /Date unconfirmed/);
+  const topps = pending.find((card) => card.textContent.includes('Topps'));
+  assert.match(topps.textContent, /27 Jan 2027/);
+  assert.deepEqual(f.writes, []); assert.equal(f.requests, 0);
+});
+
+test('built-ins show current counts and open through the existing collection chooser without an import', async () => {
+  const f = fixture({ language: 'en', seed: inventorySeed() }); await f.open();
+  const included = f.cards().filter((card) => card.querySelector('[data-library-action]')?.dataset.libraryAction === 'open_builtin');
+  assert.equal(included.length, 2);
+  assert.ok(included.some((card) => /314 codes/.test(card.textContent))); assert.ok(included.some((card) => /980 codes/.test(card.textContent)));
+  for (const card of included) { assert.match(card.textContent, /Already included/); assert.match(card.textContent, /Existing images in this album stay as they are/); }
+  const before = f.snapshot(); await included.find((card) => card.textContent.includes('Mundial 2026')).querySelector('[data-library-action]').click();
+  assert.equal(f.values.get(CHOICE), 'mundial26'); assert.equal(f.reloads, 1); assert.equal(f.values.has(CATS), false);
+  for (const [key, value] of Object.entries(before)) assert.equal(f.values.get(key), value);
+  assert.deepEqual(f.writes.map(([key]) => key), [CHOICE]);
+});
+
+test('PT/EN follows the existing preference and language event without changing market or writing a preference', async () => {
+  const f = fixture({ language: 'pt', data: withReady() }), before = f.snapshot(); await f.open();
+  assert.equal(f.node('library-title').textContent, 'Biblioteca de coleções');
+  assert.match(readyButton(f).textContent, /Adicionar aos meus álbuns/);
+  f.language('en');
+  assert.equal(f.node('library-title').textContent, 'Collection library'); assert.equal(f.node('library').lang, 'en');
+  assert.equal(readyButton(f).textContent, 'Add to my albums'); assert.match(f.card('lib_ready_fixture').textContent, /UK fixture edition/);
+  assert.match(f.card('lib_ready_fixture').textContent, /Month stated: 2027-02/);
+  assert.deepEqual(f.snapshot(), before); assert.deepEqual(f.writes, []);
+  const auto = fixture({ language: 'auto' }); await auto.open(); assert.equal(auto.node('library-title').textContent, 'Collection library');
+});
+
+test('Add opens the real review without writes; explicit confirmation adds one exact catalogue and preserves holdings and photos', async () => {
+  const f = fixture({ data: withReady(), language: 'en', seed: inventorySeed() }), before = f.snapshot();
+  await f.open(); await readyButton(f).click();
+  assert.equal(f.node('library').open, false); assert.equal(f.node('cols').open, true); assert.equal(f.node('catimport').open, true);
+  assert.match(f.node('catreview').innerHTML, /id="catconfirm"/); assert.match(f.node('catreview').innerHTML, /Add album/);
+  assert.match(f.node('catreview').innerHTML, /2 base \+ 1 optional/); assert.match(f.node('catreview').innerHTML, /Stated month: 2027-02/);
+  assert.deepEqual(f.json('catalogueReview.definition.cards.map(card=>card.code)'), ['00', 'POR 15', 'AU-1']);
+  assert.deepEqual(f.snapshot(), before); assert.deepEqual(f.writes, []);
+  await f.confirm();
+  assert.equal(f.reloads, 1); assert.equal(f.values.get(CHOICE), 'cat_libraryfixture');
+  assert.deepEqual(JSON.parse(f.values.get(CATS)).map((c) => c.id), ['cat_libraryfixture']);
+  for (const [key, value] of Object.entries(before)) assert.equal(f.values.get(key), value);
+  assert.equal(f.values.has('colecoes-gravacao-pendente-v1'), false); assert.equal(f.requests, 0);
+});
+
+test('cancelling a directory review leaves the registry and active collection unchanged', async () => {
+  const f = fixture({ data: withReady(), seed: inventorySeed() }), before = f.snapshot(); await f.open(); await readyButton(f).click();
+  f.cancel(); assert.equal(f.run('catalogueReview'), null); assert.equal(f.node('catreview').innerHTML, '');
+  await f.confirm(); assert.deepEqual(f.snapshot(), before); assert.deepEqual(f.writes, []); assert.equal(f.reloads, 0);
+});
+
+test('an identical installed revision opens the existing album; direct repeat review is a no-op', async () => {
+  const definition = readyDefinition(), f = fixture({ data: withReady(definition), language: 'en', seed: { ...inventorySeed(), [CATS]: JSON.stringify([definition]) } });
+  const before = f.snapshot(); await f.open();
+  assert.equal(readyButton(f).dataset.libraryAction, 'already_added'); assert.equal(readyButton(f).textContent, 'Open album');
+  assert.match(f.card('lib_ready_fixture').textContent, /In my albums/);
+  assert.equal(f.run('reviewCatalogueDefinition(' + JSON.stringify(definition) + ',{language:"en"})'), false);
+  assert.equal(f.run('catalogueReview'), null); assert.match(f.node('catreview').innerHTML, /already saved with the same revision/);
+  assert.deepEqual(f.snapshot(), before); assert.deepEqual(f.writes, []);
+});
+
+test('a newer valid revision uses the same update review and preserves all existing quantities', async () => {
+  const old = readyDefinition(), next = clone(old); next.revision = 2; next.cards.push({ code: 'X 2', section: 'base', name: 'New exact code' });
+  const seed = { ...inventorySeed(), [CATS]: JSON.stringify([old]) }, f = fixture({ data: withReady(next), seed, language: 'en' });
+  await f.open(); assert.equal(readyButton(f).textContent, 'Review update'); await readyButton(f).click();
+  assert.match(f.node('catreview').innerHTML, /Revision 1 → 2/); assert.match(f.node('catreview').innerHTML, /Update catalogue/);
+  await f.confirm(); assert.equal(JSON.parse(f.values.get(CATS))[0].revision, 2);
+  for (const [key, value] of Object.entries(inventorySeed())) assert.equal(f.values.get(key), value);
+  assert.deepEqual(JSON.parse(f.values.get(CATS))[0].cards.map((c) => c.code), ['00', 'POR 15', 'AU-1', 'X 2']);
+});
+
+test('an installed revision conflict removes Add even if an old visible button is clicked', async () => {
+  const f = fixture({ data: withReady(), language: 'en' }); await f.open(); const staleButton = readyButton(f);
+  const conflicting = readyDefinition(); conflicting.market = 'PT';
+  f.values.set(CATS, JSON.stringify([conflicting])); const before = f.snapshot();
+  await staleButton.click();
+  assert.equal(f.run('catalogueReview'), null); assert.equal(readyButton(f), null);
+  assert.match(f.card('lib_ready_fixture').textContent, /needs review/);
+  assert.deepEqual(f.snapshot(), before); assert.deepEqual(f.writes, []);
+});
+
+test('a storage change after review refuses confirmation through the actual importer snapshot guard', async () => {
+  const f = fixture({ data: withReady(), language: 'en', seed: inventorySeed() }); await f.open(); await readyButton(f).click();
+  f.values.set('colecao-cat_libraryfixture-moves', JSON.stringify([move('new-other-tab', { 'POR 15': 1 })])); const before = f.snapshot();
+  await f.confirm();
+  assert.match(f.node('catreview').innerHTML, /changed after your review/); assert.deepEqual(f.snapshot(), before);
+  assert.equal(f.values.has(CATS), false); assert.equal(f.reloads, 0); assert.deepEqual(f.writes, []);
+});
+
+test('a failed choice write rolls the registry back; an unsupported lock refuses without writes', async () => {
+  const f = fixture({ data: withReady(), language: 'en', seed: inventorySeed() }); await f.open(); await readyButton(f).click();
+  const before = f.snapshot(); f.fail((key) => { if (key === CHOICE) throw new Error('Quota'); }); await f.confirm();
+  assert.deepEqual(f.snapshot(), before); assert.match(f.node('catreview').innerHTML, /could not be saved/); assert.equal(f.reloads, 0);
+  const oldBrowser = fixture({ data: withReady(), language: 'en', noLocks: true }); await oldBrowser.open(); await readyButton(oldBrowser).click();
+  const oldBefore = oldBrowser.snapshot(); await oldBrowser.confirm();
+  assert.match(oldBrowser.node('catreview').innerHTML, /Update this browser/); assert.deepEqual(oldBrowser.snapshot(), oldBefore); assert.deepEqual(oldBrowser.writes, []);
+});
+
+test('unreadable saved catalogues fail closed rather than presenting installed albums as new', async () => {
+  for (const blocked of [false, true]) {
+    const f = fixture({ data: withReady(), language: 'en' });
+    if (blocked) f.failRead((key) => { if (key === CATS) throw new Error('Read blocked'); }); else f.values.set(CATS, '{broken');
+    const before = f.snapshot(); await f.open();
+    assert.equal(f.cards().length, 0); assert.match(f.node('library-message').textContent, /could not be checked/);
+    assert.deepEqual(f.snapshot(), before); assert.deepEqual(f.writes, []);
+  }
+});
+
+test('shared-view browsing has no enabled album actions and programmatic activation still cannot write', async () => {
+  const f = fixture({ data: withReady(), viewing: true, language: 'en' }), before = f.snapshot(); await f.open();
+  assert.match(f.node('library-message').textContent, /viewing a shared album/);
+  for (const card of f.cards()) {
+    const button = card.querySelector('[data-library-action]');
+    if (button) { assert.equal(button.disabled, true); await button.click(); }
+  }
+  await f.node('library-my-albums').click();
+  assert.deepEqual(f.snapshot(), before); assert.deepEqual(f.writes, []); assert.equal(f.run('catalogueReview'), null);
+});
+
+test('a cancelled slow file read cannot replace the directory definition under review', async () => {
+  const f = fixture({ data: withReady(), language: 'en' }); let release, started;
+  const readingStarted = new Promise((resolve) => { started = resolve; });
+  f.node('catfile').files = [{ size: 500, text: () => { started(); return new Promise((resolve) => { release = resolve; }); } }];
+  const reading = f.run('readCatalogueFile()'); await readingStarted;
+  await f.open(); await readyButton(f).click();
+  const other = readyDefinition(); other.id = 'cat_laterfile'; other.title = 'Delayed file';
+  release(JSON.stringify(other)); await reading;
+  assert.equal(f.run('catalogueReview.definition.id'), 'cat_libraryfixture');
+  assert.match(f.node('catreview').innerHTML, /Invented collection/); assert.doesNotMatch(f.node('catreview').innerHTML, /Delayed file/);
+  assert.deepEqual(f.writes, []);
+});

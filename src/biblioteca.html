@@ -1,0 +1,18 @@
+<dialog id="library" aria-labelledby="library-title" aria-describedby="library-intro">
+  <div class="library-shell">
+    <div class="library-top">
+      <div><p class="library-eyebrow" id="library-eyebrow">ESCOLHE A TUA PRÓXIMA COLEÇÃO</p><h2 id="library-title">Biblioteca de coleções</h2></div>
+      <button type="button" id="library-close" class="library-button">Fechar</button>
+    </div>
+    <p class="library-intro" id="library-intro">Descobre coleções e escolhe quais queres acompanhar. Só entram nos teus álbuns depois de confirmares.</p>
+    <div class="library-filters">
+      <label for="library-query"><span id="library-query-label">Procurar uma coleção</span><input id="library-query" type="search" autocomplete="off" placeholder="Título, editora, época ou edição"></label>
+      <label for="library-status"><span id="library-status-label">Mostrar</span><select id="library-status"><option value="all">Todas as coleções</option><option value="available">Álbuns disponíveis</option><option value="announced">Anunciadas</option><option value="released">Lançadas</option><option value="checklist_pending">À espera da lista de códigos</option></select></label>
+    </div>
+    <div class="library-count-row"><p id="library-count" aria-live="polite"></p><p id="library-checked"></p></div>
+    <p id="library-message" class="library-message" role="status" hidden></p>
+    <div id="library-list" class="library-grid"></div>
+    <p class="library-footnote" id="library-note">Um lançamento pode aparecer antes de termos a lista exata de códigos. Nesse caso, podes consultar a fonte e esperar pela coleção pronta.</p>
+    <div class="library-bottom"><button type="button" id="library-my-albums" class="library-button">Ver os meus álbuns</button><p id="library-snapshot">Informação guardada nesta versão da app.</p></div>
+  </div>
+</dialog>

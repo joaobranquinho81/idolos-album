@@ -11,7 +11,7 @@ import argparse, json, pathlib, re, shutil, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 SRC, APP = HERE / "src", HERE / "app"
-VERSION = "20261231-v10-finish-plan"       # Reviewed candidate; does not publish the family app
+VERSION = "20261231-v11-catalogue-library"       # Reviewed candidate; does not publish the family app
 
 def read(path):
     return path.read_text(encoding="utf-8").strip()
@@ -28,11 +28,16 @@ def page(sharing):
     translations = json.dumps(json.loads(read(SRC / "dados" / "comunidade-traducoes.json")), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
     assert script.count("{/*COMUNIDADE_IDIOMAS*/}") == 1
     script = script.replace("{/*COMUNIDADE_IDIOMAS*/}", translations)
+    library = json.dumps(json.loads(read(SRC / "dados" / "biblioteca.json")), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+    assert script.count("{/*BIBLIOTECA*/}") == 1
+    script = script.replace("{/*BIBLIOTECA*/}", library)
     body = read(SRC / "pagina.html")
     assert body.count("<!--COMUNIDADE-->") == 1
     body = body.replace("<!--COMUNIDADE-->", read(SRC / "comunidade.html"))
     assert body.count("<!--CONCLUIR-->") == 1
     body = body.replace("<!--CONCLUIR-->", read(SRC / "concluir.html"))
+    assert body.count("<!--BIBLIOTECA-->") == 1
+    body = body.replace("<!--BIBLIOTECA-->", read(SRC / "biblioteca.html"))
     style = "\n".join(read(p) for p in sorted((SRC / "css").glob("*.css")))
     return "\n".join([read(SRC / "cabeca.html"), "<style>", style, "</style>", "</head>", body,
         "<script>", "{", script.replace("{/*CARTAS*/}", cards), "}", "</script>",

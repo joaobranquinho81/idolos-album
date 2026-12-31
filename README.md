@@ -176,3 +176,9 @@ The goal is to be the best free app for collectors. The [verification record](do
 The app interface is in Portuguese. It is an independent, unofficial project with no affiliation to Panini, FIFA or any league, club or player, and it does not distribute official card images, photographs, crests or logos.
 
 **[Open the app](https://joaobranquinho81.github.io/idolos-album/app/)** · [Project overview](https://joaobranquinho81.github.io/idolos-album/?lang=en) · [Report an issue](https://github.com/joaobranquinho81/idolos-album/issues)
+
+## Collection library — review increment
+
+A separate PT/EN catalogue directory lets collectors inspect releases and choose which verified catalogues to add. Browsing never adds an album. The current seed has the two existing built-ins and three additional release listings awaiting exact-checklist/edition verification, so none of those three can yet be installed. [Read scope and verification](docs/COLLECTION-LIBRARY-2026-12-31.md).
+
+PT: A biblioteca de coleções é separada dos teus álbuns. Consultar lançamentos não junta coleções. Só um catálogo completo e verificado oferece a revisão e confirmação para adicionar.

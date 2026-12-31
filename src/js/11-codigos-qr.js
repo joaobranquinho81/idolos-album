@@ -10,25 +10,40 @@ function loadScript(src, name) {
     document.head.appendChild(s);
   });
 }
-async function drawQr(text, box, caption) {
+const qrDrawTokens = new WeakMap();
+const cancelQrDraw = (box) => qrDrawTokens.set(box, {});
+async function drawQr(text, box, caption, stillValid = () => true) {
+  const token = {}; qrDrawTokens.set(box, token);
+  const current = () => qrDrawTokens.get(box) === token && stillValid();
   try {
     const qrcode = await loadScript("lib/qrcode.js", "qrcode");
+    if (!current()) return;
     qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
     const q = qrcode(0, "L");
     q.addData(text, "Byte");
     q.make();
     box.innerHTML = q.createSvgTag({ cellSize: 4, margin: 4, scalable: true }) + "<p>" + esc(caption) + "</p>";
   } catch (e) {
-    box.innerHTML = "<p>Não foi possível criar o código QR aqui. Usa Copiar.</p>";
+    if (current()) box.innerHTML = "<p>Não foi possível criar o código QR aqui. Usa Copiar.</p>";
   }
 }
 let qrShown = false, mineShown = false;
 function renderQr() {
+  const payload = qrShown || mineShown ? packList() : null;
+  const unavailable = "A disponibilidade para troca está por confirmar. O código QR não está disponível até ser possível ler as cartas prometidas.";
+  const message = (box, text) => { cancelQrDraw(box); box.innerHTML = "<p>" + esc(text) + "</p>"; };
   for (const [on, box, btn, label] of [[qrShown, "qr", "qrbtn", "código QR"], [mineShown, "qr2", "showmine", "o meu código QR"]]) {
     $(box).classList.toggle("on", on);
     $(btn).textContent = (on ? "Esconder " : "Mostrar ") + label;
     $(btn).setAttribute("aria-expanded", String(on));
-    if (on) drawQr(packList(), $(box), plainQr ? "Lê com a câmara do telemóvel, ou com a página do álbum, para ver esta lista de trocas." : "No outro telemóvel: abre esta coleção, toca em Trocar e em Ler o código QR do outro.");
+    if (!on) { cancelQrDraw($(box)); continue; }
+    if (payload === null) { message($(box), unavailable); continue; }
+    drawQr(payload, $(box), plainQr ? "Lê com a câmara do telemóvel, ou com a página do álbum, para ver esta lista de trocas." : "No outro telemóvel: abre esta coleção, toca em Trocar e em Ler o código QR do outro.", () => {
+      const latest = packList();
+      if (latest === payload) return true;
+      message($(box), latest === null ? unavailable : "A lista mudou. Fecha e volta a mostrar o código QR.");
+      return false;
+    });
   }
 }
 

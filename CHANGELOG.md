@@ -1,3 +1,7 @@
+# Collection-library review increment — 31 December 2026
+
+Adds an optional PT/EN release directory, reviewed catalogue installation, separate editorial release metadata, and safe unknown-availability handling in shared lists/QR. Current new release entries remain checklist-pending; no automatic installation or family deployment.
+
 # Alterações
 
 ## Em revisão · candidato `20261231-v10-finish-plan`

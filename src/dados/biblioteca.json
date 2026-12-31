@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-31",
+  "entries": [
+    {
+      "id": "lib_idolos202627",
+      "title": "Ídolos 2026-27",
+      "publisher": "Panini",
+      "season": "2026/27",
+      "edition": null,
+      "market": null,
+      "release": {
+        "status": "unknown",
+        "precision": "unknown",
+        "value": null
+      },
+      "source": {
+        "label": "Catálogo incorporado na aplicação",
+        "url": null,
+        "checkedOn": "2026-12-31"
+      },
+      "checklist": {
+        "status": "unknown",
+        "baseTotal": null,
+        "optionalTotal": null,
+        "sourceURL": null
+      },
+      "images": {
+        "status": "unknown",
+        "sourceURL": null
+      },
+      "builtInId": "idolos",
+      "catalogue": null,
+      "note": "Abre o catálogo já incluído na aplicação. A edição comercial, o mercado e a divisão entre base e extras não foram confirmados nesta pesquisa.",
+      "note_en": "Opens the catalogue already included in the app. The commercial edition, market and base-versus-extra split were not confirmed in this review."
+    },
+    {
+      "id": "lib_mundial2026",
+      "title": "Mundial 2026",
+      "publisher": "Panini",
+      "season": "2026",
+      "edition": null,
+      "market": null,
+      "release": {
+        "status": "unknown",
+        "precision": "unknown",
+        "value": null
+      },
+      "source": {
+        "label": "Catálogo incorporado na aplicação",
+        "url": null,
+        "checkedOn": "2026-12-31"
+      },
+      "checklist": {
+        "status": "unknown",
+        "baseTotal": null,
+        "optionalTotal": null,
+        "sourceURL": null
+      },
+      "images": {
+        "status": "unknown",
+        "sourceURL": null
+      },
+      "builtInId": "mundial26",
+      "catalogue": null,
+      "note": "Abre o catálogo já incluído na aplicação. A edição comercial e o mercado não foram confirmados nesta pesquisa. A disponibilidade das imagens depende da versão da aplicação.",
+      "note_en": "Opens the catalogue already included in the app. The commercial edition and market were not confirmed in this review. Image availability depends on the app version."
+    },
+    {
+      "id": "lib_paninififa365stickers2027",
+      "title": "FIFA 365 Official Sticker Collection 2027",
+      "publisher": "Panini",
+      "season": "2026/27",
+      "edition": null,
+      "market": null,
+      "release": {
+        "status": "released",
+        "precision": "unknown",
+        "value": null
+      },
+      "source": {
+        "label": "Panini UK — official trade listing",
+        "url": "https://panini-clickdistribution.co.uk/products/fifa-365-2026-27-sticker-collection",
+        "checkedOn": "2026-12-31"
+      },
+      "checklist": {
+        "status": "pending",
+        "baseTotal": null,
+        "optionalTotal": null,
+        "sourceURL": "https://www.panini.co.uk/shp_gbr_en/fifa-365-official-sticker-collection-2027-missing-stickers-005558b-its.html"
+      },
+      "images": {
+        "status": "not_ready",
+        "sourceURL": null
+      },
+      "builtInId": null,
+      "catalogue": null,
+      "note": "À venda segundo a Panini; data exata não indicada. A editora refere 586 cromos, mas o catálogo guardado indica 496. Falta confirmar a edição e os códigos completos. A página oficial da lista não ficou acessível nesta verificação.",
+      "note_en": "Marketed by Panini; no exact release date stated. The publisher states 586 stickers, while the saved catalogue lists 496. The edition and complete printed codes still need checking. The official checklist page could not be read in this check."
+    },
+    {
+      "id": "lib_paninififa365adrenalyn2027",
+      "title": "FIFA 365 2026/27 Adrenalyn XL™ Trading Card Collection",
+      "publisher": "Panini",
+      "season": "2026/27",
+      "edition": null,
+      "market": null,
+      "release": {
+        "status": "released",
+        "precision": "unknown",
+        "value": null
+      },
+      "source": {
+        "label": "Panini UK — official trade listing",
+        "url": "https://panini-clickdistribution.co.uk/products/fifa-365-2026-27-adrenalyn-xl-trading-card-collection",
+        "checkedOn": "2026-12-31"
+      },
+      "checklist": {
+        "status": "pending",
+        "baseTotal": null,
+        "optionalTotal": null,
+        "sourceURL": null
+      },
+      "images": {
+        "status": "not_ready",
+        "sourceURL": null
+      },
+      "builtInId": null,
+      "catalogue": null,
+      "note": "A Panini anuncia esta coleção de cartas como disponível. É diferente da coleção de cromos FIFA 365. Falta validar a lista completa, a edição e os extras; caixas e latas não são álbuns separados.",
+      "note_en": "Panini describes this trading-card collection as available. It is separate from the FIFA 365 sticker collection. The full checklist, edition and extras still need validation; boxes and tins are not separate albums."
+    },
+    {
+      "id": "lib_toppsreddevils202627",
+      "title": "Topps® The Red Devils Manchester United 2026/27",
+      "publisher": "Topps",
+      "season": "2026/27",
+      "edition": null,
+      "market": null,
+      "release": {
+        "status": "announced",
+        "precision": "day",
+        "value": "2027-01-27"
+      },
+      "source": {
+        "label": "Topps UK — indexed official product listing",
+        "url": "https://uk.topps.com/products/topps-r-the-red-devils-manchester-united-2026-27",
+        "checkedOn": "2026-12-31"
+      },
+      "checklist": {
+        "status": "pending",
+        "baseTotal": null,
+        "optionalTotal": null,
+        "sourceURL": null
+      },
+      "images": {
+        "status": "not_ready",
+        "sourceURL": null
+      },
+      "builtInId": null,
+      "catalogue": null,
+      "note": "Lançamento previsto para 27 de janeiro de 2027, sujeito a alteração. Confirmado no texto oficial indexado; a página direta não ficou acessível. A lista completa e a edição ainda não foram validadas.",
+      "note_en": "Scheduled for 27 January 2027, subject to change. Confirmed in indexed official text; the direct page could not be read. The full checklist and edition have not yet been validated."
+    }
+  ]
+}
