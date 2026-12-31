@@ -5,13 +5,26 @@ const codesOf = (c) => c.id === COL.id ? ORDER : new Set(setOf(c).sections.flatM
 const cleanCounts = (counts, known) => Object.fromEntries(Object.entries(qty(counts)).filter(([c]) => known.has(c)));
 const damagedList = (key) => { const raw = localStorage.getItem(key); return !!raw && !Array.isArray(readJson(key, null)); };   // there is something, but it cannot be read
 const storedList = (key) => { const l = readJson(key, []); return Array.isArray(l) ? l.filter((x) => x && typeof x === "object") : []; };
+// Export must preserve every promise. Recovery deliberately keeps using storedList below,
+// so a good earlier copy can still replace unreadable promises on this phone.
+function readFullPromises(c, known) {
+  try {
+    const raw = localStorage.getItem(promisesKey(c));
+    if (raw === null) return [];
+    const promises = JSON.parse(raw);
+    if (Array.isArray(promises) && promises.every((p) => promiseOk(p, known))) return promises;
+  } catch (_) { /* an unreadable value must not become an empty backup */ }
+  const error = new Error("Não foi possível ler as cartas prometidas de «" + c.title + "». A cópia completa não foi criada. Os dados guardados foram conservados. Podes repor uma cópia completa anterior que esteja correta.");
+  error.code = "FULL_PROMISES_UNREADABLE";
+  throw error;
+}
 function makeFullCopy() {
   const catalogues = Catalogues.registry(localStorage.getItem(CATALOGUE_KEY));
   const parts = collections().map((c) => {
     const known = codesOf(c), moves = storedList(movesKey(c)).map((m) => ({ ...m, ...(m.add && { add: cleanCounts(m.add, known) }), ...(m.remove && { remove: cleanCounts(m.remove, known) }), id: typeof m.id === "string" ? m.id : newId(), at: String(m.at || "") }));
     const catalogue = c.catalogue && catalogues.find((d) => d.id === c.id);
     if (c.catalogue && !catalogue) throw new Error("Falta o catálogo desta coleção. Nada foi exportado.");
-    return { id: c.id, title: c.title, total: c.total, word: c.word, cards: sumOf(positive(tally(moves, known))), moves, promises: storedList(promisesKey(c)).filter((p) => promiseOk(p, known)), ...(catalogue && { catalogue }) };
+    return { id: c.id, title: c.title, total: c.total, word: c.word, cards: sumOf(positive(tally(moves, known))), moves, promises: readFullPromises(c, known), ...(catalogue && { catalogue }) };
   });
   return { format: FULL_FORMAT, version: 1, at: new Date().toISOString(), collections: parts.filter((p) => p.moves.length || ownOk(p) || p.catalogue) };
 }
@@ -126,9 +139,14 @@ function showFullReview(copy, changed = false) {
   }).join("") + '</ul><div class="row"><button type="button" id="fullgo" class="btn gold big">Repor tudo</button><button type="button" id="fullno" class="alt">Cancelar</button></div></div>';
 }
 $("fullsave").addEventListener("click", async () => {
+  // Refuse known damage before settling pending taps. makeFullCopy reads again under
+  // the writer lock, because another tab may change promises while this one waits.
+  try { for (const c of collections()) readFullPromises(c, codesOf(c)); }
+  catch (e) { if (e.code !== "FULL_PROMISES_UNREADABLE") throw e; fullError(e.message); return; }
   const result = await withSettledFullState(() => {
     if (collections().some((c) => damagedList(movesKey(c)))) { say(DAMAGED); return { refuse: DAMAGED }; }
-    return { copy: makeFullCopy() };
+    try { return { copy: makeFullCopy() }; }
+    catch (e) { if (e.code !== "FULL_PROMISES_UNREADABLE") throw e; return { refuse: e.message }; }
   });
   if (!result || result.refuse) { if (result?.refuse) fullError(result.refuse); return; }
   const copy = result.copy;

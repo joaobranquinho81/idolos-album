@@ -32,18 +32,18 @@ function unpackList(text) {
 }
 // Somebody's list, as they wrote it: which cards they have to give and which they miss.
 function readFriend(text, fallback) {
+  // In a marked, structured message, everything before the first list header
+  // is a preamble, even if a greeting or formatting changed the title. Exact
+  // printed codes and all items after the header keep their interpretation.
+  // Unmarked input or a marker without a header is left alone.
+  const lines = text.split(/\r?\n/);
+  if (lines.some((line) => line.trim() === LIST_MARK)) {
+    const header = lines.findIndex((line) => line.trim() !== COL.title && !SET.exactCode?.(line.trim()) && /^\s*(?:repetid[ao]s?|spares?|duplicates?|faltam|faltas?|missing|needs?)(?:\s*\([^)]*\))?\s*:/i.test(line));
+    if (header > 0) text = lines.slice(header).join("\n");
+  }
   if (SET.readFriend) return SET.readFriend(text, fallback);
   const spares = new Set(), needs = new Set(), unknown = [];
   let mode = fallback;
-  // A marked list can have a greeting before its title. Remove only the first
-  // exact title before a list header; the same number inside the items is a card.
-  // Unmarked input or a marker without a header keeps its existing interpretation.
-  const lines = text.split("\n");
-  if (lines.some((line) => line.trim() === LIST_MARK)) {
-    const header = lines.findIndex((line) => line.trim() !== COL.title && /^\s*(?:repetid[ao]s?|spares?|duplicates?|faltam|faltas?|missing|needs?)(?:\s*\([^)]*\))?\s*:/i.test(line));
-    const title = lines.findIndex((line, index) => index < header && line.trim() === COL.title);
-    if (title >= 0) { lines.splice(title, 1); text = lines.join("\n"); }
-  }
   const parts = text.replace(/n[ãa]o\s+tenho/gi, "faltam").split(new RegExp("\\n|(?=" + NEED.source + "|" + SPARE.source + ")", "i"));   // both lists may come in one line
   for (const raw of parts) {
     const u = raw.toUpperCase(), n = u.search(NEED), s = u.search(SPARE);
@@ -87,11 +87,12 @@ function receiptText(add, remove) {
 // Your own list to send: what you have to swap and what you miss.
 function swapText() {
   const pt = state.lang === "pt", none = pt ? W("nenhuma") : "none";
+  const unknown = typeof promiseReadProblem !== "undefined" && !!promiseReadProblem;
   const spares = ALL.filter((c) => freeSpares(c) > 0), missing = ALL.filter((c) => held(c) === 0);
   const line = (codes) => spell(Object.fromEntries(codes.map((c) => [c, freeSpares(c)])));
-  const autos = line(spares.filter(isAuto));
+  const autos = unknown ? "" : line(spares.filter(isAuto));
   return [COL.title,
-    (pt ? W("Repetidas: ") : "Spares: ") + (line(spares.filter((c) => !isAuto(c))) || none),
+    (pt ? W("Repetidas: ") : "Spares: ") + (unknown ? (pt ? "por confirmar" : "to be confirmed") : line(spares.filter((c) => !isAuto(c))) || none),
     autos && (pt ? "Autógrafos repetidos (só troco por autógrafo): " : "Spare autographs (swapped only for an autograph): ") + autos,
     (pt ? "Faltam (" : "Missing (") + missing.length + (pt ? " de " : " of ") + ALL.length + "): " + (SET.ranges(missing, "-") || none),
     COL.catalogue || COL.own ? LIST_MARK : ""

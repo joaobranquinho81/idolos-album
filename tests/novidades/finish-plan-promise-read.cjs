@@ -165,13 +165,50 @@ test("existing swap confirmation stops before writes if reservations became unre
   const f = fixture(); f.run("state.para='Rui';state.dgive='1';state.dget='2';startSwap()");
   f.data.set(PK, "{broken after review");
   assert.equal(await f.run("confirmSwap()"), false);
+  assert.match(f.node("swapout").innerHTML, /Não foi possível ler as cartas prometidas/);
+  assert.doesNotMatch(f.node("swapout").innerHTML, /pode faltar espaço/);
   assert.equal(f.data.get(PK), "{broken after review"); f.noWrites(); f.ledgerUnchanged();
+});
+
+test("swap handover refuses a fresh unreadable reservation state before showing any checklist", () => {
+  for (const failure of ["malformed", "null", "read exception"]) {
+    const f = fixture(), raw = failure === "malformed" ? "{broken before handover" : failure === "null" ? "null" : "[]";
+    f.run("state.dgive='1';state.dget='3';startSwap()");
+    assert.ok(f.run("pendingSwap"), "a prior valid checklist existed");
+    f.data.set(PK, raw); if (failure === "read exception") f.blockRead(true);
+    f.run("startSwap()");
+    assert.equal(f.run("pendingSwap"), null, "the previous agreement cannot remain confirmable");
+    assert.match(f.node("swapout").innerHTML, /Não foi possível ler as cartas prometidas/);
+    assert.doesNotMatch(f.node("swapout").innerHTML, /Entreguem|class="tile"|id="swapyes"/);
+    assert.equal(f.data.get(PK), raw); f.noWrites(); f.ledgerUnchanged();
+  }
+});
+
+test("swap handover rereads new promises before allowing an ordinary exchange", () => {
+  const f = fixture(), raw = JSON.stringify([{ who: "Rui", code: "1", n: 2 }]);
+  f.run("state.dgive='1';state.dget='3'"); f.data.set(PK, raw); f.run("startSwap()");
+  assert.equal(f.run("pendingSwap"), null);
+  assert.match(f.node("swapout").innerHTML, /está prometida a Rui/);
+  assert.doesNotMatch(f.node("swapout").innerHTML, /Entreguem|class="tile"|id="swapyes"/);
+  assert.equal(f.data.get(PK), raw); f.noWrites(); f.ledgerUnchanged();
+});
+
+test("a recovered reservation read can open a fresh handover without changing inventory", () => {
+  const f = fixture(); f.run("state.dgive='1';state.dget='3'"); f.blockRead(true); f.run("startSwap()");
+  assert.equal(f.run("pendingSwap"), null); f.blockRead(false); f.run("startSwap()");
+  assert.ok(f.run("pendingSwap")); assert.equal(f.run("promiseReadProblem"), "");
+  assert.match(f.node("swapout").innerHTML, /Entreguem/);
+  assert.match(f.node("swapout").innerHTML, /id="swapyes"/);
+  assert.doesNotMatch(f.node("swapout").innerHTML, /Não foi possível ler/);
+  f.noWrites(); f.ledgerUnchanged();
 });
 
 test("existing text restore stops before writes if reservations became unreadable", async () => {
   const f = fixture(); f.node("rsttext").value = "Ídolos cópia: 1"; f.run("showRestore()");
   f.data.set(PK, "{broken after review");
   assert.equal(await f.run("restoreCopy()"), false);
+  assert.match(f.node("rstout").innerHTML, /Não foi possível ler as cartas prometidas/);
+  assert.doesNotMatch(f.node("rstout").innerHTML, /pode faltar espaço/);
   assert.equal(f.data.get(PK), "{broken after review"); f.noWrites(); f.ledgerUnchanged();
 });
 

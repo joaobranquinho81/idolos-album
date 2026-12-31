@@ -3,7 +3,7 @@
 // not in the shared link, not in a list or QR code; only inside a complete backup, which says so.
 const PROMISES_KEY = promisesKey(COL);
 let PROMISES = [];
-const PROMISE_READ_FAILED = "Não foi possível ler as cartas prometidas neste telemóvel. A disponibilidade para troca está por confirmar. As promessas guardadas não foram alteradas.";
+const PROMISE_READ_FAILED = "Não foi possível ler as cartas prometidas neste telemóvel. A disponibilidade para troca está por confirmar. As promessas guardadas não foram alteradas. Não apagues os dados atuais. Se tiveres uma cópia completa anterior válida, podes repô-la em Cópia completa; a reposição volta ao estado dessa cópia.";
 let promiseReadProblem = "";
 const promiseOk = (p, known) => !!p && typeof p.who === "string" && !!p.who.trim() && p.who.length <= 30 && known.has(p.code) && Number.isInteger(p.n) && p.n > 0 && p.n <= 999;
 // A missing key is an empty list. Unreadable data is unknown, never an empty list
@@ -51,7 +51,7 @@ const promisedOf = (c, except) => PROMISES.reduce((n, p) => n + (p.code === c &&
 const promisedTo = (c, except) => PROMISES.filter((p) => p.code === c && p.who !== except).map((p) => p.who).join(", ");
 const freeSpares = (c) => promiseReadProblem ? 0 : Math.max(0, held(c) - 1 - promisedOf(c));
 // Taking one card off would leave a promise without a card.
-const isPromised = (c) => !!promiseReadProblem || (promisedOf(c) > 0 && promisedOf(c) > held(c) - 2);
+const isPromised = (c) => !loadPromises() || (promisedOf(c) > 0 && promisedOf(c) > held(c) - 2);
 const promisedText = (c) => promiseReadProblem || (W("A ") + c + W(" está prometida a ") + promisedTo(c) + W(". Tira primeiro a promessa, em Trocar."));
 // After quantities went down some other way (a restored copy): keep only what there are spares for.
 function clampedPromises(list, counts) {

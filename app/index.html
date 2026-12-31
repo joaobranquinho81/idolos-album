@@ -2141,18 +2141,18 @@ function unpackList(text) {
 }
 // Somebody's list, as they wrote it: which cards they have to give and which they miss.
 function readFriend(text, fallback) {
+  // In a marked, structured message, everything before the first list header
+  // is a preamble, even if a greeting or formatting changed the title. Exact
+  // printed codes and all items after the header keep their interpretation.
+  // Unmarked input or a marker without a header is left alone.
+  const lines = text.split(/\r?\n/);
+  if (lines.some((line) => line.trim() === LIST_MARK)) {
+    const header = lines.findIndex((line) => line.trim() !== COL.title && !SET.exactCode?.(line.trim()) && /^\s*(?:repetid[ao]s?|spares?|duplicates?|faltam|faltas?|missing|needs?)(?:\s*\([^)]*\))?\s*:/i.test(line));
+    if (header > 0) text = lines.slice(header).join("\n");
+  }
   if (SET.readFriend) return SET.readFriend(text, fallback);
   const spares = new Set(), needs = new Set(), unknown = [];
   let mode = fallback;
-  // A marked list can have a greeting before its title. Remove only the first
-  // exact title before a list header; the same number inside the items is a card.
-  // Unmarked input or a marker without a header keeps its existing interpretation.
-  const lines = text.split("\n");
-  if (lines.some((line) => line.trim() === LIST_MARK)) {
-    const header = lines.findIndex((line) => line.trim() !== COL.title && /^\s*(?:repetid[ao]s?|spares?|duplicates?|faltam|faltas?|missing|needs?)(?:\s*\([^)]*\))?\s*:/i.test(line));
-    const title = lines.findIndex((line, index) => index < header && line.trim() === COL.title);
-    if (title >= 0) { lines.splice(title, 1); text = lines.join("\n"); }
-  }
   const parts = text.replace(/n[ãa]o\s+tenho/gi, "faltam").split(new RegExp("\\n|(?=" + NEED.source + "|" + SPARE.source + ")", "i"));   // both lists may come in one line
   for (const raw of parts) {
     const u = raw.toUpperCase(), n = u.search(NEED), s = u.search(SPARE);
@@ -2196,11 +2196,12 @@ function receiptText(add, remove) {
 // Your own list to send: what you have to swap and what you miss.
 function swapText() {
   const pt = state.lang === "pt", none = pt ? W("nenhuma") : "none";
+  const unknown = typeof promiseReadProblem !== "undefined" && !!promiseReadProblem;
   const spares = ALL.filter((c) => freeSpares(c) > 0), missing = ALL.filter((c) => held(c) === 0);
   const line = (codes) => spell(Object.fromEntries(codes.map((c) => [c, freeSpares(c)])));
-  const autos = line(spares.filter(isAuto));
+  const autos = unknown ? "" : line(spares.filter(isAuto));
   return [COL.title,
-    (pt ? W("Repetidas: ") : "Spares: ") + (line(spares.filter((c) => !isAuto(c))) || none),
+    (pt ? W("Repetidas: ") : "Spares: ") + (unknown ? (pt ? "por confirmar" : "to be confirmed") : line(spares.filter((c) => !isAuto(c))) || none),
     autos && (pt ? "Autógrafos repetidos (só troco por autógrafo): " : "Spare autographs (swapped only for an autograph): ") + autos,
     (pt ? "Faltam (" : "Missing (") + missing.length + (pt ? " de " : " of ") + ALL.length + "): " + (SET.ranges(missing, "-") || none),
     COL.catalogue || COL.own ? LIST_MARK : ""
@@ -2217,7 +2218,7 @@ const notNewCards = (t) => SET.exactCode?.(String(t).trim()) ? "" : otherCollect
 // not in the shared link, not in a list or QR code; only inside a complete backup, which says so.
 const PROMISES_KEY = promisesKey(COL);
 let PROMISES = [];
-const PROMISE_READ_FAILED = "Não foi possível ler as cartas prometidas neste telemóvel. A disponibilidade para troca está por confirmar. As promessas guardadas não foram alteradas.";
+const PROMISE_READ_FAILED = "Não foi possível ler as cartas prometidas neste telemóvel. A disponibilidade para troca está por confirmar. As promessas guardadas não foram alteradas. Não apagues os dados atuais. Se tiveres uma cópia completa anterior válida, podes repô-la em Cópia completa; a reposição volta ao estado dessa cópia.";
 let promiseReadProblem = "";
 const promiseOk = (p, known) => !!p && typeof p.who === "string" && !!p.who.trim() && p.who.length <= 30 && known.has(p.code) && Number.isInteger(p.n) && p.n > 0 && p.n <= 999;
 // A missing key is an empty list. Unreadable data is unknown, never an empty list
@@ -2265,7 +2266,7 @@ const promisedOf = (c, except) => PROMISES.reduce((n, p) => n + (p.code === c &&
 const promisedTo = (c, except) => PROMISES.filter((p) => p.code === c && p.who !== except).map((p) => p.who).join(", ");
 const freeSpares = (c) => promiseReadProblem ? 0 : Math.max(0, held(c) - 1 - promisedOf(c));
 // Taking one card off would leave a promise without a card.
-const isPromised = (c) => !!promiseReadProblem || (promisedOf(c) > 0 && promisedOf(c) > held(c) - 2);
+const isPromised = (c) => !loadPromises() || (promisedOf(c) > 0 && promisedOf(c) > held(c) - 2);
 const promisedText = (c) => promiseReadProblem || (W("A ") + c + W(" está prometida a ") + promisedTo(c) + W(". Tira primeiro a promessa, em Trocar."));
 // After quantities went down some other way (a restored copy): keep only what there are spares for.
 function clampedPromises(list, counts) {
@@ -2432,6 +2433,11 @@ $("clearswap").addEventListener("click", () => { state.friend = $("friend").valu
 
 // Hand to hand: every card is ticked before the swap can be confirmed.
 function startSwap() {
+  pendingSwap = null;
+  if (!loadPromises()) {
+    $("swapout").innerHTML = '<div class="confirm"><p class="err">' + esc(promiseReadProblem) + '</p></div>';
+    say(promiseReadProblem); return;
+  }
   const d = checkDeal(), total = d.get.codes.length + d.give.codes.length;
   if (!total) return;
   if (d.errors.length) { $("swapout").innerHTML = '<div class="confirm"><p class="err">' + esc(d.errors.join(" ")) + "</p><p>Corrige os números acima e tenta outra vez.</p></div>"; return; }
@@ -2479,7 +2485,8 @@ async function confirmSwap() {
       return moveId;
     });
     if (!id) {
-      if (!reviewChanged && collectionWriteMessage()) $("swapout").insertAdjacentHTML("afterbegin", '<p class="err">' + esc(collectionWriteMessage()) + '</p>');
+      const message = promiseReadProblem || collectionWriteMessage();
+      if (!reviewChanged && message) { $("swapout").insertAdjacentHTML("afterbegin", '<p class="err">' + esc(message) + '</p>'); say(message); }
       return false;
     }
     // The confirmed ledger and promise reduction are both durable before success or a receipt is shown.
@@ -2950,10 +2957,12 @@ function renderAlbum() {
 }
 function renderTop() {
   const have = ALL.filter((c) => held(c) > 0).length, cards = ALL.reduce((n, c) => n + held(c), 0);
-  const spare = ALL.filter((c) => freeSpares(c) > 0), spares = spare.reduce((n, c) => n + freeSpares(c), 0), promised = ALL.reduce((n, c) => n + Math.min(promisedOf(c), Math.max(0, held(c) - 1)), 0);
   $("count").innerHTML = "<span>" + have + "</span> <small>de " + ALL.length + "</small>";
   $("fill").style.width = (100 * have) / ALL.length + "%";
-  $("subline").innerHTML = cards + (cards === 1 ? W(" carta · ") : W(" cartas · ")) + (spares
+  const total = cards + (cards === 1 ? W(" carta · ") : W(" cartas · "));
+  if (promiseReadProblem) { $("subline").innerHTML = total + W("repetidas para trocar por confirmar"); return; }
+  const spare = ALL.filter((c) => freeSpares(c) > 0), spares = spare.reduce((n, c) => n + freeSpares(c), 0), promised = ALL.reduce((n, c) => n + Math.min(promisedOf(c), Math.max(0, held(c) - 1)), 0);
+  $("subline").innerHTML = total + (spares
     ? '<button type="button" id="sparebtn" aria-expanded="' + $("subline").classList.contains("open") + '" aria-controls="sparepop">' + spares + (spares === 1 ? W(" repetida para trocar") : W(" repetidas para trocar")) + '</button><span id="sparepop" role="tooltip">' +
       spare.map((c) => "<b>" + esc(c) + (freeSpares(c) > 1 ? "<i>×" + freeSpares(c) + "</i>" : "") + "</b>").join("") + "</span>"
     : promised ? "" : W("ainda sem repetidas")) + (promised ? (spares ? " · " : "") + plural(promised, W("prometida"), W("prometidas")) : "");
@@ -3246,7 +3255,11 @@ async function restoreCopy() {
       MOVES = moves; PROMISES = promises; applyMoves();
       return true;
     });
-    if (!saved) return false;
+    if (!saved) {
+      const message = promiseReadProblem || collectionWriteMessage();
+      if (message) { $("rstout").insertAdjacentHTML("afterbegin", '<p class="err">' + esc(message) + '</p>'); say(message); }
+      return false;
+    }
     schedulePush(); render();
     pendingRestore = null; $("rsttext").value = "";
     $("rstout").innerHTML = '<p class="sum">Cópia reposta: o álbum tem agora ' + sumOf(plan.target) + W(" cartas (") + Object.keys(plan.target).length + " diferentes). Se não era isto, toca em Desfazer no Histórico.</p>";
@@ -3267,13 +3280,26 @@ const codesOf = (c) => c.id === COL.id ? ORDER : new Set(setOf(c).sections.flatM
 const cleanCounts = (counts, known) => Object.fromEntries(Object.entries(qty(counts)).filter(([c]) => known.has(c)));
 const damagedList = (key) => { const raw = localStorage.getItem(key); return !!raw && !Array.isArray(readJson(key, null)); };   // there is something, but it cannot be read
 const storedList = (key) => { const l = readJson(key, []); return Array.isArray(l) ? l.filter((x) => x && typeof x === "object") : []; };
+// Export must preserve every promise. Recovery deliberately keeps using storedList below,
+// so a good earlier copy can still replace unreadable promises on this phone.
+function readFullPromises(c, known) {
+  try {
+    const raw = localStorage.getItem(promisesKey(c));
+    if (raw === null) return [];
+    const promises = JSON.parse(raw);
+    if (Array.isArray(promises) && promises.every((p) => promiseOk(p, known))) return promises;
+  } catch (_) { /* an unreadable value must not become an empty backup */ }
+  const error = new Error("Não foi possível ler as cartas prometidas de «" + c.title + "». A cópia completa não foi criada. Os dados guardados foram conservados. Podes repor uma cópia completa anterior que esteja correta.");
+  error.code = "FULL_PROMISES_UNREADABLE";
+  throw error;
+}
 function makeFullCopy() {
   const catalogues = Catalogues.registry(localStorage.getItem(CATALOGUE_KEY));
   const parts = collections().map((c) => {
     const known = codesOf(c), moves = storedList(movesKey(c)).map((m) => ({ ...m, ...(m.add && { add: cleanCounts(m.add, known) }), ...(m.remove && { remove: cleanCounts(m.remove, known) }), id: typeof m.id === "string" ? m.id : newId(), at: String(m.at || "") }));
     const catalogue = c.catalogue && catalogues.find((d) => d.id === c.id);
     if (c.catalogue && !catalogue) throw new Error("Falta o catálogo desta coleção. Nada foi exportado.");
-    return { id: c.id, title: c.title, total: c.total, word: c.word, cards: sumOf(positive(tally(moves, known))), moves, promises: storedList(promisesKey(c)).filter((p) => promiseOk(p, known)), ...(catalogue && { catalogue }) };
+    return { id: c.id, title: c.title, total: c.total, word: c.word, cards: sumOf(positive(tally(moves, known))), moves, promises: readFullPromises(c, known), ...(catalogue && { catalogue }) };
   });
   return { format: FULL_FORMAT, version: 1, at: new Date().toISOString(), collections: parts.filter((p) => p.moves.length || ownOk(p) || p.catalogue) };
 }
@@ -3388,9 +3414,14 @@ function showFullReview(copy, changed = false) {
   }).join("") + '</ul><div class="row"><button type="button" id="fullgo" class="btn gold big">Repor tudo</button><button type="button" id="fullno" class="alt">Cancelar</button></div></div>';
 }
 $("fullsave").addEventListener("click", async () => {
+  // Refuse known damage before settling pending taps. makeFullCopy reads again under
+  // the writer lock, because another tab may change promises while this one waits.
+  try { for (const c of collections()) readFullPromises(c, codesOf(c)); }
+  catch (e) { if (e.code !== "FULL_PROMISES_UNREADABLE") throw e; fullError(e.message); return; }
   const result = await withSettledFullState(() => {
     if (collections().some((c) => damagedList(movesKey(c)))) { say(DAMAGED); return { refuse: DAMAGED }; }
-    return { copy: makeFullCopy() };
+    try { return { copy: makeFullCopy() }; }
+    catch (e) { if (e.code !== "FULL_PROMISES_UNREADABLE") throw e; return { refuse: e.message }; }
   });
   if (!result || result.refuse) { if (result?.refuse) fullError(result.refuse); return; }
   const copy = result.copy;

@@ -84,6 +84,12 @@ export default {
       await page.click('#pform button');
       await page.waitForFunction(() => /Não foi possível ler/.test(document.querySelector('#pmsg').textContent));
       t.eq(await rawInventory(page), before, label + ': a nova promessa não substitui dados ilegíveis');
+      await openTool(page, 'swapper');
+      await page.fill('#dgive', '7'); await page.fill('#dget', '8'); await page.click('#doswap');
+      t.match(await page.textContent('#swapout'), /Não foi possível ler as cartas prometidas/, label + ': recusa antes da entrega física');
+      t.eq(await page.locator('#swapout .tile').count(), 0, label + ': não mostra cartas para entregar');
+      t.eq(await page.locator('#swapyes').count(), 0, label + ': não há confirmação de entrega disponível');
+      t.eq(await rawInventory(page), before, label + ': a recusa deixa os movimentos e promessas iguais');
     }
 
     for (const raw of [null, '[]']) {
@@ -109,6 +115,20 @@ export default {
     t.eq(await live.textContent('#finish-available-count'), '1', 'restaurar dados legíveis recupera a disponibilidade correta');
     t.eq(await live.textContent('#finish-promised-count'), '2', 'as duas promessas voltam sem multiplicação');
     t.eq((await rawInventory(live)).moves, JSON.stringify(initialMoves), 'os eventos de armazenamento não alteraram movimentos');
+
+    const handover = await phone(t, { raw: '[]' });
+    await openTool(handover, 'swapper');
+    await handover.fill('#dgive', '7'); await handover.fill('#dget', '8'); await handover.click('#doswap');
+    t.eq(await handover.locator('#swapout .tile').count(), 2, 'promessas legíveis deixam rever a entrega');
+    await handover.evaluate((pk) => localStorage.setItem(pk, '{broken after handover review'), pk);
+    const failedHandover = await rawInventory(handover);
+    for (const tile of await handover.$$('#swapout .tile')) await tile.click();
+    await handover.click('#swapyes');
+    await handover.waitForFunction(() => /Não foi possível ler as cartas prometidas/.test(document.querySelector('#swapout').textContent));
+    t.match(await handover.textContent('#swapout'), /disponibilidade para troca está por confirmar/, 'a confirmação explica a falha real das promessas');
+    t.ok(!/pode faltar espaço/.test(await handover.textContent('#swapout')), 'a falha de leitura não se apresenta como falta de espaço');
+    t.eq(await handover.locator('#qr3').count(), 0, 'a troca recusada não cria um recibo');
+    t.eq(await rawInventory(handover), failedHandover, 'uma falha depois da revisão não altera o inventário nem substitui promessas');
 
     const sender = await phone(t, { raw: '[]' });
     const receiver = await phone(t, { raw: '[]', moves: [] });

@@ -73,10 +73,12 @@ function renderAlbum() {
 }
 function renderTop() {
   const have = ALL.filter((c) => held(c) > 0).length, cards = ALL.reduce((n, c) => n + held(c), 0);
-  const spare = ALL.filter((c) => freeSpares(c) > 0), spares = spare.reduce((n, c) => n + freeSpares(c), 0), promised = ALL.reduce((n, c) => n + Math.min(promisedOf(c), Math.max(0, held(c) - 1)), 0);
   $("count").innerHTML = "<span>" + have + "</span> <small>de " + ALL.length + "</small>";
   $("fill").style.width = (100 * have) / ALL.length + "%";
-  $("subline").innerHTML = cards + (cards === 1 ? W(" carta · ") : W(" cartas · ")) + (spares
+  const total = cards + (cards === 1 ? W(" carta · ") : W(" cartas · "));
+  if (promiseReadProblem) { $("subline").innerHTML = total + W("repetidas para trocar por confirmar"); return; }
+  const spare = ALL.filter((c) => freeSpares(c) > 0), spares = spare.reduce((n, c) => n + freeSpares(c), 0), promised = ALL.reduce((n, c) => n + Math.min(promisedOf(c), Math.max(0, held(c) - 1)), 0);
+  $("subline").innerHTML = total + (spares
     ? '<button type="button" id="sparebtn" aria-expanded="' + $("subline").classList.contains("open") + '" aria-controls="sparepop">' + spares + (spares === 1 ? W(" repetida para trocar") : W(" repetidas para trocar")) + '</button><span id="sparepop" role="tooltip">' +
       spare.map((c) => "<b>" + esc(c) + (freeSpares(c) > 1 ? "<i>×" + freeSpares(c) + "</i>" : "") + "</b>").join("") + "</span>"
     : promised ? "" : W("ainda sem repetidas")) + (promised ? (spares ? " · " : "") + plural(promised, W("prometida"), W("prometidas")) : "");

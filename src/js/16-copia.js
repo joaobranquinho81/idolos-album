@@ -76,7 +76,11 @@ async function restoreCopy() {
       MOVES = moves; PROMISES = promises; applyMoves();
       return true;
     });
-    if (!saved) return false;
+    if (!saved) {
+      const message = promiseReadProblem || collectionWriteMessage();
+      if (message) { $("rstout").insertAdjacentHTML("afterbegin", '<p class="err">' + esc(message) + '</p>'); say(message); }
+      return false;
+    }
     schedulePush(); render();
     pendingRestore = null; $("rsttext").value = "";
     $("rstout").innerHTML = '<p class="sum">Cópia reposta: o álbum tem agora ' + sumOf(plan.target) + W(" cartas (") + Object.keys(plan.target).length + " diferentes). Se não era isto, toca em Desfazer no Histórico.</p>";

@@ -99,6 +99,11 @@ $("clearswap").addEventListener("click", () => { state.friend = $("friend").valu
 
 // Hand to hand: every card is ticked before the swap can be confirmed.
 function startSwap() {
+  pendingSwap = null;
+  if (!loadPromises()) {
+    $("swapout").innerHTML = '<div class="confirm"><p class="err">' + esc(promiseReadProblem) + '</p></div>';
+    say(promiseReadProblem); return;
+  }
   const d = checkDeal(), total = d.get.codes.length + d.give.codes.length;
   if (!total) return;
   if (d.errors.length) { $("swapout").innerHTML = '<div class="confirm"><p class="err">' + esc(d.errors.join(" ")) + "</p><p>Corrige os números acima e tenta outra vez.</p></div>"; return; }
@@ -146,7 +151,8 @@ async function confirmSwap() {
       return moveId;
     });
     if (!id) {
-      if (!reviewChanged && collectionWriteMessage()) $("swapout").insertAdjacentHTML("afterbegin", '<p class="err">' + esc(collectionWriteMessage()) + '</p>');
+      const message = promiseReadProblem || collectionWriteMessage();
+      if (!reviewChanged && message) { $("swapout").insertAdjacentHTML("afterbegin", '<p class="err">' + esc(message) + '</p>'); say(message); }
       return false;
     }
     // The confirmed ledger and promise reduction are both durable before success or a receipt is shown.

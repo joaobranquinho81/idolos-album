@@ -1,65 +1,76 @@
-# Completion-plan candidate verification — 31 December 2026
+# Completion-plan verification — 31 December 2026
 
-This records draft PR 2, based on PR 1 commit `1d5530bfd1b8ab48360774ec4f39cc0d5421fcb8`. It is not a production or physical-phone acceptance certificate. Main and the family deployment are outside this change.
+The current candidate passes the local build, service-worker and Node checks below. **Browser acceptance for this amended source is pending.** This record does not certify a production deployment or a physical phone.
 
-## Latest amended source: locally executed
+## Current source and locally executed checks
 
-Generated public app/index.html SHA256: `5dd06bebafefe1ad56b621aa4395f3790bf8bc6547d398d44ab210d0b35d27d5`.
+Generated `app/index.html` SHA256:
 
-| Check | Result |
-|---|---:|
-| Reproducible build verification | Passed |
-| Existing Node regressions | 123 passed |
-| Service-worker groups | 12 passed |
-| Community and completion checks | 76 passed |
-| New browser journey 38 syntax | Passed |
+`4e0c802223662723bfc11778fb4a5e4cb4cfce3127181706cdb055a49a5a54af`
 
-The 76 checks comprise 12 Community model, 4 language, 15 completion-model, 14 real-parser sharing, 8 core-form/percentage, 8 save-state/UI and 15 strict-reservation checks. Node tests call actual source functions, including the original synchronous tap write and the guarded undo, swap and reservation paths.
+| Check | Result | Local evidence |
+|---|---:|---|
+| Generated app matches source | Passed | `build-and-sw-final.log` |
+| Service-worker checks | 12 passed | `build-and-sw-final.log` |
+| Existing Node regressions | 123 passed | `regression-final.log` |
+| Community and completion checks | 101 passed | `features-final.log` |
 
-Browser journeys 01–32 remain byte-identical to the PR 1 source. Test 02 SHA256 remains `131c9fa787dfda91a9565cae7b7689a4f124ca7cc47808b35e0b9e02f109fdd6`. Journeys 33/35 retain all original assertions and now wait for persisted data or visible results. Journey 37 tests the completion workflow; new journey 38 covers review defects and their recovery.
+All three commands completed with exit code 0. The regression total includes five original synchronous-save/recovery checks and 118 Node test cases. The 101 new-feature checks comprise 12 Community model, 4 language, 15 completion model, 14 actual-parser sharing, 8 form/percentage guards, 8 save-state/UI, 18 reservation-read, 11 trust-status/parser and 11 full-backup-read checks. These tests execute actual source modules.
 
-## Independent execution at the previous PR 2 head
+Original browser journeys **01–32 are byte-identical** to the existing PR 1 source. Test 02 remains unchanged, with SHA256:
 
-Claude used the user's existing paid subscription session to inspect and run public commit `8e90f3552d1bc925ebd2dfdc4e95ffd382c5fcf7` (generated index SHA256 `9f3d12d857b7e170105fe9e45539625da36fa4a3dc3584155910c10bb7c1cff6`). Its environment was Node 22.24.0, Playwright 1.63.0 and headless desktop Chromium 159.
+`131c9fa787dfda91a9565cae7b7689a4f124ca7cc47808b35e0b9e02f109fdd6`
 
-| Reported execution | Result |
+Journeys 33 and 35 retain their assertions and wait for observable persistence or visible results. Journeys 37 and 38 cover completion and recovery. Their presence is not a claim that they have passed against the current generated hash.
+
+## R1–R6 changes in this candidate
+
+| Review finding | Current behaviour | Local evidence |
+|---|---|---|
+| R1 / R1b: swap handover opened before discovering unreadable reservations; swap and text restore gave an incorrect or absent explanation | Swap initiation reads reservations before opening the handover checklist. Confirmation still revalidates. Swap and text-restore result areas show the reservation-read problem rather than a storage-space explanation. | Reservation-read tests exercise early refusal, a changed reservation list, recovery and confirmation without writes on failure. |
+| R2: complete backup silently filtered unreadable reservations into an empty list | Export strictly reads reservations for every registered collection, including unopened collections. Missing keys and valid empty arrays are accepted; malformed JSON, null, wrong types, invalid entries and read exceptions refuse the entire export. Validation runs before settling taps and again under the existing writer lock. | Eleven full-backup-read checks cover exact valid output, no file or storage writes on refusal, delayed-lock changes and direct copy construction. A good earlier backup still restores into corrupt current reservation data; valid restore and undo retain their behaviour. |
+| R3: unknown reservation state was presented as no duplicates | The album header and Portuguese/English swap text describe availability as unconfirmed. Known empty reservation data keeps its normal wording. | Trust-status checks distinguish unknown availability from a genuine empty list. |
+| R4: strict refusal gave no recovery instruction | The warning explains that current data must be retained and that an earlier valid complete backup can be restored. Restoration returns the collections to that backup's state. | Recovery-message checks and full-backup restoration tests. |
+| R5: removal remained blocked after a temporary reservation-read failure ended | The removal check reads reservations afresh. It recovers when access returns and also sees newly saved reservations before a storage event arrives. | Tests exercise both actual minus handlers, recovery without storage writes and continued refusal while data is unreadable. |
+| R6: a decorated numeric title or greeting could become a card in a marked list | For a list with the canonical collection marker and a recognised list header, preamble lines before that header are excluded from card parsing. Unmarked input, a marker without a header and exact printed item codes retain their interpretation. | Actual-parser tests cover decorated titles, greetings, PT/EN headers, ordinary inputs, imported exact codes and catalogue revision identity. |
+
+The general tolerant JSON reader and the complete-backup recovery capture were not made globally strict. Export refusal therefore does not remove the ability to recover from an earlier valid complete backup.
+
+## Independent browser evidence: previous commit only
+
+The received independent review `Collectibles-Claude-PR2-Review-76cb475.json` applies specifically to public commit:
+
+`76cb4755de016f9b14f4c2dc1061228885cfd878`
+
+Its generated public index SHA256 was:
+
+`5dd06bebafefe1ad56b621aa4395f3790bf8bc6547d398d44ab210d0b35d27d5`
+
+Claude reported Node 22.24.0, Playwright 1.63.0 and headless desktop Chromium 159.
+
+| Independent execution at that commit | Reported result |
 |---|---:|
 | Build verification | Passed |
-| Existing regressions / service worker / new-feature groups | 123 / 12 / 50 passed |
-| Public build browser harness | 35 passed, 0 failed, 2 sharing cases skipped |
-| Scratch sharing build browser harness | 37 passed, 0 failed, 0 skipped |
-| Journeys 02, 33, 35, 37 repeated five times | All passed |
+| Existing regressions / service worker / new-feature checks | 123 / 12 / 76 passed |
+| Full public browser harness | 36 harness passes, 0 failures, 2 sharing skips |
+| Public journeys with actual exercised coverage | 35 |
+| Sharing-build journeys 16, 32, 35, 37 and 38 | 5 passed, 0 failures or skips |
+| Journeys 02, 33, 35, 37 and 38, five runs each including the full run | All passed |
 
-Journey 18 exits early because its back-5.jpg fixture is absent. Actual exercised coverage was therefore **34 public journeys and 36 sharing journeys**, not all harness-labelled passes. Claude also exercised exact browser clipboard contents and the explicit manual-selection fallback. Its extra probes found issues not covered by that green suite.
+Journey 18 returned early because its photograph fixture was absent; it did not establish photo-reader coverage. Public journeys 16 and 32 were skipped because sharing was unavailable in that build, then passed in the focused sharing build. The sharing-build generated index SHA256 was `6566bcd7a25fb1e64a94e6472c5f3c402a5d66859dd518921e6d41296e28e7d0`.
 
-These are received independent results for the pinned previous head. They do not certify the amended source above, a real phone, the private photograph pack or Martim's deployment.
+That review confirmed the earlier D1–D4 corrections and identified R1–R6 during additional probes. **Those browser results do not certify the current source or its new index hash.**
 
-## Findings corrected after that review
+## Remaining browser and release gate
 
-| Finding | Amended behaviour | Focused evidence |
-|---|---|---|
-| D1: an open plan retained the failed-save warning after a successful automatic retry | Save-state transitions notify the plan after state and header changes. The movement write stays synchronous before the first await. | Actual-source status tests; browser journey 38 keeps the plan open throughout failure and retry. |
-| D2: unreadable reservations appeared as zero promised and available duplicates | Strict reservation reads distinguish absent/empty data from corruption or denied reads. Each plan snapshot reads fresh data. Unknown data hides the plan and disables copying. Reservation changes, swap/text-restore callbacks, minus handlers and undo refuse unknown reservation state without overwriting it. | Strict-reservation and status suites; journey 38 covers damaged JSON, wrong types, invalid entries, read failures, second-tab changes and restoration. |
-| D3: a numeric custom title became a spare in ordinary swap text | Custom swap messages include the canonical collection list marker. | Real-parser round trips in Portuguese/English and journey 38. |
-| D4: a greeting before the title defeated title removal | In a marked list, remove the first exact title before the first recognised list header. Matching card numbers inside the list and unmarked inputs stay intact. | Real-parser greeting, numeric-title and ambiguity cases; journey 38. |
+Run journeys 02, 33, 35, 37 and 38 against the final amended commit and the current public index hash above. Include the affected swap handover/confirmation, text restore, both removal controls, malformed reservations in an unopened collection, full-backup refusal, good-backup recovery and decorated-title parsing. Record the exact tested commit, generated hash, environment, failures and skipped coverage with the result. Repeat the relevant sharing cases in a sharing-enabled build.
 
-One older reservation regression was deliberately corrected: keeping the album readable after corrupt reservation data must not mean permitting a new reservation to overwrite those bytes. It still checks HTML-name escaping after a valid empty list is restored. No original browser journey 01–32 was changed.
+The implementation workspace has no usable automated Chromium executable. Its single normal official Playwright download attempt returned HTTP 403. No current automated browser pass is claimed from that environment.
 
-Community JSON now labels its public organiser/source snapshot `public-source-review`. It contains no private collector records. This corrects metadata, not Site access permissions. The owner-private preview remains owner-private.
+Physical Android/Chrome and iPhone/Safari remain unverified, including immediate close/reload, offline use and upgrade over existing holdings. Photo-reader acceptance needs an appropriate test fixture. Any deployment to an existing private installation requires its current source/configuration and a separate preservation and rollback check.
 
-## Implementation-workspace browser limits
+## Runtime scope
 
-The local automated runner cannot launch: its Playwright browser executable is absent and the system Chromium path is only a launcher for a missing executable. One normal official Playwright download attempt returned HTTP 403; no alternate route or bypass was used. This workspace therefore does not claim an automated browser pass. The amended source is being sent for a focused independent run at its exact new commit.
+Community currently contains **five existing event records: four GB and one PT**, with the existing source, date, language, filtering and calendar rules. The global-events pilot, event-candidate schema and trust/postal-swap documents are separate proposals; they do not add runtime countries, live matching, identity verification, payments, authentication services or automatic publishing.
 
-The managed browser previously showed the candidate at 390px with correct invented holdings, Portuguese/English completion views, no horizontal overflow and the existing duplicate-selection swap mode. World Cup missing photographs remained faded and the owned photograph remained full-colour. The remote keyboard paste inserted the host session's old clipboard text despite the app reporting copy success; that observation remains separate from Claude's successful standard-browser clipboard test.
-
-## Release checks and known follow-up
-
-- Run the amended candidate's journeys 02, 33, 35, 37 and 38, plus affected reservation/swap paths, in a browser-equipped environment. Keep the exact tested commit and index hash with the results.
-- Test real Android/Chrome and iPhone/Safari, including immediate close/reload, offline use and an upgrade with existing holdings.
-- Supply an invented or authorised photo fixture for journey 18 before claiming photo-reader acceptance.
-- Verify the actual current family source, storage key, sharing bindings and rollback before any Martim deployment. The preview configuration is not a replacement family bundle.
-- Older full-backup extraction can filter corrupt reservation records. This bounded change does not repair that separate path; review it before treating a backup made from damaged reservation storage as complete.
-- Long imported-catalogue QR payloads can exceed the QR capacity; the existing copy fallback remains necessary. The Mundial compact QR records missing/spare flags, not exact free-copy quantities.
-
-Main-album translation, a verified catalogue installation directory, generic imported photographs and quantity-aware group swaps remain planned work. No global matching service, automatic publishing or permanent inter-assistant bridge is claimed.
+Main-album translation, generic imported photographs, a reviewed catalogue installation directory and quantity-aware group swaps remain planned work. Existing QR size limits and the copy-text fallback remain relevant; Mundial's compact QR carries missing/spare flags rather than exact available-copy quantities.
