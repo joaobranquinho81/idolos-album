@@ -11,7 +11,7 @@ let collectionWriteRecovered = false;
 const collectionWriteMessage = (fallback = "") => collectionWriteProblem === WRITE_FAILED && fallback ? fallback : collectionWriteProblem || fallback;
 function writeProblem(message) {
   collectionWriteProblem = message;
-  if (message === WRITE_RECOVERY || message === WRITE_RELOAD) { canSave = false; $("updated").textContent = message === WRITE_RECOVERY ? "recuperação pendente" : "reabrir página"; }
+  if (message === WRITE_RECOVERY || message === WRITE_RELOAD) { canSave = false; showState(message === WRITE_RECOVERY ? "recuperação pendente" : "reabrir página"); }
   say(message); return false;
 }
 const putStoredEntry = (key, value) => value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value);

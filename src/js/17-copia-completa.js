@@ -14,7 +14,7 @@ function readFullPromises(c, known) {
     const promises = JSON.parse(raw);
     if (Array.isArray(promises) && promises.every((p) => promiseOk(p, known))) return promises;
   } catch (_) { /* an unreadable value must not become an empty backup */ }
-  const error = new Error("Não foi possível ler as cartas prometidas de «" + c.title + "». A cópia completa não foi criada. Os dados guardados foram conservados. Podes repor uma cópia completa anterior que esteja correta.");
+  const error = new Error(L("Não foi possível ler as cartas prometidas de «") + titleOf(c) + L("». A cópia completa não foi criada. Os dados guardados foram conservados. Podes repor uma cópia completa anterior que esteja correta."));
   error.code = "FULL_PROMISES_UNREADABLE";
   throw error;
 }
@@ -23,7 +23,7 @@ function makeFullCopy() {
   const parts = collections().map((c) => {
     const known = codesOf(c), moves = storedList(movesKey(c)).map((m) => ({ ...m, ...(m.add && { add: cleanCounts(m.add, known) }), ...(m.remove && { remove: cleanCounts(m.remove, known) }), id: typeof m.id === "string" ? m.id : newId(), at: String(m.at || "") }));
     const catalogue = c.catalogue && catalogues.find((d) => d.id === c.id);
-    if (c.catalogue && !catalogue) throw new Error("Falta o catálogo desta coleção. Nada foi exportado.");
+    if (c.catalogue && !catalogue) throw new Error(L("Falta o catálogo desta coleção. Nada foi exportado."));
     return { id: c.id, title: c.title, total: c.total, word: c.word, cards: sumOf(positive(tally(moves, known))), moves, promises: readFullPromises(c, known), ...(catalogue && { catalogue }) };
   });
   return { format: FULL_FORMAT, version: 1, at: new Date().toISOString(), collections: parts.filter((p) => p.moves.length || ownOk(p) || p.catalogue) };
@@ -31,9 +31,9 @@ function makeFullCopy() {
 // Reads a file without changing anything. Whatever is not exactly right refuses the whole file.
 function readFullCopy(text) {
   let file; try { file = JSON.parse(text); } catch (e) { file = null; }
-  const broken = { refuse: "Este ficheiro está estragado ou incompleto. Nada foi mudado." };
-  if (!file || file.format !== FULL_FORMAT) return /"format"\s*:\s*"colecoes-copia-completa"/.test(text) ? broken : { refuse: "Este ficheiro não é uma cópia completa das coleções. Nada foi mudado." };
-  if (file.version !== 1) return { refuse: "Esta cópia foi feita por uma versão mais recente da app. Atualiza a página e tenta outra vez." };
+  const broken = { refuse: L("Este ficheiro está estragado ou incompleto. Nada foi mudado.") };
+  if (!file || file.format !== FULL_FORMAT) return /"format"\s*:\s*"colecoes-copia-completa"/.test(text) ? broken : { refuse: L("Este ficheiro não é uma cópia completa das coleções. Nada foi mudado.") };
+  if (file.version !== 1) return { refuse: L("Esta cópia foi feita por uma versão mais recente da app. Atualiza a página e tenta outra vez.") };
   if (!Array.isArray(file.collections) || !file.collections.length || new Set(file.collections.map((p) => p?.id)).size !== file.collections.length) return broken;
   let catalogues;
   try { catalogues = Catalogues.registry(localStorage.getItem(CATALOGUE_KEY)); }
@@ -46,7 +46,7 @@ function readFullCopy(text) {
       const checked = Catalogues.validate(p.catalogue);
       if (built || !checked.ok || checked.value.id !== p.id) return broken;
       catalogue = checked.value; existingCatalogue = catalogues.find((d) => d.id === p.id);
-      if (existingCatalogue && JSON.stringify(existingCatalogue) !== JSON.stringify(catalogue)) return { refuse: "O catálogo de «" + catalogue.title + "» é diferente do que está neste telemóvel. Usa uma cópia com o mesmo catálogo. Nada foi mudado." };
+      if (existingCatalogue && JSON.stringify(existingCatalogue) !== JSON.stringify(catalogue)) return { refuse: L("O catálogo de «") + catalogue.title + L("» é diferente do que está neste telemóvel. Usa uma cópia com o mesmo catálogo. Nada foi mudado.") };
     }
     if (!p || !(built || ownOk(p) || catalogue) || !Array.isArray(p.moves) || !Array.isArray(p.promises)) return broken;
     // The same collection may already be on this phone, added by hand: same name and size.
@@ -61,7 +61,7 @@ function readFullCopy(text) {
     if ([...promised].some(([code, n]) => n > Math.max(0, (target[code] || 0) - 1))) return broken;
     parts.push({ c: size, known, target, moves: p.moves, promises: p.promises, ...(catalogue && { catalogue }), isNew: catalogue ? !existingCatalogue : !built && !ownList().some((x) => x.id === c.id) });
   }
-  if (new Set([...catalogues.map((d) => d.id), ...parts.filter((p) => p.catalogue).map((p) => p.c.id)]).size > Catalogues.MAX_CATALOGUES) return { refuse: "Esta cópia ultrapassa o limite de catálogos neste telemóvel. Nada foi mudado." };
+  if (new Set([...catalogues.map((d) => d.id), ...parts.filter((p) => p.catalogue).map((p) => p.c.id)]).size > Catalogues.MAX_CATALOGUES) return { refuse: L("Esta cópia ultrapassa o limite de catálogos neste telemóvel. Nada foi mudado.") };
   return { at: file.at, parts, source: text };
 }
 // Histories are joined, never replaced, and one more entry brings the quantities to exactly `target`.
@@ -96,7 +96,7 @@ function undoFull() {
     // A recovery may replace damaged data. Undo must restore those exact unknown
     // bytes, not reinterpret them as no promises. Older undo snapshots stay valid.
     if (Object.prototype.hasOwnProperty.call(p, "promisesRaw")) {
-      if (p.promisesRaw !== null && typeof p.promisesRaw !== "string") return writeProblem("A cópia anterior à reposição está estragada. Nada foi mudado.");
+      if (p.promisesRaw !== null && typeof p.promisesRaw !== "string") return writeProblem(L("A cópia anterior à reposição está estragada. Nada foi mudado."));
       entries[promisesKey(c)] = p.promisesRaw;
     } else entries[promisesKey(c)] = p.promises.length ? JSON.stringify(p.promises) : null;
     // a collection that only came with the copy leaves the list again; its history stays saved
@@ -115,7 +115,7 @@ function undoFull() {
 const NO_ROOM = "Não há espaço neste telemóvel para repor a cópia. Nada foi mudado.";
 const FULL_PENDING = "Há toques por guardar. A cópia não foi criada nem reposta. Espera que fiquem guardados e tenta outra vez.";
 let fullCopy = null, fullBusy = false, fullRead = 0;
-const fullError = (text) => { $("fullout").innerHTML = '<p class="err">' + esc(text) + "</p>"; };
+const fullError = (text) => { $("fullout").innerHTML = '<p class="err">' + esc(L(text)) + "</p>"; };
 // The review describes a particular saved state, not just the quantities visible in one collection.
 function fullStateStamp() {
   Catalogues.registry(localStorage.getItem(CATALOGUE_KEY));
@@ -130,7 +130,7 @@ async function withSettledFullState(fn) {
     if (!(await settleTaps())) { fullError(FULL_PENDING); return false; }
     const result = await withCollectionWrite(() => Object.keys(TAP).length ? pending : fn());
     if (result !== pending) {
-      if (result === false) fullError(collectionWriteMessage("Não foi possível preparar a cópia. Tenta outra vez."));
+      if (result === false) fullError(collectionWriteMessage(L("Não foi possível preparar a cópia. Tenta outra vez.")));
       return result;
     }
   }
@@ -138,10 +138,10 @@ async function withSettledFullState(fn) {
 }
 function showFullReview(copy, changed = false) {
   fullCopy = { ...copy, stamp: fullStateStamp() };
-  $("fullout").innerHTML = '<div class="confirm">' + (changed ? '<p class="err">O álbum mudou desde que viste a cópia. Revê as quantidades e confirma outra vez.</p>' : "") + '<p class="sum">Cópia de ' + esc(shortTime(copy.at)) + '. As coleções ficam assim:</p><ul class="log">' + copy.parts.map((p) => {
+  $("fullout").innerHTML = '<div class="confirm">' + (changed ? L('<p class="err">O álbum mudou desde que viste a cópia. Revê as quantidades e confirma outra vez.</p>') : "") + L('<p class="sum">Cópia de ') + esc(shortTime(copy.at)) + L('. As coleções ficam assim:</p><ul class="log">') + copy.parts.map((p) => {
     const now = positive(tally(storedList(movesKey(p.c)), p.known)), a = sumOf(now), b = sumOf(p.target);
-    return "<li><b>" + esc(p.c.title) + "</b>: " + (sameCounts(now, p.target) ? b + ", igual ao que tens" : p.isNew ? b + ", coleção nova neste telemóvel" : "de " + a + " para " + b) + "</li>";
-  }).join("") + '</ul><div class="row"><button type="button" id="fullgo" class="btn gold big">Repor tudo</button><button type="button" id="fullno" class="alt">Cancelar</button></div></div>';
+    return "<li><b>" + esc(titleOf(p.c)) + "</b>: " + (sameCounts(now, p.target) ? b + L(", igual ao que tens") : p.isNew ? b + L(", coleção nova neste telemóvel") : (LANGUAGE === "en" ? "from " + a + " to " + b : "de " + a + " para " + b)) + "</li>";
+  }).join("") + L('</ul><div class="row"><button type="button" id="fullgo" class="btn gold big">Repor tudo</button><button type="button" id="fullno" class="alt">Cancelar</button></div></div>');
 }
 $("fullsave").addEventListener("click", async () => {
   // Refuse known damage before settling pending taps. makeFullCopy reads again under
@@ -155,23 +155,23 @@ $("fullsave").addEventListener("click", async () => {
   });
   if (!result || result.refuse) { if (result?.refuse) fullError(result.refuse); return; }
   const copy = result.copy;
-  if (!copy.collections.length) { $("fullout").innerHTML = '<p class="sum">Ainda não há nada para guardar.</p>'; return; }
+  if (!copy.collections.length) { $("fullout").innerHTML = L('<p class="sum">Ainda não há nada para guardar.</p>'); return; }
   const name = "colecoes-" + new Date().toISOString().slice(0, 10) + ".txt", file = new File([JSON.stringify(copy)], name, { type: "text/plain" });   // .txt: phones let it be sent by WhatsApp or kept in Files
   if (navigator.canShare?.({ files: [file] }) && matchMedia("(pointer: coarse)").matches) {
     try { await navigator.share({ files: [file] }); copyMade(); return; } catch (e) { if (e.name === "AbortError") return; }
   }
   const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-  copyMade(); $("fullout").innerHTML = '<p class="sum">Ficheiro ' + esc(name) + " guardado nas transferências.</p>";
+  copyMade(); $("fullout").innerHTML = L('<p class="sum">Ficheiro ') + esc(name) + L(" guardado nas transferências.</p>");
 });
 $("fullfile").addEventListener("change", async () => {
   const f = $("fullfile").files[0], request = ++fullRead; $("fullfile").value = ""; fullCopy = null;      // emptied, so the same file can be chosen again
   $("fullout").innerHTML = "";
   if (!f) return;
-  if (f.size > 20e6) { fullError("Este ficheiro é grande demais para ser uma cópia das coleções."); return; }
+  if (f.size > 20e6) { fullError(L("Este ficheiro é grande demais para ser uma cópia das coleções.")); return; }
   if (!(await settleTaps())) { fullError(FULL_PENDING); return; }
   let text;
-  try { text = await f.text(); } catch (e) { if (request === fullRead) fullError("Não foi possível ler o ficheiro. Escolhe-o outra vez."); return; }
+  try { text = await f.text(); } catch (e) { if (request === fullRead) fullError(L("Não foi possível ler o ficheiro. Escolhe-o outra vez.")); return; }
   if (request !== fullRead) return;
   await withSettledFullState(() => {
     if (request !== fullRead) return { cancelled: true };
@@ -200,7 +200,7 @@ $("fullout").addEventListener("click", async (e) => {
     });
     if (result?.failed) { fullError(collectionWriteMessage(NO_ROOM)); return; }
     if (!result?.applied) return;
-    tryWrite(NOTICE_KEY, restoring ? "Cópia completa reposta." : "Reposição desfeita: as coleções estão como antes.");
+    tryWrite(NOTICE_KEY, restoring ? L("Cópia completa reposta.") : L("Reposição desfeita: as coleções estão como antes."));
     location.reload();                                      // pending taps were settled before the transaction
   } finally { fullBusy = false; }
 });
@@ -208,5 +208,5 @@ $("fullout").addEventListener("click", async (e) => {
 function showFullNotice() {
   const notice = readJson(NOTICE_KEY, ""), before = readJson(BEFORE_KEY, null);
   if (typeof notice === "string" && notice) { say(notice); try { localStorage.removeItem(NOTICE_KEY); } catch (e) {} $("history").open = true; }
-  if (before && Array.isArray(before.parts)) $("fullout").innerHTML = '<p class="muted">Repuseste uma cópia completa a ' + esc(shortTime(before.at)) + '. <button type="button" id="fullundo" class="alt small btn">Desfazer</button></p>';
+  if (before && Array.isArray(before.parts)) $("fullout").innerHTML = L('<p class="muted">Repuseste uma cópia completa a ') + esc(shortTime(before.at)) + L('. <button type="button" id="fullundo" class="alt small btn">Desfazer</button></p>');
 }

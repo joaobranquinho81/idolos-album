@@ -3,6 +3,7 @@
 // Image references are retained as supplied metadata; this edition does not load them.
 const Catalogues = (() => {
   "use strict";
+  const say = (text) => (typeof L === "function" ? L(text) : text);         // this part also works on its own
   const KEY = "colecoes-catalogos-v1";
   const MAX_BYTES = 2 * 1024 * 1024, MAX_CARDS = 5000, MAX_CATALOGUES = 100;
   const ID = /^cat_[a-z0-9]{6,48}$/;
@@ -312,7 +313,7 @@ const Catalogues = (() => {
       out.push({ code, count: Math.min(maximum, count) });
     };
     if (!raw) return { entries: out, unknown, cut };
-    if (raw.length > MAX_BYTES) return { entries: [], unknown: ["texto demasiado longo"], cut: true };
+    if (raw.length > MAX_BYTES) return { entries: [], unknown: [say("texto demasiado longo")], cut: true };
     // Quoted/list syntax has precedence so every printable raw code can be
     // round-tripped, even when another code literally contains quote marks.
     const entire = raw.startsWith('"') || raw.startsWith("[") ? null : r.resolve(raw);
@@ -322,7 +323,7 @@ const Catalogues = (() => {
       try {
         const a = JSON.parse(raw);
         if (Array.isArray(a) && a.length <= MAX_CARDS * 2) {
-          for (const item of a) typeof item === "string" ? put(item, 1) : record(item) && typeof item.code === "string" ? put(item.code, item.count) : unknown.push("entrada inválida");
+          for (const item of a) typeof item === "string" ? put(item, 1) : record(item) && typeof item.code === "string" ? put(item.code, item.count) : unknown.push(say("entrada inválida"));
           return { entries: out, unknown, cut };
         }
       } catch (_) {}
@@ -338,7 +339,7 @@ const Catalogues = (() => {
       else chunk += char;
     }
     chunks.push(chunk);
-    if (quoted) return { entries: [], unknown: ["aspas por fechar"], cut: false };
+    if (quoted) return { entries: [], unknown: [say("aspas por fechar")], cut: false };
     for (let part of chunks) {
       part = part.trim(); if (!part) continue;
       if (part === col.title && chunks.length > 1) continue;
@@ -350,7 +351,7 @@ const Catalogues = (() => {
       if (afterHeader) { put(afterHeader, 1); continue; }
       const parsed = naturalEntries(col, part);
       if (parsed.entries.length) parsed.entries.forEach(({ code, count }) => put(code, count));
-      else unknown.push(parsed.ambiguous ? part + " — separação ambígua; separa os códigos com ponto e vírgula ou usa aspas" : part);
+      else unknown.push(parsed.ambiguous ? part + say(" — separação ambígua; separa os códigos com ponto e vírgula ou usa aspas") : part);
     }
     return { entries: out, unknown, cut };
   }
@@ -369,7 +370,7 @@ const Catalogues = (() => {
   }
   function readCopyBody(col, text) {
     const parsed = entries(col, text, 9999), target = Object.create(null), bad = parsed.unknown.slice();
-    for (const { code, count } of parsed.entries) { target[code] = (target[code] || 0) + count; if (target[code] > 9999) bad.push(code + ": quantidade superior a 9999"); }
+    for (const { code, count } of parsed.entries) { target[code] = (target[code] || 0) + count; if (target[code] > 9999) bad.push(code + say(": quantidade superior a 9999")); }
     return { target, bad };
   }
   function readFriend(col, text, fallback) {

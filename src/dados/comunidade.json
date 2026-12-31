@@ -32,7 +32,7 @@
       "verificationStatus": "organiser_verified",
       "hoursVerified": false,
       "dateChangePolicy": "Keep this local ID if the organiser reschedules; record the old and new date evidence.",
-      "verificationNote": "Listed on the organiser website and independently checked by the parent agent on 31 December 2026. A listed schedule can subsequently change."
+      "verificationNote": "Listed on the organiser website and independently checked on 31 December 2026. A listed schedule can subsequently change."
     },
     {
       "id": "evt-local-lcs-sandown-feb2027",
@@ -62,7 +62,7 @@
       "verificationStatus": "organiser_verified",
       "hoursVerified": false,
       "dateChangePolicy": "Keep this local ID if the organiser reschedules; record the old and new date evidence.",
-      "verificationNote": "Listed on the organiser website and independently checked by the parent agent on 31 December 2026. A listed schedule can subsequently change."
+      "verificationNote": "Listed on the organiser website and independently checked on 31 December 2026. A listed schedule can subsequently change."
     },
     {
       "id": "evt-local-ukcs-harrow-mar2027",
@@ -92,7 +92,7 @@
       "verificationStatus": "organiser_verified",
       "hoursVerified": false,
       "dateChangePolicy": "Keep this local ID if the organiser reschedules; record the old and new date evidence.",
-      "verificationNote": "Listed on the organiser website and independently checked by the parent agent on 31 December 2026. A listed schedule can subsequently change."
+      "verificationNote": "Listed on the organiser website and independently checked on 31 December 2026. A listed schedule can subsequently change."
     },
     {
       "id": "evt-local-lcs-excel-apr2027",
@@ -122,7 +122,7 @@
       "verificationStatus": "organiser_verified",
       "hoursVerified": false,
       "dateChangePolicy": "Keep this local ID if the organiser reschedules; record the old and new date evidence.",
-      "verificationNote": "Listed on the organiser website and independently checked by the parent agent on 31 December 2026. A listed schedule can subsequently change."
+      "verificationNote": "Listed on the organiser website and independently checked on 31 December 2026. A listed schedule can subsequently change."
     },
     {
       "id": "evt-local-coimbra-2027",
@@ -141,9 +141,7 @@
       "organiser": "Mercatus Ludi, Lda. / Coimbra Card Show",
       "sourceURL": "https://coimbracardshow.pt/pt",
       "sourceAuthority": "organiser",
-      "aliases": [
-        "https://www.cromos.pt/event/31"
-      ],
+      "aliases": [],
       "capturedOn": "2026-12-31",
       "status": "scheduled_by_organiser",
       "baseline_existing": true,
@@ -154,19 +152,10 @@
       "verificationStatus": "organiser_verified",
       "hoursVerified": false,
       "dateChangePolicy": "Keep this local ID if the organiser reschedules; record the old and new date evidence.",
-      "verificationNote": "Listed on the organiser website and independently checked by the parent agent on 31 December 2026. A listed schedule can subsequently change."
+      "verificationNote": "Listed on the organiser website and independently checked on 31 December 2026. A listed schedule can subsequently change."
     }
   ],
   "sources": [
-    {
-      "title": "Cromos.pt",
-      "label": "Catálogo independente",
-      "url": "https://www.cromos.pt/collections?tab=all",
-      "description": "Descobre séries e coleções de diferentes mercados. Confirma sempre a edição.",
-      "checkedOn": "2026-12-31",
-      "label_en": "Independent catalogue",
-      "description_en": "Discover series and collections from different markets. Always check the edition."
-    },
     {
       "title": "Panini UK",
       "label": "Listagem oficial · Reino Unido",

@@ -117,7 +117,7 @@ export default {
 
     await Promise.all([page.waitForNavigation(), page.click('[data-library-entry="lib_mundial2026"] [data-library-action="open_builtin"]')]);
     await page.waitForSelector('#sections .sechead.team');
-    await page.waitForFunction(() => document.querySelector('#coltitle').textContent === 'Mundial 2026' && /guardado/.test(document.querySelector('#updated').textContent));
+    await page.waitForFunction(() => document.querySelector('#coltitle').textContent === 'World Cup 2026' && /saved on this phone/.test(document.querySelector('#updated').textContent));
     t.eq(await page.evaluate((key) => localStorage.getItem(key), choice), 'mundial26', 'Abrir usa a escolha de coleção existente');
     t.eq(await inventory(page), before, 'abrir o Mundial conserva os três inventários e todas as prometidas');
     t.eq(await page.evaluate((key) => localStorage.getItem(key), registry), '[]', 'abrir um álbum incluído não o importa como catálogo novo');

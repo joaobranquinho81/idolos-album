@@ -16,7 +16,7 @@
     if (sessionLanguage === "pt" || sessionLanguage === "en") return sessionLanguage;
     let preference = "auto";
     try { preference = localStorage.getItem("collectibles.language.v1") || "auto"; } catch (_) {}
-    return CommunityI18n.resolve(preference, navigator.languages || [navigator.language]);
+    return CommunityI18n.resolve(preference, phoneLanguages());
   }
   function tell(message) { byId("finish-status").textContent = message; }
   function declaredEdition() {
@@ -56,13 +56,11 @@
       "finish-list-note": tx("Copia esta lista para a leres ou enviares a outra pessoa. Confirma a mesma coleção e edição antes de trocar.", "Copy this list to read it or send it to someone. Check that you have the same collection and edition before swapping."),
       "finish-copy": tx("Copiar os códigos em falta", "Copy missing codes"),
       "finish-swap": tx("Abrir modo de troca", "Open swap mode"),
-      "finish-tool-language": tx("", "The existing swap tools open in Portuguese for now."),
       "finish-footnote": tx("Este plano usa as quantidades e promessas que já estão no teu álbum. A disponibilidade da outra pessoa precisa de confirmação.", "This plan uses the quantities and promises already in your album. The other person's availability still needs confirmation.")
     };
     for (const [id, text] of Object.entries(texts)) byId(id).textContent = text;
     byId("finish-close").setAttribute("aria-label", tx("Fechar", "Close"));
-    byId("finish-tool-language").hidden = language !== "en";
-    byId("finish-album").textContent = COL.title;
+    byId("finish-album").textContent = titleOf(COL);
     byId("finish-edition").textContent = (COL.catalogue ? tx("Informação do catálogo importado · ", "From the imported catalogue · ") : "") + declaredEdition();
   }
   function missingText(plan) {
@@ -78,7 +76,7 @@
     const cards = plan.nearest.slice(0, 5).map((section) => {
       const card = node("details", "finish-nearest-card");
       card.dataset.finishSection = section.id; card.open = openIds.has(section.id);
-      const summary = node("summary", "", section.name);
+      const summary = node("summary", "", L(section.name));
       const n = section.missingCodes.length;
       summary.append(node("span", "", tx(n + " em falta", n + (n === 1 ? " code missing" : " codes missing"))));
       card.append(summary, node("p", "", section.missingCodes.join(" · ")));

@@ -39,7 +39,7 @@ for (const f of files) {
       const s = await t.site(o.siteOpts);
       let context = o.context;
       if (!context) {
-        context = await browser.newContext({ viewport: { width: o.width || 412, height: o.height || 915 }, hasTouch: !!o.touch, deviceScaleFactor: o.dpr || 1, locale: 'pt-PT' });
+        context = await browser.newContext({ viewport: { width: o.width || 412, height: o.height || 915 }, hasTouch: !!o.touch, deviceScaleFactor: o.dpr || 1, locale: o.locale || 'pt-PT' });
         closers.push(() => context.close().catch(() => {}));
         // Nothing outside the local server is ever reached.
         await context.route((u) => !u.href.startsWith(s.url) && /^https?:/.test(u.protocol), (r) => r.abort());

@@ -1,6 +1,6 @@
 // ---- Opening the page ----
 // What the person was doing (texts in the boxes, open teams, small cards): kept apart from the album itself.
-let state = { lang: "pt", q: "", friend: "", fm: "spares", dget: "", dgive: "", para: "", addtype: "" };
+let state = { lang: LANGUAGE, q: "", friend: "", fm: "spares", dget: "", dgive: "", para: "", addtype: "" };
 const save = () => { tryWrite(COL.store, state); };
 
 function openAlbum() {
@@ -13,16 +13,16 @@ function openAlbum() {
   loadPromises();
   if (!tryWrite("idolos-test", 1)) {                        // the album is shown even when nothing can be written
     say("Este telemóvel não está a deixar guardar (pode estar sem espaço). O álbum aparece, mas as alterações não ficam guardadas.");
-    $("updated").textContent = "sem gravar"; return;
+    showState("sem gravar"); return;
   }
   localStorage.removeItem("idolos-test");
-  canSave = true; $("updated").textContent = "guardado neste telemóvel";
+  canSave = true; showState("guardado neste telemóvel");
   if (MOVES.length) navigator.storage?.persist?.().catch(() => {});      // ask the browser not to clear the album
 }
 async function openPage() {
   if (!(await recoverPendingCollectionWrite())) {
     canSave = false;
-    $("updated").textContent = "recuperação pendente";
+    showState("recuperação pendente");
     say(collectionWriteMessage());
     return;
   }
@@ -54,7 +54,7 @@ document.querySelector(".dock").addEventListener("click", (e) => {
 let messageTimer = null;
 new MutationObserver(() => {
   clearTimeout(messageTimer);
-  if ($("live").textContent && !/danificados|não está a deixar guardar|recuperação pendente|volta a abrir|link de partilha/.test($("live").textContent)) messageTimer = setTimeout(() => say(""), 3500);
+  if ($("live").textContent && !/danificados|não está a deixar guardar|recuperação pendente|volta a abrir|link de partilha|damaged|is not letting|needs recovery|reopen|sharing link/i.test($("live").textContent)) messageTimer = setTimeout(() => say(""), 3500);
 }).observe($("live"), { childList: true, characterData: true, subtree: true });
 // Leaving: what is not saved yet is saved now.
 const leaving = () => { flushTaps(); pushIfPending(); };

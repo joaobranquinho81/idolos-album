@@ -44,14 +44,14 @@ function renderTrade() {
   offer.give = [...f.needs].filter((c) => freeSpares(c) > 0).sort(autosLast);
   const cards = (codes) => codes.filter((c) => !isAuto(c)).length, fair = Math.min(cards(offer.get), cards(offer.give));
   const note = !f.needs.size ? W("A lista do outro não tem cartas em falta, por isso só aparece o que podes receber.")
-    : !cards(offer.get) && !cards(offer.give) ? "Ainda não há troca possível entre vocês."
-    : "Troca justa: " + fair + " por " + fair + W(". Toca nas cartas para as pôr na troca abaixo.");
-  const chips = (side) => offer[side].length ? '<div class="chips">' + offer[side].map((c) => '<button type="button" class="chip" data-' + side + '="' + esc(c) + '" aria-pressed="' + inDeal(side, c) + '"><b>' + esc(c) + "</b>" + (isAuto(c) ? "autógrafo" : "") + "</button>").join("") + "</div>" : W('<p class="muted">Nenhuma</p>');
-  $("tout").innerHTML = '<p class="muted">Lido da lista do outro: ' + plural(f.spares.size, W("repetida"), W("repetidas")) + ", " + f.needs.size + " em falta." +
-    (f.unknown.length ? " Não são desta coleção: " + esc(f.unknown.join(", ")) + "." : "") + "</p>" +
-    '<div class="two"><div class="get"><span>Podes receber</span><span class="n">' + offer.get.length + "</span>" + chips("get") + "</div>" +
-    '<div><span>Podes dar</span><span class="n">' + offer.give.length + "</span>" + (f.needs.size ? chips("give") : '<p class="muted">À espera da lista do que lhe falta</p>') + "</div></div>" +
-    '<p class="sum">' + note + "</p>" + ([...offer.get, ...offer.give].some(isAuto) ? '<p class="muted">Os autógrafos só se trocam por outro autógrafo.</p>' : "") +
+    : !cards(offer.get) && !cards(offer.give) ? L("Ainda não há troca possível entre vocês.")
+    : L("Troca justa: ") + fair + L(" por ") + fair + W(". Toca nas cartas para as pôr na troca abaixo.");
+  const chips = (side) => offer[side].length ? '<div class="chips">' + offer[side].map((c) => '<button type="button" class="chip" data-' + side + '="' + esc(c) + '" aria-pressed="' + inDeal(side, c) + '"><b>' + esc(c) + "</b>" + (isAuto(c) ? L("autógrafo") : "") + "</button>").join("") + "</div>" : W('<p class="muted">Nenhuma</p>');
+  $("tout").innerHTML = L('<p class="muted">Lido da lista do outro: ') + plural(f.spares.size, W("repetida"), W("repetidas")) + ", " + f.needs.size + L(" em falta.") +
+    (f.unknown.length ? L(" Não são desta coleção: ") + esc(f.unknown.join(", ")) + "." : "") + "</p>" +
+    L('<div class="two"><div class="get"><span>Podes receber</span><span class="n">') + offer.get.length + "</span>" + chips("get") + "</div>" +
+    L('<div><span>Podes dar</span><span class="n">') + offer.give.length + "</span>" + (f.needs.size ? chips("give") : L('<p class="muted">À espera da lista do que lhe falta</p>')) + "</div></div>" +
+    '<p class="sum">' + note + "</p>" + ([...offer.get, ...offer.give].some(isAuto) ? L('<p class="muted">Os autógrafos só se trocam por outro autógrafo.</p>') : "") +
     (offer.get.length || offer.give.length ? W('<div class="row"><button type="button" id="fillall" class="alt">Pôr todas estas na troca</button></div>') : "");
 }
 $("tout").addEventListener("click", (e) => {
@@ -74,24 +74,24 @@ function checkDeal() {
   for (const [c, n] of Object.entries(remove)) {
     const others = promisedOf(c, state.para);
     if (held(c) === 0) errors.push(W("Não tens a ") + c + ".");
-    else if (n > held(c)) errors.push("Só tens " + held(c) + W(" da ") + c + ".");
+    else if (n > held(c)) errors.push(L("Só tens ") + held(c) + W(" da ") + c + ".");
     else if (others && n > held(c) - 1 - others) errors.push(W("A ") + c + W(" está prometida a ") + promisedTo(c, state.para) + ".");
     else if (n === held(c)) warns.push(c);
   }
-  if (unknown.length) errors.push("Não são desta coleção: " + unknown.join(", ") + ".");
+  if (unknown.length) errors.push(L("Não são desta coleção: ") + unknown.join(", ") + ".");
   const promiseState = JSON.stringify(PROMISES.filter((p) => p.who === state.para).map((p) => [p.code, p.n]).sort());
   return { get, give, add, remove, errors, warns, promiseState, uneven: get.codes.filter(isAuto).length !== give.codes.filter(isAuto).length };
 }
 function renderDeal() {
   const d = checkDeal(), a = d.get.codes.length, b = d.give.codes.length;
   const chip = (kind, c, n, text) => '<span class="chip ' + kind + '"><b>' + esc(c) + "</b>" + (n > 1 ? "×" + n + " · " : "") + text + "</span>";
-  const unknown = (r) => r.unknown.map((x) => chip("unk", x, 1, "não é desta coleção")).join("");
+  const unknown = (r) => r.unknown.map((x) => chip("unk", x, 1, L("não é desta coleção"))).join("");
   $("dgetout").innerHTML = '<div class="chips">' + Object.entries(d.add).map(([c, n]) => held(c) ? chip("have", c, n, W("já tens, fica repetida")) : chip("need", c, n, "precisas")).join("") + unknown(d.get) + "</div>";
   $("dgiveout").innerHTML = '<div class="chips">' + Object.entries(d.remove).map(([c, n]) =>
-    held(c) === 0 ? chip("bad", c, 1, "não tens") : n > held(c) ? chip("bad", c, 1, "só tens " + held(c)) :
-    n === held(c) ? chip("warn", c, n, n > 1 ? "todos os teus exemplares" : "o teu único exemplar") : chip("have", c, n, W("repetida"))).join("") + unknown(d.give) + "</div>";
-  $("dealsum").textContent = !a && !b ? "" : (state.para ? "Troca com " + state.para + ". " : "") + "Recebes " + a + ", dás " + b + "." +
-    (a !== b && a && b ? W(" Não é uma por uma: confirmem que estão os dois de acordo.") : "") + (d.uneven ? " Os autógrafos só se trocam por outro autógrafo." : "");
+    held(c) === 0 ? chip("bad", c, 1, L("não tens")) : n > held(c) ? chip("bad", c, 1, L("só tens ") + held(c)) :
+    n === held(c) ? chip("warn", c, n, n > 1 ? L("todos os teus exemplares") : L("o teu único exemplar")) : chip("have", c, n, W("repetida"))).join("") + unknown(d.give) + "</div>";
+  $("dealsum").textContent = !a && !b ? "" : (state.para ? L("Troca com ") + state.para + ". " : "") + L("Recebes ") + a + L(", dás ") + b + "." +
+    (a !== b && a && b ? W(" Não é uma por uma: confirmem que estão os dois de acordo.") : "") + (d.uneven ? L(" Os autógrafos só se trocam por outro autógrafo.") : "");
   $("doswap").disabled = !a && !b;
 }
 for (const box of Object.values(BOX)) $(box).addEventListener("input", () => { state[box] = $(box).value; $("swapout").innerHTML = ""; dealChanged(); });
@@ -101,26 +101,26 @@ $("clearswap").addEventListener("click", () => { state.friend = $("friend").valu
 function startSwap() {
   pendingSwap = null;
   if (!loadPromises()) {
-    $("swapout").innerHTML = '<div class="confirm"><p class="err">' + esc(promiseReadProblem) + '</p></div>';
+    $("swapout").innerHTML = '<div class="confirm"><p class="err">' + esc(L(promiseReadProblem)) + '</p></div>';
     say(promiseReadProblem); return;
   }
   const d = checkDeal(), total = d.get.codes.length + d.give.codes.length;
   if (!total) return;
-  if (d.errors.length) { $("swapout").innerHTML = '<div class="confirm"><p class="err">' + esc(d.errors.join(" ")) + "</p><p>Corrige os números acima e tenta outra vez.</p></div>"; return; }
+  if (d.errors.length) { $("swapout").innerHTML = '<div class="confirm"><p class="err">' + esc(d.errors.join(" ")) + L("</p><p>Corrige os números acima e tenta outra vez.</p></div>"); return; }
   pendingSwap = d;
-  const tiles = (codes, does) => codes.slice().sort(byOrder).map((c) => '<button type="button" class="tile" aria-pressed="false" aria-label="' + esc(does + " " + c) + '">' + esc(c) + "</button>").join("") || '<p class="muted">Nada</p>';
+  const tiles = (codes, does) => codes.slice().sort(byOrder).map((c) => '<button type="button" class="tile" aria-pressed="false" aria-label="' + esc(does + " " + c) + '">' + esc(c) + "</button>").join("") || L('<p class="muted">Nada</p>');
   $("swapout").innerHTML = W('<div class="confirm"><p class="sum">Entreguem as cartas e marca cada uma quando muda de mãos.</p>') +
-    '<div class="hand"><div class="give"><h4>Dás (' + d.give.codes.length + ')</h4><div class="tiles">' + tiles(d.give.codes, "Dar") + "</div></div>" +
-    '<div class="get"><h4>Recebes (' + d.get.codes.length + ')</h4><div class="tiles">' + tiles(d.get.codes, "Receber") + "</div></div></div>" +
-    (d.warns.length ? '<p class="err">Vais dar o teu único exemplar de ' + esc(d.warns.join(", ")) + ": volta a faltar-te.</p>" : "") +
-    (d.uneven ? '<p class="err">Atenção: os autógrafos só se trocam por outro autógrafo.</p>' : "") +
-    '<p class="sum" id="tickn">0 de ' + total + W(" marcadas</p>") +
-    '<div class="row"><button type="button" id="swapyes" class="btn gold big" disabled>Confirmar a troca</button><button type="button" id="swapno" class="alt">Voltar</button></div></div>';
+    L('<div class="hand"><div class="give"><h4>Dás (') + d.give.codes.length + ')</h4><div class="tiles">' + tiles(d.give.codes, L("Dar")) + "</div></div>" +
+    L('<div class="get"><h4>Recebes (') + d.get.codes.length + ')</h4><div class="tiles">' + tiles(d.get.codes, L("Receber")) + "</div></div></div>" +
+    (d.warns.length ? L('<p class="err">Vais dar o teu único exemplar de ') + esc(d.warns.join(", ")) + L(": volta a faltar-te.</p>") : "") +
+    (d.uneven ? L('<p class="err">Atenção: os autógrafos só se trocam por outro autógrafo.</p>') : "") +
+    L('<p class="sum" id="tickn">0 de ') + total + W(" marcadas</p>") +
+    L('<div class="row"><button type="button" id="swapyes" class="btn gold big" disabled>Confirmar a troca</button><button type="button" id="swapno" class="alt">Voltar</button></div></div>');
 }
 function tick(tile) {
   tile.setAttribute("aria-pressed", String(tile.getAttribute("aria-pressed") !== "true"));
   const total = $("swapout").querySelectorAll(".tile").length, n = $("swapout").querySelectorAll('.tile[aria-pressed="true"]').length;
-  $("tickn").textContent = n + " de " + total + W(" marcadas") + (n === total ? W(". Todas marcadas.") : "");
+  $("tickn").textContent = n + L(" de ") + total + W(" marcadas") + (n === total ? W(". Todas marcadas.") : "");
   $("swapyes").disabled = n !== total;
 }
 async function confirmSwap() {
@@ -139,7 +139,7 @@ async function confirmSwap() {
       if (now.errors.length || !sameCounts(now.add, agreed.add) || !sameCounts(now.remove, agreed.remove) ||
         now.warns.join() !== agreed.warns.join() || now.promiseState !== agreed.promiseState) {
         reviewChanged = true; startSwap();
-        $("swapout").insertAdjacentHTML("afterbegin", '<p class="err">O álbum, as prometidas ou a troca mudaram. Vê a lista outra vez.</p>');
+        $("swapout").insertAdjacentHTML("afterbegin", L('<p class="err">O álbum, as prometidas ou a troca mudaram. Vê a lista outra vez.</p>'));
         return false;
       }
       const moveId = newId(), moves = [...baseMoves(), { type: "swap", add: agreed.add, remove: agreed.remove, note: "", id: moveId, at: new Date().toISOString(), undone: false }];
@@ -152,18 +152,18 @@ async function confirmSwap() {
     });
     if (!id) {
       const message = promiseReadProblem || collectionWriteMessage();
-      if (!reviewChanged && message) { $("swapout").insertAdjacentHTML("afterbegin", '<p class="err">' + esc(message) + '</p>'); say(message); }
+      if (!reviewChanged && message) { $("swapout").insertAdjacentHTML("afterbegin", '<p class="err">' + esc(L(message)) + '</p>'); say(message); }
       return false;
     }
     // The confirmed ledger and promise reduction are both durable before success or a receipt is shown.
     schedulePush(); clearDeal();
     const text = receiptText(agreed.add, agreed.remove);
-    $("swapout").innerHTML = '<div class="done"><p class="sum">Troca feita. O teu álbum está atualizado.</p>' +
-      '<p class="muted">A outra pessoa pode ler este código com a página do álbum dela para atualizar o seu, ou podes enviá-lo por WhatsApp.</p>' +
-      '<div class="qr on" id="qr3" role="img" aria-label="Código QR da troca"></div>' +
-      '<div class="copy"><textarea id="rmsg" readonly aria-label="Mensagem da troca">' + esc(text) + '</textarea><button type="button" id="rcopy">Copiar</button><a class="wa" href="' + esc(waLink(text)) + '" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>' +
-      '<button type="button" class="alt" data-undo="' + esc(id) + '">Desfazer esta troca</button><span id="rcopied" class="muted" aria-live="polite"></span></div></div>';
-    drawQr(text, $("qr3"), "Lê com a página do álbum no outro telemóvel para o atualizar.");
+    $("swapout").innerHTML = L('<div class="done"><p class="sum">Troca feita. O teu álbum está atualizado.</p>') +
+      L('<p class="muted">A outra pessoa pode ler este código com a página do álbum dela para atualizar o seu, ou podes enviá-lo por WhatsApp.</p>') +
+      L('<div class="qr on" id="qr3" role="img" aria-label="Código QR da troca"></div>') +
+      L('<div class="copy"><textarea id="rmsg" readonly aria-label="Mensagem da troca">') + esc(text) + L('</textarea><button type="button" id="rcopy">Copiar</button><a class="wa" href="') + esc(waLink(text)) + L('" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>') +
+      '<button type="button" class="alt" data-undo="' + esc(id) + L('">Desfazer esta troca</button><span id="rcopied" class="muted" aria-live="polite"></span></div></div>');
+    drawQr(text, $("qr3"), L("Lê com a página do álbum no outro telemóvel para o atualizar."));
     render(); return true;
   } finally { confirmingSwap = false; }
 }

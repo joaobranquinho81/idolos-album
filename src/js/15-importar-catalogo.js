@@ -1,14 +1,14 @@
 // ---- Review a catalogue file, then register it without writing any inventory ----
-let catalogueReview = null, catalogueFileGeneration = 0, catalogueReviewLanguage = "pt";
+let catalogueReview = null, catalogueFileGeneration = 0, catalogueReviewLanguage = LANGUAGE;
 const catalogueReviewText = (pt, en) => catalogueReviewLanguage === "en" ? en : pt;
 function clearCatalogueReview() {
   catalogueReview = null; catalogueFileGeneration++;
-  catalogueReviewLanguage = "pt";
-  $("catfile").value = ""; $("catreview").innerHTML = ""; $("catreview").lang = "pt";
+  catalogueReviewLanguage = LANGUAGE;
+  $("catfile").value = ""; $("catreview").innerHTML = ""; $("catreview").lang = LANGUAGE;
 }
 function catalogueReviewError(message) {
   catalogueReview = null;
-  $("catreview").innerHTML = '<p class="err">' + esc(message) + "</p>";
+  $("catreview").innerHTML = '<p class="err">' + esc(L(message)) + "</p>";
 }
 function catalogueSnapshot(c) {
   return {
@@ -16,7 +16,7 @@ function catalogueSnapshot(c) {
     moves: localStorage.getItem(movesKey(c)), promises: localStorage.getItem(promisesKey(c))
   };
 }
-function reviewCatalogue(text, language = "pt") {
+function reviewCatalogue(text, language = LANGUAGE) {
   catalogueReviewLanguage = language === "en" ? "en" : "pt";
   $("catreview").lang = catalogueReviewLanguage;
   const tx = catalogueReviewText;
@@ -64,19 +64,19 @@ function reviewCatalogueDefinition(definition, { language = "pt" } = {}) {
   return !!catalogueReview;
 }
 async function readCatalogueFile() {
-  catalogueReviewLanguage = "pt";
-  $("catreview").lang = "pt";
+  catalogueReviewLanguage = LANGUAGE;
+  $("catreview").lang = LANGUAGE;
   const generation = ++catalogueFileGeneration, file = $("catfile").files?.[0];
   // Capture the File, then clear the chooser on every attempt (even bad files).
   $("catfile").value = ""; catalogueReview = null; $("catreview").innerHTML = "";
   if (!file) return;
-  if (file.size > Catalogues.MAX_BYTES) { catalogueReviewError("Escolhe um catálogo JSON até 2 MB."); return; }
+  if (file.size > Catalogues.MAX_BYTES) { catalogueReviewError(L("Escolhe um catálogo JSON até 2 MB.")); return; }
   try {
-    if (canSave && !(await settleTaps())) throw new Error("Há alterações por guardar. Guarda-as e volta a escolher o ficheiro.");
+    if (canSave && !(await settleTaps())) throw new Error(L("Há alterações por guardar. Guarda-as e volta a escolher o ficheiro."));
     const text = await file.text();
     if (generation === catalogueFileGeneration) reviewCatalogue(text);
   } catch (e) {
-    if (generation === catalogueFileGeneration) catalogueReviewError(e.message || "Não consegui abrir esse ficheiro. Escolhe-o novamente.");
+    if (generation === catalogueFileGeneration) catalogueReviewError(e.message || L("Não consegui abrir esse ficheiro. Escolhe-o novamente."));
   } finally { if (generation === catalogueFileGeneration) $("catfile").value = ""; }
 }
 async function confirmCatalogue(button) {

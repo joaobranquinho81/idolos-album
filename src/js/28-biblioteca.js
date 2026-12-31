@@ -19,7 +19,7 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
     if (sessionLanguage) return sessionLanguage;
     let preference = "auto";
     try { preference = localStorage.getItem("collectibles.language.v1") || "auto"; } catch (_) {}
-    return CommunityI18n.resolve(preference, navigator.languages || [navigator.language]);
+    return CommunityI18n.resolve(preference, phoneLanguages());
   }
   function day(value) {
     if (!value) return tx("por confirmar", "unconfirmed");

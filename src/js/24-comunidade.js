@@ -19,7 +19,7 @@ const COMMUNITY_CONTENT = {/*COMUNIDADE*/};
     catch (_) { return "auto"; }
   }
   let preference = readLanguagePreference();
-  let language = CommunityI18n.resolve(preference, navigator.languages || [navigator.language]);
+  let language = CommunityI18n.resolve(preference, phoneLanguages());
   const tx = (pt, en) => language === "en" ? en : pt;
   const locale = () => language === "en" ? "en-GB" : "pt-PT";
   const contentText = (record, key) => language === "en" && record[key + "_en"] ? record[key + "_en"] : record[key];
@@ -171,7 +171,7 @@ const COMMUNITY_CONTENT = {/*COMUNIDADE*/};
     byId("community-offline").textContent = (navigator.onLine ? tx("Fontes consultadas em ", "Sources checked on ") : tx("Sem ligação · informação guardada de ", "Offline · saved information from ")) + day(COMMUNITY_CONTENT.checkedOn);
   }
   function renderLanguage() {
-    language = CommunityI18n.resolve(preference, navigator.languages || [navigator.language]);
+    language = CommunityI18n.resolve(preference, phoneLanguages());
     CommunityI18n.apply(dialog, language);
     byId("community-language").value = preference;
     byId("community-open").textContent = tx("Comunidade · eventos e novidades", "Community · events and updates");
@@ -189,7 +189,7 @@ const COMMUNITY_CONTENT = {/*COMUNIDADE*/};
     let saved = true;
     try { localStorage.setItem(LANGUAGE_KEY, preference); } catch (_) { saved = false; }
     renderLanguage();
-    tell(saved ? tx("Idioma guardado neste navegador. Aplica-se à Comunidade e ao plano de conclusão; o álbum continua em português.", "Language saved in this browser. It applies to Community and the completion plan; the album remains in Portuguese.") : tx("Idioma aplicado nesta visita. O navegador não conseguiu guardar a preferência.", "Language applied for this visit. Your browser could not save the preference."));
+    tell(saved ? tx("Idioma guardado neste navegador. Aplica-se a toda a app.", "Language saved in this browser. It applies to the whole app.") : tx("Idioma aplicado nesta visita. O navegador não conseguiu guardar a preferência.", "Language applied for this visit. Your browser could not save the preference."));
   }
   function open(event) {
     opener = event.currentTarget; restoreFocus = true;

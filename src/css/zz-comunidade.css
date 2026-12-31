@@ -93,8 +93,9 @@ body.community-is-open { overflow: hidden }
 #community .community-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 20px; margin-top: 18px; border-top: 1px solid var(--line); font-size: .8rem; color: var(--soft) }
 @media (max-width:760px) {
   .community-entry .wrap>span { display: none }
-  .community-entry .wrap { justify-content: center }
-  .community-entry button { width: 100% }
+  .community-entry { padding-top: 6px; padding-bottom: 6px }
+  .community-entry .wrap { flex-wrap: nowrap; gap: 8px }
+  .community-entry button { flex: 1 1 auto; padding: 4px 8px; font-size: 12px }
   #community { width: 100vw; max-height: 100dvh; height: 100dvh; margin: 0; border: 0; border-radius: 0 }
   #community .community-shell { padding: max(16px,env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom)) }
   #community .community-top { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-bottom: 12px }

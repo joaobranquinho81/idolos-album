@@ -39,15 +39,15 @@ async function renderShare() {
   if (!SYNC || VIEW) return;
   $("share").hidden = false;
   const k = shareKey();
-  $("sharebtn").textContent = k ? "Mostrar o link outra vez" : "Criar o link";
+  $("sharebtn").textContent = k ? L("Mostrar o link outra vez") : L("Criar o link");
   if (!k || !$("shareout").dataset.open) { $("shareout").innerHTML = ""; return; }
   const link = location.origin + location.pathname + "#ver=" + (await idOf(k)) + linkTail(COL);
   const at = localStorage.getItem(SHARE_KEY + "-at");
-  $("shareout").innerHTML = '<div class="qr on" id="shareqr" role="img" aria-label="Código QR para ver a tua coleção"></div>' +
-    '<p class="sum">No outro telemóvel, abre a câmara e aponta para este código. Ou envia o link.</p>' +
-    '<div class="copy"><textarea id="sharelink" readonly aria-label="Link para ver a tua coleção">' + esc(link) + '</textarea><button type="button" id="sharecopy">Copiar</button><a class="wa" href="' + esc(waLink("Vê a minha coleção " + COL.title + " (atualiza-se sozinha): " + link)) + '" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a><span id="sharecopied" class="muted" aria-live="polite"></span></div>' +
-    '<p class="muted">' + (pushFails ? "Ainda não foi possível enviar a última alteração. A página tenta outra vez sozinha." : at ? "Última atualização enviada: " + esc(shortTime(at)) + "." : "A enviar a primeira cópia…") + '</p>' +
-    '<div class="row"><button type="button" id="sharestop" class="alt">Parar de partilhar</button></div>';
+  $("shareout").innerHTML = L('<div class="qr on" id="shareqr" role="img" aria-label="Código QR para ver a tua coleção"></div>') +
+    L('<p class="sum">No outro telemóvel, abre a câmara e aponta para este código. Ou envia o link.</p>') +
+    L('<div class="copy"><textarea id="sharelink" readonly aria-label="Link para ver a tua coleção">') + esc(link) + L('</textarea><button type="button" id="sharecopy">Copiar</button><a class="wa" href="') + esc(waLink(L("Vê a minha coleção ") + titleOf(COL) + L(" (atualiza-se sozinha): ") + link)) + L('" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a><span id="sharecopied" class="muted" aria-live="polite"></span></div>') +
+    '<p class="muted">' + (pushFails ? L("Ainda não foi possível enviar a última alteração. A página tenta outra vez sozinha.") : at ? L("Última atualização enviada: ") + esc(shortTime(at)) + "." : L("A enviar a primeira cópia…")) + '</p>' +
+    L('<div class="row"><button type="button" id="sharestop" class="alt">Parar de partilhar</button></div>');
   drawQr(link, $("shareqr"), "");
 }
 $("sharebtn").addEventListener("click", async () => {
@@ -90,7 +90,7 @@ function saveFollows(list) {
 function renderFollows() {
   const list = follows();
   $("follows").hidden = !SYNC || VIEW || !list.length;
-  $("follows").innerHTML = "Coleções que segues: " + list.map((f) => '<button type="button" data-follow="' + esc(f.id) + '">' + esc(f.label || "Coleção partilhada") + '</button><button type="button" class="unfollow" data-unfollow="' + esc(f.id) + '" aria-label="Deixar de seguir ' + esc(f.label || "Coleção partilhada") + '">×</button>').join("");
+  $("follows").innerHTML = L("Coleções que segues: ") + list.map((f) => '<button type="button" data-follow="' + esc(f.id) + '">' + esc(L(f.label || "Coleção partilhada")) + '</button><button type="button" class="unfollow" data-unfollow="' + esc(f.id) + L('" aria-label="Deixar de seguir ') + esc(L(f.label || "Coleção partilhada")) + '">×</button>').join("");
 }
 $("follows").addEventListener("click", (e) => {
   const d = e.target.dataset || {};
@@ -103,22 +103,22 @@ async function pullView() {
   try {
     const r = await fetch(SYNC + "/v1/album/" + VIEW.id, { cache: "no-store" });
     if (r.status === 404) { $("viewwhen").textContent = W("Ainda não há cartas partilhadas neste link."); return; }
-    if (!r.ok) { $("viewwhen").textContent = "O serviço de partilha não respondeu: a mostrar a última cópia" + (VIEW.updated ? " (" + shortTime(VIEW.updated) + ")" : "") + "."; return; }
+    if (!r.ok) { $("viewwhen").textContent = L("O serviço de partilha não respondeu: a mostrar a última cópia") + (VIEW.updated ? " (" + shortTime(VIEW.updated) + ")" : "") + "."; return; }
     const j = await r.json();
     if (!j || typeof j.owned !== "object") throw new Error("bad answer");
     if (j.owned === null) {                            // the owner tapped "Parar de partilhar"
       OWNED = {}; VIEW.updated = "";
       try { localStorage.removeItem("idolos-view-" + VIEW.id); } catch (e) {}
-      $("viewwhen").textContent = "Esta coleção deixou de ser partilhada."; render(); return;
+      $("viewwhen").textContent = L("Esta coleção deixou de ser partilhada."); render(); return;
     }
-    if (VIEW.shown && j.updated === VIEW.updated) { $("viewwhen").textContent = "Última alteração: " + shortTime(j.updated) + "."; return; }
+    if (VIEW.shown && j.updated === VIEW.updated) { $("viewwhen").textContent = L("Última alteração: ") + shortTime(j.updated) + "."; return; }
     OWNED = {}; for (const [x, n] of Object.entries(qty(j.owned))) if (WIRE.has(x)) OWNED[WIRE.get(x)] = n;
     VIEW.updated = j.updated;
     try { localStorage.setItem("idolos-view-" + VIEW.id, JSON.stringify({ owned: OWNED, updated: j.updated })); } catch (e) {}
-    $("viewwhen").textContent = "Última alteração: " + shortTime(j.updated) + ".";
+    $("viewwhen").textContent = L("Última alteração: ") + shortTime(j.updated) + ".";
     VIEW.shown = true;
     render();
-  } catch (e) { $("viewwhen").textContent = "Sem internet: a mostrar a última cópia" + (VIEW.updated ? " (" + shortTime(VIEW.updated) + ")" : "") + "."; }
+  } catch (e) { $("viewwhen").textContent = L("Sem internet: a mostrar a última cópia") + (VIEW.updated ? " (" + shortTime(VIEW.updated) + ")" : "") + "."; }
 }
 function startViewer(id) {
   VIEW = { id, updated: "" };
@@ -126,14 +126,14 @@ function startViewer(id) {
   $("viewbar").hidden = false;
   const list = follows(); let f = list.find((x) => x.id === id);
   if (!f) { f = { id, label: COL.id === "idolos" ? "Coleção partilhada" : COL.title, tail: linkTail(COL) }; saveFollows([f, ...list]); }
-  $("viewname").value = f.label; $("who").textContent = f.label;
+  $("viewname").value = $("who").textContent = L(f.label);
   try { const c = JSON.parse(localStorage.getItem("idolos-view-" + id) || "null"); if (c) { OWNED = Object.fromEntries(Object.entries(qty(c.owned)).filter(([k]) => ORDER.has(k))); VIEW.updated = c.updated; } } catch (e) {}
   MOVES = []; canSave = false;
-  $("updated").textContent = "só para ver";
+  showState("só para ver");
   render(); pullView();
   setInterval(() => { if (document.visibilityState === "visible") pullView(); }, 15000);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pullView(); });
 }
-$("viewname").addEventListener("input", () => { const v = $("viewname").value.trim() || "Coleção partilhada"; $("who").textContent = v; saveFollows(follows().map((f) => f.id === VIEW.id ? { ...f, label: v } : f)); });
+$("viewname").addEventListener("input", () => { const v = $("viewname").value.trim() || L("Coleção partilhada"); $("who").textContent = v; saveFollows(follows().map((f) => f.id === VIEW.id ? { ...f, label: v } : f)); });
 $("viewback").addEventListener("click", () => { history.replaceState(null, "", location.pathname); location.reload(); });
 $("viewcopy").addEventListener("click", () => copyText(copyLine(held), $("viewcopied")));

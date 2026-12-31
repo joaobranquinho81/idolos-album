@@ -24,15 +24,15 @@ async function drawQr(text, box, caption, stillValid = () => true) {
     q.make();
     box.innerHTML = q.createSvgTag({ cellSize: 4, margin: 4, scalable: true }) + "<p>" + esc(caption) + "</p>";
   } catch (e) {
-    if (current()) box.innerHTML = "<p>Não foi possível criar o código QR aqui. Usa Copiar.</p>";
+    if (current()) box.innerHTML = L("<p>Não foi possível criar o código QR aqui. Usa Copiar.</p>");
   }
 }
 let qrShown = false, mineShown = false;
 function renderQr() {
   const payload = qrShown || mineShown ? packList() : null;
-  const unavailable = "A disponibilidade para troca está por confirmar. O código QR não está disponível até ser possível ler as cartas prometidas.";
+  const unavailable = L("A disponibilidade para troca está por confirmar. O código QR não está disponível até ser possível ler as cartas prometidas.");
   const message = (box, text) => { cancelQrDraw(box); box.innerHTML = "<p>" + esc(text) + "</p>"; };
-  const displays = [[qrShown, "qr", "qrbtn", "código QR"], [mineShown, "qr2", "showmine", "o meu código QR"]];
+  const displays = [[qrShown, "qr", "qrbtn", L("código QR")], [mineShown, "qr2", "showmine", L("o meu código QR")]];
   const showUnavailable = () => {
     // A fresh read can fail after render() has finished, while the QR library loads.
     // Update these status surfaces directly: render() would start another QR draw.
@@ -44,15 +44,15 @@ function renderQr() {
   if (payload === null && (qrShown || mineShown)) showUnavailable();
   for (const [on, box, btn, label] of displays) {
     $(box).classList.toggle("on", on);
-    $(btn).textContent = (on ? "Esconder " : "Mostrar ") + label;
+    $(btn).textContent = (on ? L("Esconder ") : L("Mostrar ")) + label;
     $(btn).setAttribute("aria-expanded", String(on));
     if (!on) { cancelQrDraw($(box)); continue; }
     if (payload === null) continue;
-    drawQr(payload, $(box), plainQr ? "Lê com a câmara do telemóvel, ou com a página do álbum, para ver esta lista de trocas." : "No outro telemóvel: abre esta coleção, toca em Trocar e em Ler o código QR do outro.", () => {
+    drawQr(payload, $(box), plainQr ? L("Lê com a câmara do telemóvel, ou com a página do álbum, para ver esta lista de trocas.") : L("No outro telemóvel: abre esta coleção, toca em Trocar e em Ler o código QR do outro."), () => {
       const latest = packList();
       if (latest === payload) return true;
       if (latest === null) showUnavailable();
-      else message($(box), "A lista mudou. Fecha e volta a mostrar o código QR.");
+      else message($(box), L("A lista mudou. Fecha e volta a mostrar o código QR."));
       return false;
     });
   }
@@ -63,7 +63,7 @@ async function imageCanvas(file, maxSide) {
   let src;
   try { src = await createImageBitmap(file, { imageOrientation: "from-image" }); }
   catch (e) {
-    src = await new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => fail(new Error("Não foi possível abrir esta fotografia.")); i.src = URL.createObjectURL(file); });
+    src = await new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => fail(new Error(L("Não foi possível abrir esta fotografia."))); i.src = URL.createObjectURL(file); });
   }
   const w = src.width || src.naturalWidth, h = src.height || src.naturalHeight;
   const k = maxSide ? Math.min(1, maxSide / Math.max(w, h)) : 1;
@@ -83,10 +83,10 @@ function takeText(text) {
   if (rc?.refuse) { $("qrstatus").textContent = rc.refuse; return; }
   if (rc && swapDone(rc)) {
     clearDeal();
-    $("qrstatus").textContent = "Esta troca já está no teu álbum. Não é preciso fazer mais nada.";
+    $("qrstatus").textContent = L("Esta troca já está no teu álbum. Não é preciso fazer mais nada.");
   } else if (rc) {
     clearDeal(); setDeal("get", rc.get); setDeal("give", rc.give);
-    $("qrstatus").textContent = "É uma troca vinda do outro telemóvel. Confirma abaixo e toca em Fazer a troca.";
+    $("qrstatus").textContent = L("É uma troca vinda do outro telemóvel. Confirma abaixo e toca em Fazer a troca.");
   } else if (!readCodes(text).codes.length) {
     $("qrstatus").textContent = W("Este código QR não tem uma lista de cartas nem uma troca."); return;
   } else {
@@ -96,7 +96,7 @@ function takeText(text) {
   dealChanged();
 }
 async function scanQr(file) {
-  $("qrstatus").textContent = "A ler o código QR…";
+  $("qrstatus").textContent = L("A ler o código QR…");
   try {
     const jsQR = await loadScript("lib/jsQR.js", "jsQR");
     let text = null;
@@ -107,10 +107,10 @@ async function scanQr(file) {
       c.width = 0; c.height = 0;
       if (r && r.data) { text = r.data; break; }
     }
-    if (!text) { $("qrstatus").textContent = "Não encontrei nenhum código QR nesta fotografia. Aproxima o telemóvel para o código ocupar quase toda a fotografia, ou cola a lista."; return; }
+    if (!text) { $("qrstatus").textContent = L("Não encontrei nenhum código QR nesta fotografia. Aproxima o telemóvel para o código ocupar quase toda a fotografia, ou cola a lista."); return; }
     takeText(text);
   } catch (e) {
-    $("qrstatus").textContent = "Não foi possível ler o código QR aqui. Cola a lista.";
+    $("qrstatus").textContent = L("Não foi possível ler o código QR aqui. Cola a lista.");
   }
 }
 $("qrfile").addEventListener("change", () => { const f = $("qrfile").files[0]; if (f) scanQr(f); $("qrfile").value = ""; });

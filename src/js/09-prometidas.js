@@ -66,15 +66,15 @@ function remainingPromises(list, who, counts) {
 const endPromise = (who, counts) => updatePromises((list) => remainingPromises(list, who, counts));
 function renderPromises() {
   if (promiseReadProblem) {
-    $("promised").querySelector("summary").textContent = W("Prometidas") + " (por verificar)";
+    $("promised").querySelector("summary").textContent = W("Prometidas") + L(" (por verificar)");
     $("pmsg").textContent = promiseReadProblem; $("plist").innerHTML = ""; return;
   }
   if ($("pmsg").textContent === PROMISE_READ_FAILED) $("pmsg").textContent = "";
   const people = [...new Set(PROMISES.map((p) => p.who))];
   $("promised").querySelector("summary").textContent = W("Prometidas") + (PROMISES.length ? " (" + PROMISES.reduce((n, p) => n + p.n, 0) + ")" : "");
   $("plist").innerHTML = people.map((who) => '<li><b>' + esc(who) + '</b><div class="chips">' +
-    PROMISES.filter((p) => p.who === who).sort((a, b) => byOrder(a.code, b.code)).map((p) => '<button type="button" class="chip" data-code="' + esc(p.code) + '" data-who="' + esc(who) + '" aria-label="' + esc(W("Tirar a promessa da ") + p.code + " a " + who) + '"><b>' + esc(p.code) + "</b>" + (p.n > 1 ? "×" + p.n + " · " : "") + "tirar</button>").join("") +
-    '</div><div class="row"><button type="button" class="alt" data-swap="' + esc(who) + '">Trocar com ' + esc(who) + "</button></div></li>").join("");
+    PROMISES.filter((p) => p.who === who).sort((a, b) => byOrder(a.code, b.code)).map((p) => '<button type="button" class="chip" data-code="' + esc(p.code) + '" data-who="' + esc(who) + '" aria-label="' + esc(W("Tirar a promessa da ") + p.code + " a " + who) + '"><b>' + esc(p.code) + "</b>" + (p.n > 1 ? "×" + p.n + " · " : "") + L("tirar</button>")).join("") +
+    '</div><div class="row"><button type="button" class="alt" data-swap="' + esc(who) + L('">Trocar com ') + esc(who) + "</button></div></li>").join("");
 }
 let promiseFormBusy = false;
 $("pform").addEventListener("submit", async (e) => {
@@ -83,9 +83,9 @@ $("pform").addEventListener("submit", async (e) => {
   const submittedCodes = $("pcodes").value, submittedWho = $("pwho").value;
   const r = readCodes(submittedCodes, true), who = submittedWho.trim().replace(/\s+/g, " ").slice(0, 30), want = countOf(r.codes);
   const tell = (text) => { $("pmsg").textContent = text; };
-  if (r.unknown.length) return tell("Não são desta coleção: " + r.unknown.join(", ") + ".");
+  if (r.unknown.length) return tell(L("Não são desta coleção: ") + r.unknown.join(", ") + ".");
   if (!r.codes.length) return tell(W("Escreve os números das repetidas."));
-  if (!who) return tell("Escreve o nome da pessoa.");
+  if (!who) return tell(L("Escreve o nome da pessoa."));
   const submit = $("pform").querySelector('[type="submit"]'), wasDisabled = submit ? submit.disabled : false;
   // Claim this intention before updatePromises can yield while settling taps or waiting for the writer lock.
   promiseFormBusy = true;
@@ -98,7 +98,7 @@ $("pform").addEventListener("submit", async (e) => {
       const next = list.map((p) => { const n = p.who === who ? remaining[p.code] || 0 : 0; if (n) delete remaining[p.code]; return { ...p, n: p.n + n }; });
       return [...next, ...Object.entries(remaining).map(([code, n]) => ({ who, code, n }))];
     });
-    if (!saved) { if (promiseReadProblem) tell(promiseReadProblem); else if (collectionWriteMessage()) tell(collectionWriteMessage()); return; }
+    if (!saved) { if (promiseReadProblem) tell(L(promiseReadProblem)); else if (collectionWriteMessage()) tell(L(collectionWriteMessage())); return; }
     // Typing the next promise while this one saves must not discard that new draft.
     if ($("pcodes").value === submittedCodes && $("pwho").value === submittedWho) $("pcodes").value = "";
     tell("");

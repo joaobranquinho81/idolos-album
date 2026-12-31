@@ -42,7 +42,7 @@
     "statusImagesHelp": "As fotografias dessa edição estão prontas para aparecer no álbum.",
     "editionNote": "A disponibilidade varia entre países e edições. Uma coleção encontrada hoje pode ser antiga.",
     "updatesTitle": "O que mudou na app",
-    "updatesIntro": "Notas desta pré-visualização privada. Não significam uma atualização da página do Martim.",
+    "updatesIntro": "As novidades de cada versão.",
     "previewDate": "31 dez. 2026",
     "guideTitle": "Uma troca sem enganos",
     "guideIntro": "Uma boa lista torna o encontro mais simples.",
@@ -64,7 +64,7 @@
     "backupReminder": "Guarda uma cópia completa das tuas coleções.",
     "openBackup": "Abrir cópia de segurança",
     "footerSource": "Informação com fonte · sem contas de colecionador",
-    "languageScopeNote": "Esta escolha de idioma aplica-se à Comunidade e ao plano de conclusão. Nesta fase, o álbum continua em português.",
+    "languageScopeNote": "Esta escolha de idioma aplica-se a toda a app.",
     "communitySections": "Secções da comunidade",
     "countryFilter": "País dos encontros",
     "searchPlaceholder": "Cidade, local ou nome"
@@ -115,7 +115,7 @@
     "statusImagesHelp": "Photographs for that edition are ready to appear in the album.",
     "editionNote": "Availability varies by country and edition. A collection found today may be an older release.",
     "updatesTitle": "What has changed in the app",
-    "updatesIntro": "Notes for this private preview. They do not mean that Martim's page has been updated.",
+    "updatesIntro": "What is new in each version.",
     "previewDate": "31 Dec 2026",
     "guideTitle": "Get your swap right",
     "guideIntro": "A clear list makes meeting up easier.",
@@ -137,6 +137,6 @@
     "backupReminder": "Save a complete backup of your collections.",
     "openBackup": "Open backup tools",
     "footerSource": "Information with sources · no collector accounts",
-    "languageScopeNote": "This language choice applies to Community and the completion plan. The album remains in Portuguese at this stage."
+    "languageScopeNote": "This language choice applies to the whole app."
   }
 }

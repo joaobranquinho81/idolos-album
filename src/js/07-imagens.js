@@ -3,7 +3,8 @@
 // the card is drawn as its number on the colours of the club or team: no crest, logo or photograph.
 const FRONTS = "assets/idolos-fronts/", FRONTS_OFF = "idolos-fronts-off";
 const cardInfo = (c) => SET.cards?.[c] || null;                          // { name, club, file }
-const cardLabel = (c) => { const f = cardInfo(c); return f ? [f.name, f.club].filter(Boolean).join(" · ") : ""; };
+const nameOf = (f) => L(f.name);               // only names such as "Emblema" have an English of their own
+const cardLabel = (c) => { const f = cardInfo(c); return f ? [nameOf(f), f.club].filter(Boolean).join(" · ") : ""; };
 const pictures = new Map();              // code -> { tries, url, failed }, only for pictures that failed at least once
 let picturesDown = false;                // this site does not have the pictures; remembered for a day, so the next visits do not ask again
 let pictureRound = 0, pictureProbe = null;
@@ -103,8 +104,8 @@ function cardMarkup(c, n) {
     (pic ? '<img data-card-front="' + esc(c) + '" src="' + esc(pic) + '" alt="" loading="lazy" decoding="async" width="143" height="200">' : "") +
     '<span class="front-fallback front-drawn"' + (pic ? " hidden" : "") + ' style="' + cardColours(c) + '" aria-hidden="true">' + drawnCard(c) + "</span></span>" +
     (SET.cards || SET.frontBundles ? '<span class="front-caption"><span class="front-code">' + esc(c) + "</span>" +
-      (f ? '<strong class="front-player" style="--len:' + longestWord(f.name) + '">' + esc(f.name) + "</strong>" + (f.club ? '<span class="front-club">' + esc(f.club) + "</span>" : "") : "") + "</span>" : "") +
-    '<span class="front-state" aria-hidden="true">' + (n ? "Tenho" : "Falta") + "</span>";
+      (f ? '<strong class="front-player" style="--len:' + longestWord(nameOf(f)) + '">' + esc(nameOf(f)) + "</strong>" + (f.club ? '<span class="front-club">' + esc(f.club) + "</span>" : "") : "") + "</span>" : "") +
+    '<span class="front-state" aria-hidden="true">' + (n ? L("Tenho") : L("Falta")) + "</span>";
 }
 $("sections").addEventListener("load", (e) => { const c = e.target.dataset?.cardFront; if (c) pictureLoaded(e.target, c); }, true);
 $("sections").addEventListener("error", (e) => {

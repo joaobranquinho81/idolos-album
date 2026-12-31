@@ -55,7 +55,7 @@ function fixture(options = {}) {
     console, URL, URLSearchParams, TextEncoder, TextDecoder, Uint8Array, File, Blob, AbortController,
     localStorage, navigator: { locks }, setTimeout: () => 1, clearTimeout() {},
     location: { origin: 'https://album.example.org', pathname: '/app/', hash: options.hash || '', reload() { reloads++; } },
-    document: { getElementById: node, querySelectorAll: () => [], createTreeWalker: () => ({ nextNode: () => null }), addEventListener: (event, fn) => handler('document', event, fn) },
+    document: { getElementById: node, querySelectorAll: () => [], documentElement: {}, createTreeWalker: () => ({ nextNode: () => null }), addEventListener: (event, fn) => handler('document', event, fn) },
     NodeFilter: { SHOW_ELEMENT: 1, SHOW_TEXT: 4, FILTER_REJECT: 2, FILTER_ACCEPT: 1 },
     addEventListener: (event, fn) => handler('window', event, fn),
     btoa: (s) => Buffer.from(s, 'binary').toString('base64'), atob: (s) => Buffer.from(s, 'base64').toString('binary'),

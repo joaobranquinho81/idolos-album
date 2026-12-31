@@ -413,8 +413,12 @@ h1 #colbtn { white-space: normal; line-height: 1.1 }
   #pform { grid-template-columns: 1fr auto }
   #pcodes { grid-column: 1 / -1 }
 }
+/* A drawn national-team card already says "POR 15"; with a photograph the code stays below it. */
+.front-media:has(.front-drawn:not([hidden]) small)+.front-caption .front-code { display: none }
+.front-media:has(.front-drawn:not([hidden]) small)+.front-caption:not(:has(.front-player)) { display: none }
+.lang { min-width: 32px; min-height: 24px; margin: 0; padding: 2px 8px; border: 1px solid currentColor; border-radius: 12px; background: none; color: inherit; font: 700 11px/1.4 Barlow,system-ui,sans-serif }
 /* An optional editorial directory; opening it does not install an album. */
-.community-entry .wrap { flex-wrap: wrap }
+@media (min-width:601px) { .community-entry .wrap { flex-wrap: wrap } }
 .library-entry { min-height: 44px }
 .library-secondary { width: 100%; margin-top: 12px; min-height: 44px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font: 700 1rem/1.3 Barlow,system-ui,sans-serif; cursor: pointer }
 #library { width: min(1040px,calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--line); border-radius: 22px; color: var(--ink); background: var(--bg); box-shadow: 0 24px 80px #001c2280; overflow-y: auto; overscroll-behavior: contain }
@@ -558,8 +562,9 @@ body.community-is-open { overflow: hidden }
 #community .community-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 20px; margin-top: 18px; border-top: 1px solid var(--line); font-size: .8rem; color: var(--soft) }
 @media (max-width:760px) {
   .community-entry .wrap>span { display: none }
-  .community-entry .wrap { justify-content: center }
-  .community-entry button { width: 100% }
+  .community-entry { padding-top: 6px; padding-bottom: 6px }
+  .community-entry .wrap { flex-wrap: nowrap; gap: 8px }
+  .community-entry button { flex: 1 1 auto; padding: 4px 8px; font-size: 12px }
   #community { width: 100vw; max-height: 100dvh; height: 100dvh; margin: 0; border: 0; border-radius: 0 }
   #community .community-shell { padding: max(16px,env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom)) }
   #community .community-top { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-bottom: 12px }
@@ -651,7 +656,7 @@ body.finish-plan-is-open { overflow: hidden }
     <div class="top">
       <div>
         <h1><button type="button" id="colbtn" aria-haspopup="dialog" aria-controls="cols"><span id="coltitle">Ídolos 2026-27</span><i aria-hidden="true"></i></button></h1>
-        <p><span id="who">A minha coleção</span> · <span id="updated">atualizado</span></p>
+        <p><span id="who">A minha coleção</span> · <span id="updated">atualizado</span> · <button type="button" id="langbtn" class="lang" lang="en" aria-label="Change to English">EN</button></p>
       </div>
       <div class="big" id="count"><span>0</span> <small>de 314</small></div>
     </div>
@@ -843,7 +848,7 @@ body.finish-plan-is-open { overflow: hidden }
       <div class="community-explainer"><h4 data-ci18n="releaseExplainerTitle">Do anúncio ao teu álbum</h4><dl><div><dt data-ci18n="statusAnnounced">Anunciada</dt><dd data-ci18n="statusAnnouncedHelp">A editora apresentou a coleção. A data pode ainda estar por confirmar.</dd></div><div><dt data-ci18n="statusReleased">Já lançada</dt><dd data-ci18n="statusReleasedHelp">Há evidência do lançamento para esse país e edição.</dd></div><div><dt data-ci18n="statusChecklist">Lista pronta</dt><dd data-ci18n="statusChecklistHelp">Os códigos e o total da coleção foram confirmados.</dd></div><div><dt data-ci18n="statusImages">Imagens disponíveis</dt><dd data-ci18n="statusImagesHelp">As fotografias dessa edição estão prontas para aparecer no álbum.</dd></div></dl><p data-ci18n="editionNote">A disponibilidade varia entre países e edições. Uma coleção encontrada hoje pode ser antiga.</p></div>
     </section>
     <section id="community-updates" class="community-page" aria-labelledby="community-updates-title" hidden>
-      <div class="community-heading"><div><h3 id="community-updates-title" data-ci18n="updatesTitle">O que mudou na app</h3><p data-ci18n="updatesIntro">Notas desta pré-visualização privada. Não significam uma atualização da página do Martim.</p></div><span class="community-tag light" data-ci18n="previewDate">31 dez. 2026</span></div>
+      <div class="community-heading"><div><h3 id="community-updates-title" data-ci18n="updatesTitle">O que mudou na app</h3><p data-ci18n="updatesIntro">As novidades de cada versão.</p></div><span class="community-tag light" data-ci18n="previewDate">31 dez. 2026</span></div>
       <div id="community-update-list" class="community-update-list"></div>
     </section>
     <section id="community-guide" class="community-page" aria-labelledby="community-guide-title" hidden>
@@ -853,7 +858,7 @@ body.finish-plan-is-open { overflow: hidden }
         <div class="community-guide-card"><h4 data-ci18n="socialGuideTitle">Leva a comunidade contigo</h4><p data-ci18n="socialShareInfo">Partilha um encontro pelo WhatsApp ou pela aplicação que preferires. A mensagem leva a data, o local e a ligação do organizador.</p><p data-ci18n="socialChooseInfo">Podes partilhar a tua lista de trocas a partir do álbum. Escolhes a conversa e confirmas o envio.</p><button type="button" class="community-button" data-community-action="events" data-ci18n="chooseEvent">Escolher um encontro</button><div class="community-guide-aside"><h4 data-ci18n="beforePhoneChange">Antes de mudar de telemóvel</h4><p data-ci18n="backupReminder">Guarda uma cópia completa das tuas coleções.</p><button type="button" class="community-button" data-community-action="backup" data-ci18n="openBackup">Abrir cópia de segurança</button></div></div>
       </div>
     </section>
-    <div class="community-footer"><span data-ci18n="footerSource">Informação com fonte · sem contas de colecionador</span><span data-ci18n="languageScopeNote">Esta escolha de idioma aplica-se à Comunidade. Nesta fase, o álbum continua em português.</span><span id="community-offline"></span></div>
+    <div class="community-footer"><span data-ci18n="footerSource">Informação com fonte · sem contas de colecionador</span><span data-ci18n="languageScopeNote">Esta escolha de idioma aplica-se a toda a app.</span><span id="community-offline"></span></div>
   </div>
 </dialog>
 <dialog id="finish-plan" aria-labelledby="finish-title" aria-describedby="finish-intro">
@@ -905,7 +910,6 @@ body.finish-plan-is-open { overflow: hidden }
           <button type="button" id="finish-copy">Copiar os códigos em falta</button>
           <button type="button" id="finish-swap">Abrir modo de troca</button>
         </div>
-        <p id="finish-tool-language" class="finish-note" hidden></p>
         <p id="finish-draft" class="finish-note" hidden></p>
       </section>
     </div>
@@ -968,6 +972,24 @@ body.finish-plan-is-open { overflow: hidden }
 </footer>
 <script>
 {
+// ---- Portuguese or English. The source says every text in Portuguese; src/dados/ingles.json has the English of each one ----
+// L("Trocar com ") gives the text in the language of the page. In a piece of HTML only the words are looked up, never the tags.
+const LANGUAGE_KEY = "collectibles.language.v1", ENGLISH = {"Trocar com":"Swap with","Copiado.":"Copied.","Seleciona o texto e copia-o.":"Select the text and copy it.","texto demasiado longo":"text is too long","entrada inválida":"invalid entry","aspas por fechar":"quotation mark not closed","— separação ambígua; separa os códigos com ponto e vírgula ou usa aspas":"— ambiguous separation; separate the codes with semicolons or use quotation marks",": quantidade superior a 9999":": quantity above 9999","recuperação pendente":"recovery pending","reabrir página":"reopen the page","Para usar a cópia completa, importar catálogos, guardar prometidas ou confirmar trocas em segurança, atualiza este navegador. Podes continuar a juntar cartas.":"To use the full copy, import catalogues, save promised cards or confirm swaps safely, update this browser. You can still add cards.","Há uma gravação com recuperação pendente. Fecha os outros separadores e volta a abrir esta página antes de alterar o álbum. Os dados de recuperação foram conservados.":"A save still needs recovery. Close the other tabs and reopen this page before changing the album. The recovery data was kept.","A gravação anterior foi recuperada. Volta a abrir esta página para ler as coleções e quantidades recuperadas antes de alterar o álbum.":"The previous save was recovered. Reopen this page to read the recovered collections and quantities before changing the album.","Não foi possível guardar: pode faltar espaço neste telemóvel. Nada foi alterado. Tenta outra vez.":"It could not be saved: this phone may be out of space. Nothing was changed. Try again.","dados danificados":"damaged data","por guardar":"not saved yet","Não ficou guardado. A página vai tentar outra vez sozinha.":"It was not saved. The page will try again by itself.","guardado neste telemóvel":"saved on this phone","Não foi possível desfazer. Tenta outra vez.":"It could not be undone. Try again.",". Tira primeiro a promessa, em Trocar.":". Remove the promise first, under Swap.","Desfeito.":"Undone.","Guardado.":"Saved.","Os dados guardados neste telemóvel estão danificados. Nada foi apagado e a página não vai gravar por cima. Pede ajuda antes de continuar.":"The data saved on this phone is damaged. Nothing was deleted and the page will not save over it. Ask for help before you continue.","Tenho":"Got it","Falta":"Missing","Muda de coleção no título, em cima.":"Change the collection in the title, at the top.","Isto é de outra coleção ou revisão.":"This is from another collection or revision.","Esta cópia precisa do identificador e da revisão do catálogo. Usa a mensagem completa ou a cópia completa das coleções.":"This copy needs the catalogue's identifier and revision. Use the whole message or the full copy of the collections.","Isto é da coleção":"This is from the collection","Repetidas:":"Spares:","O recibo contém códigos ou quantidades que não pertencem a este catálogo. Confirma a edição e a revisão nos dois telemóveis.":"The receipt has codes or quantities that do not belong to this catalogue. Check the edition and the revision on both phones.","Este recibo é demasiado grande. Divide a troca em entregas de até 200 exemplares de cada lado.":"This receipt is too large. Split the swap into deliveries of up to 200 copies on each side.","nenhuma":"none","Isto é um recibo de troca. Lê o código QR em Trocar, para não juntar cartas a mais.":"This is a swap receipt. Read the QR code under Swap, so that no extra cards are added.","Isto é uma lista de trocas de outra pessoa. Cola-a em Trocar, para não juntar cartas a mais.":"This is another person's swap list. Paste it under Swap, so that no extra cards are added.","Esta página não consegue guardar.":"This page cannot save.","Há cartas por guardar. A promessa não foi alterada. Tenta outra vez.":"Some cards are not saved yet. The promise was not changed. Try again.","Há novos toques por guardar. Tenta guardar a promessa outra vez.":"There are new taps to save. Try to save the promise again.","está prometida a":"is promised to","Prometidas":"Promised","(por verificar)":"(to be checked)","Tirar a promessa da":"Remove the promise of","tirar":"remove","Não são desta coleção:":"Not in this collection:","Escreve os números das repetidas.":"Write the numbers of the spares.","Escreve o nome da pessoa.":"Write the person's name.","Sem repetidas livres:":"No free spares:","Não foi possível ler as cartas prometidas neste telemóvel. A disponibilidade para troca está por confirmar. As promessas guardadas não foram alteradas. Não apagues os dados atuais. Se tiveres uma cópia completa anterior válida, podes repô-la em Cópia completa; a reposição volta ao estado dessa cópia.":"The promised cards on this phone could not be read. What is free to swap is not confirmed. The saved promises were not changed. Do not delete the current data. If you have a valid earlier full copy, you can restore it under Full copy; restoring goes back to the state of that copy.",": só tens uma, não é para trocar.":": you only have one, it is not for swapping.","A lista do outro não tem cartas em falta, por isso só aparece o que podes receber.":"The other person's list has no missing cards, so only what you can get is shown.","Ainda não há troca possível entre vocês.":"There is no possible swap between you yet.","Troca justa:":"Fair swap:","por":"for",". Toca nas cartas para as pôr na troca abaixo.":". Tap the cards to put them in the swap below.","autógrafo":"autograph","Nenhuma":"None","Lido da lista do outro:":"Read from the other person's list:","repetida":"spare","repetidas":"spares","em falta.":"missing.","Podes receber":"You can get","Podes dar":"You can give","À espera da lista do que lhe falta":"Waiting for the list of what they are missing","Os autógrafos só se trocam por outro autógrafo.":"Autographs are only swapped for another autograph.","Pôr todas estas na troca":"Put all of these in the swap","Não tens a":"You do not have","Só tens":"You only have","da":"of","não é desta coleção":"is not in this collection","já tens, fica repetida":"you already have it, it becomes a spare","não tens":"you do not have","só tens":"you only have","todos os teus exemplares":"all your copies","o teu único exemplar":"your only copy","Troca com":"Swap with","Recebes":"You get",", dás":", you give","Não é uma por uma: confirmem que estão os dois de acordo.":"It is not one for one: check that you both agree.","Corrige os números acima e tenta outra vez.":"Correct the numbers above and try again.","Nada":"Nothing","Entreguem as cartas e marca cada uma quando muda de mãos.":"Hand over the cards and tick each one as it changes hands.","Dás (":"You give (","Dar":"Give","Recebes (":"You get (","Receber":"Get","Vais dar o teu único exemplar de":"You will give your only copy of",": volta a faltar-te.":": you will be missing it again.","Atenção: os autógrafos só se trocam por outro autógrafo.":"Careful: autographs are only swapped for another autograph.","0 de":"0 of","marcadas":"ticked","Confirmar a troca":"Confirm the swap","Voltar":"Back","de":"of",". Todas marcadas.":". All ticked.","Há cartas por guardar. A troca não foi guardada. Tenta outra vez.":"Some cards are not saved yet. The swap was not saved. Try again.","Há novos toques por guardar. Confirma a troca outra vez.":"There are new taps to save. Confirm the swap again.","O álbum, as prometidas ou a troca mudaram. Vê a lista outra vez.":"The album, the promised cards or the swap changed. Look at the list again.","Troca feita. O teu álbum está atualizado.":"Swap done. Your album is up to date.","A outra pessoa pode ler este código com a página do álbum dela para atualizar o seu, ou podes enviá-lo por WhatsApp.":"The other person can read this code with their album page to update theirs, or you can send it by WhatsApp.","Código QR da troca":"QR code of the swap","Mensagem da troca":"Message of the swap","Copiar":"Copy","Enviar por WhatsApp":"Send by WhatsApp","Desfazer esta troca":"Undo this swap","Lê com a página do álbum no outro telemóvel para o atualizar.":"Read it with the album page on the other phone to update it.","Não foi possível criar o código QR aqui. Usa Copiar.":"The QR code could not be created here. Use Copy.","A disponibilidade para troca está por confirmar. O código QR não está disponível até ser possível ler as cartas prometidas.":"What is free to swap is not confirmed. The QR code is not available until the promised cards can be read.","código QR":"QR code","o meu código QR":"my QR code","Esconder":"Hide","Mostrar":"Show","Lê com a câmara do telemóvel, ou com a página do álbum, para ver esta lista de trocas.":"Read it with the phone's camera, or with the album page, to see this swap list.","No outro telemóvel: abre esta coleção, toca em Trocar e em Ler o código QR do outro.":"On the other phone: open this collection, tap Swap and then Read the other person's QR code.","A lista mudou. Fecha e volta a mostrar o código QR.":"The list changed. Close the QR code and show it again.","Não foi possível abrir esta fotografia.":"This photo could not be opened.","Esta troca já está no teu álbum. Não é preciso fazer mais nada.":"This swap is already in your album. There is nothing else to do.","É uma troca vinda do outro telemóvel. Confirma abaixo e toca em Fazer a troca.":"This is a swap from the other phone. Check it below and tap Make the swap.","Este código QR não tem uma lista de cartas nem uma troca.":"This QR code has no card list and no swap.","Lista lida. Toca nas cartas que combinaram, ou põe-nas todas na troca.":"List read. Tap the cards you agreed on, or put them all in the swap.","A ler o código QR…":"Reading the QR code…","Não encontrei nenhum código QR nesta fotografia. Aproxima o telemóvel para o código ocupar quase toda a fotografia, ou cola a lista.":"No QR code was found in this photo. Move the phone closer so the code fills most of the photo, or paste the list.","Não foi possível ler o código QR aqui. Cola a lista.":"The QR code could not be read here. Paste the list.","A preparar o leitor de cartas…":"Getting the card reader ready…","A preparar o leitor de cartas (só da primeira vez)…":"Getting the card reader ready (only the first time)…","O leitor de cartas não funciona aqui. Escreve os números na caixa acima.":"The card reader does not work here. Write the numbers in the box above.","A ler a fotografia":"Reading photo","Nenhuma carta encontrada na fotografia":"No card found in the photo","uma fotografia":"one photo","fotografia lida":"photo read","fotografias lidas":"photos read","carta encontrada":"card found","cartas encontradas":"cards found","Confirma":"Check","a carta":"the card","as":"the","cartas":"cards","com contorno amarelo.":"with a yellow outline.","Confirma os números e toca em Adicionar.":"Check the numbers and tap Add.","Escreve os números das cartas novas.":"Write the numbers of the new cards.","Não foi possível ler esta fotografia.":"This photo could not be read.","Escreve o número desta carta.":"Write the number of this card.","Este número não existe nesta coleção.":"This number does not exist in this collection.","Já tens: fica repetida.":"You already have it: it becomes a spare.","Carta nova para o teu álbum.":"A new card for your album.","Confirma este número.":"Check this number.","Lido na fotografia.":"Read from the photo.","Carta":"Card","não lida":"not read","Escrita":"Typed","Sem fotografia":"No photo","Número da carta":"Card number","Adicionar esta carta":"Add this card","Adicionar":"Add","carta":"card","carta precisa":"card needs","cartas precisam":"cards need","de número, ou desmarca.":"a number, or untick.","Não foi possível guardar as cartas. Nada foi adicionado. Tenta outra vez.":"The cards could not be saved. Nothing was added. Try again.","Adicionadas:":"Added:","de fotografias":"from photos","escritas":"typed","Mostrar o link outra vez":"Show the link again","Criar o link":"Create the link","Código QR para ver a tua coleção":"QR code to see your collection","No outro telemóvel, abre a câmara e aponta para este código. Ou envia o link.":"On the other phone, open the camera and point it at this code. Or send the link.","Link para ver a tua coleção":"Link to see your collection","Vê a minha coleção":"See my collection","(atualiza-se sozinha):":"(it updates by itself):","Ainda não foi possível enviar a última alteração. A página tenta outra vez sozinha.":"The last change could not be sent yet. The page will try again by itself.","Última atualização enviada:":"Last update sent:","A enviar a primeira cópia…":"Sending the first copy…","Parar de partilhar":"Stop sharing","Este navegador não consegue guardar o código.":"This browser cannot save the code.","Não foi possível parar a partilha agora (sem internet?). Continua ligada: tenta outra vez.":"Sharing could not be stopped now (no internet?). It is still on: try again.","Coleções que segues:":"Collections you follow:","Coleção partilhada":"Shared collection","Deixar de seguir":"Stop following","Deixaste de seguir essa coleção.":"You stopped following that collection.","Ainda não há cartas partilhadas neste link.":"There are no shared cards on this link yet.","O serviço de partilha não respondeu: a mostrar a última cópia":"The sharing service did not answer: showing the last copy","Esta coleção deixou de ser partilhada.":"This collection is no longer shared.","Última alteração:":"Last change:","Sem internet: a mostrar a última cópia":"No internet: showing the last copy","só para ver":"view only","Grupo":"Group",": em falta":": missing",": tens":": got it",", nova":", new",", com fotografia":", with photo","Tirar uma":"Remove one","Deixa o dedo em cima de uma carta para a ver.":"Hold your finger on a card to see it.","Toca numa seleção para a abrir.":"Tap a team to open it.","Toca numa carta para juntar uma. Toca no − para tirar uma. Deixa o dedo em cima para a ver.":"Tap a card to add one. Tap − to remove one. Hold your finger on it to see it.","carta ·":"card ·","cartas ·":"cards ·","repetidas para trocar por confirmar":"spares to swap not confirmed","repetida para trocar":"spare to swap","repetidas para trocar":"spares to swap","ainda sem repetidas":"no spares yet","prometida":"promised","prometidas":"promised","Cartas grandes":"Large cards","Grelha compacta":"Compact grid","Dou":"I give","· Recebo":"· I get","Ver a troca":"See the swap","Código QR ou lista":"QR code or list","Troca: recebi":"Swap: I got","nada":"nothing",", dei":", I gave","Acerto automático das contas":"Automatic correction of the counts","Cópia reposta":"Copy restored","juntadas":"added","retiradas":"removed","Adicionadas":"Added","Retiradas":"Removed","desfeito":"undone","Desfazer":"Undo","Mostrar mais antigas (":"Show older ones (","Ainda não adicionaste nada.":"You have not added anything yet.",": mudar ou juntar coleção":": change or add a collection","Escreve números:":"Write numbers:","Código ou nome:":"Code or name:","de base":"base","opcionais":"optional","códigos no total. Troca por texto ou QR com a mesma revisão do catálogo nos dois telemóveis. Os catálogos importados ainda não usam o link familiar em direto.":"codes in total. Swap by text or QR with the same catalogue revision on both phones. Imported catalogues do not use the live family link yet.","Este link refere-se a um catálogo importado. Estes catálogos usam listas e QR dentro da app; ainda não têm link familiar em direto. O teu álbum local continua aberto.":"This link is for an imported catalogue. These catalogues use lists and QR codes inside the app; they have no live family link yet. Your own album stays open.","Escreve os números das cartas novas e confirma antes de as juntar.":"Write the numbers of the new cards and check them before you add them.","começar ·":"start ·","Mudar":"Change","Juntar outra coleção":"Add another collection","Guardar":"Save","Juntar":"Add","Há alterações por guardar. Tenta outra vez.":"There are unsaved changes. Try again.","Este telemóvel não está a deixar guardar.":"This phone is not letting the page save.","Escreve o nome da coleção.":"Write the name of the collection.","O último número tem de estar entre 1 e 999.":"The last number must be between 1 and 999.","Já tens uma coleção com este nome.":"You already have a collection with this name.","Já registaste o número":"You already recorded number",". O último número não pode ser menor.":". The last number cannot be lower.","Não ficou guardado. Tenta outra vez.":"It was not saved. Try again.","Escolhe um catálogo JSON até 2 MB.":"Choose a JSON catalogue of up to 2 MB.","Há alterações por guardar. Guarda-as e volta a escolher o ficheiro.":"There are unsaved changes. Save them and choose the file again.","Não consegui abrir esse ficheiro. Escolhe-o novamente.":"That file could not be opened. Choose it again.","Guarda uma cópia do teu álbum no WhatsApp":"Save a copy of your album on WhatsApp","mudança":"change","mudanças":"changes","desde a última cópia do álbum":"since the last copy of the album","Há mais de uma cópia neste texto. Cola só uma.":"There is more than one copy in this text. Paste only one.","Isto é um recibo de troca, não é uma cópia de segurança.":"This is a swap receipt, not a backup copy.","Isto é uma lista de trocas, não é uma cópia de segurança.":"This is a swap list, not a backup copy.","Isto não é uma cópia de segurança. Uma cópia tem a palavra «cópia:» antes dos números.":"This is not a backup copy. A copy has the word «cópia:» before the numbers.","Cola aqui a cópia.":"Paste the copy here.","Não consegui ler: «":"Could not read: “","». Cola só a mensagem da cópia, sem mais texto.":"”. Paste only the message with the copy, with no other text.","Esta cópia não tem cartas.":"This copy has no cards.","cartas (":"cards (","diferentes)":"different)","O álbum já está igual a esta cópia. Não há nada a mudar.":"The album already matches this copy. There is nothing to change.","O álbum mudou desde que viste as diferenças. Vê outra vez.":"The album changed since you saw the differences. Look again.","Agora:":"Now:",". Depois de repor:":". After restoring:","Tirar":"Remove","Repor esta cópia":"Restore this copy","Cancelar":"Cancel","Esta página ainda não consegue guardar.":"This page cannot save yet.","Há cartas por guardar. A cópia não foi reposta. Tenta outra vez.":"Some cards are not saved yet. The copy was not restored. Try again.","Há novos toques por guardar. Revê a cópia antes de a repor.":"There are new taps to save. Check the copy again before you restore it.","Cópia reposta: o álbum tem agora":"Copy restored: the album now has","diferentes). Se não era isto, toca em Desfazer no Histórico.":"different). If this is not what you wanted, tap Undo in the History.","Não foi possível ler as cartas prometidas de «":"The promised cards could not be read in “","». A cópia completa não foi criada. Os dados guardados foram conservados. Podes repor uma cópia completa anterior que esteja correta.":"”. The full copy was not created. The saved data was kept. You can restore an earlier full copy that is correct.","Falta o catálogo desta coleção. Nada foi exportado.":"The catalogue of this collection is missing. Nothing was exported.","Este ficheiro está estragado ou incompleto. Nada foi mudado.":"This file is damaged or incomplete. Nothing was changed.","Este ficheiro não é uma cópia completa das coleções. Nada foi mudado.":"This file is not a full copy of the collections. Nothing was changed.","Esta cópia foi feita por uma versão mais recente da app. Atualiza a página e tenta outra vez.":"This copy was made by a newer version of the app. Update the page and try again.","O catálogo de «":"The catalogue of “","» é diferente do que está neste telemóvel. Usa uma cópia com o mesmo catálogo. Nada foi mudado.":"” is different from the one on this phone. Use a copy with the same catalogue. Nothing was changed.","Esta cópia ultrapassa o limite de catálogos neste telemóvel. Nada foi mudado.":"This copy goes over the limit of catalogues on this phone. Nothing was changed.","A cópia anterior à reposição está estragada. Nada foi mudado.":"The copy from before the restore is damaged. Nothing was changed.","Não foi possível preparar a cópia. Tenta outra vez.":"The copy could not be prepared. Try again.","O álbum mudou desde que viste a cópia. Revê as quantidades e confirma outra vez.":"The album changed since you saw the copy. Check the quantities and confirm again.","Cópia de":"Copy from",". As coleções ficam assim:":". The collections will be like this:",", igual ao que tens":", the same as you have",", coleção nova neste telemóvel":", new collection on this phone","Repor tudo":"Restore everything","Ainda não há nada para guardar.":"There is nothing to save yet.","Ficheiro":"File","guardado nas transferências.":"saved in your downloads.","Este ficheiro é grande demais para ser uma cópia das coleções.":"This file is too large to be a copy of the collections.","Não foi possível ler o ficheiro. Escolhe-o outra vez.":"The file could not be read. Choose it again.","Cópia completa reposta.":"Full copy restored.","Reposição desfeita: as coleções estão como antes.":"Restore undone: the collections are as they were.","Repuseste uma cópia completa a":"You restored a full copy on","Não há espaço neste telemóvel para repor a cópia. Nada foi mudado.":"There is no space on this phone to restore the copy. Nothing was changed.","Há toques por guardar. A cópia não foi criada nem reposta. Espera que fiquem guardados e tenta outra vez.":"Some taps are not saved yet. The copy was not created or restored. Wait until they are saved and try again.","não existe nesta coleção":"does not exist in this collection","não percebi":"not understood","no máximo 99 de cada vez":"99 at most each time","já tens · fica ×":"you have it · becomes ×","nova":"new","· fica ×":"· becomes ×","abrir":"open","Toca no que procuras.":"Tap what you are looking for.","Escreve os números das cartas.":"Write the numbers of the cards.","(no máximo 99 de cada vez)":"(99 at most each time)","· Não são desta coleção:":"· Not in this collection:","Não encontrei esse nome.":"That name was not found.","Precisas de":"You need","destas:":"of these:","Não precisas de nenhuma destas.":"You do not need any of these.","Pôr estas em “Recebo”":"Put these in “I get”","· tens":"· you have","· não tens":"· you do not have it","· tens 1":"· you have 1","para trocar)":"to swap)","· prometida a":"· promised to","Juntaste uma":"You added one","Tiraste uma":"You removed one",". Podes desfazer no Histórico.":". You can undo it in the History.","Álbum de cartas e cromos, grátis e sem contas:":"Card and sticker album, free and with no accounts:","Este navegador não consegue guardar o teu álbum. Usa a cópia de segurança no Histórico depois de cada alteração.":"This browser cannot save your album. Use the backup copy in the History after each change.","Este telemóvel não está a deixar guardar (pode estar sem espaço). O álbum aparece, mas as alterações não ficam guardadas.":"This phone is not letting the page save (it may be out of space). The album is shown, but changes are not kept.","sem gravar":"not saving","Este link de partilha é o da tua coleção: é para enviares a outra pessoa.":"This sharing link is for your own collection: send it to someone else.","Este link de partilha não está completo. Pede o link ou o código QR outra vez.":"This sharing link is not complete. Ask for the link or the QR code again.","Ídolos 2026-27":"Ídolos 2026-27","A minha coleção":"My collection","atualizado":"up to date","de 314":"of 314","Explorar a comunidade":"Explore the community","O teu álbum. A próxima troca.":"Your album. The next swap.","Biblioteca de coleções":"Collection library","Comunidade":"Community","eventos e novidades":"events and updates","Estás a ver uma coleção partilhada.":"You are looking at a shared collection.","Atualiza-se sozinha.":"It updates by itself.","Nome (só neste telemóvel)":"Name (only on this phone)","Voltar ao meu álbum":"Back to my album","Copiar cópia de segurança":"Copy a backup","Escreve números: 5 10 26x2":"Write numbers: 5 10 26x2","Números das cartas a juntar":"Numbers of the cards to add","As tuas repetidas estão a amarelo. Toca numa para a pôr em":"Your spares are in yellow. Tap one to put it in",". Toca numa carta em falta para a pôr em":". Tap a missing card to put it in","Recebo":"I get","Sair":"Leave","Concluir este álbum":"Finish this album","Enviar":"Send","Agora não":"Not now","Ferramentas":"Tools","Preciso desta?":"Do I need this one?","Números das cartas a verificar, ou o nome de um jogador":"Numbers of the cards to check, or a player's name","Escreve números: 12 45 77-80 S3 AU-2":"Write numbers: 12 45 77-80 S3 AU-2","Adicionar cartas":"Add cards","Fotografa o verso das tuas cartas, até 4 de cada vez numa superfície escura. A página lê cada número no teu telemóvel e confirmas antes de se adicionar alguma coisa. Também podes fotografar a frente de uma carta: escreve o número.":"Take a photo of the back of your cards, up to 4 at a time on a dark surface. The page reads each number on your phone and you check it before anything is added. You can also photograph the front of a card: write the number.","Tirar ou escolher fotografias":"Take or choose photos","Ou escreve números: 5 10 26":"Or write numbers: 5 10 26","Números das cartas a adicionar":"Numbers of the cards to add","Trocar":"Swap","Cara a cara: lê o código QR da outra pessoa ou mostra-lhe o teu. Ou escreve só as cartas que combinaram. Confirma e o teu álbum fica atualizado.":"Face to face: read the other person's QR code or show them yours. Or just write the cards you agreed on. Confirm and your album is up to date.","Ler o código QR do outro":"Read the other person's QR code","Mostrar o meu código QR":"Show my QR code","Código QR da tua lista de trocas":"QR code of your swap list","Colar a lista do outro":"Paste the other person's list","A lista do outro":"The other person's list","Números sem etiqueta são as":"Numbers with no label are their","em falta":"missing","As cartas dele: 5 10 26":"Their cards: 5 10 26","As tuas repetidas: 11 13 17":"Your spares: 11 13 17","Fazer a troca":"Make the swap","Limpar":"Clear","Guarda uma repetida para alguém: sai da tua lista de trocas até a entregares. O nome fica só neste telemóvel.":"Keep a spare for someone: it leaves your swap list until you hand it over. The name stays only on this phone.","Números das repetidas":"Numbers of the spares","Números das repetidas a prometer":"Numbers of the spares to promise","A quem?":"Who for?","Nome da pessoa":"Name of the person","Prometer":"Promise","A minha lista de trocas":"My swap list","As tuas repetidas e as cartas que ainda te faltam. Copia, envia para uma conversa ou grupo do WhatsApp, ou mostra o código QR para um amigo ler.":"Your spares and the cards you are still missing. Copy it, send it to a WhatsApp chat or group, or show the QR code for a friend to read.","Lista de trocas":"Swap list","Língua das mensagens":"Language of the messages","Mostrar código QR":"Show QR code","Partilhar com a família":"Share with the family","Quem tiver o link vê a tua coleção sempre atualizada, mas não a pode mudar. Só ficam guardados os números das cartas, sem nomes nem fotografias.":"Anyone with the link sees your collection always up to date, but cannot change it. Only the card numbers are stored, with no names or photos.","Cópia de segurança e histórico":"Backup and history","Todas as coleções, num ficheiro":"All collections, in one file","Leva quantidades, histórico, coleções que criaste e cartas prometidas (com os nomes). O link de partilha não vai: noutro telemóvel, cria um novo.":"It takes quantities, history, collections you created and promised cards (with the names). The sharing link does not go: on another phone, create a new one.","Guardar tudo":"Save everything","Repor de um ficheiro":"Restore from a file","Só esta coleção, numa mensagem":"Only this collection, in a message","Cópia do teu álbum":"Copy of your album","Repor uma mensagem":"Restore a message","Cola aqui a cópia. O álbum fica igual a ela, sem somar nada. Primeiro vês as diferenças; depois confirmas.":"Paste the copy here. The album becomes the same as the copy; nothing is added on top. First you see the differences; then you confirm.","Cópia a repor":"Copy to restore","Ver diferenças":"See differences","O que mudou no álbum":"What changed in the album","Instalar e enviar a app":"Install and send the app","Pôr no ecrã principal":"Put it on the home screen","Estás a ver a página dentro de outra aplicação. Abre-a primeiro no navegador (menu":"You are looking at the page inside another app. Open it in the browser first (menu","ou":"or",", abrir no navegador), senão o álbum fica só aqui dentro.":", open in browser), or the album stays only in here.","Android (Chrome):":"Android (Chrome):","toca em":"tap",", em cima à direita, e em":", at the top right, and","Adicionar ao ecrã principal":"Add to home screen","Instalar app":"Install app","iPhone (Safari):":"iPhone (Safari):","Partilhar":"Share","(o quadrado com a seta) e em":"(the square with the arrow) and",". Faz isto antes de juntar cartas: o álbum aberto pelo ícone é separado do álbum do Safari.":". Do this before you add cards: the album opened from the icon is separate from the one in Safari.","Enviar a app a outra pessoa":"Send the app to someone else","Cada pessoa começa com um álbum vazio, só dela. Não vê o teu.":"Each person starts with an empty album of their own. They do not see yours.","Copiar link":"Copy link","Ações rápidas":"Quick actions","Preciso?":"Need it?","As tuas coleções":"Your collections","Fechar":"Close","Explorar outras coleções":"Explore other collections","Explorar eventos e novidades":"Explore events and updates","Importar catálogo":"Import a catalogue","Códigos impressos, nomes e secções de uma coleção num ficheiro JSON. As quantidades continuam guardadas no teu álbum.":"Printed codes, names and sections of a collection in a JSON file. Quantities are still kept in your album.","Descarregar modelo fictício":"Download a made-up template","Escolher catálogo JSON":"Choose a JSON catalogue","Na caixa de códigos, espaços e vírgulas separam quando não há dúvida. Para códigos com separadores, usa aspas e ponto e vírgula como no exemplo da coleção.":"In the code box, spaces and commas separate codes when there is no doubt. For codes with separators, use quotation marks and semicolons as in the collection's example.","Nome da coleção":"Name of the collection","Liga 2025-26":"League 2025-26","Último número":"Last number","São cartas ou cromos?":"Cards or stickers?","Cartas":"Cards","Cromos":"Stickers","Fotografia da carta":"Photo of the card","Juntar uma":"Add one","Não oficial · Privacidade e licenças":"Unofficial · Privacy and licences","Não oficial · sem ligação à Panini, à Liga Portugal, à FIFA, ao Sindicato dos Jogadores, a federações, a clubes ou a jogadores.":"Unofficial · not connected to Panini, Liga Portugal, FIFA, the players' union, federations, clubs or players.","O teu álbum fica guardado só neste telemóvel. Se o partilhares com a família, só os números das cartas e as quantidades vão para o servidor desta página. Não há contas, nomes nem anúncios.":"Your album is kept only on this phone. If you share it with the family, only the card numbers and the quantities go to this page's server. There are no accounts, names or adverts.","Licenças: tesseract.js (Apache-2.0), qrcode-generator (MIT), jsQR (Apache-2.0) — nos ficheiros da página.":"Licences: tesseract.js (Apache-2.0), qrcode-generator (MIT), jsQR (Apache-2.0) — in the page's files.","Repetidas: 12, 45, 77-80 Faltam: 1-4, 132":"Spares: 12, 45, 77-80\nMissing: 1-4, 132","Mundial 2026":"World Cup 2026","Escreve: POR 5 10x2 BRA 3":"Write: POR 5 10x2 BRA 3","Repetidas: POR 5, 10 · BRA 3 Faltam: ARG 1-4 · 00":"Spares: POR 5, 10 · BRA 3\nMissing: ARG 1-4 · 00","Cartas numeradas":"Numbered cards","Cartas especiais":"Special cards","Power":"Power","Autógrafos":"Autographs","só se troca por outro autógrafo":"only swapped for another autograph","Especiais do Mundial":"World Cup specials","México":"Mexico","África do Sul":"South Africa","Coreia do Sul":"South Korea","Chéquia":"Czechia","Canadá":"Canada","Bósnia e Herzegovina":"Bosnia and Herzegovina","Catar":"Qatar","Suíça":"Switzerland","Brasil":"Brazil","Marrocos":"Morocco","Haiti":"Haiti","Escócia":"Scotland","Estados Unidos":"United States","Paraguai":"Paraguay","Austrália":"Australia","Turquia":"Türkiye","Alemanha":"Germany","Curaçau":"Curaçao","Costa do Marfim":"Ivory Coast","Equador":"Ecuador","Países Baixos":"Netherlands","Japão":"Japan","Suécia":"Sweden","Tunísia":"Tunisia","Bélgica":"Belgium","Egito":"Egypt","Irão":"Iran","Nova Zelândia":"New Zealand","Espanha":"Spain","Cabo Verde":"Cape Verde","Arábia Saudita":"Saudi Arabia","Uruguai":"Uruguay","França":"France","Senegal":"Senegal","Iraque":"Iraq","Noruega":"Norway","Argentina":"Argentina","Argélia":"Algeria","Áustria":"Austria","Jordânia":"Jordan","Portugal":"Portugal","RD Congo":"DR Congo","Usbequistão":"Uzbekistan","Colômbia":"Colombia","Inglaterra":"England","Croácia":"Croatia","Gana":"Ghana","Panamá":"Panama","Todos os cromos":"All the stickers","Todas as cartas":"All the cards","opcional":"optional","Deixaste de partilhar. O link antigo já não mostra cartas.":"You stopped sharing. The old link no longer shows any cards.","Isto é uma cópia de segurança: confirma em Repor uma cópia, para não somar cartas.":"This is a backup copy: confirm it under Restore a copy, so that no cards are added on top.","Juntadas:":"Added:","Não é possível desfazer: entretanto já trocaste":"It cannot be undone: you have since swapped","Não é possível desfazer: prometeste":"It cannot be undone: you promised","tens":"you have it","falta":"missing","precisas":"you need it","Emblema":"Club badge"};
+let LANGUAGE = "pt";
+const locale = () => (LANGUAGE === "en" ? "en-GB" : "pt-PT");
+// A copy of the app can start in one language (CONFIG.language); otherwise it follows the phone.
+const phoneLanguages = () => (typeof CONFIG === "object" && ["pt", "en"].includes(CONFIG.language) ? [CONFIG.language] : navigator.languages || [navigator.language]);
+const inEnglish = new Map();
+const englishOf = (text) => text.replace(/\S(?:[\s\S]*\S)?/, (words) => ENGLISH[words.replace(/\s+/g, " ")] ?? words);
+function L(text) {
+  if (LANGUAGE !== "en") return text;
+  if (!inEnglish.has(text)) inEnglish.set(text, String(text).replace(/^[^<>]*>|<[^>]*(?:>|$)|[^<]+/g, (piece) => /^<|>$|="/.test(piece)
+    ? piece.replace(/((?:aria-label|placeholder|title|alt)=")([^"]*)/g, (all, name, words) => name + englishOf(words)) : englishOf(piece)));
+  return inEnglish.get(text);
+}
+
+const titleOf = (c) => (c.own || c.catalogue ? c.title : L(c.title));      // names given by a person or a catalogue stay as they are
+
 // ---- Small helpers used everywhere ----
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -977,12 +999,15 @@ const plural = (n, one, many) => n + " " + (n === 1 ? one : many);
 const countOf = (codes) => codes.reduce((m, c) => ((m[c] = (m[c] || 0) + 1), m), {});
 const sumOf = (counts) => Object.values(counts).reduce((a, n) => a + n, 0);
 const sameCounts = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
+let savedState = "";                                       // beside the title: "guardado neste telemóvel", "por guardar" …
+const showState = (text) => { savedState = text; $("updated").textContent = L(text); };
 const waLink = (text) => "https://wa.me/?text=" + encodeURIComponent(text);
-const say = (text) => { $("live").textContent = text; };
-const shortTime = (when) => { const d = new Date(when); return isNaN(d) ? "" : d.toLocaleString("pt-PT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); };
+let said = "";
+const say = (text) => { said = text; $("live").textContent = L(text); };
+const shortTime = (when) => { const d = new Date(when); return isNaN(d) ? "" : d.toLocaleString(locale(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); };
 async function copyText(text, status) {
-  try { await navigator.clipboard.writeText(text); status.textContent = "Copiado."; return true; }
-  catch (e) { status.textContent = "Seleciona o texto e copia-o."; return false; }
+  try { await navigator.clipboard.writeText(text); status.textContent = L("Copiado."); return true; }
+  catch (e) { status.textContent = L("Seleciona o texto e copia-o."); return false; }
 }
 // Reading the phone's storage never stops the page: a missing or damaged entry gives `empty`.
 const readJson = (key, empty) => { try { return JSON.parse(localStorage.getItem(key)) ?? empty; } catch (e) { return empty; } };
@@ -990,7 +1015,16 @@ const tryWrite = (key, value) => { try { localStorage.setItem(key, JSON.stringif
 
 // ---- What changes between the copies of the app. Filled in by construir.py ----
 // storeKey: where the Ídolos album is kept on the phone (never change it in a copy already in use). sync: sharing with the family.
-const CONFIG = { storeKey: "idolos-album", sync: false };
+// language: "auto" follows the phone until a language is chosen; "pt" or "en" starts there. photos: own photographs of the cards.
+const CONFIG = { storeKey: "idolos-album", sync: false, language: "auto", photos: true };
+// The language of the page: the one chosen before, or the first of the phone's languages that the app speaks, or English.
+LANGUAGE = (() => {
+  try { const saved = localStorage.getItem(LANGUAGE_KEY); if (saved === "pt" || saved === "en") return saved; } catch (_) { /* reading may be blocked */ }
+  if (typeof navigator !== "object") return "pt";
+  const known = phoneLanguages().filter((tag) => typeof tag === "string").map((tag) => tag.toLowerCase().split(/[-_]/)[0]);
+  if (!known.length) return "pt";
+  return known.find((x) => x === "pt" || x === "en") || "en";
+})();
 
 // ---- A set of plain numbers (Ídolos, and the collections added by hand) ----
 // Every kind of set gives the same few things, so the rest of the page never asks which kind it has:
@@ -1073,6 +1107,7 @@ function leftovers(text, tokens) {
 // Image references are retained as supplied metadata; this edition does not load them.
 const Catalogues = (() => {
   "use strict";
+  const say = (text) => (typeof L === "function" ? L(text) : text);         // this part also works on its own
   const KEY = "colecoes-catalogos-v1";
   const MAX_BYTES = 2 * 1024 * 1024, MAX_CARDS = 5000, MAX_CATALOGUES = 100;
   const ID = /^cat_[a-z0-9]{6,48}$/;
@@ -1382,7 +1417,7 @@ const Catalogues = (() => {
       out.push({ code, count: Math.min(maximum, count) });
     };
     if (!raw) return { entries: out, unknown, cut };
-    if (raw.length > MAX_BYTES) return { entries: [], unknown: ["texto demasiado longo"], cut: true };
+    if (raw.length > MAX_BYTES) return { entries: [], unknown: [say("texto demasiado longo")], cut: true };
     // Quoted/list syntax has precedence so every printable raw code can be
     // round-tripped, even when another code literally contains quote marks.
     const entire = raw.startsWith('"') || raw.startsWith("[") ? null : r.resolve(raw);
@@ -1392,7 +1427,7 @@ const Catalogues = (() => {
       try {
         const a = JSON.parse(raw);
         if (Array.isArray(a) && a.length <= MAX_CARDS * 2) {
-          for (const item of a) typeof item === "string" ? put(item, 1) : record(item) && typeof item.code === "string" ? put(item.code, item.count) : unknown.push("entrada inválida");
+          for (const item of a) typeof item === "string" ? put(item, 1) : record(item) && typeof item.code === "string" ? put(item.code, item.count) : unknown.push(say("entrada inválida"));
           return { entries: out, unknown, cut };
         }
       } catch (_) {}
@@ -1408,7 +1443,7 @@ const Catalogues = (() => {
       else chunk += char;
     }
     chunks.push(chunk);
-    if (quoted) return { entries: [], unknown: ["aspas por fechar"], cut: false };
+    if (quoted) return { entries: [], unknown: [say("aspas por fechar")], cut: false };
     for (let part of chunks) {
       part = part.trim(); if (!part) continue;
       if (part === col.title && chunks.length > 1) continue;
@@ -1420,7 +1455,7 @@ const Catalogues = (() => {
       if (afterHeader) { put(afterHeader, 1); continue; }
       const parsed = naturalEntries(col, part);
       if (parsed.entries.length) parsed.entries.forEach(({ code, count }) => put(code, count));
-      else unknown.push(parsed.ambiguous ? part + " — separação ambígua; separa os códigos com ponto e vírgula ou usa aspas" : part);
+      else unknown.push(parsed.ambiguous ? part + say(" — separação ambígua; separa os códigos com ponto e vírgula ou usa aspas") : part);
     }
     return { entries: out, unknown, cut };
   }
@@ -1439,7 +1474,7 @@ const Catalogues = (() => {
   }
   function readCopyBody(col, text) {
     const parsed = entries(col, text, 9999), target = Object.create(null), bad = parsed.unknown.slice();
-    for (const { code, count } of parsed.entries) { target[code] = (target[code] || 0) + count; if (target[code] > 9999) bad.push(code + ": quantidade superior a 9999"); }
+    for (const { code, count } of parsed.entries) { target[code] = (target[code] || 0) + count; if (target[code] > 9999) bad.push(code + say(": quantidade superior a 9999")); }
     return { target, bad };
   }
   function readFriend(col, text, fallback) {
@@ -1499,6 +1534,8 @@ const CLUB_COLOURS = { "Sporting CP": "#0a7a43 #fff", "Porto": "#1b4fa0 #fff", "
 
 // ---- The World Cup 2026 set: 980 stickers, each identified as printed: team code and number ("POR 5"), plus "00" and "FWC 1-19" ----
 // Gives the same things as numberSet (see there), and also: grouped (a list of teams that open one by one) and teams.
+// Team -> the names on its stickers, in order. Empty here: a private copy can bring its own list (see construir.py).
+const WORLD_CUP_NAMES = Object.freeze({});
 function worldCupSet() {
   // code, name, group, colours, flag, other ways people write it
   const TEAMS = [
@@ -1522,7 +1559,7 @@ function worldCupSet() {
   const ORDER = new Map(SECTIONS.flatMap((s) => s.codes).map((c, i) => [c, i]));
   // ---- Reading typed or pasted codes. The team is written once and holds for the numbers after it: "POR 1 5 10x2 BRA 3" ----
   const TEAM_IDS = new Set(SECTIONS.map((s) => s.id)), IDS = [...TEAM_IDS].join("|");
-  const ALIASES = TEAMS.flatMap((t) => [plain(t.name), ...t.also].filter((a) => a !== t.code).map((a) => [a, t.code]))
+  const ALIASES = TEAMS.flatMap((t) => [plain(t.name), ...(ENGLISH[t.name] ? [plain(ENGLISH[t.name])] : []), ...t.also].filter((a) => a !== t.code).map((a) => [a, t.code]))
     .concat([["ESPECIAIS DO MUNDIAL", "FWC"], ["ESPECIAIS", "FWC"], ["ESPECIAL", "FWC"]]).sort((a, b) => b[0].length - a[0].length);
   const ALIAS_OF = new Map(ALIASES);
   const ALIAS_RE = new RegExp("(?<![A-Z0-9])(" + ALIASES.map(([a]) => a.replace(/[^A-Z ]/g, "\\$&")).join("|") + ")(?![A-Z])", "g");
@@ -1607,7 +1644,8 @@ function worldCupSet() {
   // Optional local photographs, independent of names, quantities and the printed codes.
   // The public repository does not distribute the photograph pack.
   const frontBundles = { collection: "mundial26", version: "2026-12-31", base: "assets/wc26-bundles/" };
-  return { sections: SECTIONS, grouped: true, teams: Object.fromEntries(TEAMS.map((t) => [t.code, t])), frontBundles, readCodes, text, ranges, readCopyBody, codeLike: /^[A-Z]{2,} \d+(-\d+)?$/ };
+  const named = SECTIONS.flatMap((s) => (WORLD_CUP_NAMES[s.id] || []).map((name, i) => [s.codes[i], { name }]));
+  return { sections: SECTIONS, grouped: true, cards: named.length ? Object.fromEntries(named) : undefined, teams: Object.fromEntries(TEAMS.map((t) => [t.code, t])), frontBundles, readCodes, text, ranges, readCopyBody, codeLike: /^[A-Z]{2,} \d+(-\d+)?$/ };
 }
 // A text that starts with a team and a number: only this collection writes codes that way.
 const WORLD_CUP_CODE = new RegExp("^\\s*(" + worldCupSet().sections.map((s) => s.id).join("|") + ")[ .:-]*\\d");
@@ -1681,7 +1719,9 @@ const MALE = [[/\bA tua carta está escondida\b/g, "O teu cromo está escondido"
   [/\bprometidas\b/gi, "prometidos"], [/\bprometida\b/gi, "prometido"], [/\brepetidas\b/gi, "repetidos"], [/\brepetida\b/gi, "repetido"], [/\bnovas\b/gi, "novos"], [/\bnova\b/gi, "novo"], [/\bdestas\b/gi, "destes"], [/\bdesta\?/gi, "deste?"], [/\bestas\b/gi, "estes"], [/\bNenhuma\b/g, "Nenhum"], [/\bnenhuma\b/g, "nenhum"], [/\bencontradas\b/g, "encontrados"], [/\bencontrada\b/g, "encontrado"], [/\bescritas\b/g, "escritos"], [/\bEscrita\b/g, "Escrito"],
   [/\bJuntadas\b/g, "Juntados"], [/\bjuntadas\b/g, "juntados"], [/\bAdicionadas\b/g, "Adicionados"], [/\badicionadas\b/g, "adicionados"], [/\bRetiradas\b/g, "Retirados"], [/\bretiradas\b/g, "retirados"], [/\bmarcadas\b/g, "marcados"], [/\bmarcada\b/g, "marcado"], [/\bTodas\b/g, "Todos"], [/\bescondidas\b/g, "escondidos"], [/\bda (?=cromo)/g, "do "], [/\bdas (?=cromos)/g, "dos "], [/\bna (?=cromo)/g, "no "], [/\bnas (?=cromos)/g, "nos "], [/\bnuma (?=cromo|repetid)/g, "num "], [/\ba (?=cromo)/g, "o "], [/\besta (?=cromo)/g, "este "], [/\bdesta (?=cromo)/g, "deste "], [/\boutra (?=cromo)/g, "outro "]];
 const caseLike = (from, to) => /^[A-ZÀ-Ý]/.test(from) ? to[0].toUpperCase() + to.slice(1) : to;
-const W = COL.word !== "cromo" ? (s) => s : (s) => MALE.reduce((x, [re, to]) => x.replace(re, (...a) => { const v = typeof to === "function" ? to(a[0]) : to.replace("$1", a[1]); return caseLike(a[0], v); }), s);
+const inPortuguese = COL.word !== "cromo" ? (s) => s : (s) => MALE.reduce((x, [re, to]) => x.replace(re, (...a) => { const v = typeof to === "function" ? to(a[0]) : to.replace("$1", a[1]); return caseLike(a[0], v); }), s);
+const inOurWords = (s) => (COL.word !== "cromo" ? L(s) : L(s).replace(/\bcard(s?)\b/g, "sticker$1").replace(/\bCard(s?)\b/g, "Sticker$1"));
+const W = (s) => (LANGUAGE === "en" ? inOurWords(s) : inPortuguese(s));
 
 // ---- Advanced writes: one lock for promises, catalogue changes and complete restores ----
 // Ordinary tap saves keep their synchronous path. This lock does not serialize every legacy writer.
@@ -1696,7 +1736,7 @@ let collectionWriteRecovered = false;
 const collectionWriteMessage = (fallback = "") => collectionWriteProblem === WRITE_FAILED && fallback ? fallback : collectionWriteProblem || fallback;
 function writeProblem(message) {
   collectionWriteProblem = message;
-  if (message === WRITE_RECOVERY || message === WRITE_RELOAD) { canSave = false; $("updated").textContent = message === WRITE_RECOVERY ? "recuperação pendente" : "reabrir página"; }
+  if (message === WRITE_RECOVERY || message === WRITE_RELOAD) { canSave = false; showState(message === WRITE_RECOVERY ? "recuperação pendente" : "reabrir página"); }
   say(message); return false;
 }
 const putStoredEntry = (key, value) => value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value);
@@ -1843,7 +1883,7 @@ function readStoredMoves() {
   return raw.filter((m) => m && typeof m === "object");
 }
 let damaged = false;
-function showDamaged() { damaged = true; canSave = false; say(DAMAGED); $("updated").textContent = "dados danificados"; }
+function showDamaged() { damaged = true; canSave = false; say(DAMAGED); showState("dados danificados"); }
 // A save that failed is tried again by the page itself, and the header says "por guardar" until it works.
 let unsaved = false, retryTimer = null, retryWait = 3000;
 // Optional views also need the final status after an asynchronous retry resumes.
@@ -1854,12 +1894,12 @@ function notifySaveState() {
   }
 }
 function markUnsaved() {
-  unsaved = true; $("updated").textContent = "por guardar";
+  unsaved = true; showState("por guardar");
   say("Não ficou guardado. A página vai tentar outra vez sozinha.");
   clearTimeout(retryTimer); retryTimer = setTimeout(flushTaps, retryWait); retryWait = Math.min(retryWait * 2, 30000);
   notifySaveState();
 }
-function markSaved() { if (!unsaved) return; unsaved = false; retryWait = 3000; clearTimeout(retryTimer); $("updated").textContent = "guardado neste telemóvel"; notifySaveState(); }
+function markSaved() { if (!unsaved) return; unsaved = false; retryWait = 3000; clearTimeout(retryTimer); showState("guardado neste telemóvel"); notifySaveState(); }
 function mergeMoves(a, b) {
   const keyed = (list) => { const seen = new Map(); return list.map((m) => { const k = m.id ? "i" + m.id : "t" + JSON.stringify(m); const n = (seen.get(k) || 0) + 1; seen.set(k, n); return [k + "#" + n, m]; }); };
   const out = new Map();
@@ -1912,8 +1952,8 @@ async function undoMove(id) {
   if (!loadPromises()) { say(promiseReadProblem); return; }
   const after = tally(MOVES.filter((x) => x.id !== id)), added = Object.keys(qty(m.add));
   const short = added.filter((c) => (after[c] || 0) < 0), promised = added.filter((c) => promisedOf(c) > Math.max(0, (after[c] || 0) - 1));
-  if (short.length) { say("Não é possível desfazer: entretanto já trocaste " + short.join(", ") + "."); return; }
-  if (promised.length) { say(W("Não é possível desfazer: prometeste ") + promised.join(", ") + ". Tira primeiro a promessa, em Trocar."); return; }
+  if (short.length) { say(L("Não é possível desfazer: entretanto já trocaste ") + short.join(", ") + "."); return; }
+  if (promised.length) { say(W("Não é possível desfazer: prometeste ") + promised.join(", ") + L(". Tira primeiro a promessa, em Trocar.")); return; }
   try { MOVES = writeMoves(baseMoves().map((x) => x.id === id ? { ...x, undone: true } : x)); }
   catch (e) { say("Não foi possível desfazer. Tenta outra vez."); return; }
   applyMoves(); render(); say("Desfeito.");
@@ -2067,7 +2107,8 @@ function createBundlePictures(config, sections, onChange, isVisible = () => true
 // the card is drawn as its number on the colours of the club or team: no crest, logo or photograph.
 const FRONTS = "assets/idolos-fronts/", FRONTS_OFF = "idolos-fronts-off";
 const cardInfo = (c) => SET.cards?.[c] || null;                          // { name, club, file }
-const cardLabel = (c) => { const f = cardInfo(c); return f ? [f.name, f.club].filter(Boolean).join(" · ") : ""; };
+const nameOf = (f) => L(f.name);               // only names such as "Emblema" have an English of their own
+const cardLabel = (c) => { const f = cardInfo(c); return f ? [nameOf(f), f.club].filter(Boolean).join(" · ") : ""; };
 const pictures = new Map();              // code -> { tries, url, failed }, only for pictures that failed at least once
 let picturesDown = false;                // this site does not have the pictures; remembered for a day, so the next visits do not ask again
 let pictureRound = 0, pictureProbe = null;
@@ -2167,8 +2208,8 @@ function cardMarkup(c, n) {
     (pic ? '<img data-card-front="' + esc(c) + '" src="' + esc(pic) + '" alt="" loading="lazy" decoding="async" width="143" height="200">' : "") +
     '<span class="front-fallback front-drawn"' + (pic ? " hidden" : "") + ' style="' + cardColours(c) + '" aria-hidden="true">' + drawnCard(c) + "</span></span>" +
     (SET.cards || SET.frontBundles ? '<span class="front-caption"><span class="front-code">' + esc(c) + "</span>" +
-      (f ? '<strong class="front-player" style="--len:' + longestWord(f.name) + '">' + esc(f.name) + "</strong>" + (f.club ? '<span class="front-club">' + esc(f.club) + "</span>" : "") : "") + "</span>" : "") +
-    '<span class="front-state" aria-hidden="true">' + (n ? "Tenho" : "Falta") + "</span>";
+      (f ? '<strong class="front-player" style="--len:' + longestWord(nameOf(f)) + '">' + esc(nameOf(f)) + "</strong>" + (f.club ? '<span class="front-club">' + esc(f.club) + "</span>" : "") : "") + "</span>" : "") +
+    '<span class="front-state" aria-hidden="true">' + (n ? L("Tenho") : L("Falta")) + "</span>";
 }
 $("sections").addEventListener("load", (e) => { const c = e.target.dataset?.cardFront; if (c) pictureLoaded(e.target, c); }, true);
 $("sections").addEventListener("error", (e) => {
@@ -2185,16 +2226,16 @@ const textOutsideCodes = (text) => String(text).replace(/"(?:[^"\\]|\\.)*"/g, (p
 // Text that belongs to another collection is never read as numbers of this one.
 function otherCollection(text) {
   if (SET.exactCode?.(String(text).trim())) return "";
-  const t = plain(text), marks = [...plain(textOutsideCodes(text)).matchAll(/([A-Z0-9]+)-(?:TROCA|LISTA|COPIA)\b/g)], go = " Muda de coleção no título, em cima.";
-  if (marks.length) return marks.every((m) => m[1] + "-TROCA" === COL.mark) ? "" : "Isto é de outra coleção ou revisão." + go;
+  const t = plain(text), marks = [...plain(textOutsideCodes(text)).matchAll(/([A-Z0-9]+)-(?:TROCA|LISTA|COPIA)\b/g)], go = L(" Muda de coleção no título, em cima.");
+  if (marks.length) return marks.every((m) => m[1] + "-TROCA" === COL.mark) ? "" : L("Isto é de outra coleção ou revisão.") + go;
   // A whole valid input in the open catalogue wins over title/team guesses.
   // Explicit receipt/list identifiers above still identify their own edition.
   if (SET.acceptsInput?.(text)) return "";
-  if (COL.catalogue && /c[oó]pia\s*:/i.test(textOutsideCodes(text))) return "Esta cópia precisa do identificador e da revisão do catálogo. Usa a mensagem completa ou a cópia completa das coleções.";
+  if (COL.catalogue && /c[oó]pia\s*:/i.test(textOutsideCodes(text))) return L("Esta cópia precisa do identificador e da revisão do catálogo. Usa a mensagem completa ou a cópia completa das coleções.");
   const titled = (c) => { const n = plain(c.title); return /[A-Z]/.test(n) && new RegExp("(^|[^A-Z0-9])" + n.replace(/[^A-Z0-9 ]/g, "\\$&") + "\\s*(·|\\n|$)").test(t); };
   if (titled(COL)) return "";
   const other = collections().find((c) => c.id !== COL.id && titled(c)) || (!SET.grouped && WORLD_CUP_CODE.test(t) && BUILT_IN[1]);   // "POR 15"
-  return other ? "Isto é da coleção " + other.title + "." + go : "";
+  return other ? L("Isto é da coleção ") + titleOf(other) + "." + go : "";
 }
 // The list inside a QR code. Ídolos keeps the plain text, that any camera can read; the others use one bit per card
 // for "missing" and one for "spare", so 980 stickers fit in a small code.
@@ -2277,11 +2318,11 @@ function readReceipt(text) {
       const body = raw.replace(/^[^:]*:/, " ");
       if (/^\s*(?:nada|nothing|none|nenhuma|-)\s*$/i.test(body)) continue;
       const r = readCodes(body, true);
-      if (COL.catalogue && (r.unknown.length || r.cut)) return { refuse: "O recibo contém códigos ou quantidades que não pertencem a este catálogo. Confirma a edição e a revisão nos dois telemóveis." };
+      if (COL.catalogue && (r.unknown.length || r.cut)) return { refuse: L("O recibo contém códigos ou quantidades que não pertencem a este catálogo. Confirma a edição e a revisão nos dois telemóveis.") };
       out[side].push(...r.codes);
     }
   }
-  if (COL.catalogue && (out.get.length > 200 || out.give.length > 200)) return { refuse: "Este recibo é demasiado grande. Divide a troca em entregas de até 200 exemplares de cada lado." };
+  if (COL.catalogue && (out.get.length > 200 || out.give.length > 200)) return { refuse: L("Este recibo é demasiado grande. Divide a troca em entregas de até 200 exemplares de cada lado.") };
   return { get: out.get.slice(0, 200), give: out.give.slice(0, 200) };   // no real swap is bigger; a made-up code cannot flood the page
 }
 // The same swap already saved on this phone in the last day (the other phone's receipt read back, or read twice).
@@ -2384,15 +2425,15 @@ function remainingPromises(list, who, counts) {
 const endPromise = (who, counts) => updatePromises((list) => remainingPromises(list, who, counts));
 function renderPromises() {
   if (promiseReadProblem) {
-    $("promised").querySelector("summary").textContent = W("Prometidas") + " (por verificar)";
+    $("promised").querySelector("summary").textContent = W("Prometidas") + L(" (por verificar)");
     $("pmsg").textContent = promiseReadProblem; $("plist").innerHTML = ""; return;
   }
   if ($("pmsg").textContent === PROMISE_READ_FAILED) $("pmsg").textContent = "";
   const people = [...new Set(PROMISES.map((p) => p.who))];
   $("promised").querySelector("summary").textContent = W("Prometidas") + (PROMISES.length ? " (" + PROMISES.reduce((n, p) => n + p.n, 0) + ")" : "");
   $("plist").innerHTML = people.map((who) => '<li><b>' + esc(who) + '</b><div class="chips">' +
-    PROMISES.filter((p) => p.who === who).sort((a, b) => byOrder(a.code, b.code)).map((p) => '<button type="button" class="chip" data-code="' + esc(p.code) + '" data-who="' + esc(who) + '" aria-label="' + esc(W("Tirar a promessa da ") + p.code + " a " + who) + '"><b>' + esc(p.code) + "</b>" + (p.n > 1 ? "×" + p.n + " · " : "") + "tirar</button>").join("") +
-    '</div><div class="row"><button type="button" class="alt" data-swap="' + esc(who) + '">Trocar com ' + esc(who) + "</button></div></li>").join("");
+    PROMISES.filter((p) => p.who === who).sort((a, b) => byOrder(a.code, b.code)).map((p) => '<button type="button" class="chip" data-code="' + esc(p.code) + '" data-who="' + esc(who) + '" aria-label="' + esc(W("Tirar a promessa da ") + p.code + " a " + who) + '"><b>' + esc(p.code) + "</b>" + (p.n > 1 ? "×" + p.n + " · " : "") + L("tirar</button>")).join("") +
+    '</div><div class="row"><button type="button" class="alt" data-swap="' + esc(who) + L('">Trocar com ') + esc(who) + "</button></div></li>").join("");
 }
 let promiseFormBusy = false;
 $("pform").addEventListener("submit", async (e) => {
@@ -2401,9 +2442,9 @@ $("pform").addEventListener("submit", async (e) => {
   const submittedCodes = $("pcodes").value, submittedWho = $("pwho").value;
   const r = readCodes(submittedCodes, true), who = submittedWho.trim().replace(/\s+/g, " ").slice(0, 30), want = countOf(r.codes);
   const tell = (text) => { $("pmsg").textContent = text; };
-  if (r.unknown.length) return tell("Não são desta coleção: " + r.unknown.join(", ") + ".");
+  if (r.unknown.length) return tell(L("Não são desta coleção: ") + r.unknown.join(", ") + ".");
   if (!r.codes.length) return tell(W("Escreve os números das repetidas."));
-  if (!who) return tell("Escreve o nome da pessoa.");
+  if (!who) return tell(L("Escreve o nome da pessoa."));
   const submit = $("pform").querySelector('[type="submit"]'), wasDisabled = submit ? submit.disabled : false;
   // Claim this intention before updatePromises can yield while settling taps or waiting for the writer lock.
   promiseFormBusy = true;
@@ -2416,7 +2457,7 @@ $("pform").addEventListener("submit", async (e) => {
       const next = list.map((p) => { const n = p.who === who ? remaining[p.code] || 0 : 0; if (n) delete remaining[p.code]; return { ...p, n: p.n + n }; });
       return [...next, ...Object.entries(remaining).map(([code, n]) => ({ who, code, n }))];
     });
-    if (!saved) { if (promiseReadProblem) tell(promiseReadProblem); else if (collectionWriteMessage()) tell(collectionWriteMessage()); return; }
+    if (!saved) { if (promiseReadProblem) tell(L(promiseReadProblem)); else if (collectionWriteMessage()) tell(L(collectionWriteMessage())); return; }
     // Typing the next promise while this one saves must not discard that new draft.
     if ($("pcodes").value === submittedCodes && $("pwho").value === submittedWho) $("pcodes").value = "";
     tell("");
@@ -2481,14 +2522,14 @@ function renderTrade() {
   offer.give = [...f.needs].filter((c) => freeSpares(c) > 0).sort(autosLast);
   const cards = (codes) => codes.filter((c) => !isAuto(c)).length, fair = Math.min(cards(offer.get), cards(offer.give));
   const note = !f.needs.size ? W("A lista do outro não tem cartas em falta, por isso só aparece o que podes receber.")
-    : !cards(offer.get) && !cards(offer.give) ? "Ainda não há troca possível entre vocês."
-    : "Troca justa: " + fair + " por " + fair + W(". Toca nas cartas para as pôr na troca abaixo.");
-  const chips = (side) => offer[side].length ? '<div class="chips">' + offer[side].map((c) => '<button type="button" class="chip" data-' + side + '="' + esc(c) + '" aria-pressed="' + inDeal(side, c) + '"><b>' + esc(c) + "</b>" + (isAuto(c) ? "autógrafo" : "") + "</button>").join("") + "</div>" : W('<p class="muted">Nenhuma</p>');
-  $("tout").innerHTML = '<p class="muted">Lido da lista do outro: ' + plural(f.spares.size, W("repetida"), W("repetidas")) + ", " + f.needs.size + " em falta." +
-    (f.unknown.length ? " Não são desta coleção: " + esc(f.unknown.join(", ")) + "." : "") + "</p>" +
-    '<div class="two"><div class="get"><span>Podes receber</span><span class="n">' + offer.get.length + "</span>" + chips("get") + "</div>" +
-    '<div><span>Podes dar</span><span class="n">' + offer.give.length + "</span>" + (f.needs.size ? chips("give") : '<p class="muted">À espera da lista do que lhe falta</p>') + "</div></div>" +
-    '<p class="sum">' + note + "</p>" + ([...offer.get, ...offer.give].some(isAuto) ? '<p class="muted">Os autógrafos só se trocam por outro autógrafo.</p>' : "") +
+    : !cards(offer.get) && !cards(offer.give) ? L("Ainda não há troca possível entre vocês.")
+    : L("Troca justa: ") + fair + L(" por ") + fair + W(". Toca nas cartas para as pôr na troca abaixo.");
+  const chips = (side) => offer[side].length ? '<div class="chips">' + offer[side].map((c) => '<button type="button" class="chip" data-' + side + '="' + esc(c) + '" aria-pressed="' + inDeal(side, c) + '"><b>' + esc(c) + "</b>" + (isAuto(c) ? L("autógrafo") : "") + "</button>").join("") + "</div>" : W('<p class="muted">Nenhuma</p>');
+  $("tout").innerHTML = L('<p class="muted">Lido da lista do outro: ') + plural(f.spares.size, W("repetida"), W("repetidas")) + ", " + f.needs.size + L(" em falta.") +
+    (f.unknown.length ? L(" Não são desta coleção: ") + esc(f.unknown.join(", ")) + "." : "") + "</p>" +
+    L('<div class="two"><div class="get"><span>Podes receber</span><span class="n">') + offer.get.length + "</span>" + chips("get") + "</div>" +
+    L('<div><span>Podes dar</span><span class="n">') + offer.give.length + "</span>" + (f.needs.size ? chips("give") : L('<p class="muted">À espera da lista do que lhe falta</p>')) + "</div></div>" +
+    '<p class="sum">' + note + "</p>" + ([...offer.get, ...offer.give].some(isAuto) ? L('<p class="muted">Os autógrafos só se trocam por outro autógrafo.</p>') : "") +
     (offer.get.length || offer.give.length ? W('<div class="row"><button type="button" id="fillall" class="alt">Pôr todas estas na troca</button></div>') : "");
 }
 $("tout").addEventListener("click", (e) => {
@@ -2511,24 +2552,24 @@ function checkDeal() {
   for (const [c, n] of Object.entries(remove)) {
     const others = promisedOf(c, state.para);
     if (held(c) === 0) errors.push(W("Não tens a ") + c + ".");
-    else if (n > held(c)) errors.push("Só tens " + held(c) + W(" da ") + c + ".");
+    else if (n > held(c)) errors.push(L("Só tens ") + held(c) + W(" da ") + c + ".");
     else if (others && n > held(c) - 1 - others) errors.push(W("A ") + c + W(" está prometida a ") + promisedTo(c, state.para) + ".");
     else if (n === held(c)) warns.push(c);
   }
-  if (unknown.length) errors.push("Não são desta coleção: " + unknown.join(", ") + ".");
+  if (unknown.length) errors.push(L("Não são desta coleção: ") + unknown.join(", ") + ".");
   const promiseState = JSON.stringify(PROMISES.filter((p) => p.who === state.para).map((p) => [p.code, p.n]).sort());
   return { get, give, add, remove, errors, warns, promiseState, uneven: get.codes.filter(isAuto).length !== give.codes.filter(isAuto).length };
 }
 function renderDeal() {
   const d = checkDeal(), a = d.get.codes.length, b = d.give.codes.length;
   const chip = (kind, c, n, text) => '<span class="chip ' + kind + '"><b>' + esc(c) + "</b>" + (n > 1 ? "×" + n + " · " : "") + text + "</span>";
-  const unknown = (r) => r.unknown.map((x) => chip("unk", x, 1, "não é desta coleção")).join("");
+  const unknown = (r) => r.unknown.map((x) => chip("unk", x, 1, L("não é desta coleção"))).join("");
   $("dgetout").innerHTML = '<div class="chips">' + Object.entries(d.add).map(([c, n]) => held(c) ? chip("have", c, n, W("já tens, fica repetida")) : chip("need", c, n, "precisas")).join("") + unknown(d.get) + "</div>";
   $("dgiveout").innerHTML = '<div class="chips">' + Object.entries(d.remove).map(([c, n]) =>
-    held(c) === 0 ? chip("bad", c, 1, "não tens") : n > held(c) ? chip("bad", c, 1, "só tens " + held(c)) :
-    n === held(c) ? chip("warn", c, n, n > 1 ? "todos os teus exemplares" : "o teu único exemplar") : chip("have", c, n, W("repetida"))).join("") + unknown(d.give) + "</div>";
-  $("dealsum").textContent = !a && !b ? "" : (state.para ? "Troca com " + state.para + ". " : "") + "Recebes " + a + ", dás " + b + "." +
-    (a !== b && a && b ? W(" Não é uma por uma: confirmem que estão os dois de acordo.") : "") + (d.uneven ? " Os autógrafos só se trocam por outro autógrafo." : "");
+    held(c) === 0 ? chip("bad", c, 1, L("não tens")) : n > held(c) ? chip("bad", c, 1, L("só tens ") + held(c)) :
+    n === held(c) ? chip("warn", c, n, n > 1 ? L("todos os teus exemplares") : L("o teu único exemplar")) : chip("have", c, n, W("repetida"))).join("") + unknown(d.give) + "</div>";
+  $("dealsum").textContent = !a && !b ? "" : (state.para ? L("Troca com ") + state.para + ". " : "") + L("Recebes ") + a + L(", dás ") + b + "." +
+    (a !== b && a && b ? W(" Não é uma por uma: confirmem que estão os dois de acordo.") : "") + (d.uneven ? L(" Os autógrafos só se trocam por outro autógrafo.") : "");
   $("doswap").disabled = !a && !b;
 }
 for (const box of Object.values(BOX)) $(box).addEventListener("input", () => { state[box] = $(box).value; $("swapout").innerHTML = ""; dealChanged(); });
@@ -2538,26 +2579,26 @@ $("clearswap").addEventListener("click", () => { state.friend = $("friend").valu
 function startSwap() {
   pendingSwap = null;
   if (!loadPromises()) {
-    $("swapout").innerHTML = '<div class="confirm"><p class="err">' + esc(promiseReadProblem) + '</p></div>';
+    $("swapout").innerHTML = '<div class="confirm"><p class="err">' + esc(L(promiseReadProblem)) + '</p></div>';
     say(promiseReadProblem); return;
   }
   const d = checkDeal(), total = d.get.codes.length + d.give.codes.length;
   if (!total) return;
-  if (d.errors.length) { $("swapout").innerHTML = '<div class="confirm"><p class="err">' + esc(d.errors.join(" ")) + "</p><p>Corrige os números acima e tenta outra vez.</p></div>"; return; }
+  if (d.errors.length) { $("swapout").innerHTML = '<div class="confirm"><p class="err">' + esc(d.errors.join(" ")) + L("</p><p>Corrige os números acima e tenta outra vez.</p></div>"); return; }
   pendingSwap = d;
-  const tiles = (codes, does) => codes.slice().sort(byOrder).map((c) => '<button type="button" class="tile" aria-pressed="false" aria-label="' + esc(does + " " + c) + '">' + esc(c) + "</button>").join("") || '<p class="muted">Nada</p>';
+  const tiles = (codes, does) => codes.slice().sort(byOrder).map((c) => '<button type="button" class="tile" aria-pressed="false" aria-label="' + esc(does + " " + c) + '">' + esc(c) + "</button>").join("") || L('<p class="muted">Nada</p>');
   $("swapout").innerHTML = W('<div class="confirm"><p class="sum">Entreguem as cartas e marca cada uma quando muda de mãos.</p>') +
-    '<div class="hand"><div class="give"><h4>Dás (' + d.give.codes.length + ')</h4><div class="tiles">' + tiles(d.give.codes, "Dar") + "</div></div>" +
-    '<div class="get"><h4>Recebes (' + d.get.codes.length + ')</h4><div class="tiles">' + tiles(d.get.codes, "Receber") + "</div></div></div>" +
-    (d.warns.length ? '<p class="err">Vais dar o teu único exemplar de ' + esc(d.warns.join(", ")) + ": volta a faltar-te.</p>" : "") +
-    (d.uneven ? '<p class="err">Atenção: os autógrafos só se trocam por outro autógrafo.</p>' : "") +
-    '<p class="sum" id="tickn">0 de ' + total + W(" marcadas</p>") +
-    '<div class="row"><button type="button" id="swapyes" class="btn gold big" disabled>Confirmar a troca</button><button type="button" id="swapno" class="alt">Voltar</button></div></div>';
+    L('<div class="hand"><div class="give"><h4>Dás (') + d.give.codes.length + ')</h4><div class="tiles">' + tiles(d.give.codes, L("Dar")) + "</div></div>" +
+    L('<div class="get"><h4>Recebes (') + d.get.codes.length + ')</h4><div class="tiles">' + tiles(d.get.codes, L("Receber")) + "</div></div></div>" +
+    (d.warns.length ? L('<p class="err">Vais dar o teu único exemplar de ') + esc(d.warns.join(", ")) + L(": volta a faltar-te.</p>") : "") +
+    (d.uneven ? L('<p class="err">Atenção: os autógrafos só se trocam por outro autógrafo.</p>') : "") +
+    L('<p class="sum" id="tickn">0 de ') + total + W(" marcadas</p>") +
+    L('<div class="row"><button type="button" id="swapyes" class="btn gold big" disabled>Confirmar a troca</button><button type="button" id="swapno" class="alt">Voltar</button></div></div>');
 }
 function tick(tile) {
   tile.setAttribute("aria-pressed", String(tile.getAttribute("aria-pressed") !== "true"));
   const total = $("swapout").querySelectorAll(".tile").length, n = $("swapout").querySelectorAll('.tile[aria-pressed="true"]').length;
-  $("tickn").textContent = n + " de " + total + W(" marcadas") + (n === total ? W(". Todas marcadas.") : "");
+  $("tickn").textContent = n + L(" de ") + total + W(" marcadas") + (n === total ? W(". Todas marcadas.") : "");
   $("swapyes").disabled = n !== total;
 }
 async function confirmSwap() {
@@ -2576,7 +2617,7 @@ async function confirmSwap() {
       if (now.errors.length || !sameCounts(now.add, agreed.add) || !sameCounts(now.remove, agreed.remove) ||
         now.warns.join() !== agreed.warns.join() || now.promiseState !== agreed.promiseState) {
         reviewChanged = true; startSwap();
-        $("swapout").insertAdjacentHTML("afterbegin", '<p class="err">O álbum, as prometidas ou a troca mudaram. Vê a lista outra vez.</p>');
+        $("swapout").insertAdjacentHTML("afterbegin", L('<p class="err">O álbum, as prometidas ou a troca mudaram. Vê a lista outra vez.</p>'));
         return false;
       }
       const moveId = newId(), moves = [...baseMoves(), { type: "swap", add: agreed.add, remove: agreed.remove, note: "", id: moveId, at: new Date().toISOString(), undone: false }];
@@ -2589,18 +2630,18 @@ async function confirmSwap() {
     });
     if (!id) {
       const message = promiseReadProblem || collectionWriteMessage();
-      if (!reviewChanged && message) { $("swapout").insertAdjacentHTML("afterbegin", '<p class="err">' + esc(message) + '</p>'); say(message); }
+      if (!reviewChanged && message) { $("swapout").insertAdjacentHTML("afterbegin", '<p class="err">' + esc(L(message)) + '</p>'); say(message); }
       return false;
     }
     // The confirmed ledger and promise reduction are both durable before success or a receipt is shown.
     schedulePush(); clearDeal();
     const text = receiptText(agreed.add, agreed.remove);
-    $("swapout").innerHTML = '<div class="done"><p class="sum">Troca feita. O teu álbum está atualizado.</p>' +
-      '<p class="muted">A outra pessoa pode ler este código com a página do álbum dela para atualizar o seu, ou podes enviá-lo por WhatsApp.</p>' +
-      '<div class="qr on" id="qr3" role="img" aria-label="Código QR da troca"></div>' +
-      '<div class="copy"><textarea id="rmsg" readonly aria-label="Mensagem da troca">' + esc(text) + '</textarea><button type="button" id="rcopy">Copiar</button><a class="wa" href="' + esc(waLink(text)) + '" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>' +
-      '<button type="button" class="alt" data-undo="' + esc(id) + '">Desfazer esta troca</button><span id="rcopied" class="muted" aria-live="polite"></span></div></div>';
-    drawQr(text, $("qr3"), "Lê com a página do álbum no outro telemóvel para o atualizar.");
+    $("swapout").innerHTML = L('<div class="done"><p class="sum">Troca feita. O teu álbum está atualizado.</p>') +
+      L('<p class="muted">A outra pessoa pode ler este código com a página do álbum dela para atualizar o seu, ou podes enviá-lo por WhatsApp.</p>') +
+      L('<div class="qr on" id="qr3" role="img" aria-label="Código QR da troca"></div>') +
+      L('<div class="copy"><textarea id="rmsg" readonly aria-label="Mensagem da troca">') + esc(text) + L('</textarea><button type="button" id="rcopy">Copiar</button><a class="wa" href="') + esc(waLink(text)) + L('" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>') +
+      '<button type="button" class="alt" data-undo="' + esc(id) + L('">Desfazer esta troca</button><span id="rcopied" class="muted" aria-live="polite"></span></div></div>');
+    drawQr(text, $("qr3"), L("Lê com a página do álbum no outro telemóvel para o atualizar."));
     render(); return true;
   } finally { confirmingSwap = false; }
 }
@@ -2643,15 +2684,15 @@ async function drawQr(text, box, caption, stillValid = () => true) {
     q.make();
     box.innerHTML = q.createSvgTag({ cellSize: 4, margin: 4, scalable: true }) + "<p>" + esc(caption) + "</p>";
   } catch (e) {
-    if (current()) box.innerHTML = "<p>Não foi possível criar o código QR aqui. Usa Copiar.</p>";
+    if (current()) box.innerHTML = L("<p>Não foi possível criar o código QR aqui. Usa Copiar.</p>");
   }
 }
 let qrShown = false, mineShown = false;
 function renderQr() {
   const payload = qrShown || mineShown ? packList() : null;
-  const unavailable = "A disponibilidade para troca está por confirmar. O código QR não está disponível até ser possível ler as cartas prometidas.";
+  const unavailable = L("A disponibilidade para troca está por confirmar. O código QR não está disponível até ser possível ler as cartas prometidas.");
   const message = (box, text) => { cancelQrDraw(box); box.innerHTML = "<p>" + esc(text) + "</p>"; };
-  const displays = [[qrShown, "qr", "qrbtn", "código QR"], [mineShown, "qr2", "showmine", "o meu código QR"]];
+  const displays = [[qrShown, "qr", "qrbtn", L("código QR")], [mineShown, "qr2", "showmine", L("o meu código QR")]];
   const showUnavailable = () => {
     // A fresh read can fail after render() has finished, while the QR library loads.
     // Update these status surfaces directly: render() would start another QR draw.
@@ -2663,15 +2704,15 @@ function renderQr() {
   if (payload === null && (qrShown || mineShown)) showUnavailable();
   for (const [on, box, btn, label] of displays) {
     $(box).classList.toggle("on", on);
-    $(btn).textContent = (on ? "Esconder " : "Mostrar ") + label;
+    $(btn).textContent = (on ? L("Esconder ") : L("Mostrar ")) + label;
     $(btn).setAttribute("aria-expanded", String(on));
     if (!on) { cancelQrDraw($(box)); continue; }
     if (payload === null) continue;
-    drawQr(payload, $(box), plainQr ? "Lê com a câmara do telemóvel, ou com a página do álbum, para ver esta lista de trocas." : "No outro telemóvel: abre esta coleção, toca em Trocar e em Ler o código QR do outro.", () => {
+    drawQr(payload, $(box), plainQr ? L("Lê com a câmara do telemóvel, ou com a página do álbum, para ver esta lista de trocas.") : L("No outro telemóvel: abre esta coleção, toca em Trocar e em Ler o código QR do outro."), () => {
       const latest = packList();
       if (latest === payload) return true;
       if (latest === null) showUnavailable();
-      else message($(box), "A lista mudou. Fecha e volta a mostrar o código QR.");
+      else message($(box), L("A lista mudou. Fecha e volta a mostrar o código QR."));
       return false;
     });
   }
@@ -2682,7 +2723,7 @@ async function imageCanvas(file, maxSide) {
   let src;
   try { src = await createImageBitmap(file, { imageOrientation: "from-image" }); }
   catch (e) {
-    src = await new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => fail(new Error("Não foi possível abrir esta fotografia.")); i.src = URL.createObjectURL(file); });
+    src = await new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => fail(new Error(L("Não foi possível abrir esta fotografia."))); i.src = URL.createObjectURL(file); });
   }
   const w = src.width || src.naturalWidth, h = src.height || src.naturalHeight;
   const k = maxSide ? Math.min(1, maxSide / Math.max(w, h)) : 1;
@@ -2702,10 +2743,10 @@ function takeText(text) {
   if (rc?.refuse) { $("qrstatus").textContent = rc.refuse; return; }
   if (rc && swapDone(rc)) {
     clearDeal();
-    $("qrstatus").textContent = "Esta troca já está no teu álbum. Não é preciso fazer mais nada.";
+    $("qrstatus").textContent = L("Esta troca já está no teu álbum. Não é preciso fazer mais nada.");
   } else if (rc) {
     clearDeal(); setDeal("get", rc.get); setDeal("give", rc.give);
-    $("qrstatus").textContent = "É uma troca vinda do outro telemóvel. Confirma abaixo e toca em Fazer a troca.";
+    $("qrstatus").textContent = L("É uma troca vinda do outro telemóvel. Confirma abaixo e toca em Fazer a troca.");
   } else if (!readCodes(text).codes.length) {
     $("qrstatus").textContent = W("Este código QR não tem uma lista de cartas nem uma troca."); return;
   } else {
@@ -2715,7 +2756,7 @@ function takeText(text) {
   dealChanged();
 }
 async function scanQr(file) {
-  $("qrstatus").textContent = "A ler o código QR…";
+  $("qrstatus").textContent = L("A ler o código QR…");
   try {
     const jsQR = await loadScript("lib/jsQR.js", "jsQR");
     let text = null;
@@ -2726,10 +2767,10 @@ async function scanQr(file) {
       c.width = 0; c.height = 0;
       if (r && r.data) { text = r.data; break; }
     }
-    if (!text) { $("qrstatus").textContent = "Não encontrei nenhum código QR nesta fotografia. Aproxima o telemóvel para o código ocupar quase toda a fotografia, ou cola a lista."; return; }
+    if (!text) { $("qrstatus").textContent = L("Não encontrei nenhum código QR nesta fotografia. Aproxima o telemóvel para o código ocupar quase toda a fotografia, ou cola a lista."); return; }
     takeText(text);
   } catch (e) {
-    $("qrstatus").textContent = "Não foi possível ler o código QR aqui. Cola a lista.";
+    $("qrstatus").textContent = L("Não foi possível ler o código QR aqui. Cola a lista.");
   }
 }
 $("qrfile").addEventListener("change", () => { const f = $("qrfile").files[0]; if (f) scanQr(f); $("qrfile").value = ""; });
@@ -2772,7 +2813,7 @@ async function readPhotos(files) {
   let n = 0, cards = 0;
   for (const file of files) {
     n++;
-    st.textContent = "A ler a fotografia " + n + " de " + files.length + "…";
+    st.textContent = L("A ler a fotografia ") + n + L(" de ") + files.length + "…";
     try {
       const canvas = await imageCanvas(file, 4200);
       const r = await reader.readPhoto(canvas, VENDOR());
@@ -2785,12 +2826,12 @@ async function readPhotos(files) {
       if (!r.cards.length) st.textContent = W("Nenhuma carta encontrada na fotografia ") + n + ".";
       canvas.width = 0; canvas.height = 0;
     } catch (e) {
-      found.push({ id: ++fid, blob: null, url: "", code: "", how: "none", inc: false, failed: file.name || "uma fotografia" });
+      found.push({ id: ++fid, blob: null, url: "", code: "", how: "none", inc: false, failed: file.name || L("uma fotografia") });
     }
     renderFound();
   }
   const ask = found.filter((f) => f.how !== "read" && f.inc).length;
-  st.textContent = plural(files.length, W("fotografia lida"), "fotografias lidas") + ": " + plural(cards, W("carta encontrada"), W("cartas encontradas")) + "." + (ask ? " Confirma " + (ask === 1 ? W("a carta") : "as " + ask + W(" cartas")) + " com contorno amarelo." : " Confirma os números e toca em Adicionar.");
+  st.textContent = plural(files.length, W("fotografia lida"), L("fotografias lidas")) + ": " + plural(cards, W("carta encontrada"), W("cartas encontradas")) + "." + (ask ? L(" Confirma ") + (ask === 1 ? W("a carta") : L("as ") + ask + W(" cartas")) + L(" com contorno amarelo.") : L(" Confirma os números e toca em Adicionar."));
   reading = false;
 }
 function addTyped() {
@@ -2799,29 +2840,29 @@ function addTyped() {
     return;
   }
   const r = readCodes(state.addtype, true);
-  if (!r.codes.length) { $("readstatus").textContent = r.unknown.length ? "Não são desta coleção: " + r.unknown.join(", ") + "." : W("Escreve os números das cartas novas."); return; }
+  if (!r.codes.length) { $("readstatus").textContent = r.unknown.length ? L("Não são desta coleção: ") + r.unknown.join(", ") + "." : W("Escreve os números das cartas novas."); return; }
   for (const c of r.codes) found.push({ id: ++fid, blob: null, url: "", code: c, how: "typed", inc: true });
   state.addtype = $("addtype").value = ""; save();
-  $("readstatus").textContent = r.unknown.length ? "Não são desta coleção: " + r.unknown.join(", ") + "." : "";
+  $("readstatus").textContent = r.unknown.length ? L("Não são desta coleção: ") + r.unknown.join(", ") + "." : "";
   renderFound();
 }
 const normCode = (s) => { const r = readCodes(String(s)); return r.codes.length === 1 && !r.unknown.length ? r.codes[0] : ""; };
 function foundHint(f) {
-  if (f.failed) return "Não foi possível ler esta fotografia.";
+  if (f.failed) return L("Não foi possível ler esta fotografia.");
   const c = normCode(f.code);
   if (!f.code.trim()) return f.how === "none" ? W("Escreve o número desta carta.") : "";
-  if (!c) return "Este número não existe nesta coleção.";
+  if (!c) return L("Este número não existe nesta coleção.");
   const already = found.filter((x) => x.inc && x.id < f.id && normCode(x.code) === c).length;
   const total = held(c) + already;
   const what = total ? W("Já tens: fica repetida.") : W("Carta nova para o teu álbum.");
-  return (f.how === "check" ? "Confirma este número. " : f.how === "read" ? "Lido na fotografia. " : "") + what;
+  return (f.how === "check" ? L("Confirma este número. ") : f.how === "read" ? L("Lido na fotografia. ") : "") + what;
 }
 function renderFound() {
   $("found").innerHTML = found.map((f) => {
     const c = normCode(f.code);
     const ask = f.inc && (f.how !== "read" && f.how !== "typed" || (f.code && !c));
     return '<li class="' + (f.inc ? "" : "skip ") + (ask ? "ask" : "") + '" data-id="' + f.id + '">' +
-      (f.url ? '<img src="' + esc(f.url) + W('" alt="Carta ') + esc(f.code || W("não lida")) + '">' : '<span class="nophoto">' + (f.how === "typed" ? "Escrita" : "Sem fotografia") + "</span>") +
+      (f.url ? '<img src="' + esc(f.url) + W('" alt="Carta ') + esc(f.code || W("não lida")) + '">' : '<span class="nophoto">' + (f.how === "typed" ? L("Escrita") : L("Sem fotografia")) + "</span>") +
       '<input class="num" data-num="' + f.id + '" value="' + esc(f.code) + W('" inputmode="text" autocapitalize="characters" aria-label="Número da carta">') +
       '<span class="hint" data-hint="' + f.id + '">' + esc(foundHint(f)) + "</span>" +
       '<label class="inc"><input type="checkbox" data-inc="' + f.id + '"' + (f.inc ? " checked" : "") + W(">Adicionar esta carta</label></li>");
@@ -2833,19 +2874,19 @@ function updateAddBar() {
   const ok = addable(), bad = found.filter((f) => f.inc && !normCode(f.code));
   $("addbar").hidden = !found.length;
   $("addgo").disabled = !ok.length || bad.length > 0;
-  $("addgo").textContent = "Adicionar " + plural(ok.length, W("carta"), W("cartas"));
-  if (found.length) $("addout").innerHTML = bad.length ? '<p class="err">' + plural(bad.length, W("carta precisa"), W("cartas precisam")) + " de número, ou desmarca.</p>" : "";
+  $("addgo").textContent = L("Adicionar ") + plural(ok.length, W("carta"), W("cartas"));
+  if (found.length) $("addout").innerHTML = bad.length ? '<p class="err">' + plural(bad.length, W("carta precisa"), W("cartas precisam")) + L(" de número, ou desmarca.</p>") : "";
 }
 function clearFound() { for (const f of found) if (f.url) URL.revokeObjectURL(f.url); found = []; renderFound(); }
 async function addFound() {
   const ok = addable();
   if (!ok.length) return;
-  if (!canSave) { $("addout").innerHTML = '<p class="err">Esta página não consegue guardar.</p>'; return; }
+  if (!canSave) { $("addout").innerHTML = L('<p class="err">Esta página não consegue guardar.</p>'); return; }
   $("addgo").disabled = true;
   const add = countOf(ok.map((f) => normCode(f.code))), fromPhotos = ok.filter((f) => f.blob).length;
   await settleTaps();
   try {
-    await saveMove({ type: fromPhotos ? "photos" : "typed", add, note: fromPhotos ? plural(fromPhotos, W("carta"), W("cartas")) + " de fotografias" : W("escritas") });
+    await saveMove({ type: fromPhotos ? "photos" : "typed", add, note: inPortuguese(fromPhotos ? plural(fromPhotos, "carta", "cartas") + " de fotografias" : "escritas") });
   } catch (e) {
     $("addout").innerHTML = W('<p class="err">Não foi possível guardar as cartas. Nada foi adicionado. Tenta outra vez.</p>');
     $("addgo").disabled = false; return;
@@ -2912,15 +2953,15 @@ async function renderShare() {
   if (!SYNC || VIEW) return;
   $("share").hidden = false;
   const k = shareKey();
-  $("sharebtn").textContent = k ? "Mostrar o link outra vez" : "Criar o link";
+  $("sharebtn").textContent = k ? L("Mostrar o link outra vez") : L("Criar o link");
   if (!k || !$("shareout").dataset.open) { $("shareout").innerHTML = ""; return; }
   const link = location.origin + location.pathname + "#ver=" + (await idOf(k)) + linkTail(COL);
   const at = localStorage.getItem(SHARE_KEY + "-at");
-  $("shareout").innerHTML = '<div class="qr on" id="shareqr" role="img" aria-label="Código QR para ver a tua coleção"></div>' +
-    '<p class="sum">No outro telemóvel, abre a câmara e aponta para este código. Ou envia o link.</p>' +
-    '<div class="copy"><textarea id="sharelink" readonly aria-label="Link para ver a tua coleção">' + esc(link) + '</textarea><button type="button" id="sharecopy">Copiar</button><a class="wa" href="' + esc(waLink("Vê a minha coleção " + COL.title + " (atualiza-se sozinha): " + link)) + '" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a><span id="sharecopied" class="muted" aria-live="polite"></span></div>' +
-    '<p class="muted">' + (pushFails ? "Ainda não foi possível enviar a última alteração. A página tenta outra vez sozinha." : at ? "Última atualização enviada: " + esc(shortTime(at)) + "." : "A enviar a primeira cópia…") + '</p>' +
-    '<div class="row"><button type="button" id="sharestop" class="alt">Parar de partilhar</button></div>';
+  $("shareout").innerHTML = L('<div class="qr on" id="shareqr" role="img" aria-label="Código QR para ver a tua coleção"></div>') +
+    L('<p class="sum">No outro telemóvel, abre a câmara e aponta para este código. Ou envia o link.</p>') +
+    L('<div class="copy"><textarea id="sharelink" readonly aria-label="Link para ver a tua coleção">') + esc(link) + L('</textarea><button type="button" id="sharecopy">Copiar</button><a class="wa" href="') + esc(waLink(L("Vê a minha coleção ") + titleOf(COL) + L(" (atualiza-se sozinha): ") + link)) + L('" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a><span id="sharecopied" class="muted" aria-live="polite"></span></div>') +
+    '<p class="muted">' + (pushFails ? L("Ainda não foi possível enviar a última alteração. A página tenta outra vez sozinha.") : at ? L("Última atualização enviada: ") + esc(shortTime(at)) + "." : L("A enviar a primeira cópia…")) + '</p>' +
+    L('<div class="row"><button type="button" id="sharestop" class="alt">Parar de partilhar</button></div>');
   drawQr(link, $("shareqr"), "");
 }
 $("sharebtn").addEventListener("click", async () => {
@@ -2963,7 +3004,7 @@ function saveFollows(list) {
 function renderFollows() {
   const list = follows();
   $("follows").hidden = !SYNC || VIEW || !list.length;
-  $("follows").innerHTML = "Coleções que segues: " + list.map((f) => '<button type="button" data-follow="' + esc(f.id) + '">' + esc(f.label || "Coleção partilhada") + '</button><button type="button" class="unfollow" data-unfollow="' + esc(f.id) + '" aria-label="Deixar de seguir ' + esc(f.label || "Coleção partilhada") + '">×</button>').join("");
+  $("follows").innerHTML = L("Coleções que segues: ") + list.map((f) => '<button type="button" data-follow="' + esc(f.id) + '">' + esc(L(f.label || "Coleção partilhada")) + '</button><button type="button" class="unfollow" data-unfollow="' + esc(f.id) + L('" aria-label="Deixar de seguir ') + esc(L(f.label || "Coleção partilhada")) + '">×</button>').join("");
 }
 $("follows").addEventListener("click", (e) => {
   const d = e.target.dataset || {};
@@ -2976,22 +3017,22 @@ async function pullView() {
   try {
     const r = await fetch(SYNC + "/v1/album/" + VIEW.id, { cache: "no-store" });
     if (r.status === 404) { $("viewwhen").textContent = W("Ainda não há cartas partilhadas neste link."); return; }
-    if (!r.ok) { $("viewwhen").textContent = "O serviço de partilha não respondeu: a mostrar a última cópia" + (VIEW.updated ? " (" + shortTime(VIEW.updated) + ")" : "") + "."; return; }
+    if (!r.ok) { $("viewwhen").textContent = L("O serviço de partilha não respondeu: a mostrar a última cópia") + (VIEW.updated ? " (" + shortTime(VIEW.updated) + ")" : "") + "."; return; }
     const j = await r.json();
     if (!j || typeof j.owned !== "object") throw new Error("bad answer");
     if (j.owned === null) {                            // the owner tapped "Parar de partilhar"
       OWNED = {}; VIEW.updated = "";
       try { localStorage.removeItem("idolos-view-" + VIEW.id); } catch (e) {}
-      $("viewwhen").textContent = "Esta coleção deixou de ser partilhada."; render(); return;
+      $("viewwhen").textContent = L("Esta coleção deixou de ser partilhada."); render(); return;
     }
-    if (VIEW.shown && j.updated === VIEW.updated) { $("viewwhen").textContent = "Última alteração: " + shortTime(j.updated) + "."; return; }
+    if (VIEW.shown && j.updated === VIEW.updated) { $("viewwhen").textContent = L("Última alteração: ") + shortTime(j.updated) + "."; return; }
     OWNED = {}; for (const [x, n] of Object.entries(qty(j.owned))) if (WIRE.has(x)) OWNED[WIRE.get(x)] = n;
     VIEW.updated = j.updated;
     try { localStorage.setItem("idolos-view-" + VIEW.id, JSON.stringify({ owned: OWNED, updated: j.updated })); } catch (e) {}
-    $("viewwhen").textContent = "Última alteração: " + shortTime(j.updated) + ".";
+    $("viewwhen").textContent = L("Última alteração: ") + shortTime(j.updated) + ".";
     VIEW.shown = true;
     render();
-  } catch (e) { $("viewwhen").textContent = "Sem internet: a mostrar a última cópia" + (VIEW.updated ? " (" + shortTime(VIEW.updated) + ")" : "") + "."; }
+  } catch (e) { $("viewwhen").textContent = L("Sem internet: a mostrar a última cópia") + (VIEW.updated ? " (" + shortTime(VIEW.updated) + ")" : "") + "."; }
 }
 function startViewer(id) {
   VIEW = { id, updated: "" };
@@ -2999,15 +3040,15 @@ function startViewer(id) {
   $("viewbar").hidden = false;
   const list = follows(); let f = list.find((x) => x.id === id);
   if (!f) { f = { id, label: COL.id === "idolos" ? "Coleção partilhada" : COL.title, tail: linkTail(COL) }; saveFollows([f, ...list]); }
-  $("viewname").value = f.label; $("who").textContent = f.label;
+  $("viewname").value = $("who").textContent = L(f.label);
   try { const c = JSON.parse(localStorage.getItem("idolos-view-" + id) || "null"); if (c) { OWNED = Object.fromEntries(Object.entries(qty(c.owned)).filter(([k]) => ORDER.has(k))); VIEW.updated = c.updated; } } catch (e) {}
   MOVES = []; canSave = false;
-  $("updated").textContent = "só para ver";
+  showState("só para ver");
   render(); pullView();
   setInterval(() => { if (document.visibilityState === "visible") pullView(); }, 15000);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pullView(); });
 }
-$("viewname").addEventListener("input", () => { const v = $("viewname").value.trim() || "Coleção partilhada"; $("who").textContent = v; saveFollows(follows().map((f) => f.id === VIEW.id ? { ...f, label: v } : f)); });
+$("viewname").addEventListener("input", () => { const v = $("viewname").value.trim() || L("Coleção partilhada"); $("who").textContent = v; saveFollows(follows().map((f) => f.id === VIEW.id ? { ...f, label: v } : f)); });
 $("viewback").addEventListener("click", () => { history.replaceState(null, "", location.pathname); location.reload(); });
 $("viewcopy").addEventListener("click", () => copyText(copyLine(held), $("viewcopied")));
 
@@ -3036,9 +3077,9 @@ const RING = '<svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle c
 function sectionMarkup(s) {
   const shut = isFolded(s), fold = ' data-fold="' + s.id + '" aria-expanded="' + !shut + '"';
   const head = SET.grouped
-    ? '<button type="button" class="sechead team" data-id="' + s.id + '"' + fold + ">" + RING + "<span><strong>" + esc(s.name) + "</strong><small></small></span></button>"
-    : '<div class="sechead" data-id="' + s.id + '">' + RING + "<div><h2>" + esc(s.name) + "</h2><small></small></div>" +
-      '<button type="button" class="fold"' + fold + ' aria-label="' + (shut ? "Mostrar " : "Esconder ") + esc(s.name) + '"><i></i></button></div>';
+    ? '<button type="button" class="sechead team" data-id="' + s.id + '"' + fold + ">" + RING + "<span><strong>" + esc(L(s.name)) + "</strong><small></small></span></button>"
+    : '<div class="sechead" data-id="' + s.id + '">' + RING + "<div><h2>" + esc(L(s.name)) + "</h2><small></small></div>" +
+      '<button type="button" class="fold"' + fold + ' aria-label="' + (shut ? L("Mostrar ") : L("Esconder ")) + esc(L(s.name)) + '"><i></i></button></div>';
   return head + (shut ? "" : '<div class="grid">' + s.codes.map((c) => '<button type="button" class="slot front-card" data-code="' + esc(c) + '">' + cardMarkup(c, held(c)) + "</button>").join("") + "</div>");
 }
 const setText = (el, text) => { if (el.textContent !== text) el.textContent = text; };
@@ -3046,7 +3087,7 @@ function updateHead(head) {
   const s = SET.sections.find((x) => x.id === head.dataset.id), done = s.codes.filter((c) => held(c) > 0).length, pct = s.codes.length ? (done === s.codes.length ? 100 : Math.floor((100 * done) / s.codes.length)) : 0;
   head.querySelectorAll("circle")[1].setAttribute("stroke-dasharray", (1.3823 * pct).toFixed(1) + " 200");
   setText(head.querySelector("text"), pct + "%");
-  setText(head.querySelector("small"), (s.group ? "Grupo " + s.group + " · " : "") + done + " / " + s.codes.length + (s.note ? " · " + s.note : ""));
+  setText(head.querySelector("small"), (s.group ? L("Grupo ") + s.group + " · " : "") + done + " / " + s.codes.length + (s.note ? " · " + L(s.note) : ""));
 }
 const drawnState = new WeakMap();                          // what each card on the page already shows: only the ones that changed are touched
 function updateTile(tile) {
@@ -3057,12 +3098,12 @@ function updateTile(tile) {
   tile.classList.toggle("spare", SWAP && freeSpares(c) > 0);
   tile.classList.toggle("ingive", SWAP && inDeal("give", c));
   tile.classList.toggle("inget", SWAP && inDeal("get", c));
-  const label = c + (n === 0 ? ": em falta" : ": tens" + (n > 1 ? ", " + plural(n - 1, W("repetida"), W("repetidas")) : "") + (newest.has(c) ? W(", nova") : "")) +
-    (cardLabel(c) ? " · " + cardLabel(c) : "") + (pictureOf(c) ? ", com fotografia" : "");
+  const label = c + (n === 0 ? L(": em falta") : L(": tens") + (n > 1 ? ", " + plural(n - 1, W("repetida"), W("repetidas")) : "") + (newest.has(c) ? W(", nova") : "")) +
+    (cardLabel(c) ? " · " + cardLabel(c) : "") + (pictureOf(c) ? L(", com fotografia") : "");
   if (tile.getAttribute("aria-label") !== label) tile.setAttribute("aria-label", label);
-  setText(tile.querySelector(".front-state"), n ? "Tenho" : "Falta");
+  setText(tile.querySelector(".front-state"), n ? L("Tenho") : L("Falta"));
   const minus = tile.querySelector(".minus"), badge = tile.querySelector("b");
-  if (n > 0 && !SWAP && !VIEW) { if (!minus) tile.insertAdjacentHTML("afterbegin", '<span class="minus" data-minus="' + esc(c) + '" role="button" aria-label="' + W("Tirar uma ") + esc(c) + '">−</span>'); }
+  if (n > 0 && !SWAP && !VIEW) { if (!minus) tile.insertAdjacentHTML("afterbegin", '<span class="minus" data-minus="' + esc(c) + L('" role="button" aria-label="') + W("Tirar uma ") + esc(c) + '">−</span>'); }
   else minus?.remove();
   if (n > 1) { if (badge) setText(badge, "×" + n); else tile.insertAdjacentHTML("beforeend", "<b>×" + n + "</b>"); }
   else badge?.remove();
@@ -3071,7 +3112,7 @@ function renderAlbum() {
   const box = $("sections"), key = JSON.stringify([SET.sections.map(isFolded), SWAP, !!VIEW, picturesDown, pictureRound]);
   if (key !== gridKey) {
     gridKey = key;
-    const help = VIEW ? W("Deixa o dedo em cima de uma carta para a ver.") : SWAP ? "" : (SET.grouped ? "Toca numa seleção para a abrir. " : "") + W("Toca numa carta para juntar uma. Toca no − para tirar uma. Deixa o dedo em cima para a ver.");
+    const help = VIEW ? W("Deixa o dedo em cima de uma carta para a ver.") : SWAP ? "" : (SET.grouped ? L("Toca numa seleção para a abrir. ") : "") + W("Toca numa carta para juntar uma. Toca no − para tirar uma. Deixa o dedo em cima para a ver.");
     const made = document.createElement("template");        // filled in before it goes on the page: faster on slow phones
     made.innerHTML = '<p class="fronts-help">' + help + "</p>" + SET.sections.map(sectionMarkup).join("");
     made.content.querySelectorAll(".slot").forEach(updateTile);
@@ -3086,7 +3127,7 @@ function renderAlbum() {
 }
 function renderTop() {
   const have = ALL.filter((c) => held(c) > 0).length, cards = ALL.reduce((n, c) => n + held(c), 0);
-  $("count").innerHTML = "<span>" + have + "</span> <small>de " + ALL.length + "</small>";
+  $("count").innerHTML = "<span>" + have + L("</span> <small>de ") + ALL.length + "</small>";
   $("fill").style.width = (100 * have) / ALL.length + "%";
   const total = cards + (cards === 1 ? W(" carta · ") : W(" cartas · "));
   if (promiseReadProblem) { $("subline").innerHTML = total + W("repetidas para trocar por confirmar"); return; }
@@ -3098,8 +3139,8 @@ function renderTop() {
 }
 function render() {
   renderTop(); renderAlbum();
-  $("gridbtn").textContent = state.grid === "compact" ? W("Cartas grandes") : "Grelha compacta";
-  if (SWAP) { const g = dealCodes("get").length, v = dealCodes("give").length; $("swapcount").textContent = "Dou " + v + " · Recebo " + g; $("swapgo").textContent = g + v ? "Ver a troca" : "Código QR ou lista"; }
+  $("gridbtn").textContent = state.grid === "compact" ? W("Cartas grandes") : L("Grelha compacta");
+  if (SWAP) { const g = dealCodes("get").length, v = dealCodes("give").length; $("swapcount").textContent = L("Dou ") + v + L(" · Recebo ") + g; $("swapgo").textContent = g + v ? L("Ver a troca") : L("Código QR ou lista"); }
   if (!$("viewer").hidden) viewCount();
   $("bktext").value = copyLine((c) => OWNED[c] || 0); $("bkwa").href = waLink($("bktext").value);
   $("swap").value = swapText(); $("wa").href = waLink($("swap").value); $("lang").value = state.lang;
@@ -3112,18 +3153,20 @@ let renderTimer = null;
 function scheduleRender() { clearTimeout(renderTimer); renderTimer = setTimeout(render, 350); }
 
 let logLimit = 20;
+// Notes are saved in Portuguese; "10 cartas de fotografias" carries its number.
+const noteText = (note) => { const m = /^(\d+) (?:cartas?|cromos?) de fotografias$/.exec(note || ""); return m && LANGUAGE === "en" ? m[1] + L(" de fotografias") : W(note || ""); };
 function moveText(m) {
   const add = spell(qty(m.add)), rem = spell(qty(m.remove));
-  if (m.type === "swap") return "Troca: recebi " + (add || "nada") + ", dei " + (rem || "nada");
-  if (m.type === "fix") return "Acerto automático das contas" + (add ? " · " + add : "");
-  const parts = m.type === "restore" ? ["Cópia reposta", add && W("juntadas ") + add, rem && W("retiradas ") + rem] : [add && W("Adicionadas ") + add, rem && W("Retiradas ") + rem, m.type !== "taps" && m.note];
+  if (m.type === "swap") return L("Troca: recebi ") + (add || L("nada")) + L(", dei ") + (rem || L("nada"));
+  if (m.type === "fix") return L("Acerto automático das contas") + (add ? " · " + add : "");
+  const parts = m.type === "restore" ? [L("Cópia reposta"), add && W("juntadas ") + add, rem && W("retiradas ") + rem] : [add && W("Adicionadas ") + add, rem && W("Retiradas ") + rem, m.type !== "taps" && noteText(m.note)];
   return parts.filter(Boolean).join(" · ");
 }
 function renderLog() {
   const all = (MOVES || []).slice().sort((a, b) => String(b.at).localeCompare(String(a.at)));
   $("log").innerHTML = all.slice(0, logLimit).map((m) => '<li class="' + (m.undone ? "undone" : "") + '"><b>' + esc(shortTime(m.at)) + "</b> · " + esc(moveText(m)) +
-    (m.undone ? ' · <span class="muted">desfeito</span>' : m.type === "fix" ? "" : ' <button type="button" class="alt small btn" data-undo="' + esc(m.id) + '">Desfazer</button>') + "</li>").join("") +
-    (all.length > logLimit ? '<li><button type="button" class="alt small btn" id="logmore">Mostrar mais antigas (' + (all.length - logLimit) + ")</button></li>" : "") || '<li class="muted">Ainda não adicionaste nada.</li>';
+    (m.undone ? L(' · <span class="muted">desfeito</span>') : m.type === "fix" ? "" : ' <button type="button" class="alt small btn" data-undo="' + esc(m.id) + L('">Desfazer</button>')) + "</li>").join("") +
+    (all.length > logLimit ? L('<li><button type="button" class="alt small btn" id="logmore">Mostrar mais antigas (') + (all.length - logLimit) + ")</button></li>" : "") || L('<li class="muted">Ainda não adicionaste nada.</li>');
 }
 $("log").addEventListener("click", (e) => { if (e.target.id === "logmore") { logLimit += 200; renderLog(); } else if (e.target.dataset.undo) undoMove(e.target.dataset.undo); });
 $("history").addEventListener("toggle", () => { if ($("history").open) renderLog(); });
@@ -3133,35 +3176,64 @@ $("subline").addEventListener("click", (e) => { if (e.target.closest("#sparebtn"
 document.addEventListener("click", (e) => { if (!e.target.closest("#subline")) $("subline").classList.remove("open"); });
 
 // ---- Choosing and adding collections ----
+// The texts written in the page itself: remembered as they came, so the language can change at any moment.
+let pageTexts = null, pageOpened = false;
+function dressTexts() {
+  if (!pageTexts) {
+    pageTexts = [];
+    const add = (root, say) => {
+      const walk = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: (n) => /^(SCRIPT|STYLE)$/.test(n.nodeName) || (n !== root && ["cols", "community", "finish-plan", "library"].includes(n.id)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        if (n.nodeType === 3) { if (/\S/.test(n.data)) pageTexts.push([n, "", n.data, say]); }
+        else for (const a of ["aria-label", "placeholder"]) if (n.hasAttribute(a)) pageTexts.push([n, a, n.getAttribute(a), say]);
+      }
+    };
+    add(document.body, W); add($("cols"), L);
+  }
+  for (const [n, attribute, text, say] of pageTexts) if (attribute) n.setAttribute(attribute, say(text)); else if (n.data !== say(text)) n.data = say(text);
+  document.documentElement.lang = LANGUAGE === "en" ? "en-GB" : "pt-PT";
+  $("langbtn").textContent = LANGUAGE === "en" ? "PT" : "EN"; $("langbtn").lang = LANGUAGE === "en" ? "pt" : "en";
+  $("langbtn").setAttribute("aria-label", LANGUAGE === "en" ? "Mudar para português" : "Change to English");
+}
 function dressPage() {
-  document.title = COL.title;
-  $("coltitle").textContent = COL.title;
-  $("colbtn").setAttribute("aria-label", COL.title + ": mudar ou juntar coleção");
-  $("quickadd").placeholder = COL.ask; $("q").placeholder = "Escreve números: " + COL.example; $("addtype").placeholder = COL.ask;
-  $("dget").placeholder = $("dgive").placeholder = COL.ask; $("friend").placeholder = COL.lists; $("rsttext").placeholder = COL.title + " · cópia: " + COL.copy;
+  dressTexts();
+  document.title = $("coltitle").textContent = titleOf(COL);
+  $("colbtn").setAttribute("aria-label", titleOf(COL) + L(": mudar ou juntar coleção"));
+  $("quickadd").placeholder = $("addtype").placeholder = W(COL.ask); $("q").placeholder = L("Escreve números: ") + COL.example;
+  $("dget").placeholder = $("dgive").placeholder = W(COL.ask); $("friend").placeholder = W(COL.lists); $("rsttext").placeholder = COL.title + " · cópia: " + COL.copy;
   if (COL.catalogue) {
-    $("q").placeholder = "Código ou nome: " + COL.example;
-    $("pcodes").placeholder = COL.ask;
+    $("q").placeholder = L("Código ou nome: ") + COL.example;
+    $("pcodes").placeholder = L(COL.ask);
     $("rsttext").placeholder = COL.title + " · " + COL.mark.replace(/TROCA$/, "COPIA") + " · cópia: " + COL.copy;
   }
   $("catalogue-info").hidden = !COL.catalogue && !catalogueLinkRequested;
   $("catalogue-info").textContent = COL.catalogue
-    ? COL.baseTotal + " de base" + (COL.optionalTotal ? " + " + COL.optionalTotal + " opcionais" : "") + " · " + COL.total + " códigos no total. Troca por texto ou QR com a mesma revisão do catálogo nos dois telemóveis. Os catálogos importados ainda não usam o link familiar em direto."
-    : catalogueLinkRequested ? "Este link refere-se a um catálogo importado. Estes catálogos usam listas e QR dentro da app; ainda não têm link familiar em direto. O teu álbum local continua aberto." : "";
+    ? COL.baseTotal + L(" de base") + (COL.optionalTotal ? " + " + COL.optionalTotal + L(" opcionais") : "") + " · " + COL.total + L(" códigos no total. Troca por texto ou QR com a mesma revisão do catálogo nos dois telemóveis. Os catálogos importados ainda não usam o link familiar em direto.")
+    : catalogueLinkRequested ? L("Este link refere-se a um catálogo importado. Estes catálogos usam listas e QR dentro da app; ainda não têm link familiar em direto. O teu álbum local continua aberto.") : "";
   if (COL.id !== "idolos") {                                            // the photo reader only knows the Ídolos cards
     $("photos").closest(".row").hidden = true;
-    $("add-how").textContent = "Escreve os números das cartas novas e confirma antes de as juntar.";
+    $("add-how").textContent = W("Escreve os números das cartas novas e confirma antes de as juntar.");
   }
   if (SET.grouped) $("gridbtn").hidden = true;                    // the teams already open and close one by one
-  if (COL.word === "cromo") {
-    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: (n) => /^(SCRIPT|STYLE)$/.test(n.nodeName) || ["cols", "community", "finish-plan", "library"].includes(n.id) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
-    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
-      if (n.nodeType === 3) { const v = W(n.data); if (v !== n.data) n.data = v; }
-      else for (const a of ["aria-label", "placeholder"]) if (n.hasAttribute(a)) n.setAttribute(a, W(n.getAttribute(a)));
-    }
-  }
   if (location.hash.startsWith("#ver=") && SYNC) $("colbtn").disabled = true;
+  pageOpened = true;
 }
+// The choice is made in one place (the Community window keeps it); the whole page follows, without opening again.
+document.addEventListener("collectibles-language-change", (e) => {
+  const next = e.detail?.language === "en" ? "en" : "pt";
+  if (next === LANGUAGE) return;
+  LANGUAGE = next;
+  if (!pageOpened) return;
+  state.lang = next; if (!VIEW) save();
+  dressPage(); dressSend(); showState(savedState); say(said);
+  gridKey = ""; render(); renderQr(); quickPreview(); renderFound(); renderShare(); renderFollows(); remindCopy();
+  if (VIEW) { VIEW.shown = false; $("who").textContent = $("viewname").value; pullView(); }
+  if ($("cols").open) drawCollections();
+  if (!fullCopy) { $("fullout").innerHTML = ""; showFullNotice(); }
+});
+$("langbtn").addEventListener("click", () => {
+  const choice = $("community-language"); choice.value = LANGUAGE === "en" ? "pt" : "en"; choice.dispatchEvent(new Event("change"));
+});
 // How many different cards each collection has, also those that are not open: read only, never written.
 function progressOf(c) {
   const have = c.id === COL.id ? ALL.filter((x) => held(x) > 0) : Object.keys(positive(tally(storedList(movesKey(c)), codesOf(c))));
@@ -3170,16 +3242,16 @@ function progressOf(c) {
 let editing = "";
 function drawCollections() {
   $("collist").innerHTML = collections().map((c) => { const n = progressOf(c);
-    return '<div class="colrow"><button type="button" class="pick" data-pick="' + esc(c.id) + '"' + (c.id === COL.id ? ' aria-current="true"' : "") + "><span>" + esc(c.title) + "</span><small>" + (n ? n + " de " + c.total : "começar · " + c.total) + '</small><span class="meter" aria-hidden="true"><i style="width:' + (100 * n / c.total) + '%"></i></span></button>' +
-      (c.own ? '<button type="button" class="alt" data-edit="' + esc(c.id) + '" aria-label="Mudar ' + esc(c.title) + '">Mudar</button>' : "") + "</div>"; }).join("");
+    return '<div class="colrow"><button type="button" class="pick" data-pick="' + esc(c.id) + '"' + (c.id === COL.id ? ' aria-current="true"' : "") + "><span>" + esc(titleOf(c)) + "</span><small>" + (n ? n + L(" de ") + c.total : L("começar · ") + c.total) + '</small><span class="meter" aria-hidden="true"><i style="width:' + (100 * n / c.total) + '%"></i></span></button>' +
+      (c.own ? '<button type="button" class="alt" data-edit="' + esc(c.id) + L('" aria-label="Mudar ') + esc(c.title) + L('">Mudar</button>') : "") + "</div>"; }).join("");
   $("catstatus").textContent = catalogueReadError;
   $("catfile").disabled = !!catalogueReadError;
 }
 function editCollection(id) {
   const o = ownList().find((x) => x.id === id); editing = o ? id : "";
   $("colname").value = o ? o.title : ""; $("colsize").value = o ? o.total : ""; $(o && o.word === "cromo" ? "colw-s" : "colw-c").checked = true;
-  $("colnew").querySelector("summary").textContent = o ? "Mudar " + o.title : "Juntar outra coleção";
-  $("colform").querySelector("[type=submit]").textContent = o ? "Guardar" : "Juntar"; $("colcancel").hidden = !o; $("colmsg").textContent = "";
+  $("colnew").querySelector("summary").textContent = o ? L("Mudar ") + o.title : L("Juntar outra coleção");
+  $("colform").querySelector("[type=submit]").textContent = o ? L("Guardar") : L("Juntar"); $("colcancel").hidden = !o; $("colmsg").textContent = "";
   $("colnew").open = !!o; if (o) $("colname").focus();
 }
 async function openCollection(id) {
@@ -3199,33 +3271,33 @@ $("colcancel").addEventListener("click", () => editCollection(""));
 $("colform").addEventListener("submit", (e) => {
   e.preventDefault();
   const title = $("colname").value.trim().replace(/\s+/g, " ").slice(0, 40), total = Number($("colsize").value), word = $("colw-s").checked ? "cromo" : "carta", all = ownList(), tell = (s) => { $("colmsg").textContent = s; };
-  if (!title || !/[\p{L}\p{N}]/u.test(title)) return tell("Escreve o nome da coleção.");
-  if (!sizeOk(total)) return tell("O último número tem de estar entre 1 e 999.");
-  if (collections().some((c) => c.id !== editing && plain(c.title) === plain(title))) return tell("Já tens uma coleção com este nome.");
+  if (!title || !/[\p{L}\p{N}]/u.test(title)) return tell(L("Escreve o nome da coleção."));
+  if (!sizeOk(total)) return tell(L("O último número tem de estar entre 1 e 999."));
+  if (collections().some((c) => c.id !== editing && plain(c.title) === plain(title))) return tell(L("Já tens uma coleção com este nome."));
   const old = all.find((x) => x.id === editing);
   if (old && total < old.total) {                            // never hide something that is already in the album
     const top = Math.max(0, ...storedList(movesKey(ownCollection(old))).flatMap((m) => Object.keys(qty(m.add))).map(Number));
-    if (top > total) return tell("Já registaste o número " + top + ". O último número não pode ser menor.");
+    if (top > total) return tell(L("Já registaste o número ") + top + L(". O último número não pode ser menor."));
   }
   const id = old ? old.id : "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
   const next = old ? all.map((x) => x.id === id ? { ...x, title, total, word } : x) : [...all, { id, title, total, word }];
-  if (!tryWrite(OWN_KEY, next)) return tell("Não ficou guardado. Tenta outra vez.");
+  if (!tryWrite(OWN_KEY, next)) return tell(L("Não ficou guardado. Tenta outra vez."));
   if (!old) { openCollection(id); return; }
   if (id === COL.id) { settleTaps().then(() => location.reload()); return; }
   editCollection(""); drawCollections();
 });
 
 // ---- Review a catalogue file, then register it without writing any inventory ----
-let catalogueReview = null, catalogueFileGeneration = 0, catalogueReviewLanguage = "pt";
+let catalogueReview = null, catalogueFileGeneration = 0, catalogueReviewLanguage = LANGUAGE;
 const catalogueReviewText = (pt, en) => catalogueReviewLanguage === "en" ? en : pt;
 function clearCatalogueReview() {
   catalogueReview = null; catalogueFileGeneration++;
-  catalogueReviewLanguage = "pt";
-  $("catfile").value = ""; $("catreview").innerHTML = ""; $("catreview").lang = "pt";
+  catalogueReviewLanguage = LANGUAGE;
+  $("catfile").value = ""; $("catreview").innerHTML = ""; $("catreview").lang = LANGUAGE;
 }
 function catalogueReviewError(message) {
   catalogueReview = null;
-  $("catreview").innerHTML = '<p class="err">' + esc(message) + "</p>";
+  $("catreview").innerHTML = '<p class="err">' + esc(L(message)) + "</p>";
 }
 function catalogueSnapshot(c) {
   return {
@@ -3233,7 +3305,7 @@ function catalogueSnapshot(c) {
     moves: localStorage.getItem(movesKey(c)), promises: localStorage.getItem(promisesKey(c))
   };
 }
-function reviewCatalogue(text, language = "pt") {
+function reviewCatalogue(text, language = LANGUAGE) {
   catalogueReviewLanguage = language === "en" ? "en" : "pt";
   $("catreview").lang = catalogueReviewLanguage;
   const tx = catalogueReviewText;
@@ -3281,19 +3353,19 @@ function reviewCatalogueDefinition(definition, { language = "pt" } = {}) {
   return !!catalogueReview;
 }
 async function readCatalogueFile() {
-  catalogueReviewLanguage = "pt";
-  $("catreview").lang = "pt";
+  catalogueReviewLanguage = LANGUAGE;
+  $("catreview").lang = LANGUAGE;
   const generation = ++catalogueFileGeneration, file = $("catfile").files?.[0];
   // Capture the File, then clear the chooser on every attempt (even bad files).
   $("catfile").value = ""; catalogueReview = null; $("catreview").innerHTML = "";
   if (!file) return;
-  if (file.size > Catalogues.MAX_BYTES) { catalogueReviewError("Escolhe um catálogo JSON até 2 MB."); return; }
+  if (file.size > Catalogues.MAX_BYTES) { catalogueReviewError(L("Escolhe um catálogo JSON até 2 MB.")); return; }
   try {
-    if (canSave && !(await settleTaps())) throw new Error("Há alterações por guardar. Guarda-as e volta a escolher o ficheiro.");
+    if (canSave && !(await settleTaps())) throw new Error(L("Há alterações por guardar. Guarda-as e volta a escolher o ficheiro."));
     const text = await file.text();
     if (generation === catalogueFileGeneration) reviewCatalogue(text);
   } catch (e) {
-    if (generation === catalogueFileGeneration) catalogueReviewError(e.message || "Não consegui abrir esse ficheiro. Escolhe-o novamente.");
+    if (generation === catalogueFileGeneration) catalogueReviewError(e.message || L("Não consegui abrir esse ficheiro. Escolhe-o novamente."));
   } finally { if (generation === catalogueFileGeneration) $("catfile").value = ""; }
 }
 async function confirmCatalogue(button) {
@@ -3345,11 +3417,11 @@ function remindCopy() {
   if (!canSave || (r.later && Date.now() - r.later < 3 * day)) return;
   if (!r.owned || typeof r.owned !== "object") {
     if (Object.keys(OWNED).length < 10) return;
-    $("nagtext").textContent = "Guarda uma cópia do teu álbum no WhatsApp";
+    $("nagtext").textContent = L("Guarda uma cópia do teu álbum no WhatsApp");
   } else {
     const d = difference(qty(r.owned), OWNED), n = sumOf(d.add) + sumOf(d.remove);
     if (!(n >= 20 || (n && Date.now() - (r.at || 0) >= 7 * day))) return;
-    $("nagtext").textContent = plural(n, "mudança", "mudanças") + " desde a última cópia do álbum";
+    $("nagtext").textContent = plural(n, L("mudança"), L("mudanças")) + L(" desde a última cópia do álbum");
   }
   $("nag").hidden = false;
 }
@@ -3364,28 +3436,28 @@ let restoringCopy = false;
 function parseCopy(text) {
   const refuse = otherCollection(text), marks = [...textOutsideCodes(text).matchAll(/c[oó]pia\s*:/gi)];
   if (refuse) return { refuse };
-  if (marks.length > 1) return { refuse: "Há mais de uma cópia neste texto. Cola só uma." };
-  if (!marks.length) return { refuse: text.includes(COL.mark) ? "Isto é um recibo de troca, não é uma cópia de segurança."
-    : /REPET|FALT|SPARE|MISSING/i.test(text) ? "Isto é uma lista de trocas, não é uma cópia de segurança."
-    : text.trim() ? "Isto não é uma cópia de segurança. Uma cópia tem a palavra «cópia:» antes dos números." : "Cola aqui a cópia." };
+  if (marks.length > 1) return { refuse: L("Há mais de uma cópia neste texto. Cola só uma.") };
+  if (!marks.length) return { refuse: text.includes(COL.mark) ? L("Isto é um recibo de troca, não é uma cópia de segurança.")
+    : /REPET|FALT|SPARE|MISSING/i.test(text) ? L("Isto é uma lista de trocas, não é uma cópia de segurança.")
+    : text.trim() ? L("Isto não é uma cópia de segurança. Uma cópia tem a palavra «cópia:» antes dos números.") : L("Cola aqui a cópia.") };
   const { target, bad } = SET.readCopyBody(text.slice(marks[0].index + marks[0][0].length));
-  if (bad.length) return { refuse: "Não consegui ler: «" + bad.slice(0, 6).join(" ") + (bad.length > 6 ? " …" : "") + "». Cola só a mensagem da cópia, sem mais texto." };
+  if (bad.length) return { refuse: L("Não consegui ler: «") + bad.slice(0, 6).join(" ") + (bad.length > 6 ? " …" : "") + L("». Cola só a mensagem da cópia, sem mais texto.") };
   if (!Object.keys(target).length) return { refuse: W("Esta cópia não tem cartas.") };
   const now = positive(Object.fromEntries(ALL.map((c) => [c, held(c)])));
   return { now, target, ...difference(now, target) };
 }
 function showRestore(changed) {
-  const out = $("rstout"), plan = parseCopy($("rsttext").value), size = (o) => sumOf(o) + W(" cartas (") + Object.keys(o).length + " diferentes)";
+  const out = $("rstout"), plan = parseCopy($("rsttext").value), size = (o) => sumOf(o) + W(" cartas (") + Object.keys(o).length + L(" diferentes)");
   pendingRestore = null;
   if (plan.refuse) { out.innerHTML = '<p class="err">' + esc(plan.refuse) + "</p>"; return; }
   const more = sumOf(plan.add), less = sumOf(plan.remove);
-  if (!more && !less) { out.innerHTML = '<p class="sum">O álbum já está igual a esta cópia. Não há nada a mudar.</p>'; return; }
+  if (!more && !less) { out.innerHTML = L('<p class="sum">O álbum já está igual a esta cópia. Não há nada a mudar.</p>'); return; }
   pendingRestore = { ...plan, promisesSnapshot: JSON.stringify(PROMISES) };
-  out.innerHTML = '<div class="confirm">' + (changed ? '<p class="err">O álbum mudou desde que viste as diferenças. Vê outra vez.</p>' : "") +
-    '<p class="sum">Agora: ' + size(plan.now) + ". Depois de repor: " + size(plan.target) + ".</p>" +
-    (more ? "<p><b>Juntar " + more + ":</b> " + esc(spell(plan.add)) + "</p>" : "") +
-    (less ? '<p class="err"><b>Tirar ' + less + ":</b> " + esc(spell(plan.remove)) + "</p>" : "") +
-    '<div class="row"><button type="button" id="rstgo" class="btn gold big">Repor esta cópia</button><button type="button" id="rstno" class="alt">Cancelar</button></div></div>';
+  out.innerHTML = '<div class="confirm">' + (changed ? L('<p class="err">O álbum mudou desde que viste as diferenças. Vê outra vez.</p>') : "") +
+    L('<p class="sum">Agora: ') + size(plan.now) + L(". Depois de repor: ") + size(plan.target) + ".</p>" +
+    (more ? L("<p><b>Juntar ") + more + ":</b> " + esc(spell(plan.add)) + "</p>" : "") +
+    (less ? L('<p class="err"><b>Tirar ') + less + ":</b> " + esc(spell(plan.remove)) + "</p>" : "") +
+    L('<div class="row"><button type="button" id="rstgo" class="btn gold big">Repor esta cópia</button><button type="button" id="rstno" class="alt">Cancelar</button></div></div>');
 }
 // A copy pasted where numbers are typed: shown here instead, never added on top.
 function offerRestore(text) {
@@ -3414,12 +3486,12 @@ async function restoreCopy() {
     });
     if (!saved) {
       const message = promiseReadProblem || collectionWriteMessage();
-      if (message) { $("rstout").insertAdjacentHTML("afterbegin", '<p class="err">' + esc(message) + '</p>'); say(message); }
+      if (message) { $("rstout").insertAdjacentHTML("afterbegin", '<p class="err">' + esc(L(message)) + '</p>'); say(message); }
       return false;
     }
     schedulePush(); render();
     pendingRestore = null; $("rsttext").value = "";
-    $("rstout").innerHTML = '<p class="sum">Cópia reposta: o álbum tem agora ' + sumOf(plan.target) + W(" cartas (") + Object.keys(plan.target).length + " diferentes). Se não era isto, toca em Desfazer no Histórico.</p>";
+    $("rstout").innerHTML = L('<p class="sum">Cópia reposta: o álbum tem agora ') + sumOf(plan.target) + W(" cartas (") + Object.keys(plan.target).length + L(" diferentes). Se não era isto, toca em Desfazer no Histórico.</p>");
     return true;
   } finally { restoringCopy = false; }
 }
@@ -3446,7 +3518,7 @@ function readFullPromises(c, known) {
     const promises = JSON.parse(raw);
     if (Array.isArray(promises) && promises.every((p) => promiseOk(p, known))) return promises;
   } catch (_) { /* an unreadable value must not become an empty backup */ }
-  const error = new Error("Não foi possível ler as cartas prometidas de «" + c.title + "». A cópia completa não foi criada. Os dados guardados foram conservados. Podes repor uma cópia completa anterior que esteja correta.");
+  const error = new Error(L("Não foi possível ler as cartas prometidas de «") + titleOf(c) + L("». A cópia completa não foi criada. Os dados guardados foram conservados. Podes repor uma cópia completa anterior que esteja correta."));
   error.code = "FULL_PROMISES_UNREADABLE";
   throw error;
 }
@@ -3455,7 +3527,7 @@ function makeFullCopy() {
   const parts = collections().map((c) => {
     const known = codesOf(c), moves = storedList(movesKey(c)).map((m) => ({ ...m, ...(m.add && { add: cleanCounts(m.add, known) }), ...(m.remove && { remove: cleanCounts(m.remove, known) }), id: typeof m.id === "string" ? m.id : newId(), at: String(m.at || "") }));
     const catalogue = c.catalogue && catalogues.find((d) => d.id === c.id);
-    if (c.catalogue && !catalogue) throw new Error("Falta o catálogo desta coleção. Nada foi exportado.");
+    if (c.catalogue && !catalogue) throw new Error(L("Falta o catálogo desta coleção. Nada foi exportado."));
     return { id: c.id, title: c.title, total: c.total, word: c.word, cards: sumOf(positive(tally(moves, known))), moves, promises: readFullPromises(c, known), ...(catalogue && { catalogue }) };
   });
   return { format: FULL_FORMAT, version: 1, at: new Date().toISOString(), collections: parts.filter((p) => p.moves.length || ownOk(p) || p.catalogue) };
@@ -3463,9 +3535,9 @@ function makeFullCopy() {
 // Reads a file without changing anything. Whatever is not exactly right refuses the whole file.
 function readFullCopy(text) {
   let file; try { file = JSON.parse(text); } catch (e) { file = null; }
-  const broken = { refuse: "Este ficheiro está estragado ou incompleto. Nada foi mudado." };
-  if (!file || file.format !== FULL_FORMAT) return /"format"\s*:\s*"colecoes-copia-completa"/.test(text) ? broken : { refuse: "Este ficheiro não é uma cópia completa das coleções. Nada foi mudado." };
-  if (file.version !== 1) return { refuse: "Esta cópia foi feita por uma versão mais recente da app. Atualiza a página e tenta outra vez." };
+  const broken = { refuse: L("Este ficheiro está estragado ou incompleto. Nada foi mudado.") };
+  if (!file || file.format !== FULL_FORMAT) return /"format"\s*:\s*"colecoes-copia-completa"/.test(text) ? broken : { refuse: L("Este ficheiro não é uma cópia completa das coleções. Nada foi mudado.") };
+  if (file.version !== 1) return { refuse: L("Esta cópia foi feita por uma versão mais recente da app. Atualiza a página e tenta outra vez.") };
   if (!Array.isArray(file.collections) || !file.collections.length || new Set(file.collections.map((p) => p?.id)).size !== file.collections.length) return broken;
   let catalogues;
   try { catalogues = Catalogues.registry(localStorage.getItem(CATALOGUE_KEY)); }
@@ -3478,7 +3550,7 @@ function readFullCopy(text) {
       const checked = Catalogues.validate(p.catalogue);
       if (built || !checked.ok || checked.value.id !== p.id) return broken;
       catalogue = checked.value; existingCatalogue = catalogues.find((d) => d.id === p.id);
-      if (existingCatalogue && JSON.stringify(existingCatalogue) !== JSON.stringify(catalogue)) return { refuse: "O catálogo de «" + catalogue.title + "» é diferente do que está neste telemóvel. Usa uma cópia com o mesmo catálogo. Nada foi mudado." };
+      if (existingCatalogue && JSON.stringify(existingCatalogue) !== JSON.stringify(catalogue)) return { refuse: L("O catálogo de «") + catalogue.title + L("» é diferente do que está neste telemóvel. Usa uma cópia com o mesmo catálogo. Nada foi mudado.") };
     }
     if (!p || !(built || ownOk(p) || catalogue) || !Array.isArray(p.moves) || !Array.isArray(p.promises)) return broken;
     // The same collection may already be on this phone, added by hand: same name and size.
@@ -3493,7 +3565,7 @@ function readFullCopy(text) {
     if ([...promised].some(([code, n]) => n > Math.max(0, (target[code] || 0) - 1))) return broken;
     parts.push({ c: size, known, target, moves: p.moves, promises: p.promises, ...(catalogue && { catalogue }), isNew: catalogue ? !existingCatalogue : !built && !ownList().some((x) => x.id === c.id) });
   }
-  if (new Set([...catalogues.map((d) => d.id), ...parts.filter((p) => p.catalogue).map((p) => p.c.id)]).size > Catalogues.MAX_CATALOGUES) return { refuse: "Esta cópia ultrapassa o limite de catálogos neste telemóvel. Nada foi mudado." };
+  if (new Set([...catalogues.map((d) => d.id), ...parts.filter((p) => p.catalogue).map((p) => p.c.id)]).size > Catalogues.MAX_CATALOGUES) return { refuse: L("Esta cópia ultrapassa o limite de catálogos neste telemóvel. Nada foi mudado.") };
   return { at: file.at, parts, source: text };
 }
 // Histories are joined, never replaced, and one more entry brings the quantities to exactly `target`.
@@ -3528,7 +3600,7 @@ function undoFull() {
     // A recovery may replace damaged data. Undo must restore those exact unknown
     // bytes, not reinterpret them as no promises. Older undo snapshots stay valid.
     if (Object.prototype.hasOwnProperty.call(p, "promisesRaw")) {
-      if (p.promisesRaw !== null && typeof p.promisesRaw !== "string") return writeProblem("A cópia anterior à reposição está estragada. Nada foi mudado.");
+      if (p.promisesRaw !== null && typeof p.promisesRaw !== "string") return writeProblem(L("A cópia anterior à reposição está estragada. Nada foi mudado."));
       entries[promisesKey(c)] = p.promisesRaw;
     } else entries[promisesKey(c)] = p.promises.length ? JSON.stringify(p.promises) : null;
     // a collection that only came with the copy leaves the list again; its history stays saved
@@ -3547,7 +3619,7 @@ function undoFull() {
 const NO_ROOM = "Não há espaço neste telemóvel para repor a cópia. Nada foi mudado.";
 const FULL_PENDING = "Há toques por guardar. A cópia não foi criada nem reposta. Espera que fiquem guardados e tenta outra vez.";
 let fullCopy = null, fullBusy = false, fullRead = 0;
-const fullError = (text) => { $("fullout").innerHTML = '<p class="err">' + esc(text) + "</p>"; };
+const fullError = (text) => { $("fullout").innerHTML = '<p class="err">' + esc(L(text)) + "</p>"; };
 // The review describes a particular saved state, not just the quantities visible in one collection.
 function fullStateStamp() {
   Catalogues.registry(localStorage.getItem(CATALOGUE_KEY));
@@ -3562,7 +3634,7 @@ async function withSettledFullState(fn) {
     if (!(await settleTaps())) { fullError(FULL_PENDING); return false; }
     const result = await withCollectionWrite(() => Object.keys(TAP).length ? pending : fn());
     if (result !== pending) {
-      if (result === false) fullError(collectionWriteMessage("Não foi possível preparar a cópia. Tenta outra vez."));
+      if (result === false) fullError(collectionWriteMessage(L("Não foi possível preparar a cópia. Tenta outra vez.")));
       return result;
     }
   }
@@ -3570,10 +3642,10 @@ async function withSettledFullState(fn) {
 }
 function showFullReview(copy, changed = false) {
   fullCopy = { ...copy, stamp: fullStateStamp() };
-  $("fullout").innerHTML = '<div class="confirm">' + (changed ? '<p class="err">O álbum mudou desde que viste a cópia. Revê as quantidades e confirma outra vez.</p>' : "") + '<p class="sum">Cópia de ' + esc(shortTime(copy.at)) + '. As coleções ficam assim:</p><ul class="log">' + copy.parts.map((p) => {
+  $("fullout").innerHTML = '<div class="confirm">' + (changed ? L('<p class="err">O álbum mudou desde que viste a cópia. Revê as quantidades e confirma outra vez.</p>') : "") + L('<p class="sum">Cópia de ') + esc(shortTime(copy.at)) + L('. As coleções ficam assim:</p><ul class="log">') + copy.parts.map((p) => {
     const now = positive(tally(storedList(movesKey(p.c)), p.known)), a = sumOf(now), b = sumOf(p.target);
-    return "<li><b>" + esc(p.c.title) + "</b>: " + (sameCounts(now, p.target) ? b + ", igual ao que tens" : p.isNew ? b + ", coleção nova neste telemóvel" : "de " + a + " para " + b) + "</li>";
-  }).join("") + '</ul><div class="row"><button type="button" id="fullgo" class="btn gold big">Repor tudo</button><button type="button" id="fullno" class="alt">Cancelar</button></div></div>';
+    return "<li><b>" + esc(titleOf(p.c)) + "</b>: " + (sameCounts(now, p.target) ? b + L(", igual ao que tens") : p.isNew ? b + L(", coleção nova neste telemóvel") : (LANGUAGE === "en" ? "from " + a + " to " + b : "de " + a + " para " + b)) + "</li>";
+  }).join("") + L('</ul><div class="row"><button type="button" id="fullgo" class="btn gold big">Repor tudo</button><button type="button" id="fullno" class="alt">Cancelar</button></div></div>');
 }
 $("fullsave").addEventListener("click", async () => {
   // Refuse known damage before settling pending taps. makeFullCopy reads again under
@@ -3587,23 +3659,23 @@ $("fullsave").addEventListener("click", async () => {
   });
   if (!result || result.refuse) { if (result?.refuse) fullError(result.refuse); return; }
   const copy = result.copy;
-  if (!copy.collections.length) { $("fullout").innerHTML = '<p class="sum">Ainda não há nada para guardar.</p>'; return; }
+  if (!copy.collections.length) { $("fullout").innerHTML = L('<p class="sum">Ainda não há nada para guardar.</p>'); return; }
   const name = "colecoes-" + new Date().toISOString().slice(0, 10) + ".txt", file = new File([JSON.stringify(copy)], name, { type: "text/plain" });   // .txt: phones let it be sent by WhatsApp or kept in Files
   if (navigator.canShare?.({ files: [file] }) && matchMedia("(pointer: coarse)").matches) {
     try { await navigator.share({ files: [file] }); copyMade(); return; } catch (e) { if (e.name === "AbortError") return; }
   }
   const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-  copyMade(); $("fullout").innerHTML = '<p class="sum">Ficheiro ' + esc(name) + " guardado nas transferências.</p>";
+  copyMade(); $("fullout").innerHTML = L('<p class="sum">Ficheiro ') + esc(name) + L(" guardado nas transferências.</p>");
 });
 $("fullfile").addEventListener("change", async () => {
   const f = $("fullfile").files[0], request = ++fullRead; $("fullfile").value = ""; fullCopy = null;      // emptied, so the same file can be chosen again
   $("fullout").innerHTML = "";
   if (!f) return;
-  if (f.size > 20e6) { fullError("Este ficheiro é grande demais para ser uma cópia das coleções."); return; }
+  if (f.size > 20e6) { fullError(L("Este ficheiro é grande demais para ser uma cópia das coleções.")); return; }
   if (!(await settleTaps())) { fullError(FULL_PENDING); return; }
   let text;
-  try { text = await f.text(); } catch (e) { if (request === fullRead) fullError("Não foi possível ler o ficheiro. Escolhe-o outra vez."); return; }
+  try { text = await f.text(); } catch (e) { if (request === fullRead) fullError(L("Não foi possível ler o ficheiro. Escolhe-o outra vez.")); return; }
   if (request !== fullRead) return;
   await withSettledFullState(() => {
     if (request !== fullRead) return { cancelled: true };
@@ -3632,7 +3704,7 @@ $("fullout").addEventListener("click", async (e) => {
     });
     if (result?.failed) { fullError(collectionWriteMessage(NO_ROOM)); return; }
     if (!result?.applied) return;
-    tryWrite(NOTICE_KEY, restoring ? "Cópia completa reposta." : "Reposição desfeita: as coleções estão como antes.");
+    tryWrite(NOTICE_KEY, restoring ? L("Cópia completa reposta.") : L("Reposição desfeita: as coleções estão como antes."));
     location.reload();                                      // pending taps were settled before the transaction
   } finally { fullBusy = false; }
 });
@@ -3640,7 +3712,7 @@ $("fullout").addEventListener("click", async (e) => {
 function showFullNotice() {
   const notice = readJson(NOTICE_KEY, ""), before = readJson(BEFORE_KEY, null);
   if (typeof notice === "string" && notice) { say(notice); try { localStorage.removeItem(NOTICE_KEY); } catch (e) {} $("history").open = true; }
-  if (before && Array.isArray(before.parts)) $("fullout").innerHTML = '<p class="muted">Repuseste uma cópia completa a ' + esc(shortTime(before.at)) + '. <button type="button" id="fullundo" class="alt small btn">Desfazer</button></p>';
+  if (before && Array.isArray(before.parts)) $("fullout").innerHTML = L('<p class="muted">Repuseste uma cópia completa a ') + esc(shortTime(before.at)) + L('. <button type="button" id="fullundo" class="alt small btn">Desfazer</button></p>');
 }
 
 // ---- Typing numbers, team names and players ----
@@ -3649,30 +3721,31 @@ function teamsFor(text, r) {
   if (!SET.grouped || r.codes.length || r.unknown.length) return [];
   const p = plain(text).trim(); if (p.length < 2) return [];
   const said = SET.sections.filter((s) => r.sections.includes(s.id));
-  return (said.length ? said : SET.sections.filter((s) => [s.id, plain(s.name), ...(SET.teams[s.id]?.also || [])].some((n) => n.startsWith(p) || n.includes(" " + p)))).slice(0, 6);
+  return (said.length ? said : SET.sections.filter((s) => [s.id, plain(s.name), plain(L(s.name)), ...(SET.teams[s.id]?.also || [])].some((n) => n.startsWith(p) || n.includes(" " + p)))).slice(0, 6);
 }
 // "aursnes", "joao mou": cards whose name has a word starting with each piece. Finding never adds anything.
-const NAME_WORDS = Object.entries(SET.cards || {}).map(([c, f]) => [c, plain(f.name).split(/[^A-Z0-9]+/)]);
+const plainName = (s) => plain(s).replace(/Ø/g, "O");
+const NAME_WORDS = Object.entries(SET.cards || {}).map(([c, f]) => [c, plainName(f.name + " " + (ENGLISH[f.name] || "")).split(/[^A-Z0-9]+/)]);
 function namesFor(text) {
-  const pieces = plain(text).split(/[^A-Z]+/).filter(Boolean);
+  const pieces = plainName(text).split(/[^A-Z]+/).filter(Boolean);
   if (/\d/.test(text) || !pieces.some((p) => p.length >= 2)) return [];
   return NAME_WORDS.filter(([, words]) => pieces.every((p) => words.some((w) => w.startsWith(p)))).map(([c]) => c).slice(0, 12);
 }
-const nameChips = (codes) => codes.map((c) => '<button type="button" class="chip ' + (held(c) ? "have" : "need") + '" data-see="' + esc(c) + '"><b>' + esc(c) + "</b>" + esc(cardInfo(c).name) + " · " + (held(c) > 1 ? plural(held(c) - 1, W("repetida"), W("repetidas")) : held(c) ? "tens" : "falta") + "</button>").join("");
+const nameChips = (codes) => codes.map((c) => '<button type="button" class="chip ' + (held(c) ? "have" : "need") + '" data-see="' + esc(c) + '"><b>' + esc(c) + "</b>" + esc(nameOf(cardInfo(c))) + " · " + (held(c) > 1 ? plural(held(c) - 1, W("repetida"), W("repetidas")) : held(c) ? L("tens") : L("falta")) + "</button>").join("");
 
 // The box above the album: what it will do is shown while typing; "Juntar" does it.
 function quickPreview() {
   const text = $("quickadd").value, r = readCodes(text, true);
   document.querySelectorAll(".slot.preview").forEach((x) => x.classList.remove("preview"));
   const chip = (kind, c, words) => '<span class="chip ' + kind + '"><b>' + esc(c) + "</b>" + words + "</span>";
-  $("quickprev").innerHTML = r.unknown.filter((x) => !namesFor(text).length).map((x) => chip("bad", x, SET.codeLike.test(x) ? "não existe nesta coleção" : "não percebi")).join("") +
-    (r.cut ? '<span class="muted">no máximo 99 de cada vez</span>' : "") +
+  $("quickprev").innerHTML = r.unknown.filter((x) => !namesFor(text).length).map((x) => chip("bad", x, SET.codeLike.test(x) ? L("não existe nesta coleção") : L("não percebi"))).join("") +
+    (r.cut ? L('<span class="muted">no máximo 99 de cada vez</span>') : "") +
     Object.entries(countOf(r.codes)).sort((a, b) => byOrder(a[0], b[0])).map(([c, k]) => {
       tileOf(c)?.classList.add("preview");
-      return held(c) ? chip("have", c, "já tens · fica ×" + (held(c) + k)) : chip("newc", c, W("nova") + (k > 1 ? " · fica ×" + k : ""));
+      return held(c) ? chip("have", c, L("já tens · fica ×") + (held(c) + k)) : chip("newc", c, W("nova") + (k > 1 ? L(" · fica ×") + k : ""));
     }).join("") +
-    teamsFor(text, r).map((s) => '<button type="button" class="chip" data-team="' + s.id + '"><b>' + esc(s.name) + "</b>abrir</button>").join("") + (r.codes.length ? "" : nameChips(namesFor(text)));
-  $("quickgo").textContent = r.codes.length ? "Juntar " + r.codes.length : "Juntar";
+    teamsFor(text, r).map((s) => '<button type="button" class="chip" data-team="' + s.id + '"><b>' + esc(L(s.name)) + L("</b>abrir</button>")).join("") + (r.codes.length ? "" : nameChips(namesFor(text)));
+  $("quickgo").textContent = r.codes.length ? L("Juntar ") + r.codes.length : L("Juntar");
 }
 $("quickadd").addEventListener("input", quickPreview);
 $("quickprev").addEventListener("click", (e) => {
@@ -3685,16 +3758,19 @@ $("quickform").addEventListener("submit", async (e) => {
   const text = $("quickadd").value, r = readCodes(text, true);
   if (looksLikeCopy(text)) { $("quickadd").value = ""; quickPreview(); offerRestore(text); return; }
   if (notNewCards(text)) { say(notNewCards(text)); return; }
+  if (!r.codes.length && !r.unknown.length && r.sections.length === 1) {   // a whole team name: show it
+    $("quickadd").value = ""; quickPreview(); $("quickadd").blur(); openTeam(r.sections[0]); return;
+  }
   const found = $("quickprev").querySelectorAll("button");
   if (!r.codes.length && found.length) { if (found.length === 1) found[0].click(); else say("Toca no que procuras."); return; }
-  if (!r.codes.length) { say(r.unknown.length ? "Não são desta coleção: " + r.unknown.join(", ") : W("Escreve os números das cartas.")); return; }
+  if (!r.codes.length) { say(r.unknown.length ? L("Não são desta coleção: ") + r.unknown.join(", ") : W("Escreve os números das cartas.")); return; }
   if (!canSave) { say("Esta página ainda não consegue guardar."); return; }
   const add = countOf(r.codes);
   await settleTaps();
-  try { await saveMove({ type: "typed", add, note: W("escritas") }); }
+  try { await saveMove({ type: "typed", add, note: inPortuguese("escritas") }); }
   catch (x) { say("Não ficou guardado. Tenta outra vez."); return; }
   $("quickadd").value = ""; quickPreview();
-  say(W("Juntadas: ") + spell(add) + (r.cut ? " (no máximo 99 de cada vez)" : "") + (r.unknown.length ? " · Não são desta coleção: " + r.unknown.join(", ") : ""));
+  say(W("Juntadas: ") + spell(add) + (r.cut ? L(" (no máximo 99 de cada vez)") : "") + (r.unknown.length ? L(" · Não são desta coleção: ") + r.unknown.join(", ") : ""));
 });
 
 // "Preciso?": numbers or a name, answered at once.
@@ -3702,11 +3778,11 @@ const missingTyped = () => [...new Set(readCodes(state.q).codes)].filter((c) => 
 function renderNeeded() {
   const r = readCodes(state.q), codes = [...new Set(r.codes)], names = codes.length ? [] : namesFor(state.q), need = missingTyped();
   if (names.length) { $("qout").innerHTML = '<div class="chips">' + nameChips(names) + "</div>"; return; }
-  if (!codes.length && !r.unknown.length) { $("qout").innerHTML = plain(state.q).trim().length > 2 && SET.cards ? '<p class="sum">Não encontrei esse nome.</p>' : ""; return; }
+  if (!codes.length && !r.unknown.length) { $("qout").innerHTML = plain(state.q).trim().length > 2 && SET.cards && !r.sections.length ? L('<p class="sum">Não encontrei esse nome.</p>') : ""; return; }
   const chip = (kind, c, words) => '<span class="chip ' + kind + '"><b>' + esc(c) + "</b>" + words + "</span>";
-  $("qout").innerHTML = '<div class="chips">' + codes.map((c) => held(c) ? chip("have", c, "tens" + (held(c) > 1 ? " · " + plural(held(c) - 1, W("repetida"), W("repetidas")) : "")) : chip("need", c, "precisas")).join("") +
-    r.unknown.map((x) => chip("unk", x, "não é desta coleção")).join("") + "</div>" +
-    (codes.length ? '<p class="sum">' + (need.length ? "Precisas de " + need.length + W(" destas: ") + esc(need.join(", ")) + "." : W("Não precisas de nenhuma destas.")) + "</p>" : "") +
+  $("qout").innerHTML = '<div class="chips">' + codes.map((c) => held(c) ? chip("have", c, L("tens") + (held(c) > 1 ? " · " + plural(held(c) - 1, W("repetida"), W("repetidas")) : "")) : chip("need", c, L("precisas"))).join("") +
+    r.unknown.map((x) => chip("unk", x, L("não é desta coleção"))).join("") + "</div>" +
+    (codes.length ? '<p class="sum">' + (need.length ? L("Precisas de ") + need.length + W(" destas: ") + esc(need.join(", ")) + "." : W("Não precisas de nenhuma destas.")) + "</p>" : "") +
     (need.length ? W('<div class="row"><button type="button" class="alt small" id="q2get">Pôr estas em “Recebo”</button></div>') : "");
 }
 $("q").addEventListener("input", () => { state.q = $("q").value; save(); renderNeeded(); });
@@ -3731,7 +3807,7 @@ function tapCard(tile, minus, x, y) {
   const c = tile.dataset.code, now = Date.now();
   // "−" appears under a finger that is adding quickly at the corner of a card: the same spot goes on adding
   if (minus && lastAdd && lastAdd.c === c && now - lastAdd.at < 900 && Math.hypot(x - lastAdd.x, y - lastAdd.y) < 12) minus = false;
-  if (!canSave) { say(damaged ? DAMAGED : "Esta página ainda não consegue guardar."); return; }
+  if (!canSave) { say(damaged ? DAMAGED : L("Esta página ainda não consegue guardar.")); return; }
   if (!minus && c === lastGone.code && held(c) === 0 && now - lastGone.at < 350) { lastGone.code = ""; return; }      // second half of a double touch on "−"
   if (minus && isPromised(c)) { say(promisedText(c)); return; }
   lastGone = { code: minus && held(c) === 1 ? c : "", at: now };
@@ -3739,7 +3815,7 @@ function tapCard(tile, minus, x, y) {
   if (minus && held(c) === 0) return;
   TAP[c] = (TAP[c] || 0) + (minus ? -1 : 1);
   if (!TAP[c]) delete TAP[c];
-  say((minus ? "− " : "+ ") + c + " · tens " + held(c));
+  say((minus ? "− " : "+ ") + c + L(" · tens ") + held(c));
   updateTile(tile); scheduleRender(); scheduleFlush();      // the card now, the rest of the page a moment later
 }
 document.addEventListener("pointerdown", () => { longPressed = false; }, true);
@@ -3783,20 +3859,20 @@ function refreshViewerPicture() {
 }
 function viewCount() {
   const c = vcode, n = held(c), who = promisedTo(c);
-  $("vcap").textContent = (cardLabel(c) ? cardLabel(c) + " · " : "") + W("Carta ") + c + (n === 0 ? " · não tens" : n === 1 ? " · tens 1" : " · tens " + n + " (" + (n - 1) + " para trocar)") + (who ? W(" · prometida a ") + who : "");
+  $("vcap").textContent = (cardLabel(c) ? cardLabel(c) + " · " : "") + W("Carta ") + c + (n === 0 ? L(" · não tens") : n === 1 ? L(" · tens 1") : L(" · tens ") + n + " (" + (n - 1) + L(" para trocar)")) + (who ? W(" · prometida a ") + who : "");
   $("vn").textContent = "×" + n;
   $("viewer").classList.toggle("front-owned", n > 0);
   $("vminus").disabled = n === 0 || !canSave; $("vplus").disabled = !canSave;
 }
 async function changeOne(d) {
   const c = vcode;
-  if (!(await settleTaps())) { $("vstat").textContent = "Não ficou guardado. Tenta outra vez."; return; }
+  if (!(await settleTaps())) { $("vstat").textContent = L("Não ficou guardado. Tenta outra vez."); return; }
   if (d < 0 && isPromised(c)) { $("vstat").textContent = promisedText(c); return; }
   if (d < 0 && held(c) === 0) return;
   try {
     await saveMove({ type: "taps", add: d > 0 ? { [c]: 1 } : {}, remove: d < 0 ? { [c]: 1 } : {}, note: "" });
-    $("vstat").textContent = d > 0 ? W("Juntaste uma ") + c + "." : W("Tiraste uma ") + c + ". Podes desfazer no Histórico.";
-  } catch (e) { $("vstat").textContent = "Não ficou guardado. Tenta outra vez."; }
+    $("vstat").textContent = d > 0 ? W("Juntaste uma ") + c + "." : W("Tiraste uma ") + c + L(". Podes desfazer no Histórico.");
+  } catch (e) { $("vstat").textContent = L("Não ficou guardado. Tenta outra vez."); }
 }
 function closeViewer(fromBack) {
   if (fromBack !== true && history.state?.idolosCard) history.back();
@@ -3822,7 +3898,8 @@ $("viewer").addEventListener("contextmenu", (e) => e.preventDefault());
 // ---- Home screen shortcut and sending the app (always the plain address: never the link to somebody's album) ----
 const APP_URL = location.origin + location.pathname;
 $("appcopy").addEventListener("click", () => copyText(APP_URL, $("appcopied")));
-$("appwa").href = waLink("Álbum de cartas e cromos, grátis e sem contas: " + APP_URL);
+const dressSend = () => { $("appwa").href = waLink(L("Álbum de cartas e cromos, grátis e sem contas: ") + APP_URL); };
+dressSend();
 $("insinapp").hidden = !/FBAN|FBAV|Instagram|; wv\)/.test(navigator.userAgent);
 let installPrompt = null;
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installPrompt = e; $("installgo").hidden = false; });
@@ -3831,7 +3908,7 @@ $("installgo").addEventListener("click", async () => { if (!installPrompt) retur
 
 // ---- Opening the page ----
 // What the person was doing (texts in the boxes, open teams, small cards): kept apart from the album itself.
-let state = { lang: "pt", q: "", friend: "", fm: "spares", dget: "", dgive: "", para: "", addtype: "" };
+let state = { lang: LANGUAGE, q: "", friend: "", fm: "spares", dget: "", dgive: "", para: "", addtype: "" };
 const save = () => { tryWrite(COL.store, state); };
 
 function openAlbum() {
@@ -3844,16 +3921,16 @@ function openAlbum() {
   loadPromises();
   if (!tryWrite("idolos-test", 1)) {                        // the album is shown even when nothing can be written
     say("Este telemóvel não está a deixar guardar (pode estar sem espaço). O álbum aparece, mas as alterações não ficam guardadas.");
-    $("updated").textContent = "sem gravar"; return;
+    showState("sem gravar"); return;
   }
   localStorage.removeItem("idolos-test");
-  canSave = true; $("updated").textContent = "guardado neste telemóvel";
+  canSave = true; showState("guardado neste telemóvel");
   if (MOVES.length) navigator.storage?.persist?.().catch(() => {});      // ask the browser not to clear the album
 }
 async function openPage() {
   if (!(await recoverPendingCollectionWrite())) {
     canSave = false;
-    $("updated").textContent = "recuperação pendente";
+    showState("recuperação pendente");
     say(collectionWriteMessage());
     return;
   }
@@ -3885,7 +3962,7 @@ document.querySelector(".dock").addEventListener("click", (e) => {
 let messageTimer = null;
 new MutationObserver(() => {
   clearTimeout(messageTimer);
-  if ($("live").textContent && !/danificados|não está a deixar guardar|recuperação pendente|volta a abrir|link de partilha/.test($("live").textContent)) messageTimer = setTimeout(() => say(""), 3500);
+  if ($("live").textContent && !/danificados|não está a deixar guardar|recuperação pendente|volta a abrir|link de partilha|damaged|is not letting|needs recovery|reopen|sharing link/i.test($("live").textContent)) messageTimer = setTimeout(() => say(""), 3500);
 }).observe($("live"), { childList: true, characterData: true, subtree: true });
 // Leaving: what is not saved yet is saved now.
 const leaving = () => { flushTaps(); pushIfPending(); };
@@ -3897,7 +3974,7 @@ openPage();
 // Language selection is independent of country, collection edition and inventory.
 const CommunityI18n = (() => {
   "use strict";
-  const messages = {"pt":{"eyebrow":"COLECIONAR, JUNTOS","communityTitle":"Comunidade","languageLabel":"Idioma da comunidade","languageAuto":"Automático","languagePortuguese":"Português","languageEnglish":"English","backToAlbum":"Voltar ao álbum","heroTag":"Encontros · coleções · novidades","heroTitleStart":"A próxima troca","heroTitleEnd":"começa aqui.","heroIntro":"Descobre encontros, acompanha as novidades e leva a tua lista de trocas.","scopeLabel":"UK + Portugal","heroNoteDates":"Datas com fonte.","heroNoteSharing":"Partilhas à tua escolha.","navEvents":"Encontros","navReleases":"Lançamentos","navUpdates":"Novidades da app","navGuide":"Preparar uma troca","eventsTitle":"Próximos encontros","eventsIntro":"Feiras e encontros de colecionadores. Consulta o organizador antes de te deslocares.","countryAll":"Todos","countryUK":"Reino Unido","countryPortugal":"Portugal","searchLabel":"Procurar encontro","savedOnly":"Só os meus guardados","includePast":"Incluir anteriores","calendarFootnote":"Guardar aqui marca um favorito neste navegador. O ficheiro de calendário guarda a data, sem reservar entrada nem confirmar presença. As datas guardadas não se atualizam automaticamente.","releasesTitle":"Coleções e lançamentos","releasesIntro":"Confirma o país e a edição antes de começar uma coleção.","sourceTag":"Fontes de consulta","releasesNotice":"Ainda não há novos catálogos aprovados para juntar nesta pré-visualização. Estas fontes ajudam a descobrir o que vem a seguir.","releaseExplainerTitle":"Do anúncio ao teu álbum","statusAnnounced":"Anunciada","statusAnnouncedHelp":"A editora apresentou a coleção. A data pode ainda estar por confirmar.","statusReleased":"Já lançada","statusReleasedHelp":"Há evidência do lançamento para esse país e edição.","statusChecklist":"Lista pronta","statusChecklistHelp":"Os códigos e o total da coleção foram confirmados.","statusImages":"Imagens disponíveis","statusImagesHelp":"As fotografias dessa edição estão prontas para aparecer no álbum.","editionNote":"A disponibilidade varia entre países e edições. Uma coleção encontrada hoje pode ser antiga.","updatesTitle":"O que mudou na app","updatesIntro":"Notas desta pré-visualização privada. Não significam uma atualização da página do Martim.","previewDate":"31 dez. 2026","guideTitle":"Uma troca sem enganos","guideIntro":"Uma boa lista torna o encontro mais simples.","beforeArrange":"Antes de combinar","guideStep1Title":"Abre a coleção certa.","guideStep1Body":"Confirma também o país e a edição.","guideStep2Title":"Vê o que tens disponível.","guideStep2Body":"As repetidas prometidas a outra pessoa ficam fora da lista.","guideStep3Title":"Compara os códigos.","guideStep3Body":"Usa a lista ou o QR da mesma coleção.","guideStep4Title":"Confirmem as quantidades.","guideStep4Body":"Combinem o que cada pessoa entrega antes de alterar o álbum.","mySwapList":"Abrir a minha lista de trocas","socialGuideTitle":"Leva a comunidade contigo","socialShareInfo":"Partilha um encontro pelo WhatsApp ou pela aplicação que preferires. A mensagem leva a data, o local e a ligação do organizador.","socialChooseInfo":"Podes partilhar a tua lista de trocas a partir do álbum. Escolhes a conversa e confirmas o envio.","chooseEvent":"Escolher um encontro","beforePhoneChange":"Antes de mudar de telemóvel","backupReminder":"Guarda uma cópia completa das tuas coleções.","openBackup":"Abrir cópia de segurança","footerSource":"Informação com fonte · sem contas de colecionador","languageScopeNote":"Esta escolha de idioma aplica-se à Comunidade e ao plano de conclusão. Nesta fase, o álbum continua em português.","communitySections":"Secções da comunidade","countryFilter":"País dos encontros","searchPlaceholder":"Cidade, local ou nome"},"en":{"eyebrow":"COLLECTING, TOGETHER","communityTitle":"Community","languageLabel":"Community language","languageAuto":"Automatic","languagePortuguese":"Português","languageEnglish":"English","backToAlbum":"Back to the album","heroTag":"Events · collections · updates","heroTitleStart":"Your next swap","heroTitleEnd":"starts here.","heroIntro":"Find events, follow the latest updates and bring your swap list.","scopeLabel":"UK + Portugal","heroNoteDates":"Dates with sources.","heroNoteSharing":"Share when you choose.","communitySections":"Community sections","navEvents":"Events","navReleases":"Releases","navUpdates":"App updates","navGuide":"Plan a swap","eventsTitle":"Upcoming events","eventsIntro":"Collector fairs and meetups. Check with the organiser before you travel.","countryFilter":"Event country","countryAll":"All","countryUK":"United Kingdom","countryPortugal":"Portugal","searchLabel":"Find an event","searchPlaceholder":"Town, venue or name","savedOnly":"Only my saved events","includePast":"Include past events","calendarFootnote":"Saving here adds a favourite in this browser. The calendar file saves the date; it does not reserve a ticket or confirm attendance. Saved dates do not update automatically.","releasesTitle":"Collections and releases","releasesIntro":"Check the country and edition before starting a collection.","sourceTag":"Release sources","releasesNotice":"No new catalogues have been approved for adding in this preview yet. These sources help you discover what is coming next.","releaseExplainerTitle":"From announcement to your album","statusAnnounced":"Announced","statusAnnouncedHelp":"The publisher has announced the collection. Its date may still need confirmation.","statusReleased":"Released","statusReleasedHelp":"There is release evidence for that country and edition.","statusChecklist":"Checklist ready","statusChecklistHelp":"The codes and collection total have been confirmed.","statusImages":"Images available","statusImagesHelp":"Photographs for that edition are ready to appear in the album.","editionNote":"Availability varies by country and edition. A collection found today may be an older release.","updatesTitle":"What has changed in the app","updatesIntro":"Notes for this private preview. They do not mean that Martim's page has been updated.","previewDate":"31 Dec 2026","guideTitle":"Get your swap right","guideIntro":"A clear list makes meeting up easier.","beforeArrange":"Before you arrange a swap","guideStep1Title":"Open the right collection.","guideStep1Body":"Check the country and edition too.","guideStep2Title":"See what is available.","guideStep2Body":"Duplicates promised to someone else stay off the list.","guideStep3Title":"Compare the codes.","guideStep3Body":"Use the list or QR code for the same collection.","guideStep4Title":"Confirm the quantities together.","guideStep4Body":"Agree what each person will give before changing the album.","mySwapList":"Open my swap list","socialGuideTitle":"Take the community with you","socialShareInfo":"Share an event through WhatsApp or your preferred app. The message includes the date, venue and organiser's link.","socialChooseInfo":"You can share your swap list from the album. You choose the conversation and confirm sending.","chooseEvent":"Choose an event","beforePhoneChange":"Before changing your phone","backupReminder":"Save a complete backup of your collections.","openBackup":"Open backup tools","footerSource":"Information with sources · no collector accounts","languageScopeNote":"This language choice applies to Community and the completion plan. The album remains in Portuguese at this stage."}};
+  const messages = {"pt":{"eyebrow":"COLECIONAR, JUNTOS","communityTitle":"Comunidade","languageLabel":"Idioma da comunidade","languageAuto":"Automático","languagePortuguese":"Português","languageEnglish":"English","backToAlbum":"Voltar ao álbum","heroTag":"Encontros · coleções · novidades","heroTitleStart":"A próxima troca","heroTitleEnd":"começa aqui.","heroIntro":"Descobre encontros, acompanha as novidades e leva a tua lista de trocas.","scopeLabel":"UK + Portugal","heroNoteDates":"Datas com fonte.","heroNoteSharing":"Partilhas à tua escolha.","navEvents":"Encontros","navReleases":"Lançamentos","navUpdates":"Novidades da app","navGuide":"Preparar uma troca","eventsTitle":"Próximos encontros","eventsIntro":"Feiras e encontros de colecionadores. Consulta o organizador antes de te deslocares.","countryAll":"Todos","countryUK":"Reino Unido","countryPortugal":"Portugal","searchLabel":"Procurar encontro","savedOnly":"Só os meus guardados","includePast":"Incluir anteriores","calendarFootnote":"Guardar aqui marca um favorito neste navegador. O ficheiro de calendário guarda a data, sem reservar entrada nem confirmar presença. As datas guardadas não se atualizam automaticamente.","releasesTitle":"Coleções e lançamentos","releasesIntro":"Confirma o país e a edição antes de começar uma coleção.","sourceTag":"Fontes de consulta","releasesNotice":"Ainda não há novos catálogos aprovados para juntar nesta pré-visualização. Estas fontes ajudam a descobrir o que vem a seguir.","releaseExplainerTitle":"Do anúncio ao teu álbum","statusAnnounced":"Anunciada","statusAnnouncedHelp":"A editora apresentou a coleção. A data pode ainda estar por confirmar.","statusReleased":"Já lançada","statusReleasedHelp":"Há evidência do lançamento para esse país e edição.","statusChecklist":"Lista pronta","statusChecklistHelp":"Os códigos e o total da coleção foram confirmados.","statusImages":"Imagens disponíveis","statusImagesHelp":"As fotografias dessa edição estão prontas para aparecer no álbum.","editionNote":"A disponibilidade varia entre países e edições. Uma coleção encontrada hoje pode ser antiga.","updatesTitle":"O que mudou na app","updatesIntro":"As novidades de cada versão.","previewDate":"31 dez. 2026","guideTitle":"Uma troca sem enganos","guideIntro":"Uma boa lista torna o encontro mais simples.","beforeArrange":"Antes de combinar","guideStep1Title":"Abre a coleção certa.","guideStep1Body":"Confirma também o país e a edição.","guideStep2Title":"Vê o que tens disponível.","guideStep2Body":"As repetidas prometidas a outra pessoa ficam fora da lista.","guideStep3Title":"Compara os códigos.","guideStep3Body":"Usa a lista ou o QR da mesma coleção.","guideStep4Title":"Confirmem as quantidades.","guideStep4Body":"Combinem o que cada pessoa entrega antes de alterar o álbum.","mySwapList":"Abrir a minha lista de trocas","socialGuideTitle":"Leva a comunidade contigo","socialShareInfo":"Partilha um encontro pelo WhatsApp ou pela aplicação que preferires. A mensagem leva a data, o local e a ligação do organizador.","socialChooseInfo":"Podes partilhar a tua lista de trocas a partir do álbum. Escolhes a conversa e confirmas o envio.","chooseEvent":"Escolher um encontro","beforePhoneChange":"Antes de mudar de telemóvel","backupReminder":"Guarda uma cópia completa das tuas coleções.","openBackup":"Abrir cópia de segurança","footerSource":"Informação com fonte · sem contas de colecionador","languageScopeNote":"Esta escolha de idioma aplica-se a toda a app.","communitySections":"Secções da comunidade","countryFilter":"País dos encontros","searchPlaceholder":"Cidade, local ou nome"},"en":{"eyebrow":"COLLECTING, TOGETHER","communityTitle":"Community","languageLabel":"Community language","languageAuto":"Automatic","languagePortuguese":"Português","languageEnglish":"English","backToAlbum":"Back to the album","heroTag":"Events · collections · updates","heroTitleStart":"Your next swap","heroTitleEnd":"starts here.","heroIntro":"Find events, follow the latest updates and bring your swap list.","scopeLabel":"UK + Portugal","heroNoteDates":"Dates with sources.","heroNoteSharing":"Share when you choose.","communitySections":"Community sections","navEvents":"Events","navReleases":"Releases","navUpdates":"App updates","navGuide":"Plan a swap","eventsTitle":"Upcoming events","eventsIntro":"Collector fairs and meetups. Check with the organiser before you travel.","countryFilter":"Event country","countryAll":"All","countryUK":"United Kingdom","countryPortugal":"Portugal","searchLabel":"Find an event","searchPlaceholder":"Town, venue or name","savedOnly":"Only my saved events","includePast":"Include past events","calendarFootnote":"Saving here adds a favourite in this browser. The calendar file saves the date; it does not reserve a ticket or confirm attendance. Saved dates do not update automatically.","releasesTitle":"Collections and releases","releasesIntro":"Check the country and edition before starting a collection.","sourceTag":"Release sources","releasesNotice":"No new catalogues have been approved for adding in this preview yet. These sources help you discover what is coming next.","releaseExplainerTitle":"From announcement to your album","statusAnnounced":"Announced","statusAnnouncedHelp":"The publisher has announced the collection. Its date may still need confirmation.","statusReleased":"Released","statusReleasedHelp":"There is release evidence for that country and edition.","statusChecklist":"Checklist ready","statusChecklistHelp":"The codes and collection total have been confirmed.","statusImages":"Images available","statusImagesHelp":"Photographs for that edition are ready to appear in the album.","editionNote":"Availability varies by country and edition. A collection found today may be an older release.","updatesTitle":"What has changed in the app","updatesIntro":"What is new in each version.","previewDate":"31 Dec 2026","guideTitle":"Get your swap right","guideIntro":"A clear list makes meeting up easier.","beforeArrange":"Before you arrange a swap","guideStep1Title":"Open the right collection.","guideStep1Body":"Check the country and edition too.","guideStep2Title":"See what is available.","guideStep2Body":"Duplicates promised to someone else stay off the list.","guideStep3Title":"Compare the codes.","guideStep3Body":"Use the list or QR code for the same collection.","guideStep4Title":"Confirm the quantities together.","guideStep4Body":"Agree what each person will give before changing the album.","mySwapList":"Open my swap list","socialGuideTitle":"Take the community with you","socialShareInfo":"Share an event through WhatsApp or your preferred app. The message includes the date, venue and organiser's link.","socialChooseInfo":"You can share your swap list from the album. You choose the conversation and confirm sending.","chooseEvent":"Choose an event","beforePhoneChange":"Before changing your phone","backupReminder":"Save a complete backup of your collections.","openBackup":"Open backup tools","footerSource":"Information with sources · no collector accounts","languageScopeNote":"This language choice applies to the whole app."}};
   function resolve(preference, languages) {
     if (preference === "pt" || preference === "en") return preference;
     for (const tag of Array.isArray(languages) ? languages : []) {
@@ -4081,7 +4158,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = CommunityM
 
 // Community browsing has no access to album quantities, logs or personal photos.
 // Only an explicit bookmark action writes the separate saved-event key.
-const COMMUNITY_CONTENT = {"schema":"collectibles.community/1","contentRevision":1,"checkedOn":"2026-12-31","audience":"public-source-review","events":[{"id":"evt-local-ukcs-norwich-009","idOrigin":"local","title":"Norwich Card Show #9","rawDateText":"Sun 31st January 2027","datePrecision":"day","startDate":"2027-01-31","endDateInclusive":"2027-01-31","startTime":null,"endTime":null,"timeZone":"Europe/London","countryCode":"GB","city":"Norwich","venue":"The Forum","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","sourceAuthority":"organiser","aliases":[],"capturedOn":"2026-12-31","status":"scheduled_by_organiser","baseline_existing":true,"announcementTimestamp":null,"ownerOrganised":false,"publicationStatus":"draft","calendarEligible":true,"verificationStatus":"organiser_verified","hoursVerified":false,"dateChangePolicy":"Keep this local ID if the organiser reschedules; record the old and new date evidence.","verificationNote":"Listed on the organiser website and independently checked by the parent agent on 31 December 2026. A listed schedule can subsequently change."},{"id":"evt-local-lcs-sandown-feb2027","idOrigin":"local","title":"London Card Show — Sandown","rawDateText":"12th — 14th FEBRUARY 2027","datePrecision":"range","startDate":"2027-02-12","endDateInclusive":"2027-02-14","startTime":null,"endTime":null,"timeZone":"Europe/London","countryCode":"GB","city":"Esher","venue":"Sandown Racecourse","organiser":"London Card Show","sourceURL":"https://londoncardshow.co.uk/show-info/","sourceAuthority":"organiser","aliases":[],"capturedOn":"2026-12-31","status":"scheduled_by_organiser","baseline_existing":true,"announcementTimestamp":null,"ownerOrganised":false,"publicationStatus":"draft","calendarEligible":true,"verificationStatus":"organiser_verified","hoursVerified":false,"dateChangePolicy":"Keep this local ID if the organiser reschedules; record the old and new date evidence.","verificationNote":"Listed on the organiser website and independently checked by the parent agent on 31 December 2026. A listed schedule can subsequently change."},{"id":"evt-local-ukcs-harrow-mar2027","idOrigin":"local","title":"National Card Shows — Harrow","rawDateText":"Sat 6th March 2027","datePrecision":"day","startDate":"2027-03-06","endDateInclusive":"2027-03-06","startTime":null,"endTime":null,"timeZone":"Europe/London","countryCode":"GB","city":"Harrow","venue":"Byron Hall, Harrow Leisure Centre","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","sourceAuthority":"organiser","aliases":[],"capturedOn":"2026-12-31","status":"scheduled_by_organiser","baseline_existing":true,"announcementTimestamp":null,"ownerOrganised":false,"publicationStatus":"draft","calendarEligible":true,"verificationStatus":"organiser_verified","hoursVerified":false,"dateChangePolicy":"Keep this local ID if the organiser reschedules; record the old and new date evidence.","verificationNote":"Listed on the organiser website and independently checked by the parent agent on 31 December 2026. A listed schedule can subsequently change."},{"id":"evt-local-lcs-excel-apr2027","idOrigin":"local","title":"London Card Show — Excel","rawDateText":"16th - 18th APRIL 2027","datePrecision":"range","startDate":"2027-04-16","endDateInclusive":"2027-04-18","startTime":null,"endTime":null,"timeZone":"Europe/London","countryCode":"GB","city":"London","venue":"Excel London","organiser":"London Card Show","sourceURL":"https://londoncardshow.co.uk/","sourceAuthority":"organiser","aliases":[],"capturedOn":"2026-12-31","status":"scheduled_by_organiser","baseline_existing":true,"announcementTimestamp":null,"ownerOrganised":false,"publicationStatus":"draft","calendarEligible":true,"verificationStatus":"organiser_verified","hoursVerified":false,"dateChangePolicy":"Keep this local ID if the organiser reschedules; record the old and new date evidence.","verificationNote":"Listed on the organiser website and independently checked by the parent agent on 31 December 2026. A listed schedule can subsequently change."},{"id":"evt-local-coimbra-2027","idOrigin":"local","title":"Coimbra Card Show","rawDateText":"8 e 9 de maio de 2027","datePrecision":"range","startDate":"2027-05-08","endDateInclusive":"2027-05-09","startTime":null,"endTime":null,"timeZone":"Europe/Lisbon","countryCode":"PT","city":"Coimbra","venue":"Caves de Coimbra","organiser":"Mercatus Ludi, Lda. / Coimbra Card Show","sourceURL":"https://coimbracardshow.pt/pt","sourceAuthority":"organiser","aliases":["https://www.cromos.pt/event/31"],"capturedOn":"2026-12-31","status":"scheduled_by_organiser","baseline_existing":true,"announcementTimestamp":null,"ownerOrganised":false,"publicationStatus":"draft","calendarEligible":true,"verificationStatus":"organiser_verified","hoursVerified":false,"dateChangePolicy":"Keep this local ID if the organiser reschedules; record the old and new date evidence.","verificationNote":"Listed on the organiser website and independently checked by the parent agent on 31 December 2026. A listed schedule can subsequently change."}],"sources":[{"title":"Cromos.pt","label":"Catálogo independente","url":"https://www.cromos.pt/collections?tab=all","description":"Descobre séries e coleções de diferentes mercados. Confirma sempre a edição.","checkedOn":"2026-12-31","label_en":"Independent catalogue","description_en":"Discover series and collections from different markets. Always check the edition."},{"title":"Panini UK","label":"Listagem oficial · Reino Unido","url":"https://panini-clickdistribution.co.uk/collections/just-launched","description":"Consulta os lançamentos da loja oficial. Vários packs e latas podem pertencer ao mesmo álbum.","checkedOn":"2026-12-31","label_en":"Official listing · United Kingdom","description_en":"Browse launches in the official shop. Several packs and tins can belong to the same album."},{"title":"Topps UK","label":"Calendário oficial · Reino Unido","url":"https://uk.topps.com/release-calendar","description":"Consulta as datas e o estado de cada lançamento. Uma data incompleta mantém-se por confirmar.","checkedOn":"2026-12-31","checkNote":"Verificação parcial. Confirma os detalhes no calendário oficial.","label_en":"Official calendar · United Kingdom","description_en":"Check the date and status of each release. An incomplete date stays unconfirmed.","checkNote_en":"Partially checked. Confirm the details in the official calendar."}],"updates":[{"id":"community-v1","date":"2026-12-31","label":"Comunidade","title":"Encontros e novidades, no mesmo lugar","body":"Filtra os encontros por país, guarda os que te interessam e partilha a informação oficial. Podes levar as datas para o teu calendário.","action":"events","actionText":"Explorar encontros","label_en":"Community","title_en":"Events and updates in one place","body_en":"Filter events by country, save those that interest you and share the official information. You can add the dates to your calendar.","actionText_en":"Explore events"},{"id":"both-photos","date":"2026-12-31","label":"Álbuns","title":"Fotografias em Ídolos e Mundial","body":"As imagens em falta ficam esbatidas; as que já tens aparecem a cores. Ídolos tem 313 fotografias, com AU-9 ainda sem imagem. Mundial tem 980.","action":"albums","actionText":"Ver os meus álbuns","label_en":"Albums","title_en":"Photographs in Ídolos and Mundial","body_en":"Missing stickers appear faded; the ones you own appear in full colour. Ídolos has 313 photographs, with AU-9 still missing. Mundial has 980.","actionText_en":"View my albums"},{"id":"collection-tools","date":"2026-12-31","label":"Ferramentas","title":"Preparar a troca e guardar o álbum","body":"A lista de trocas exclui as repetidas prometidas. A cópia completa leva as tuas coleções, quantidades, histórico e promessas para outro telemóvel.","action":"backup","actionText":"Abrir cópia de segurança","label_en":"Tools","title_en":"Prepare a swap and back up your album","body_en":"Your swap list excludes duplicates promised to someone else. A full backup carries your collections, quantities, history and promises to another device.","actionText_en":"Open backup"}]};
+const COMMUNITY_CONTENT = {"schema":"collectibles.community/1","contentRevision":1,"checkedOn":"2026-12-31","audience":"public-source-review","events":[{"id":"evt-local-ukcs-norwich-009","idOrigin":"local","title":"Norwich Card Show #9","rawDateText":"Sun 31st January 2027","datePrecision":"day","startDate":"2027-01-31","endDateInclusive":"2027-01-31","startTime":null,"endTime":null,"timeZone":"Europe/London","countryCode":"GB","city":"Norwich","venue":"The Forum","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","sourceAuthority":"organiser","aliases":[],"capturedOn":"2026-12-31","status":"scheduled_by_organiser","baseline_existing":true,"announcementTimestamp":null,"ownerOrganised":false,"publicationStatus":"draft","calendarEligible":true,"verificationStatus":"organiser_verified","hoursVerified":false,"dateChangePolicy":"Keep this local ID if the organiser reschedules; record the old and new date evidence.","verificationNote":"Listed on the organiser website and independently checked on 31 December 2026. A listed schedule can subsequently change."},{"id":"evt-local-lcs-sandown-feb2027","idOrigin":"local","title":"London Card Show — Sandown","rawDateText":"12th — 14th FEBRUARY 2027","datePrecision":"range","startDate":"2027-02-12","endDateInclusive":"2027-02-14","startTime":null,"endTime":null,"timeZone":"Europe/London","countryCode":"GB","city":"Esher","venue":"Sandown Racecourse","organiser":"London Card Show","sourceURL":"https://londoncardshow.co.uk/show-info/","sourceAuthority":"organiser","aliases":[],"capturedOn":"2026-12-31","status":"scheduled_by_organiser","baseline_existing":true,"announcementTimestamp":null,"ownerOrganised":false,"publicationStatus":"draft","calendarEligible":true,"verificationStatus":"organiser_verified","hoursVerified":false,"dateChangePolicy":"Keep this local ID if the organiser reschedules; record the old and new date evidence.","verificationNote":"Listed on the organiser website and independently checked on 31 December 2026. A listed schedule can subsequently change."},{"id":"evt-local-ukcs-harrow-mar2027","idOrigin":"local","title":"National Card Shows — Harrow","rawDateText":"Sat 6th March 2027","datePrecision":"day","startDate":"2027-03-06","endDateInclusive":"2027-03-06","startTime":null,"endTime":null,"timeZone":"Europe/London","countryCode":"GB","city":"Harrow","venue":"Byron Hall, Harrow Leisure Centre","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","sourceAuthority":"organiser","aliases":[],"capturedOn":"2026-12-31","status":"scheduled_by_organiser","baseline_existing":true,"announcementTimestamp":null,"ownerOrganised":false,"publicationStatus":"draft","calendarEligible":true,"verificationStatus":"organiser_verified","hoursVerified":false,"dateChangePolicy":"Keep this local ID if the organiser reschedules; record the old and new date evidence.","verificationNote":"Listed on the organiser website and independently checked on 31 December 2026. A listed schedule can subsequently change."},{"id":"evt-local-lcs-excel-apr2027","idOrigin":"local","title":"London Card Show — Excel","rawDateText":"16th - 18th APRIL 2027","datePrecision":"range","startDate":"2027-04-16","endDateInclusive":"2027-04-18","startTime":null,"endTime":null,"timeZone":"Europe/London","countryCode":"GB","city":"London","venue":"Excel London","organiser":"London Card Show","sourceURL":"https://londoncardshow.co.uk/","sourceAuthority":"organiser","aliases":[],"capturedOn":"2026-12-31","status":"scheduled_by_organiser","baseline_existing":true,"announcementTimestamp":null,"ownerOrganised":false,"publicationStatus":"draft","calendarEligible":true,"verificationStatus":"organiser_verified","hoursVerified":false,"dateChangePolicy":"Keep this local ID if the organiser reschedules; record the old and new date evidence.","verificationNote":"Listed on the organiser website and independently checked on 31 December 2026. A listed schedule can subsequently change."},{"id":"evt-local-coimbra-2027","idOrigin":"local","title":"Coimbra Card Show","rawDateText":"8 e 9 de maio de 2027","datePrecision":"range","startDate":"2027-05-08","endDateInclusive":"2027-05-09","startTime":null,"endTime":null,"timeZone":"Europe/Lisbon","countryCode":"PT","city":"Coimbra","venue":"Caves de Coimbra","organiser":"Mercatus Ludi, Lda. / Coimbra Card Show","sourceURL":"https://coimbracardshow.pt/pt","sourceAuthority":"organiser","aliases":[],"capturedOn":"2026-12-31","status":"scheduled_by_organiser","baseline_existing":true,"announcementTimestamp":null,"ownerOrganised":false,"publicationStatus":"draft","calendarEligible":true,"verificationStatus":"organiser_verified","hoursVerified":false,"dateChangePolicy":"Keep this local ID if the organiser reschedules; record the old and new date evidence.","verificationNote":"Listed on the organiser website and independently checked on 31 December 2026. A listed schedule can subsequently change."}],"sources":[{"title":"Panini UK","label":"Listagem oficial · Reino Unido","url":"https://panini-clickdistribution.co.uk/collections/just-launched","description":"Consulta os lançamentos da loja oficial. Vários packs e latas podem pertencer ao mesmo álbum.","checkedOn":"2026-12-31","label_en":"Official listing · United Kingdom","description_en":"Browse launches in the official shop. Several packs and tins can belong to the same album."},{"title":"Topps UK","label":"Calendário oficial · Reino Unido","url":"https://uk.topps.com/release-calendar","description":"Consulta as datas e o estado de cada lançamento. Uma data incompleta mantém-se por confirmar.","checkedOn":"2026-12-31","checkNote":"Verificação parcial. Confirma os detalhes no calendário oficial.","label_en":"Official calendar · United Kingdom","description_en":"Check the date and status of each release. An incomplete date stays unconfirmed.","checkNote_en":"Partially checked. Confirm the details in the official calendar."}],"updates":[{"id":"community-v1","date":"2026-12-31","label":"Comunidade","title":"Encontros e novidades, no mesmo lugar","body":"Filtra os encontros por país, guarda os que te interessam e partilha a informação oficial. Podes levar as datas para o teu calendário.","action":"events","actionText":"Explorar encontros","label_en":"Community","title_en":"Events and updates in one place","body_en":"Filter events by country, save those that interest you and share the official information. You can add the dates to your calendar.","actionText_en":"Explore events"},{"id":"both-photos","date":"2026-12-31","label":"Álbuns","title":"Fotografias em Ídolos e Mundial","body":"As imagens em falta ficam esbatidas; as que já tens aparecem a cores. Ídolos tem 313 fotografias, com AU-9 ainda sem imagem. Mundial tem 980.","action":"albums","actionText":"Ver os meus álbuns","label_en":"Albums","title_en":"Photographs in Ídolos and Mundial","body_en":"Missing stickers appear faded; the ones you own appear in full colour. Ídolos has 313 photographs, with AU-9 still missing. Mundial has 980.","actionText_en":"View my albums"},{"id":"collection-tools","date":"2026-12-31","label":"Ferramentas","title":"Preparar a troca e guardar o álbum","body":"A lista de trocas exclui as repetidas prometidas. A cópia completa leva as tuas coleções, quantidades, histórico e promessas para outro telemóvel.","action":"backup","actionText":"Abrir cópia de segurança","label_en":"Tools","title_en":"Prepare a swap and back up your album","body_en":"Your swap list excludes duplicates promised to someone else. A full backup carries your collections, quantities, history and promises to another device.","actionText_en":"Open backup"}]};
 (function communityView() {
   "use strict";
   const dialog = document.getElementById("community");
@@ -4100,7 +4177,7 @@ const COMMUNITY_CONTENT = {"schema":"collectibles.community/1","contentRevision"
     catch (_) { return "auto"; }
   }
   let preference = readLanguagePreference();
-  let language = CommunityI18n.resolve(preference, navigator.languages || [navigator.language]);
+  let language = CommunityI18n.resolve(preference, phoneLanguages());
   const tx = (pt, en) => language === "en" ? en : pt;
   const locale = () => language === "en" ? "en-GB" : "pt-PT";
   const contentText = (record, key) => language === "en" && record[key + "_en"] ? record[key + "_en"] : record[key];
@@ -4252,7 +4329,7 @@ const COMMUNITY_CONTENT = {"schema":"collectibles.community/1","contentRevision"
     byId("community-offline").textContent = (navigator.onLine ? tx("Fontes consultadas em ", "Sources checked on ") : tx("Sem ligação · informação guardada de ", "Offline · saved information from ")) + day(COMMUNITY_CONTENT.checkedOn);
   }
   function renderLanguage() {
-    language = CommunityI18n.resolve(preference, navigator.languages || [navigator.language]);
+    language = CommunityI18n.resolve(preference, phoneLanguages());
     CommunityI18n.apply(dialog, language);
     byId("community-language").value = preference;
     byId("community-open").textContent = tx("Comunidade · eventos e novidades", "Community · events and updates");
@@ -4270,7 +4347,7 @@ const COMMUNITY_CONTENT = {"schema":"collectibles.community/1","contentRevision"
     let saved = true;
     try { localStorage.setItem(LANGUAGE_KEY, preference); } catch (_) { saved = false; }
     renderLanguage();
-    tell(saved ? tx("Idioma guardado neste navegador. Aplica-se à Comunidade e ao plano de conclusão; o álbum continua em português.", "Language saved in this browser. It applies to Community and the completion plan; the album remains in Portuguese.") : tx("Idioma aplicado nesta visita. O navegador não conseguiu guardar a preferência.", "Language applied for this visit. Your browser could not save the preference."));
+    tell(saved ? tx("Idioma guardado neste navegador. Aplica-se a toda a app.", "Language saved in this browser. It applies to the whole app.") : tx("Idioma aplicado nesta visita. O navegador não conseguiu guardar a preferência.", "Language applied for this visit. Your browser could not save the preference."));
   }
   function open(event) {
     opener = event.currentTarget; restoreFocus = true;
@@ -4443,7 +4520,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = FinishPlan
     if (sessionLanguage === "pt" || sessionLanguage === "en") return sessionLanguage;
     let preference = "auto";
     try { preference = localStorage.getItem("collectibles.language.v1") || "auto"; } catch (_) {}
-    return CommunityI18n.resolve(preference, navigator.languages || [navigator.language]);
+    return CommunityI18n.resolve(preference, phoneLanguages());
   }
   function tell(message) { byId("finish-status").textContent = message; }
   function declaredEdition() {
@@ -4483,13 +4560,11 @@ if (typeof module !== "undefined" && module.exports) module.exports = FinishPlan
       "finish-list-note": tx("Copia esta lista para a leres ou enviares a outra pessoa. Confirma a mesma coleção e edição antes de trocar.", "Copy this list to read it or send it to someone. Check that you have the same collection and edition before swapping."),
       "finish-copy": tx("Copiar os códigos em falta", "Copy missing codes"),
       "finish-swap": tx("Abrir modo de troca", "Open swap mode"),
-      "finish-tool-language": tx("", "The existing swap tools open in Portuguese for now."),
       "finish-footnote": tx("Este plano usa as quantidades e promessas que já estão no teu álbum. A disponibilidade da outra pessoa precisa de confirmação.", "This plan uses the quantities and promises already in your album. The other person's availability still needs confirmation.")
     };
     for (const [id, text] of Object.entries(texts)) byId(id).textContent = text;
     byId("finish-close").setAttribute("aria-label", tx("Fechar", "Close"));
-    byId("finish-tool-language").hidden = language !== "en";
-    byId("finish-album").textContent = COL.title;
+    byId("finish-album").textContent = titleOf(COL);
     byId("finish-edition").textContent = (COL.catalogue ? tx("Informação do catálogo importado · ", "From the imported catalogue · ") : "") + declaredEdition();
   }
   function missingText(plan) {
@@ -4505,7 +4580,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = FinishPlan
     const cards = plan.nearest.slice(0, 5).map((section) => {
       const card = node("details", "finish-nearest-card");
       card.dataset.finishSection = section.id; card.open = openIds.has(section.id);
-      const summary = node("summary", "", section.name);
+      const summary = node("summary", "", L(section.name));
       const n = section.missingCodes.length;
       summary.append(node("span", "", tx(n + " em falta", n + (n === 1 ? " code missing" : " codes missing"))));
       card.append(summary, node("p", "", section.missingCodes.join(" · ")));
@@ -4906,7 +4981,7 @@ const CATALOGUE_LIBRARY_CONTENT = {"schemaVersion":1,"updatedOn":"2026-12-31","e
     if (sessionLanguage) return sessionLanguage;
     let preference = "auto";
     try { preference = localStorage.getItem("collectibles.language.v1") || "auto"; } catch (_) {}
-    return CommunityI18n.resolve(preference, navigator.languages || [navigator.language]);
+    return CommunityI18n.resolve(preference, phoneLanguages());
   }
   function day(value) {
     if (!value) return tx("por confirmar", "unconfirmed");

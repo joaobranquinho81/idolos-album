@@ -398,3 +398,7 @@ h1 #colbtn { white-space: normal; line-height: 1.1 }
   #pform { grid-template-columns: 1fr auto }
   #pcodes { grid-column: 1 / -1 }
 }
+/* A drawn national-team card already says "POR 15"; with a photograph the code stays below it. */
+.front-media:has(.front-drawn:not([hidden]) small)+.front-caption .front-code { display: none }
+.front-media:has(.front-drawn:not([hidden]) small)+.front-caption:not(:has(.front-player)) { display: none }
+.lang { min-width: 32px; min-height: 24px; margin: 0; padding: 2px 8px; border: 1px solid currentColor; border-radius: 12px; background: none; color: inherit; font: 700 11px/1.4 Barlow,system-ui,sans-serif }

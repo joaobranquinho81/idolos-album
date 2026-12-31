@@ -54,7 +54,7 @@ function readStoredMoves() {
   return raw.filter((m) => m && typeof m === "object");
 }
 let damaged = false;
-function showDamaged() { damaged = true; canSave = false; say(DAMAGED); $("updated").textContent = "dados danificados"; }
+function showDamaged() { damaged = true; canSave = false; say(DAMAGED); showState("dados danificados"); }
 // A save that failed is tried again by the page itself, and the header says "por guardar" until it works.
 let unsaved = false, retryTimer = null, retryWait = 3000;
 // Optional views also need the final status after an asynchronous retry resumes.
@@ -65,12 +65,12 @@ function notifySaveState() {
   }
 }
 function markUnsaved() {
-  unsaved = true; $("updated").textContent = "por guardar";
+  unsaved = true; showState("por guardar");
   say("Não ficou guardado. A página vai tentar outra vez sozinha.");
   clearTimeout(retryTimer); retryTimer = setTimeout(flushTaps, retryWait); retryWait = Math.min(retryWait * 2, 30000);
   notifySaveState();
 }
-function markSaved() { if (!unsaved) return; unsaved = false; retryWait = 3000; clearTimeout(retryTimer); $("updated").textContent = "guardado neste telemóvel"; notifySaveState(); }
+function markSaved() { if (!unsaved) return; unsaved = false; retryWait = 3000; clearTimeout(retryTimer); showState("guardado neste telemóvel"); notifySaveState(); }
 function mergeMoves(a, b) {
   const keyed = (list) => { const seen = new Map(); return list.map((m) => { const k = m.id ? "i" + m.id : "t" + JSON.stringify(m); const n = (seen.get(k) || 0) + 1; seen.set(k, n); return [k + "#" + n, m]; }); };
   const out = new Map();
@@ -123,8 +123,8 @@ async function undoMove(id) {
   if (!loadPromises()) { say(promiseReadProblem); return; }
   const after = tally(MOVES.filter((x) => x.id !== id)), added = Object.keys(qty(m.add));
   const short = added.filter((c) => (after[c] || 0) < 0), promised = added.filter((c) => promisedOf(c) > Math.max(0, (after[c] || 0) - 1));
-  if (short.length) { say("Não é possível desfazer: entretanto já trocaste " + short.join(", ") + "."); return; }
-  if (promised.length) { say(W("Não é possível desfazer: prometeste ") + promised.join(", ") + ". Tira primeiro a promessa, em Trocar."); return; }
+  if (short.length) { say(L("Não é possível desfazer: entretanto já trocaste ") + short.join(", ") + "."); return; }
+  if (promised.length) { say(W("Não é possível desfazer: prometeste ") + promised.join(", ") + L(". Tira primeiro a promessa, em Trocar.")); return; }
   try { MOVES = writeMoves(baseMoves().map((x) => x.id === id ? { ...x, undone: true } : x)); }
   catch (e) { say("Não foi possível desfazer. Tenta outra vez."); return; }
   applyMoves(); render(); say("Desfeito.");

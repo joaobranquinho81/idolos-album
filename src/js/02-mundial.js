@@ -1,5 +1,7 @@
 // ---- The World Cup 2026 set: 980 stickers, each identified as printed: team code and number ("POR 5"), plus "00" and "FWC 1-19" ----
 // Gives the same things as numberSet (see there), and also: grouped (a list of teams that open one by one) and teams.
+// Team -> the names on its stickers, in order. Empty here: a private copy can bring its own list (see construir.py).
+const WORLD_CUP_NAMES = Object.freeze({/*NOMES*/});
 function worldCupSet() {
   // code, name, group, colours, flag, other ways people write it
   const TEAMS = [
@@ -23,7 +25,7 @@ function worldCupSet() {
   const ORDER = new Map(SECTIONS.flatMap((s) => s.codes).map((c, i) => [c, i]));
   // ---- Reading typed or pasted codes. The team is written once and holds for the numbers after it: "POR 1 5 10x2 BRA 3" ----
   const TEAM_IDS = new Set(SECTIONS.map((s) => s.id)), IDS = [...TEAM_IDS].join("|");
-  const ALIASES = TEAMS.flatMap((t) => [plain(t.name), ...t.also].filter((a) => a !== t.code).map((a) => [a, t.code]))
+  const ALIASES = TEAMS.flatMap((t) => [plain(t.name), ...(ENGLISH[t.name] ? [plain(ENGLISH[t.name])] : []), ...t.also].filter((a) => a !== t.code).map((a) => [a, t.code]))
     .concat([["ESPECIAIS DO MUNDIAL", "FWC"], ["ESPECIAIS", "FWC"], ["ESPECIAL", "FWC"]]).sort((a, b) => b[0].length - a[0].length);
   const ALIAS_OF = new Map(ALIASES);
   const ALIAS_RE = new RegExp("(?<![A-Z0-9])(" + ALIASES.map(([a]) => a.replace(/[^A-Z ]/g, "\\$&")).join("|") + ")(?![A-Z])", "g");
@@ -108,7 +110,8 @@ function worldCupSet() {
   // Optional local photographs, independent of names, quantities and the printed codes.
   // The public repository does not distribute the photograph pack.
   const frontBundles = { collection: "mundial26", version: "2026-12-31", base: "assets/wc26-bundles/" };
-  return { sections: SECTIONS, grouped: true, teams: Object.fromEntries(TEAMS.map((t) => [t.code, t])), frontBundles, readCodes, text, ranges, readCopyBody, codeLike: /^[A-Z]{2,} \d+(-\d+)?$/ };
+  const named = SECTIONS.flatMap((s) => (WORLD_CUP_NAMES[s.id] || []).map((name, i) => [s.codes[i], { name }]));
+  return { sections: SECTIONS, grouped: true, cards: named.length ? Object.fromEntries(named) : undefined, teams: Object.fromEntries(TEAMS.map((t) => [t.code, t])), frontBundles, readCodes, text, ranges, readCopyBody, codeLike: /^[A-Z]{2,} \d+(-\d+)?$/ };
 }
 // A text that starts with a team and a number: only this collection writes codes that way.
 const WORLD_CUP_CODE = new RegExp("^\\s*(" + worldCupSet().sections.map((s) => s.id).join("|") + ")[ .:-]*\\d");

@@ -7,16 +7,16 @@ const textOutsideCodes = (text) => String(text).replace(/"(?:[^"\\]|\\.)*"/g, (p
 // Text that belongs to another collection is never read as numbers of this one.
 function otherCollection(text) {
   if (SET.exactCode?.(String(text).trim())) return "";
-  const t = plain(text), marks = [...plain(textOutsideCodes(text)).matchAll(/([A-Z0-9]+)-(?:TROCA|LISTA|COPIA)\b/g)], go = " Muda de coleção no título, em cima.";
-  if (marks.length) return marks.every((m) => m[1] + "-TROCA" === COL.mark) ? "" : "Isto é de outra coleção ou revisão." + go;
+  const t = plain(text), marks = [...plain(textOutsideCodes(text)).matchAll(/([A-Z0-9]+)-(?:TROCA|LISTA|COPIA)\b/g)], go = L(" Muda de coleção no título, em cima.");
+  if (marks.length) return marks.every((m) => m[1] + "-TROCA" === COL.mark) ? "" : L("Isto é de outra coleção ou revisão.") + go;
   // A whole valid input in the open catalogue wins over title/team guesses.
   // Explicit receipt/list identifiers above still identify their own edition.
   if (SET.acceptsInput?.(text)) return "";
-  if (COL.catalogue && /c[oó]pia\s*:/i.test(textOutsideCodes(text))) return "Esta cópia precisa do identificador e da revisão do catálogo. Usa a mensagem completa ou a cópia completa das coleções.";
+  if (COL.catalogue && /c[oó]pia\s*:/i.test(textOutsideCodes(text))) return L("Esta cópia precisa do identificador e da revisão do catálogo. Usa a mensagem completa ou a cópia completa das coleções.");
   const titled = (c) => { const n = plain(c.title); return /[A-Z]/.test(n) && new RegExp("(^|[^A-Z0-9])" + n.replace(/[^A-Z0-9 ]/g, "\\$&") + "\\s*(·|\\n|$)").test(t); };
   if (titled(COL)) return "";
   const other = collections().find((c) => c.id !== COL.id && titled(c)) || (!SET.grouped && WORLD_CUP_CODE.test(t) && BUILT_IN[1]);   // "POR 15"
-  return other ? "Isto é da coleção " + other.title + "." + go : "";
+  return other ? L("Isto é da coleção ") + titleOf(other) + "." + go : "";
 }
 // The list inside a QR code. Ídolos keeps the plain text, that any camera can read; the others use one bit per card
 // for "missing" and one for "spare", so 980 stickers fit in a small code.
@@ -99,11 +99,11 @@ function readReceipt(text) {
       const body = raw.replace(/^[^:]*:/, " ");
       if (/^\s*(?:nada|nothing|none|nenhuma|-)\s*$/i.test(body)) continue;
       const r = readCodes(body, true);
-      if (COL.catalogue && (r.unknown.length || r.cut)) return { refuse: "O recibo contém códigos ou quantidades que não pertencem a este catálogo. Confirma a edição e a revisão nos dois telemóveis." };
+      if (COL.catalogue && (r.unknown.length || r.cut)) return { refuse: L("O recibo contém códigos ou quantidades que não pertencem a este catálogo. Confirma a edição e a revisão nos dois telemóveis.") };
       out[side].push(...r.codes);
     }
   }
-  if (COL.catalogue && (out.get.length > 200 || out.give.length > 200)) return { refuse: "Este recibo é demasiado grande. Divide a troca em entregas de até 200 exemplares de cada lado." };
+  if (COL.catalogue && (out.get.length > 200 || out.give.length > 200)) return { refuse: L("Este recibo é demasiado grande. Divide a troca em entregas de até 200 exemplares de cada lado.") };
   return { get: out.get.slice(0, 200), give: out.give.slice(0, 200) };   // no real swap is bigger; a made-up code cannot flood the page
 }
 // The same swap already saved on this phone in the last day (the other phone's receipt read back, or read twice).

@@ -23,9 +23,9 @@ const RING = '<svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle c
 function sectionMarkup(s) {
   const shut = isFolded(s), fold = ' data-fold="' + s.id + '" aria-expanded="' + !shut + '"';
   const head = SET.grouped
-    ? '<button type="button" class="sechead team" data-id="' + s.id + '"' + fold + ">" + RING + "<span><strong>" + esc(s.name) + "</strong><small></small></span></button>"
-    : '<div class="sechead" data-id="' + s.id + '">' + RING + "<div><h2>" + esc(s.name) + "</h2><small></small></div>" +
-      '<button type="button" class="fold"' + fold + ' aria-label="' + (shut ? "Mostrar " : "Esconder ") + esc(s.name) + '"><i></i></button></div>';
+    ? '<button type="button" class="sechead team" data-id="' + s.id + '"' + fold + ">" + RING + "<span><strong>" + esc(L(s.name)) + "</strong><small></small></span></button>"
+    : '<div class="sechead" data-id="' + s.id + '">' + RING + "<div><h2>" + esc(L(s.name)) + "</h2><small></small></div>" +
+      '<button type="button" class="fold"' + fold + ' aria-label="' + (shut ? L("Mostrar ") : L("Esconder ")) + esc(L(s.name)) + '"><i></i></button></div>';
   return head + (shut ? "" : '<div class="grid">' + s.codes.map((c) => '<button type="button" class="slot front-card" data-code="' + esc(c) + '">' + cardMarkup(c, held(c)) + "</button>").join("") + "</div>");
 }
 const setText = (el, text) => { if (el.textContent !== text) el.textContent = text; };
@@ -33,7 +33,7 @@ function updateHead(head) {
   const s = SET.sections.find((x) => x.id === head.dataset.id), done = s.codes.filter((c) => held(c) > 0).length, pct = s.codes.length ? (done === s.codes.length ? 100 : Math.floor((100 * done) / s.codes.length)) : 0;
   head.querySelectorAll("circle")[1].setAttribute("stroke-dasharray", (1.3823 * pct).toFixed(1) + " 200");
   setText(head.querySelector("text"), pct + "%");
-  setText(head.querySelector("small"), (s.group ? "Grupo " + s.group + " · " : "") + done + " / " + s.codes.length + (s.note ? " · " + s.note : ""));
+  setText(head.querySelector("small"), (s.group ? L("Grupo ") + s.group + " · " : "") + done + " / " + s.codes.length + (s.note ? " · " + L(s.note) : ""));
 }
 const drawnState = new WeakMap();                          // what each card on the page already shows: only the ones that changed are touched
 function updateTile(tile) {
@@ -44,12 +44,12 @@ function updateTile(tile) {
   tile.classList.toggle("spare", SWAP && freeSpares(c) > 0);
   tile.classList.toggle("ingive", SWAP && inDeal("give", c));
   tile.classList.toggle("inget", SWAP && inDeal("get", c));
-  const label = c + (n === 0 ? ": em falta" : ": tens" + (n > 1 ? ", " + plural(n - 1, W("repetida"), W("repetidas")) : "") + (newest.has(c) ? W(", nova") : "")) +
-    (cardLabel(c) ? " · " + cardLabel(c) : "") + (pictureOf(c) ? ", com fotografia" : "");
+  const label = c + (n === 0 ? L(": em falta") : L(": tens") + (n > 1 ? ", " + plural(n - 1, W("repetida"), W("repetidas")) : "") + (newest.has(c) ? W(", nova") : "")) +
+    (cardLabel(c) ? " · " + cardLabel(c) : "") + (pictureOf(c) ? L(", com fotografia") : "");
   if (tile.getAttribute("aria-label") !== label) tile.setAttribute("aria-label", label);
-  setText(tile.querySelector(".front-state"), n ? "Tenho" : "Falta");
+  setText(tile.querySelector(".front-state"), n ? L("Tenho") : L("Falta"));
   const minus = tile.querySelector(".minus"), badge = tile.querySelector("b");
-  if (n > 0 && !SWAP && !VIEW) { if (!minus) tile.insertAdjacentHTML("afterbegin", '<span class="minus" data-minus="' + esc(c) + '" role="button" aria-label="' + W("Tirar uma ") + esc(c) + '">−</span>'); }
+  if (n > 0 && !SWAP && !VIEW) { if (!minus) tile.insertAdjacentHTML("afterbegin", '<span class="minus" data-minus="' + esc(c) + L('" role="button" aria-label="') + W("Tirar uma ") + esc(c) + '">−</span>'); }
   else minus?.remove();
   if (n > 1) { if (badge) setText(badge, "×" + n); else tile.insertAdjacentHTML("beforeend", "<b>×" + n + "</b>"); }
   else badge?.remove();
@@ -58,7 +58,7 @@ function renderAlbum() {
   const box = $("sections"), key = JSON.stringify([SET.sections.map(isFolded), SWAP, !!VIEW, picturesDown, pictureRound]);
   if (key !== gridKey) {
     gridKey = key;
-    const help = VIEW ? W("Deixa o dedo em cima de uma carta para a ver.") : SWAP ? "" : (SET.grouped ? "Toca numa seleção para a abrir. " : "") + W("Toca numa carta para juntar uma. Toca no − para tirar uma. Deixa o dedo em cima para a ver.");
+    const help = VIEW ? W("Deixa o dedo em cima de uma carta para a ver.") : SWAP ? "" : (SET.grouped ? L("Toca numa seleção para a abrir. ") : "") + W("Toca numa carta para juntar uma. Toca no − para tirar uma. Deixa o dedo em cima para a ver.");
     const made = document.createElement("template");        // filled in before it goes on the page: faster on slow phones
     made.innerHTML = '<p class="fronts-help">' + help + "</p>" + SET.sections.map(sectionMarkup).join("");
     made.content.querySelectorAll(".slot").forEach(updateTile);
@@ -73,7 +73,7 @@ function renderAlbum() {
 }
 function renderTop() {
   const have = ALL.filter((c) => held(c) > 0).length, cards = ALL.reduce((n, c) => n + held(c), 0);
-  $("count").innerHTML = "<span>" + have + "</span> <small>de " + ALL.length + "</small>";
+  $("count").innerHTML = "<span>" + have + L("</span> <small>de ") + ALL.length + "</small>";
   $("fill").style.width = (100 * have) / ALL.length + "%";
   const total = cards + (cards === 1 ? W(" carta · ") : W(" cartas · "));
   if (promiseReadProblem) { $("subline").innerHTML = total + W("repetidas para trocar por confirmar"); return; }
@@ -85,8 +85,8 @@ function renderTop() {
 }
 function render() {
   renderTop(); renderAlbum();
-  $("gridbtn").textContent = state.grid === "compact" ? W("Cartas grandes") : "Grelha compacta";
-  if (SWAP) { const g = dealCodes("get").length, v = dealCodes("give").length; $("swapcount").textContent = "Dou " + v + " · Recebo " + g; $("swapgo").textContent = g + v ? "Ver a troca" : "Código QR ou lista"; }
+  $("gridbtn").textContent = state.grid === "compact" ? W("Cartas grandes") : L("Grelha compacta");
+  if (SWAP) { const g = dealCodes("get").length, v = dealCodes("give").length; $("swapcount").textContent = L("Dou ") + v + L(" · Recebo ") + g; $("swapgo").textContent = g + v ? L("Ver a troca") : L("Código QR ou lista"); }
   if (!$("viewer").hidden) viewCount();
   $("bktext").value = copyLine((c) => OWNED[c] || 0); $("bkwa").href = waLink($("bktext").value);
   $("swap").value = swapText(); $("wa").href = waLink($("swap").value); $("lang").value = state.lang;
@@ -99,18 +99,20 @@ let renderTimer = null;
 function scheduleRender() { clearTimeout(renderTimer); renderTimer = setTimeout(render, 350); }
 
 let logLimit = 20;
+// Notes are saved in Portuguese; "10 cartas de fotografias" carries its number.
+const noteText = (note) => { const m = /^(\d+) (?:cartas?|cromos?) de fotografias$/.exec(note || ""); return m && LANGUAGE === "en" ? m[1] + L(" de fotografias") : W(note || ""); };
 function moveText(m) {
   const add = spell(qty(m.add)), rem = spell(qty(m.remove));
-  if (m.type === "swap") return "Troca: recebi " + (add || "nada") + ", dei " + (rem || "nada");
-  if (m.type === "fix") return "Acerto automático das contas" + (add ? " · " + add : "");
-  const parts = m.type === "restore" ? ["Cópia reposta", add && W("juntadas ") + add, rem && W("retiradas ") + rem] : [add && W("Adicionadas ") + add, rem && W("Retiradas ") + rem, m.type !== "taps" && m.note];
+  if (m.type === "swap") return L("Troca: recebi ") + (add || L("nada")) + L(", dei ") + (rem || L("nada"));
+  if (m.type === "fix") return L("Acerto automático das contas") + (add ? " · " + add : "");
+  const parts = m.type === "restore" ? [L("Cópia reposta"), add && W("juntadas ") + add, rem && W("retiradas ") + rem] : [add && W("Adicionadas ") + add, rem && W("Retiradas ") + rem, m.type !== "taps" && noteText(m.note)];
   return parts.filter(Boolean).join(" · ");
 }
 function renderLog() {
   const all = (MOVES || []).slice().sort((a, b) => String(b.at).localeCompare(String(a.at)));
   $("log").innerHTML = all.slice(0, logLimit).map((m) => '<li class="' + (m.undone ? "undone" : "") + '"><b>' + esc(shortTime(m.at)) + "</b> · " + esc(moveText(m)) +
-    (m.undone ? ' · <span class="muted">desfeito</span>' : m.type === "fix" ? "" : ' <button type="button" class="alt small btn" data-undo="' + esc(m.id) + '">Desfazer</button>') + "</li>").join("") +
-    (all.length > logLimit ? '<li><button type="button" class="alt small btn" id="logmore">Mostrar mais antigas (' + (all.length - logLimit) + ")</button></li>" : "") || '<li class="muted">Ainda não adicionaste nada.</li>';
+    (m.undone ? L(' · <span class="muted">desfeito</span>') : m.type === "fix" ? "" : ' <button type="button" class="alt small btn" data-undo="' + esc(m.id) + L('">Desfazer</button>')) + "</li>").join("") +
+    (all.length > logLimit ? L('<li><button type="button" class="alt small btn" id="logmore">Mostrar mais antigas (') + (all.length - logLimit) + ")</button></li>" : "") || L('<li class="muted">Ainda não adicionaste nada.</li>');
 }
 $("log").addEventListener("click", (e) => { if (e.target.id === "logmore") { logLimit += 200; renderLog(); } else if (e.target.dataset.undo) undoMove(e.target.dataset.undo); });
 $("history").addEventListener("toggle", () => { if ($("history").open) renderLog(); });
