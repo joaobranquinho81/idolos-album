@@ -17,6 +17,7 @@
 | Botão Voltar fecha o que está aberto e nunca cancela a mudança de álbum | Passa | Percurso 49 |
 | Abertura com as últimas cartas e a estante; importar só para administração; lista oficial como ligação | Passa | Percurso 50 |
 | Entre amigos: tabela, trocas possíveis e proposta, sem escrever no álbum nem no serviço | Passa na cópia com partilha | Percurso 51 |
+| Abertura afinada depois da revisão independente: nada cortado, bolsa à vista, porta do administrador de ponta a ponta | Passa | Percurso 53 |
 | Código errado ou lista trocada: nada muda | Passa | `catalogue-library-ui.cjs` |
 | Dois toques, dois separadores, página antiga | Passa | Percurso 47 |
 | 2 012 coleções: desenha 24 e procura depressa | Passa, 19 ms em computador | Percurso 47 |
@@ -27,7 +28,7 @@
 | iPhone e Android físicos | Por testar | |
 | Listas contra uma caderneta na mão | Por testar | |
 
-Percursos no navegador: 49 passam e 2 não se aplicam à edição pública, porque só existem na cópia com partilha. Nessa cópia passam os 51.
+Percursos no navegador: 50 passam e 2 não se aplicam à edição pública, porque só existem na cópia com partilha. Nessa cópia passam os 52.
 
 ## Falta
 

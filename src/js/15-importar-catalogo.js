@@ -6,9 +6,15 @@ function clearCatalogueReview() {
   catalogueReviewLanguage = LANGUAGE;
   $("catfile").value = ""; $("catreview").innerHTML = ""; $("catreview").lang = LANGUAGE; delete $("cols").dataset.reviewing; catalogueFromLibrary = null;
 }
+// A refusal gives the window back: the shelf for a collector, the chooser for the administrator.
+// Who came from the library chose no file, so the way to try again is said in their own words.
+const catalogueRedo = (file, library) => catalogueFromLibrary ? library : file;
 function catalogueReviewError(message) {
-  catalogueReview = null;
-  $("catreview").innerHTML = '<p class="err">' + esc(L(message)) + "</p>";
+  const back = catalogueFromLibrary, tx = catalogueReviewText;
+  catalogueReview = null; delete $("cols").dataset.reviewing;
+  $("catreview").innerHTML = '<p class="err">' + esc(L(message)) + "</p>" +
+    (back ? '<div class="row"><button type="button" class="alt" id="catcancel">' + tx("Voltar à biblioteca", "Back to the library") + "</button></div>" : "");
+  $("catreview").scrollIntoView?.({ block: "nearest" });
 }
 function catalogueSnapshot(c) {
   return {
@@ -27,7 +33,7 @@ function reviewCatalogue(text, language = LANGUAGE) {
     const definitions = Catalogues.registry(localStorage.getItem(CATALOGUE_KEY));
     const plan = Catalogues.plan(checked.value, definitions, [...BUILT_IN, ...ownList()].map((c) => c.id));
     if (!plan.ok) { catalogueReviewError(tx(plan.errors.join(" "), "This catalogue conflicts with an existing album or revision. No albums were changed.")); return; }
-    if (plan.action === "duplicate") { $("catreview").innerHTML = '<p class="sum">' + tx("Este catálogo já está guardado com a mesma revisão.", "This catalogue is already saved with the same revision.") + '</p>'; return; }
+    if (plan.action === "duplicate") { $("catreview").innerHTML = '<p class="sum">' + tx("Este catálogo já está guardado com a mesma revisão.", "This catalogue is already saved with the same revision.") + '</p>'; $("catreview").scrollIntoView?.({ block: "nearest" }); return; }
     const c = Catalogues.collection(plan.value), d = c.definition;
     const source = d.source.url ? '<a href="' + esc(d.source.url) + '" target="_blank" rel="noopener noreferrer">' + esc(d.source.label) + "</a>" : esc(d.source.label);
     const release = d.release.precision === "unknown" ? tx("Data desconhecida", "Date unknown") :
@@ -95,15 +101,15 @@ async function confirmCatalogue(button) {
   const tx = catalogueReviewText;
   try {
     if (!canSave) throw new Error(tx("Este telemóvel ainda não consegue guardar. Reabre a página antes de importar.", "This browser cannot save yet. Reopen the page before adding a catalogue."));
-    if (!(await settleTaps())) throw new Error(tx("Há alterações por guardar. Guarda-as e volta a escolher o ficheiro.", "There are unsaved changes. Save them, then review the catalogue again."));
+    if (!(await settleTaps())) throw new Error(tx("Há alterações por guardar. " + catalogueRedo("Guarda-as e volta a escolher o ficheiro.", "Guarda-as e escolhe a coleção outra vez na biblioteca."), "There are unsaved changes. Save them, then review the catalogue again."));
     const result = await withCollectionWrite(() => {
       if (reviewed.generation !== catalogueFileGeneration) return { cancelled: true };
-      if (Object.keys(TAP).length) return { refuse: tx("Há novos toques por guardar. Guarda-os e volta a escolher o ficheiro.", "There are new unsaved taps. Save them, then review the catalogue again.") };
+      if (Object.keys(TAP).length) return { refuse: tx("Há novos toques por guardar. " + catalogueRedo("Guarda-os e volta a escolher o ficheiro.", "Guarda-os e escolhe a coleção outra vez na biblioteca."), "There are new unsaved taps. Save them, then review the catalogue again.") };
       const c = Catalogues.collection(reviewed.definition), current = catalogueSnapshot(c);
-      if (JSON.stringify(current) !== JSON.stringify(reviewed.snapshot)) return { refuse: tx("A coleção mudou desde a revisão. Escolhe novamente o ficheiro para rever as diferenças.", "The album changed after your review. Review the catalogue again to see the differences.") };
+      if (JSON.stringify(current) !== JSON.stringify(reviewed.snapshot)) return { refuse: tx("A coleção mudou desde a revisão. " + catalogueRedo("Escolhe novamente o ficheiro para rever as diferenças.", "Volta à biblioteca e escolhe-a outra vez."), "The album changed after your review. Review the catalogue again to see the differences.") };
       const definitions = Catalogues.registry(current.registry);
       const fresh = Catalogues.plan(reviewed.definition, definitions, [...BUILT_IN, ...ownList()].map((c) => c.id));
-      if (!fresh.ok || fresh.action !== reviewed.action) return { refuse: tx(fresh.errors.join(" ") || "O catálogo mudou. Volta a rever o ficheiro.", "The catalogue changed or conflicts with a saved revision. Review it again before adding it.") };
+      if (!fresh.ok || fresh.action !== reviewed.action) return { refuse: tx(fresh.errors.join(" ") || "O catálogo mudou. " + catalogueRedo("Volta a rever o ficheiro.", "Volta à biblioteca e escolhe a coleção outra vez."), "The catalogue changed or conflicts with a saved revision. Review it again before adding it.") };
       const next = fresh.action === "update" ? definitions.map((d) => d.id === fresh.value.id ? fresh.value : d) : [...definitions, fresh.value];
       if (!writeAll({ [CATALOGUE_KEY]: JSON.stringify(next), [CHOICE_KEY]: c.id })) return false;
       return { committed: true };
@@ -115,7 +121,7 @@ async function confirmCatalogue(button) {
       collectionWriteProblem === WRITE_RECOVERY ? "A save still needs recovery. Close the other tabs and reopen this page before changing an album. Recovery data has been preserved." :
       collectionWriteProblem === WRITE_RELOAD ? "The previous save was recovered. Reopen this page before changing an album." :
       "The catalogue could not be saved. No album quantities were changed. Reopen the page and review it again.";
-    catalogueReviewError(tx(collectionWriteMessage("Não consegui guardar o catálogo. Nada foi alterado. Verifica o espaço disponível e volta a escolher o ficheiro."), failed));
+    catalogueReviewError(tx(collectionWriteMessage("Não consegui guardar o catálogo. Nada foi alterado. Verifica o espaço disponível e " + catalogueRedo("volta a escolher o ficheiro.", "escolhe a coleção outra vez na biblioteca.")), failed));
   } catch (e) {
     if (reviewed.generation === catalogueFileGeneration) catalogueReviewError(e.message || tx("Não consegui guardar o catálogo. Nenhuma quantidade foi alterada.", "The catalogue could not be saved. No album quantities were changed."));
   }

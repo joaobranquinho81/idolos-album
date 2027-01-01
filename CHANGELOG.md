@@ -8,6 +8,8 @@
 - **Importar ficheiros de catálogo** é uma ferramenta de administração: abre com o endereço terminado em `#administrador` e fecha num botão. Fica só nesse telemóvel.
 - **Lista oficial em PDF:** quando a editora publica uma, há uma ligação nos detalhes da coleção e no álbum. Os cromos continuam organizados por secções e códigos.
 - **Comunidade** tem o seu próprio botão e uma página nova, **Entre amigos**: uma tabela do álbum com as coleções de quem te deu o link, o que cada um pode dar ao outro e uma proposta de troca para enviar pelo WhatsApp. Só existe nas cópias com partilha; nada de novo sai do telemóvel.
+- **Depois de uma revisão independente da abertura:** o estado da gravação lê-se sempre inteiro; a bolsa **Nova coleção** fica sempre à vista e a estante mostra o álbum aberto; tocar em EN/PT nunca abre uma carta; o leque fala de cromos nos álbuns de cromos e não diz "teus" na coleção de outra pessoa; uma recusa ao juntar uma coleção devolve a estante e explica-se sem falar de ficheiros; com o telemóvel deitado vê-se a caixa dos números.
+- **Entre amigos:** a tabela atualiza-se cada vez que abres a Comunidade; um autógrafo só entra numa proposta contra outro autógrafo; quem tem as mesmas cartas fica no mesmo lugar; um amigo sem cópia guardada aparece com a razão; toques repetidos não repetem pedidos.
 
 ## 3.4 · em revisão · app `20270101-v16`
 
