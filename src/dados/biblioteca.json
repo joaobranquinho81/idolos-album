@@ -1,230 +1,469 @@
 {
-  "schemaVersion": 1,
-  "updatedOn": "2026-12-31",
-  "entries": [
-    {
-      "id": "lib_idolos202627",
-      "title": "Ídolos 2026-27",
-      "publisher": "Panini",
-      "season": "2026/27",
-      "edition": null,
-      "market": null,
-      "release": {
-        "status": "unknown",
-        "precision": "unknown",
-        "value": null
-      },
-      "source": {
-        "label": "Catálogo incorporado na aplicação",
-        "url": null,
-        "checkedOn": "2026-12-31"
-      },
-      "checklist": {
-        "status": "unknown",
-        "baseTotal": null,
-        "optionalTotal": null,
-        "sourceURL": null
-      },
-      "images": {
-        "status": "unknown",
-        "sourceURL": null
-      },
-      "builtInId": "idolos",
-      "catalogue": null,
-      "note": "Abre o catálogo já incluído na aplicação. A edição comercial, o mercado e a divisão entre base e extras não foram confirmados nesta pesquisa.",
-      "note_en": "Opens the catalogue already included in the app. The commercial edition, market and base-versus-extra split were not confirmed in this review."
-    },
-    {
-      "id": "lib_mundial2026",
-      "title": "Mundial 2026",
-      "publisher": "Panini",
-      "season": "2026",
-      "edition": null,
-      "market": null,
-      "release": {
-        "status": "unknown",
-        "precision": "unknown",
-        "value": null
-      },
-      "source": {
-        "label": "Catálogo incorporado na aplicação",
-        "url": null,
-        "checkedOn": "2026-12-31"
-      },
-      "checklist": {
-        "status": "unknown",
-        "baseTotal": null,
-        "optionalTotal": null,
-        "sourceURL": null
-      },
-      "images": {
-        "status": "unknown",
-        "sourceURL": null
-      },
-      "builtInId": "mundial26",
-      "catalogue": null,
-      "note": "Abre o catálogo já incluído na aplicação. A edição comercial e o mercado não foram confirmados nesta pesquisa. A disponibilidade das imagens depende da versão da aplicação.",
-      "note_en": "Opens the catalogue already included in the app. The commercial edition and market were not confirmed in this review. Image availability depends on the app version."
-    },
-    {
-      "id": "lib_paninififa365stickers2027",
-      "title": "FIFA 365 Official Sticker Collection 2027",
-      "publisher": "Panini",
-      "season": "2026/27",
-      "edition": null,
-      "market": null,
-      "release": {
-        "status": "released",
-        "precision": "unknown",
-        "value": null
-      },
-      "source": {
-        "label": "Panini UK — official trade listing",
-        "url": "https://panini-clickdistribution.co.uk/products/fifa-365-2026-27-sticker-collection",
-        "checkedOn": "2026-12-31"
-      },
-      "checklist": {
-        "status": "pending",
-        "baseTotal": null,
-        "optionalTotal": null,
-        "sourceURL": "https://www.panini.co.uk/shp_gbr_en/fifa-365-official-sticker-collection-2027-missing-stickers-005558b-its.html"
-      },
-      "images": {
-        "status": "not_ready",
-        "sourceURL": null
-      },
-      "builtInId": null,
-      "catalogue": null,
-      "note": "À venda segundo a Panini; data exata não indicada. A editora refere 586 cromos, mas o catálogo guardado indica 496. Falta confirmar a edição e os códigos completos. A página oficial da lista não ficou acessível nesta verificação.",
-      "note_en": "Marketed by Panini; no exact release date stated. The publisher states 586 stickers, while the saved catalogue lists 496. The edition and complete printed codes still need checking. The official checklist page could not be read in this check."
-    },
-    {
-      "id": "lib_paninififa365adrenalyn2027",
-      "title": "FIFA 365 2026/27 Adrenalyn XL™ Trading Card Collection",
-      "publisher": "Panini",
-      "season": "2026/27",
-      "edition": null,
-      "market": null,
-      "release": {
-        "status": "released",
-        "precision": "unknown",
-        "value": null
-      },
-      "source": {
-        "label": "Panini UK — official trade listing",
-        "url": "https://panini-clickdistribution.co.uk/products/fifa-365-2026-27-adrenalyn-xl-trading-card-collection",
-        "checkedOn": "2026-12-31"
-      },
-      "checklist": {
-        "status": "pending",
-        "baseTotal": null,
-        "optionalTotal": null,
-        "sourceURL": null
-      },
-      "images": {
-        "status": "not_ready",
-        "sourceURL": null
-      },
-      "builtInId": null,
-      "catalogue": null,
-      "note": "A Panini anuncia esta coleção de cartas como disponível. É diferente da coleção de cromos FIFA 365. Falta validar a lista completa, a edição e os extras; caixas e latas não são álbuns separados.",
-      "note_en": "Panini describes this trading-card collection as available. It is separate from the FIFA 365 sticker collection. The full checklist, edition and extras still need validation; boxes and tins are not separate albums."
-    },
-    {
-      "id": "lib_toppsreddevils202627",
-      "title": "Topps® The Red Devils Manchester United 2026/27",
-      "publisher": "Topps",
-      "season": "2026/27",
-      "edition": null,
-      "market": null,
-      "release": {
-        "status": "announced",
-        "precision": "day",
-        "value": "2027-01-27"
-      },
-      "source": {
-        "label": "Topps UK — indexed official product listing",
-        "url": "https://uk.topps.com/products/topps-r-the-red-devils-manchester-united-2026-27",
-        "checkedOn": "2026-12-31"
-      },
-      "checklist": {
-        "status": "pending",
-        "baseTotal": null,
-        "optionalTotal": null,
-        "sourceURL": null
-      },
-      "images": {
-        "status": "not_ready",
-        "sourceURL": null
-      },
-      "builtInId": null,
-      "catalogue": null,
-      "note": "Lançamento previsto para 27 de janeiro de 2027, sujeito a alteração. Confirmado no texto oficial indexado; a página direta não ficou acessível. A lista completa e a edição ainda não foram validadas.",
-      "note_en": "Scheduled for 27 January 2027, subject to change. Confirmed in indexed official text; the direct page could not be read. The full checklist and edition have not yet been validated."
-    },
-    {
-      "id": "lib_toppspremierleague202627",
-      "title": "Topps Premier League 2026/27",
-      "publisher": "Topps",
-      "season": "2026/27",
-      "edition": "Official Sticker Collection",
-      "market": "UK",
-      "release": {
-        "status": "released",
-        "precision": "unknown",
-        "value": null
-      },
-      "source": {
-        "label": "Topps UK — official sticker page",
-        "url": "https://uk.topps.com/pages/topps-premier-league-stickers",
-        "checkedOn": "2026-12-31"
-      },
-      "checklist": {
-        "status": "pending",
-        "baseTotal": 563,
-        "optionalTotal": null,
-        "sourceURL": null
-      },
-      "images": {
-        "status": "not_ready",
-        "sourceURL": null
-      },
-      "builtInId": null,
-      "catalogue": null,
-      "note": "563 cromos. Duas listas de colecionadores têm os mesmos 563 códigos. Falta conferir com a caderneta e confirmar que a lista pode ser publicada. Sem fotografias autorizadas.",
-      "note_en": "563 stickers. Two collector lists have the same 563 codes. They still need checking against the album, and permission to publish the list. No authorised photos."
-    },
-    {
-      "id": "lib_paniniefl202627",
-      "title": "Panini EFL 2026/27",
-      "publisher": "Panini",
-      "season": "2026/27",
-      "edition": "Official Sticker Collection",
-      "market": "UK",
-      "release": {
-        "status": "released",
-        "precision": "day",
-        "value": "2026-11-18"
-      },
-      "source": {
-        "label": "EFL — official announcement",
-        "url": "https://www.efl.com/news/2026/november/18/get-stuck-in--efl-s-official-panini-sticker-collection-returns-for-2026-27/",
-        "checkedOn": "2026-12-31"
-      },
-      "checklist": {
-        "status": "pending",
-        "baseTotal": 772,
-        "optionalTotal": null,
-        "sourceURL": null
-      },
-      "images": {
-        "status": "not_ready",
-        "sourceURL": null
-      },
-      "builtInId": null,
-      "catalogue": null,
-      "note": "A Panini indica 772 cromos na caderneta; a EFL fala em 789. As listas de colecionadores têm 772, mais 12 da revista Strike-It e 4 edições limitadas: 788. Falta explicar um. Na League Two, cada cromo duplo serve dois clubes e conta uma vez.",
-      "note_en": "Panini gives 772 stickers for the album; the EFL says 789. Collector lists have 772, plus 12 from Strike-It magazine and 4 limited editions: 788. One is still unexplained. In League Two, each double sticker serves two clubs and counts once."
-    }
-  ]
+ "schemaVersion": 1,
+ "updatedOn": "2027-01-01",
+ "entries": [
+  {
+   "id": "lib_idolos202627",
+   "title": "Ídolos 2026-27",
+   "publisher": "Panini",
+   "season": "2026/27",
+   "format": "cards",
+   "edition": null,
+   "market": null,
+   "countries": [
+    "PT"
+   ],
+   "release": {
+    "status": "unknown",
+    "precision": "unknown",
+    "value": null
+   },
+   "source": {
+    "label": "Catálogo incorporado na aplicação",
+    "url": null,
+    "checkedOn": "2026-12-31"
+   },
+   "checklist": {
+    "status": "unknown",
+    "baseTotal": null,
+    "optionalTotal": null,
+    "sourceURL": null
+   },
+   "images": {
+    "status": "unknown",
+    "sourceURL": null
+   },
+   "builtInId": "idolos",
+   "catalogue": null,
+   "note": "Abre o catálogo já incluído na aplicação. A edição comercial, o mercado e a divisão entre base e extras não foram confirmados nesta pesquisa.",
+   "note_en": "Opens the catalogue already included in the app. The commercial edition, market and base-versus-extra split were not confirmed in this review."
+  },
+  {
+   "id": "lib_mundial2026",
+   "title": "Mundial 2026",
+   "publisher": "Panini",
+   "season": "2026",
+   "format": "stickers",
+   "edition": null,
+   "market": null,
+   "countries": [
+    "GB",
+    "PT"
+   ],
+   "release": {
+    "status": "unknown",
+    "precision": "unknown",
+    "value": null
+   },
+   "source": {
+    "label": "Catálogo incorporado na aplicação",
+    "url": null,
+    "checkedOn": "2026-12-31"
+   },
+   "checklist": {
+    "status": "unknown",
+    "baseTotal": null,
+    "optionalTotal": null,
+    "sourceURL": null
+   },
+   "images": {
+    "status": "unknown",
+    "sourceURL": null
+   },
+   "builtInId": "mundial26",
+   "catalogue": null,
+   "note": "Abre o catálogo já incluído na aplicação. A edição comercial e o mercado não foram confirmados nesta pesquisa. A disponibilidade das imagens depende da versão da aplicação.",
+   "note_en": "Opens the catalogue already included in the app. The commercial edition and market were not confirmed in this review. Image availability depends on the app version."
+  },
+  {
+   "id": "lib_paninififa365stickers2027",
+   "title": "FIFA 365 2027",
+   "publisher": "Panini",
+   "season": "2026/27",
+   "format": "stickers",
+   "edition": "Official Sticker Collection",
+   "market": "PT / UK",
+   "countries": [
+    "GB",
+    "PT"
+   ],
+   "release": {
+    "status": "released",
+    "precision": "unknown",
+    "value": null
+   },
+   "source": {
+    "label": "Panini UK",
+    "url": "https://panini-clickdistribution.co.uk/products/fifa-365-2026-27-sticker-collection",
+    "checkedOn": "2027-01-01"
+   },
+   "checklist": {
+    "status": "ready",
+    "baseTotal": 496,
+    "optionalTotal": 5,
+    "sourceURL": "https://panini-clickdistribution.co.uk/products/fifa-365-2026-27-sticker-collection"
+   },
+   "images": {
+    "status": "not_ready",
+    "sourceURL": null
+   },
+   "builtInId": null,
+   "catalogue": {
+    "file": "catalogos/cat_paninififa365s2027.json",
+    "id": "cat_paninififa365s2027",
+    "revision": 1
+   },
+   "note": "Os 496 códigos da caderneta são iguais em quatro listas independentes; os 5 Momentum, em duas. A Panini UK refere 586 porque soma 90 cromos extra (B 1 a B 90) de outra edição, que ficam de fora até estarem confirmados.",
+   "note_en": "The 496 album codes are the same in four lists; the 5 Momentum stickers in two. Panini UK says 586 because it adds 90 extra stickers (B 1 to B 90) from another edition, left out until confirmed."
+  },
+  {
+   "id": "lib_paninifutebol202526",
+   "title": "Futebol 2025/26",
+   "publisher": "Panini",
+   "season": "2025/26",
+   "format": "stickers",
+   "edition": "Coleção oficial de cromos",
+   "market": "Portugal",
+   "countries": [
+    "PT"
+   ],
+   "release": {
+    "status": "released",
+    "precision": "unknown",
+    "value": null
+   },
+   "source": {
+    "label": "Panini Portugal",
+    "url": "https://www.paniniportugal.com/shp_prt_pt/futebol-2025-26-caderneta-cole-o-oficial-panini-005517aptw-es01.html",
+    "checkedOn": "2027-01-01"
+   },
+   "checklist": {
+    "status": "ready",
+    "baseTotal": 486,
+    "optionalTotal": 11,
+    "sourceURL": "https://www.paniniportugal.com/shp_prt_pt/futebol-2025-26-caderneta-cole-o-oficial-panini-005517aptw-es01.html"
+   },
+   "images": {
+    "status": "not_ready",
+    "sourceURL": null
+   },
+   "builtInId": null,
+   "catalogue": {
+    "file": "catalogos/cat_paninifutebol2526pt.json",
+    "id": "cat_paninifutebol2526pt",
+    "revision": 1
+   },
+   "note": "497 cromos, o número indicado pela Panini Portugal: 486 da caderneta e 11 Premium. Os códigos são iguais em três listas.",
+   "note_en": "497 stickers, the number given by Panini Portugal: 486 in the album and 11 Premium. The codes are the same in three lists."
+  },
+  {
+   "id": "lib_paniniidolos202526",
+   "title": "Ídolos 2025-26",
+   "publisher": "Panini",
+   "season": "2025/26",
+   "format": "cards",
+   "edition": "Ídolos do Futebol Português",
+   "market": "Portugal",
+   "countries": [
+    "PT"
+   ],
+   "release": {
+    "status": "released",
+    "precision": "unknown",
+    "value": null
+   },
+   "source": {
+    "label": "Panini Portugal",
+    "url": "https://www.paniniportugal.com/shp_prt_pt/dolos-do-futebol-portugu-s-2025-26-megapack-cole-o-oficial-panini-005445sppt2w-es01.html",
+    "checkedOn": "2027-01-01"
+   },
+   "checklist": {
+    "status": "ready",
+    "baseTotal": 252,
+    "optionalTotal": 44,
+    "sourceURL": "https://www.paniniportugal.com/shp_prt_pt/dolos-do-futebol-portugu-s-2025-26-megapack-cole-o-oficial-panini-005445sppt2w-es01.html"
+   },
+   "images": {
+    "status": "not_ready",
+    "sourceURL": null
+   },
+   "builtInId": null,
+   "catalogue": {
+    "file": "catalogos/cat_paniniidolos2526pt.json",
+    "id": "cat_paniniidolos2526pt",
+    "revision": 1
+   },
+   "note": "296 cartas com os mesmos códigos em três listas. As Power, Mágicos, Bem-Vindos e autógrafos contam como opcionais.",
+   "note_en": "296 cards with the same codes in three lists. Power, Mágicos, Bem-Vindos and autographs count as optional."
+  },
+  {
+   "id": "lib_paninififa365stickers2026",
+   "title": "FIFA 365 2026",
+   "publisher": "Panini",
+   "season": "2025/26",
+   "format": "stickers",
+   "edition": "Official Sticker Collection",
+   "market": "Portugal",
+   "countries": [
+    "PT"
+   ],
+   "release": {
+    "status": "released",
+    "precision": "unknown",
+    "value": null
+   },
+   "source": {
+    "label": "Panini Portugal",
+    "url": "https://www.paniniportugal.com/shp_prt_pt/panini-fifa-365-2026-megapack-cole-o-oficial-da-panini-005179spcptw-es01.html",
+    "checkedOn": "2027-01-01"
+   },
+   "checklist": {
+    "status": "ready",
+    "baseTotal": 524,
+    "optionalTotal": 0,
+    "sourceURL": "https://www.paniniportugal.com/shp_prt_pt/panini-fifa-365-2026-megapack-cole-o-oficial-da-panini-005179spcptw-es01.html"
+   },
+   "images": {
+    "status": "not_ready",
+    "sourceURL": null
+   },
+   "builtInId": null,
+   "catalogue": {
+    "file": "catalogos/cat_paninififa365s2026.json",
+    "id": "cat_paninififa365s2026",
+    "revision": 1
+   },
+   "note": "524 cromos com os mesmos códigos e nomes em duas listas portuguesas. A Panini Portugal fala em mais de 500.",
+   "note_en": "524 stickers with the same codes and names in two Portuguese lists. Panini Portugal says more than 500."
+  },
+  {
+   "id": "lib_toppspremierleague202627",
+   "title": "Topps Premier League 2026/27",
+   "publisher": "Topps",
+   "season": "2026/27",
+   "format": "stickers",
+   "edition": "Official Sticker Collection",
+   "market": "UK",
+   "countries": [
+    "GB"
+   ],
+   "release": {
+    "status": "released",
+    "precision": "unknown",
+    "value": null
+   },
+   "source": {
+    "label": "Topps UK",
+    "url": "https://uk.topps.com/pages/topps-premier-league-stickers",
+    "checkedOn": "2027-01-01"
+   },
+   "checklist": {
+    "status": "ready",
+    "baseTotal": 563,
+    "optionalTotal": 0,
+    "sourceURL": "https://uk.topps.com/pages/topps-premier-league-stickers"
+   },
+   "images": {
+    "status": "not_ready",
+    "sourceURL": null
+   },
+   "builtInId": null,
+   "catalogue": {
+    "file": "catalogos/cat_toppspl2627gb.json",
+    "id": "cat_toppspl2627gb",
+    "revision": 2
+   },
+   "note": "563 cromos, o número indicado pela Topps. Os códigos são iguais em duas listas.",
+   "note_en": "563 stickers, the number given by Topps. The codes are the same in two lists."
+  },
+  {
+   "id": "lib_paniniwsl202627",
+   "title": "Women's Super League 2026/27",
+   "publisher": "Panini",
+   "season": "2026/27",
+   "format": "stickers",
+   "edition": "Official Sticker Collection",
+   "market": "UK",
+   "countries": [
+    "GB"
+   ],
+   "release": {
+    "status": "released",
+    "precision": "unknown",
+    "value": null
+   },
+   "source": {
+    "label": "Panini UK",
+    "url": "https://panini-clickdistribution.co.uk/products/womens-super-league-2026-27-sticker-collection-packs",
+    "checkedOn": "2027-01-01"
+   },
+   "checklist": {
+    "status": "ready",
+    "baseTotal": 545,
+    "optionalTotal": 0,
+    "sourceURL": "https://panini-clickdistribution.co.uk/products/womens-super-league-2026-27-sticker-collection-packs"
+   },
+   "images": {
+    "status": "not_ready",
+    "sourceURL": null
+   },
+   "builtInId": null,
+   "catalogue": {
+    "file": "catalogos/cat_paniniwsl2627gb.json",
+    "id": "cat_paniniwsl2627gb",
+    "revision": 1
+   },
+   "note": "545 cromos, o número indicado pela Panini UK. Os códigos são iguais em duas listas.",
+   "note_en": "545 stickers, the number given by Panini UK. The codes are the same in two lists."
+  },
+  {
+   "id": "lib_toppsweuro2025",
+   "title": "Women's EURO 2025",
+   "publisher": "Topps",
+   "season": "2025",
+   "format": "stickers",
+   "edition": "Official Sticker Collection",
+   "market": "UK",
+   "countries": [
+    "GB"
+   ],
+   "release": {
+    "status": "released",
+    "precision": "unknown",
+    "value": null
+   },
+   "source": {
+    "label": "Topps UK",
+    "url": "https://uk.topps.com/products/topps-official-womens-euros-2025-sticker-collection-packet",
+    "checkedOn": "2027-01-01"
+   },
+   "checklist": {
+    "status": "ready",
+    "baseTotal": 308,
+    "optionalTotal": 0,
+    "sourceURL": "https://uk.topps.com/products/topps-official-womens-euros-2025-sticker-collection-packet"
+   },
+   "images": {
+    "status": "not_ready",
+    "sourceURL": null
+   },
+   "builtInId": null,
+   "catalogue": {
+    "file": "catalogos/cat_toppsweuro2025gb.json",
+    "id": "cat_toppsweuro2025gb",
+    "revision": 1
+   },
+   "note": "308 cromos, o número indicado pela Topps. Os códigos são iguais em duas listas.",
+   "note_en": "308 stickers, the number given by Topps. The codes are the same in two lists."
+  },
+  {
+   "id": "lib_paniniefl202627",
+   "title": "Panini EFL 2026/27",
+   "publisher": "Panini",
+   "season": "2026/27",
+   "format": "stickers",
+   "edition": "Official Sticker Collection",
+   "market": "UK",
+   "countries": [
+    "GB"
+   ],
+   "release": {
+    "status": "released",
+    "precision": "day",
+    "value": "2026-11-18"
+   },
+   "source": {
+    "label": "EFL — official announcement",
+    "url": "https://www.efl.com/news/2026/november/18/get-stuck-in--efl-s-official-panini-sticker-collection-returns-for-2026-27/",
+    "checkedOn": "2026-12-31"
+   },
+   "checklist": {
+    "status": "pending",
+    "baseTotal": 772,
+    "optionalTotal": null,
+    "sourceURL": null
+   },
+   "images": {
+    "status": "not_ready",
+    "sourceURL": null
+   },
+   "builtInId": null,
+   "catalogue": null,
+   "note": "A Panini indica 772 cromos na caderneta; a EFL fala em 789. As listas de colecionadores têm 772, mais 12 da revista Strike-It e 4 edições limitadas: 788. Falta explicar um. Na League Two, cada cromo duplo serve dois clubes e conta uma vez.",
+   "note_en": "Panini gives 772 stickers for the album; the EFL says 789. Collector lists have 772, plus 12 from Strike-It magazine and 4 limited editions: 788. One is still unexplained. In League Two, each double sticker serves two clubs and counts once."
+  },
+  {
+   "id": "lib_paninififa365adrenalyn2027",
+   "title": "FIFA 365 2027 Adrenalyn XL",
+   "publisher": "Panini",
+   "season": "2026/27",
+   "format": "cards",
+   "edition": null,
+   "market": null,
+   "countries": [
+    "GB",
+    "PT"
+   ],
+   "release": {
+    "status": "released",
+    "precision": "unknown",
+    "value": null
+   },
+   "source": {
+    "label": "Panini UK — official trade listing",
+    "url": "https://panini-clickdistribution.co.uk/products/fifa-365-2026-27-adrenalyn-xl-trading-card-collection",
+    "checkedOn": "2026-12-31"
+   },
+   "checklist": {
+    "status": "pending",
+    "baseTotal": null,
+    "optionalTotal": null,
+    "sourceURL": null
+   },
+   "images": {
+    "status": "not_ready",
+    "sourceURL": null
+   },
+   "builtInId": null,
+   "catalogue": null,
+   "note": "É diferente da coleção de cromos FIFA 365. As listas encontradas não têm os mesmos códigos (785 e 829). Caixas, latas e multipacks são a mesma coleção.",
+   "note_en": "This is separate from the FIFA 365 sticker collection. The lists found do not have the same codes (785 and 829). Boxes, tins and multipacks are the same collection."
+  },
+  {
+   "id": "lib_toppsreddevils202627",
+   "title": "The Red Devils: Manchester United 2026/27",
+   "publisher": "Topps",
+   "season": "2026/27",
+   "format": null,
+   "edition": null,
+   "market": null,
+   "countries": [
+    "GB"
+   ],
+   "release": {
+    "status": "announced",
+    "precision": "day",
+    "value": "2027-01-27"
+   },
+   "source": {
+    "label": "Topps UK — indexed official product listing",
+    "url": "https://uk.topps.com/products/topps-r-the-red-devils-manchester-united-2026-27",
+    "checkedOn": "2026-12-31"
+   },
+   "checklist": {
+    "status": "pending",
+    "baseTotal": null,
+    "optionalTotal": null,
+    "sourceURL": null
+   },
+   "images": {
+    "status": "not_ready",
+    "sourceURL": null
+   },
+   "builtInId": null,
+   "catalogue": null,
+   "note": "Lançamento previsto para 27 de janeiro de 2027, sujeito a alteração. Confirmado no texto oficial indexado; a página direta não ficou acessível. A lista completa e a edição ainda não foram validadas.",
+   "note_en": "Scheduled for 27 January 2027, subject to change. Confirmed in indexed official text; the direct page could not be read. The full checklist and edition have not yet been validated."
+  }
+ ]
 }

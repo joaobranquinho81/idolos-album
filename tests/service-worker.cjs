@@ -168,6 +168,47 @@ async function main() {
   }
 
   const scope = '/idolos-album/app/';
+  // The library: lists and directory pages are ready offline from the first installation, and always asked from the network first.
+  {
+    const lists = [...source.match(/const LIBRARY = (\[[^\]]*\])/)[1].matchAll(/"([^"]+)"/g)].map(m => m[1]);
+    assert(lists.includes('diretorio/indice.json') && lists.some(f => /^diretorio\/pagina-1-[a-f0-9]{12}\.json$/.test(f)) && lists.some(f => /^catalogos\/cat_[a-z0-9]+\.json$/.test(f)));
+    for (const file of lists) assert(fs.existsSync(path.join(root, 'app', file)), `Listed for offline use but missing: ${file}`);
+    const libraryStorage = new MemoryCacheStorage(), library = worker(scope, libraryStorage), file = origin + scope + lists.find(f => f.startsWith('catalogos/'));
+    const answer = revision => address => address.pathname === scope ? new Response('<!doctype html>', { headers: { 'Content-Type': 'text/html' } }) : jsonResponse({ revision });
+    library.setNetwork(answer(1)); await library.lifecycle('install'); await library.lifecycle('activate');
+    library.setNetwork(answer(2));
+    assert.deepEqual(await (await library.response(file)).response.json(), { revision: 2 }, 'An old list was shown while the network had a new one');
+    library.setNetwork(() => { throw new Error('offline'); });
+    assert.deepEqual(await (await library.response(file)).response.json(), { revision: 2 }, 'The last good list was lost offline');
+    library.setNetwork(() => new Response('<!doctype html>', { headers: { 'Content-Type': 'text/html' } }));
+    assert.deepEqual(await (await library.response(file)).response.json(), { revision: 2 }, 'A page replaced a good list');
+    library.setNetwork(() => jsonResponse({ error: 1 }, { status: 503 }));
+    assert.deepEqual(await (await library.response(file)).response.json(), { revision: 2 }, 'A failing server replaced a good list');
+    console.log('PASS library: lists are ready offline, fresh online, and a failure keeps the last good copy');
+  }
+  // Photographs of imported albums: only in copies that have them, one section at a time, kept between releases.
+  {
+    const store = new MemoryCacheStorage(), pictures = worker(scope, store), name = 'idolos:' + scope + ':catalogue-fronts-v1';
+    const address = (section, version = '2027-01-01') => origin + scope + 'assets/catalogos/cat_invented1/' + version + '/' + section + '.json';
+    const pack = (section, version = '2027-01-01') => ({ schema: 'catalogue.front-bundle/1', collection: 'cat_invented1', version, section, images: { 'P 1': JPEG } });
+    await pictures.lifecycle('install'); await pictures.lifecycle('activate');
+    assert(pictures.network.every(path => !path.includes('/assets/catalogos/')), 'Install downloaded photographs nobody asked for');
+    pictures.setNetwork(() => jsonResponse(pack('base')));
+    await pictures.response(address('base'));
+    pictures.setNetwork(() => { throw new Error('offline'); });
+    assert.deepEqual(await (await pictures.response(address('base'))).response.json(), pack('base'));
+    await pictures.lifecycle('activate');
+    assert.deepEqual((await (await store.open(name)).keys()).map(key => key.url), [address('base')]);
+    for (const wrong of [{ ...pack('extra'), section: 'base' }, { ...pack('extra'), collection: 'cat_another1' }, { ...pack('extra'), version: '2020-01-01' }, { ...pack('extra'), images: { 'P 1': 'not a picture' } }, { ...pack('extra'), images: [] }, { ...pack('extra'), schema: 'x' }]) {
+      pictures.setNetwork(() => jsonResponse(wrong)); await pictures.response(address('extra'));
+      assert.equal((await (await store.open(name)).keys()).length, 1, 'A wrong picture pack was kept: ' + JSON.stringify(wrong).slice(0, 160));
+    }
+    pictures.setNetwork(() => jsonResponse(pack('base', '2027-02-01')));
+    await pictures.response(address('base', '2027-02-01'));
+    assert.deepEqual((await (await store.open(name)).keys()).map(key => key.url), [address('base', '2027-02-01')], 'The pack of the earlier version was not replaced');
+    assert.equal(await pictures.fetch(origin + scope + 'assets/catalogos/cat_invented1/base.json'), false, 'An invalid picture address was handled');
+    console.log('PASS imported albums: photographs are kept by section and version, and wrong packs are never kept');
+  }
   const url = section => origin + scope + 'assets/wc26-bundles/' + section + '.json';
   const cacheName = 'idolos:' + scope + ':world-fronts-20261231-v1';
   const worldStorage = new MemoryCacheStorage(), app = worker(scope, worldStorage);

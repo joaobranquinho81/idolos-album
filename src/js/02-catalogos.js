@@ -410,6 +410,8 @@ const Catalogues = (() => {
 
 // The same SET interface as numberSet/worldCupSet. The definition never holds
 // quantities; existing movement, promise and photo keys retain their identity.
+// Photographs of imported albums exist only in copies made with them (docs/COPIA-PRIVADA.md): { albums: { id: version }, covers: { entry: file } }.
+const CATALOGUE_PICTURES = {/*IMAGENS*/};
 function catalogueSet(c) {
   const cleanInput = (input) => {
     const raw = String(input || "");
@@ -425,7 +427,9 @@ function catalogueSet(c) {
     return { ...read, unknown: named.length ? [] : read.unknown, sections: named };
   };
   const cards = Object.fromEntries(c.definition.cards.map((card) => [card.code, { name: card.name, club: card.club }]));
+  const version = CATALOGUE_PICTURES.albums?.[c.id];
   return {
+    ...(version ? { frontBundles: { collection: c.id, version, base: "assets/catalogos/" + c.id + "/" + version + "/", schema: "catalogue.front-bundle/1", partial: true } } : {}),
     sections: c.sections.map((s) => ({ ...s, ...(s.optional ? { note: "opcional" } : {}) })), cards,
     ...(c.sections.length > 12 ? { grouped: true } : {}),                 // many clubs: closed until tapped, like the teams of the World Cup
     readCodes,

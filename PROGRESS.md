@@ -1,0 +1,35 @@
+# Progresso: Coleções 2027
+
+**Atualizado:** 1 de janeiro de 2027 · **App:** `20270101-v15` · **Estado:** em revisão, nada publicado
+
+## Resultados
+
+| Prova | Resultado | Como se confirma |
+| --- | --- | --- |
+| Ler as mesmas fontes duas vezes não acrescenta nada | Passa | `registo.cjs` |
+| Saquetas, latas e caixas dão um só álbum | Passa | `registo.cjs` |
+| Edições diferentes ficam separadas; cromos e Adrenalyn não se misturam | Passa | `catalogue-library-model.cjs` |
+| Mudar de língua não cria outra coleção | Passa | Percurso 39 |
+| Uma coleção igual não volta a avisar | Passa | `registo.cjs` |
+| Lista incompleta: aparece e não se junta | Passa | Percurso 39 |
+| Lista completa sem fotografias: junta-se logo | Passa | Percurso 47 |
+| Código errado ou lista trocada: nada muda | Passa | `catalogue-library-ui.cjs` |
+| Dois toques, dois separadores, página antiga | Passa | Percurso 47 |
+| 2 012 coleções: desenha 24 e procura depressa | Passa, 19 ms em computador | Percurso 47 |
+| Uma fonte falha: fica a última informação boa | Passa | `service-worker.cjs` |
+| Cópia reposta duas vezes: mesmas quantidades e reservas | Passa | Percurso 47 |
+| Filtro por país nos encontros, lançamentos e biblioteca | Passa | Percursos 39 e 46 |
+| Fotografias na edição pública | Bloqueado | Falta a autorização das editoras |
+| iPhone e Android físicos | Por testar | |
+| Listas contra uma caderneta na mão | Por testar | |
+
+Percursos no navegador: 45 passam e 2 não se aplicam à edição pública, porque só existem na cópia com partilha. Nessa cópia passam os 47.
+
+## Falta
+
+1. Testar num iPhone e num Android.
+2. Conferir pelo menos uma lista nova com a caderneta.
+3. Explicar o cromo em falta da EFL e a diferença do Futebol 2024/25.
+4. Completar as listas das 87 coleções à espera.
+5. Pedir autorização às editoras para nomes e imagens.
+6. Rever o inglês com um leitor nativo.

@@ -8,11 +8,12 @@
 
 É entregue um único index.html de propósito: o telemóvel nunca fica com metade de uma versão e metade de outra.
 """
-import argparse, json, pathlib, re, shutil, sys
+import argparse, hashlib, json, pathlib, re, shutil, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 SRC, APP = HERE / "src", HERE / "app"
-VERSION = "20270101-v14"       # muda em cada versão: é o que diz aos telemóveis que há uma página nova
+VERSION = "20270101-v15"       # muda em cada versão: é o que diz aos telemóveis que há uma página nova
+GENERATED = ("diretorio", "catalogos")
 CONFIG = {"storeKey": "idolos-album", "sync": False, "language": "auto", "photos": True}
 
 def read(path):
@@ -40,16 +41,48 @@ def information():
         releases.append({"id": e["id"], "title": e["title"], "publisher": e["publisher"], "markets": news["releaseMarkets"][e["id"]],
             "release": {k: e["release"][k] for k in ("precision", "value")}, "source_url": e["source"]["url"], "checked_on": e["source"]["checkedOn"],
             "states": {"discovered": True, "publisher_confirmed": status != "unknown", "release_announced": status != "unknown", "released": status == "released",
-                "checklist_complete": e["checklist"]["status"] == "ready", "images_verified": e["images"]["status"] == "ready", "importable": e["catalogue"] is not None},
+                "checklist_complete": e["checklist"]["status"] == "ready", "images_verified": e["images"]["status"] == "ready", "importable": e["checklist"]["status"] == "ready" and e["catalogue"] is not None},
             "note": e["note"], "note_en": e["note_en"]})
     return {"schema_version": 1, "feed_id": "collectibles-uk-pt", "revision": news["contentRevision"], "generated_at": news["checkedOn"],
         "editorial_scope": ["GB", "PT"], "last_successful_source_check": news["checkedOn"], "collections": releases, "events": events}
+
+PAGE = 60                       # collections in each file of the directory
+
+def library(private=None):
+    """The library in the page, and the files beside it: the directory in small pages and one file for each complete list.
+    Everything is checked here, so a list that does not match its entry never reaches a phone."""
+    own = lambda name: private / name if private and (private / name).exists() else SRC / "dados" / name
+    short, rest = (json.loads(read(own(n))) for n in ("biblioteca.json", "diretorio.json"))
+    lists = {p.stem: p for folder in (SRC / "dados" / "catalogos", private and private / "catalogos") if folder and folder.is_dir() for p in sorted(folder.glob("cat_*.json"))}
+    entries, files, used = short["entries"] + rest["entries"], {}, set()
+    for what, seen in (("identificador", [e["id"] for e in entries]), ("álbum", [tuple(str(e.get(k)).casefold() for k in ("title", "publisher", "season", "format", "edition", "market")) for e in entries])):
+        twice = sorted({str(x) for x in seen if seen.count(x) > 1})
+        if twice: sys.exit("Biblioteca: " + what + " repetido: " + ", ".join(twice))
+    for e in entries:
+        ref = e["catalogue"]
+        if not ref or "file" not in ref: continue
+        d = json.loads(read(lists[ref["id"]])) if ref["id"] in lists else sys.exit("Falta a lista " + ref["id"])
+        base = {s["id"] for s in d["sections"] if s["kind"] == "base"}
+        total = sum(c["section"] in base for c in d["cards"])
+        said = [ref["file"], ref["id"], ref["revision"], e["checklist"]["baseTotal"], e["checklist"]["optionalTotal"], e["checklist"]["sourceURL"]] + [e[k] for k in ("title", "publisher", "season", "edition", "market")]
+        real = ["catalogos/" + d["id"] + ".json", d["id"], d["revision"], total, len(d["cards"]) - total, d["source"]["url"]] + [d[k] for k in ("title", "publisher", "season", "edition", "market")]
+        if said != real or len({c["code"] for c in d["cards"]}) != len(d["cards"]): sys.exit("A lista " + ref["id"] + " não corresponde à entrada " + e["id"])
+        if d["id"] in used: sys.exit("A lista " + d["id"] + " está em duas entradas")
+        used.add(d["id"])
+        files[ref["file"]] = json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "\n"
+    pages = []
+    for i in range(0, len(rest["entries"]), PAGE):
+        text = json.dumps({"schemaVersion": 1, "updatedOn": rest["updatedOn"], "entries": rest["entries"][i:i + PAGE]}, ensure_ascii=False, separators=(",", ":")) + "\n"
+        pages.append("pagina-%d-%s.json" % (i // PAGE + 1, hashlib.sha256(text.encode()).hexdigest()[:12]))
+        files["diretorio/" + pages[-1]] = text
+    files["diretorio/indice.json"] = json.dumps({"schemaVersion": 1, "updatedOn": rest["updatedOn"], "total": len(rest["entries"]), "pages": pages}) + "\n"
+    return short, files
 
 def fill(text, place, content):
     assert text.count(place) == 1, place
     return text.replace(place, content)
 
-def page(config, private=None):
+def page(config, short, private=None):
     script = "\n\n".join(read(p) for p in sorted((SRC / "js").glob("*.js")))
     written = "const CONFIG = { %s };" % ", ".join(k + ": " + json.dumps(config[k]) for k in CONFIG)
     script, n = re.subn(r"const CONFIG = \{[^}]*\};", lambda m: written, script)
@@ -57,9 +90,10 @@ def page(config, private=None):
     own = lambda name: private and (private / name).is_file() and private / name
     data_folder = SRC / "dados"
     for place, path in (("CARTAS", own("cartas.json") or data_folder / "idolos.json"), ("INGLES", (data_folder / "ingles.json", own("ingles.json"))),
-                        ("COMUNIDADE_IDIOMAS", data_folder / "comunidade-traducoes.json"),
-                        ("BIBLIOTECA", own("biblioteca.json") or data_folder / "biblioteca.json")):
+                        ("COMUNIDADE_IDIOMAS", data_folder / "comunidade-traducoes.json")):
         script = fill(script, "{/*" + place + "*/}", data(*path) if isinstance(path, tuple) else data(path))
+    script = fill(script, "{/*BIBLIOTECA*/}", safe(short))
+    script = fill(script, "{/*IMAGENS*/}", data(own("imagens.json")) if own("imagens.json") else "{}")
     script = fill(script, "{/*INFORMACAO*/}", safe(information()))
     script = fill(script, "{/*COMUNIDADE*/}", safe({k: json.loads(read(data_folder / "comunidade.json"))[k] for k in ("sources", "updates")}))
     script = fill(script, "{/*NOMES*/}", data(own("nomes.json")) if own("nomes.json") else "{}")
@@ -85,14 +119,20 @@ def main():
         if set(given) - set(CONFIG): sys.exit("config.json tem campos desconhecidos: " + ", ".join(sorted(set(given) - set(CONFIG))))
         config = dict(config, **given)
         if a.para.resolve().is_relative_to(HERE): sys.exit("Uma cópia privada nunca é escrita dentro deste repositório")
-    files = {"index.html": page(config, a.privado), "sw.js": (SRC / "sw.js").read_text(encoding="utf-8").replace("{{VERSAO}}", VERSION),
+    short, beside = library(a.privado)
+    worker = fill((SRC / "sw.js").read_text(encoding="utf-8").replace("{{VERSAO}}", VERSION), "/*BIBLIOTECA*/", ", ".join(json.dumps(n) for n in sorted(beside)))
+    files = {"index.html": page(config, short, a.privado), "sw.js": worker, **beside,
         "feeds/uk-pt.json": json.dumps(information(), ensure_ascii=False, indent=1) + "\n"}
     if a.verificar:
         old = [n for n, text in files.items() if not (APP / n).is_file() or (APP / n).read_text(encoding="utf-8") != text]
+        old += [str(p.relative_to(APP)) for folder in GENERATED for p in (APP / folder).glob("*") if str(p.relative_to(APP)) not in files]
         sys.exit("Desatualizado: " + ", ".join(old) + ". Corre python3 construir.py" if old else print("app/ corresponde a src/"))
     target = a.para or APP
     if a.para: shutil.copytree(APP, target, dirs_exist_ok=True)
     if a.privado and (a.privado / "ficheiros").is_dir(): shutil.copytree(a.privado / "ficheiros", target, dirs_exist_ok=True)
+    for folder in GENERATED:                                     # lists of an earlier build that no longer exist
+        for p in (target / folder).glob("*.json"):
+            if folder + "/" + p.name not in files: p.unlink()
     for name, text in files.items():
         (target / name).parent.mkdir(exist_ok=True)
         (target / name).write_text(text, encoding="utf-8")

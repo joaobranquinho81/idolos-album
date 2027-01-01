@@ -38,20 +38,27 @@ function rejected(entry, extra) { const result = buildOne(entry, extra); assert.
 
 test("the pure browser API and Node export agree without storage, DOM or network services", () => {
   assert.equal(model, context.module.exports);
-  assert.deepEqual(Object.keys(model).sort(), ["build", "filter", "labels", "safeSourceURL"].sort());
+  assert.deepEqual(Object.keys(model).sort(), ["build", "filter", "labels", "matches", "merge", "readiness", "safeSourceURL"].sort());
   assert.equal(externalReads, 0);
 });
 
-test("the real curated file opens only existing built-ins and never installs the five release records", () => {
+test("the real curated file offers the two built-ins and seven complete lists; three releases keep waiting", () => {
   const input = clone(seed), before = JSON.stringify(input), result = model.build(input, options());
   assert.equal(result.ok, true, result.errors.join("\n"));
-  assert.equal(result.entries.length, 7);
-  assert.deepEqual(json(result.entries.map((entry) => entry.action.kind)), ["open_builtin", "open_builtin", ...Array(5).fill("unavailable")]);
+  const kinds = (kind) => json(result.entries.filter((entry) => entry.action.kind === kind).map((entry) => entry.id));
+  assert.equal(result.entries.length, 12);
   assert.deepEqual(json(result.entries.slice(0, 2).map((entry) => entry.action.collectionId)), ["idolos", "mundial26"]);
-  assert.equal(result.entries.filter((entry) => entry.definition).length, 0);
-  assert.ok(result.entries.slice(0, 5).every((entry) => entry.edition === null && entry.market === null));
-  assert.ok(result.entries.slice(5).every((entry) => entry.edition === "Official Sticker Collection" && entry.market === "UK"));
-  assert.ok(result.entries.every((entry) => entry.revision === null));
+  assert.deepEqual(kinds("open_builtin"), ["lib_idolos202627", "lib_mundial2026"]);
+  assert.deepEqual(kinds("review_import"), ["lib_paninififa365stickers2027", "lib_paninifutebol202526", "lib_paniniidolos202526", "lib_paninififa365stickers2026",
+    "lib_toppspremierleague202627", "lib_paniniwsl202627", "lib_toppsweuro2025"]);
+  assert.deepEqual(kinds("unavailable"), ["lib_paniniefl202627", "lib_paninififa365adrenalyn2027", "lib_toppsreddevils202627"]);
+  assert.equal(result.entries.filter((entry) => entry.definition).length, 0);          // the lists are separate files, read only when asked for
+  for (const entry of result.entries.filter((e) => e.reference)) {
+    const definition = JSON.parse(fs.readFileSync(path.join(ROOT, "src/dados", entry.reference.file), "utf8"));
+    assert.deepEqual(json(model.matches(entry, definition, catalogues).errors), [], entry.id);
+    assert.ok(definition.cards.every((card) => !("name" in card) && !("club" in card) && !("image" in card)), entry.id + ": codes only in the public repository");
+  }
+  assert.ok(result.entries.every((entry) => entry.countries.length && entry.countries.every((c) => ["GB", "PT"].includes(c))));
   assert.equal(JSON.stringify(input), before); assert.equal(Object.isFrozen(input), false);
   assert.equal(Object.isFrozen(result.entries[0].release), true); assert.equal(Object.isFrozen(result.entries), true);
   assert.equal(externalReads, 0);
@@ -250,7 +257,7 @@ test("unsafe links, executable metadata, accessors and reserved keys cannot beco
 
 test("PT/EN labels preserve editorial notes, exact edition names and honest readiness", () => {
   const unknown = accepted(metadata()), pt = model.labels(unknown, "pt"), en = model.labels(unknown, "en");
-  assert.deepEqual(Object.keys(pt).sort(), ["release", "checklist", "images", "date", "edition", "market", "action", "reason", "note"].sort());
+  assert.deepEqual(Object.keys(pt).sort(), ["readiness", "release", "checklist", "images", "date", "edition", "market", "action", "reason", "note"].sort());
   assert.equal(pt.note, "Lista por validar."); assert.equal(en.note, "Checklist pending validation.");
   assert.equal(pt.edition, "Edição por confirmar"); assert.equal(en.market, "Market unconfirmed");
   const exact = accepted(ready()); assert.equal(model.labels(exact, "en").edition, exact.definition.edition);
@@ -262,14 +269,101 @@ test("filters are accent-insensitive, stable and nonmutating and do not create c
   const built = model.build(clone(seed), options()); assert.equal(built.ok, true);
   const entries = json(built.entries), before = JSON.stringify(entries);
   assert.equal(model.filter(entries, { query: "idolos" })[0].id, "lib_idolos202627");
-  assert.equal(model.filter(entries, { status: "available" }).length, 2);
+  assert.equal(model.filter(entries, { status: "available" }).length, 9);
   assert.deepEqual(json(model.filter(entries, { status: "checklist_pending" }).map((entry) => entry.id)),
-    ["lib_paninififa365stickers2027", "lib_paninififa365adrenalyn2027", "lib_toppsreddevils202627", "lib_toppspremierleague202627", "lib_paniniefl202627"]);
+    ["lib_paniniefl202627", "lib_paninififa365adrenalyn2027", "lib_toppsreddevils202627"]);
   assert.equal(model.filter(entries, { status: "announced" }).length, 1);
-  assert.equal(model.filter(entries, { status: "released" }).length, 4);
+  assert.equal(model.filter(entries, { status: "released" }).length, 9);
   assert.equal(model.filter(entries, { status: "images_ready" }).length, 0);
   assert.equal(model.filter(entries, { query: "unmatched" }).length, 0);
   assert.equal(JSON.stringify(entries), before); assert.equal(Object.isFrozen(entries[0]), false);
   assert.throws(() => model.filter(entries, { status: "new" }));
   assert.equal(externalReads, 0);
+});
+
+// ---- Complete lists kept in files of their own ----
+function referenced(change = (x) => x) {
+  const whole = ready(), definition = whole.catalogue;
+  return { definition, entry: change({ ...whole, catalogue: { file: "catalogos/" + definition.id + ".json", id: definition.id, revision: definition.revision } }) };
+}
+test("a list kept in its own file can be added, and never while its identity, size or source is unstated", () => {
+  const { entry } = referenced(), built = accepted(entry);
+  assert.deepEqual(json(built.action), { kind: "review_import", reason: "ready_for_review", collectionId: entry.catalogue.id, importAction: "add" });
+  assert.equal(built.definition, null); assert.equal(built.revision, 1); assert.deepEqual(json(built.reference), entry.catalogue);
+  for (const change of [
+    (e) => { e.catalogue.file = "https://example.org/list.json"; }, (e) => { e.catalogue.file = "catalogos/../config.json"; },
+    (e) => { e.catalogue.file = "catalogos/cat_anotherone.json"; }, (e) => { e.catalogue.revision = 0; }, (e) => { e.catalogue.extra = 1; },
+    (e) => { e.checklist.baseTotal = null; }, (e) => { e.checklist.optionalTotal = null; }, (e) => { e.checklist.sourceURL = null; },
+    (e) => { e.edition = null; }, (e) => { e.market = null; }, (e) => { e.source.checkedOn = null; }
+  ]) rejected(referenced((e) => { change(e); return e; }).entry);
+  const waiting = referenced((e) => { e.checklist.status = "pending"; return e; }).entry;
+  assert.equal(accepted(waiting).action.kind, "unavailable");
+});
+test("an installed list is recognised by id and revision, without reading the file", () => {
+  const { entry, definition } = referenced(), installed = catalogues.validate(definition).value;
+  const action = (installedCatalogues, e = entry) => json(accepted(e, { installedCatalogues }).action);
+  assert.deepEqual(action([installed]), { kind: "already_added", reason: "already_added", collectionId: definition.id, importAction: "duplicate" });
+  const newer = clone(entry); newer.catalogue.revision = 2;
+  assert.equal(action([installed], newer).importAction, "update");
+  const later = catalogues.validate({ ...clone(definition), revision: 3 }).value;
+  assert.equal(action([later], newer).kind, "already_added");                              // a newer list on the phone is never replaced by an older one
+  const other = catalogues.validate({ ...clone(definition), market: "Another market" }).value;
+  assert.equal(action([other]).reason, "import_conflict");
+  const same = catalogues.validate({ ...clone(definition), id: "cat_samealbumelsewhere" }).value;
+  assert.equal(action([same]).reason, "import_conflict");                                 // the same album under another identifier is not added twice
+});
+test("the file that arrives must be exactly the list that was announced", () => {
+  const { entry, definition } = referenced(), built = accepted(entry);
+  assert.equal(model.matches(built, clone(definition), catalogues).ok, true);
+  for (const change of [(d) => { d.revision = 2; }, (d) => { d.id = "cat_anotheralbum"; }, (d) => { d.season = "1999"; }, (d) => { d.market = "Mars"; },
+    (d) => { d.source.url = "https://example.org/elsewhere"; }, (d) => { d.cards.pop(); }, (d) => { d.cards[1].code = d.cards[0].code; }, (d) => { d.sections = []; }]) {
+    const bad = clone(definition); change(bad);
+    const result = model.matches(built, bad, catalogues);
+    assert.equal(result.ok, false); assert.equal(result.definition, null);
+  }
+  assert.equal(model.matches(built, "<!doctype html>", catalogues).ok, false);
+});
+
+// ---- Countries, kinds and readiness ----
+test("countries and kind are explicit; stickers and cards of the same name stay two collections", () => {
+  assert.deepEqual(json(accepted(metadata()).countries), []);                             // not inferred from the address or the language
+  for (const countries of [[], ["FR"], ["GB", "GB"], "GB"]) rejected({ ...metadata(), countries });
+  rejected({ ...metadata(), format: "box" });
+  const stickers = { ...metadata(), id: "lib_samename1", format: "stickers", countries: ["GB"] }, cards = { ...stickers, id: "lib_samename2", format: "cards" };
+  const both = model.build(directory([stickers, cards]), options());
+  assert.equal(both.ok, true, both.errors.join("\n")); assert.equal(both.entries.length, 2);
+  assert.equal(model.build(directory([stickers, { ...stickers, id: "lib_samename3", title: "  coleção FICTÍCIA  2027 " }]), options()).ok, false);
+});
+test("readiness has three levels and does not depend on the release", () => {
+  assert.equal(model.readiness(accepted(metadata())), "discovered");
+  assert.equal(model.readiness(accepted({ ...metadata(), release: { status: "released", precision: "unknown", value: null } })), "discovered");
+  const complete = accepted(referenced((e) => { e.release = { status: "announced", precision: "unknown", value: null }; return e; }).entry);
+  assert.equal(model.readiness(complete), "ready");                                       // complete codes, no photographs
+  assert.equal(model.labels(complete, "pt").readiness, "Pronta para colecionar"); assert.equal(model.labels(complete, "en").readiness, "Ready to collect");
+  const pictured = metadata(); pictured.images = { status: "ready", sourceURL: "https://example.org/pictures" };
+  assert.equal(model.readiness(accepted(pictured)), "discovered");                        // photographs never replace the list
+  const visual = referenced((e) => { e.images = { status: "ready", sourceURL: "https://example.org/pictures" }; return e; }).entry;
+  assert.equal(model.readiness(accepted(visual)), "visual");
+});
+test("joining pages keeps the first record of every collection, whatever repeats", () => {
+  const list = (ids) => ids.map((id) => accepted({ ...metadata(), id, title: id }));
+  const first = list(["lib_one", "lib_two"]), again = list(["lib_two", "lib_three"]), { entry } = referenced();
+  const a = accepted({ ...entry, id: "lib_listone" }), b = accepted({ ...entry, id: "lib_listtwo" });
+  assert.deepEqual(json(model.merge([first, again, first, [a], [b]]).map((e) => e.id)), ["lib_one", "lib_two", "lib_three", "lib_listone"]);
+  const renamed = accepted({ ...metadata(), id: "lib_onecopy", title: "LIB_ONE" });
+  assert.equal(model.merge([first, [renamed]]).length, 2);                                // the same album under another identifier
+});
+test("Portugal and United Kingdom are filters of their own", () => {
+  const entries = [["lib_pt", ["PT"]], ["lib_gb", ["GB"]], ["lib_both", ["GB", "PT"]], ["lib_none"]].map(([id, countries]) => accepted({ ...metadata(), id, title: id, ...(countries ? { countries } : {}) }));
+  const shown = (status) => json(model.filter(entries, { status }).map((e) => e.id));
+  assert.deepEqual(shown("country_pt"), ["lib_pt", "lib_both"]); assert.deepEqual(shown("country_gb"), ["lib_gb", "lib_both"]);
+});
+test("every real directory page is valid, and no collection appears twice in the whole library", () => {
+  const folder = path.join(ROOT, "app/diretorio"), index = JSON.parse(fs.readFileSync(path.join(folder, "indice.json"), "utf8"));
+  const pages = index.pages.map((name) => model.build(JSON.parse(fs.readFileSync(path.join(folder, name), "utf8")), options()));
+  for (const page of pages) { assert.equal(page.ok, true, page.errors.join("\n")); assert.ok(page.entries.length <= 60); }
+  const everything = [model.build(clone(seed), options()).entries, ...pages.map((page) => page.entries)];
+  assert.equal(pages.reduce((n, page) => n + page.entries.length, 0), index.total);
+  assert.equal(model.merge(everything).length, everything.flat().length);
+  assert.ok(everything.flat().every((entry) => entry.countries.length));
 });

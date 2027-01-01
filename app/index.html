@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ídolos 2026-27</title>
+<title>Coleções 2027</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Ídolos">
+<meta name="apple-mobile-web-app-title" content="Coleções">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#0e3b2e">
 <meta name="robots" content="noindex, nofollow">
@@ -478,6 +478,15 @@ body.library-is-open { overflow: hidden }
 #library .library-bottom p { margin: 0; max-width: 420px; color: var(--soft); font-size: .85rem }
 #library .library-empty,#library .library-message { grid-column: 1/-1; border: 1px solid var(--line); border-radius: 12px; padding: 18px; color: var(--soft); line-height: 1.5 }
 #library .library-message { border-left: 4px solid #c99b1e; background: var(--panel) }
+#library .library-size { margin: 0; font-weight: 650; font-size: .95rem }
+#library .library-problem { border-left: 4px solid #c99b1e; padding-left: 10px; color: var(--ink) }
+#library #library-more { width: 100%; margin-top: 16px }
+#library .library-button[hidden] { display: none }
+#library .library-details .library-meta { margin: 4px 0 12px }
+#library .library-cover { height: 132px; margin: 0 0 14px; border-radius: 12px; overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center }
+#library .library-cover img { width: 100%; height: 100%; object-fit: contain }
+#library .library-cover-drawn { font: 700 1.5rem/1.1 "Barlow Condensed",system-ui,sans-serif; color: var(--soft) }
+#library .library-cover [hidden] { display: none }
 @media (max-width:700px) {
   #library { width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0 }
   #library .library-shell { padding: max(18px,env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom)) }
@@ -959,11 +968,12 @@ body.finish-plan-is-open { overflow: hidden }
     <p class="library-intro" id="library-intro">Descobre coleções e escolhe quais queres acompanhar. Só entram nos teus álbuns depois de confirmares.</p>
     <div class="library-filters">
       <label for="library-query"><span id="library-query-label">Procurar uma coleção</span><input id="library-query" type="search" autocomplete="off" placeholder="Título, editora, época ou edição"></label>
-      <label for="library-status"><span id="library-status-label">Mostrar</span><select id="library-status"><option value="all">Todas as coleções</option><option value="available">Álbuns disponíveis</option><option value="announced">Anunciadas</option><option value="released">Lançadas</option><option value="checklist_pending">À espera da lista de códigos</option></select></label>
+      <label for="library-status"><span id="library-status-label">Mostrar</span><select id="library-status"><option value="all">Todas as coleções</option><option value="available">Prontas para colecionar</option><option value="country_pt">Portugal</option><option value="country_gb">Reino Unido</option><option value="announced">Anunciadas</option><option value="released">Lançadas</option><option value="checklist_pending">À espera da lista de códigos</option></select></label>
     </div>
     <div class="library-count-row"><p id="library-count" aria-live="polite"></p><p id="library-checked"></p></div>
     <p id="library-message" class="library-message" role="status" hidden></p>
     <div id="library-list" class="library-grid"></div>
+    <button type="button" id="library-more" class="library-button" hidden>Mostrar mais</button>
     <p class="library-footnote" id="library-note">Um lançamento pode aparecer antes de termos a lista exata de códigos. Nesse caso, podes consultar a fonte e esperar pela coleção pronta.</p>
     <div class="library-bottom"><button type="button" id="library-my-albums" class="library-button">Ver os meus álbuns</button><p id="library-snapshot">Informação guardada nesta versão da app.</p></div>
   </div>
@@ -1552,6 +1562,8 @@ const Catalogues = (() => {
 
 // The same SET interface as numberSet/worldCupSet. The definition never holds
 // quantities; existing movement, promise and photo keys retain their identity.
+// Photographs of imported albums exist only in copies made with them (docs/COPIA-PRIVADA.md): { albums: { id: version }, covers: { entry: file } }.
+const CATALOGUE_PICTURES = {};
 function catalogueSet(c) {
   const cleanInput = (input) => {
     const raw = String(input || "");
@@ -1567,7 +1579,9 @@ function catalogueSet(c) {
     return { ...read, unknown: named.length ? [] : read.unknown, sections: named };
   };
   const cards = Object.fromEntries(c.definition.cards.map((card) => [card.code, { name: card.name, club: card.club }]));
+  const version = CATALOGUE_PICTURES.albums?.[c.id];
   return {
+    ...(version ? { frontBundles: { collection: c.id, version, base: "assets/catalogos/" + c.id + "/" + version + "/", schema: "catalogue.front-bundle/1", partial: true } } : {}),
     sections: c.sections.map((s) => ({ ...s, ...(s.optional ? { note: "opcional" } : {}) })), cards,
     ...(c.sections.length > 12 ? { grouped: true } : {}),                 // many clubs: closed until tapped, like the teams of the World Cup
     readCodes,
@@ -2089,11 +2103,11 @@ function createBundlePictures(config, sections, onChange, isVisible = () => true
     if (text.length > MAX_BODY) throw invalid();
     let data;
     try { data = JSON.parse(text); } catch (e) { throw invalid(); }
-    if (!data || data.schema !== "wc26.front-bundle/1" || data.collection !== config.collection ||
+    if (!data || data.schema !== (config.schema || "wc26.front-bundle/1") || data.collection !== config.collection ||
         data.version !== config.version || data.section !== state.id || !data.images ||
         typeof data.images !== "object" || Array.isArray(data.images) ||
-        Object.keys(data.images).length !== state.codes.length || !state.codes.every((code) =>
-          Object.hasOwn(data.images, code) && jpeg(data.images[code]))) throw invalid();
+        !(config.partial ? Object.keys(data.images).every((code) => state.codes.includes(code) && jpeg(data.images[code])) :
+          Object.keys(data.images).length === state.codes.length && state.codes.every((code) => Object.hasOwn(data.images, code) && jpeg(data.images[code])))) throw invalid();
     return data.images;
   }
   function load(state) {
@@ -2112,7 +2126,7 @@ function createBundlePictures(config, sections, onChange, isVisible = () => true
     })).then((response) => read(response, state));
     state.promise = Promise.race([pending, expired]).then((data) => {
       if (!current()) return;
-      for (const code of state.codes) images.set(code, "data:image/jpeg;base64," + data[code]);
+      for (const code of state.codes) if (Object.hasOwn(data, code)) images.set(code, "data:image/jpeg;base64," + data[code]);
       state.status = "ready"; state.reload = false;
       if (isVisible(state.id)) onChange();
     }, (error) => {
@@ -3558,7 +3572,7 @@ function reviewCatalogue(text, language = LANGUAGE) {
       (c.optionalTotal ? " + " + c.optionalTotal + tx(" opcionais", " optional") : "") + " · " + c.total + tx(" códigos", " codes") + "</p>" +
       '<dl class="catmeta">' + rows.map(([label, value]) => "<dt>" + esc(label) + "</dt><dd>" + esc(value) + "</dd>").join("") +
       "<dt>" + tx("Fonte indicada", "Listed source") + "</dt><dd>" + source + "</dd></dl>" +
-      "<p>" + named + tx(" com nome · ", " named · ") + images + tx(" referências de imagem. Nesta versão, os catálogos importados mostram códigos e nomes; não carregam essas imagens.", " image references. Imported catalogues currently display codes and names; they do not load those images.") + "</p>" +
+      "<p>" + (CATALOGUE_PICTURES.albums?.[d.id] ? named + tx(" com nome · com as fotografias dos cromos.", " named · with the sticker photographs.") : named + tx(" com nome · ", " named · ") + images + tx(" referências de imagem. Nesta versão, os catálogos importados mostram códigos e nomes; não carregam essas imagens.", " image references. Imported catalogues currently display codes and names; they do not load those images.")) + "</p>" +
       '<p class="muted">' + tx("Fonte, edição, lançamento e imagens são informações do ficheiro. A aplicação ainda não as verificou.", "Source, edition, release and image details come from the catalogue. The app has not independently verified them.") + '</p>' +
       (plan.action === "update" ? "<p>" + tx("Revisão ", "Revision ") + plan.old.revision + " → " + d.revision + ": " + plan.diff.addedCodes.length + tx(" códigos novos, ", " new codes, ") + plan.diff.changedNames.length + tx(" nomes ou assuntos alterados.", " changed names or subjects.") + "</p>" : "") +
       (warnings.length ? '<p class="muted">' + warnings.map((warning) => esc(tx(warning, warningEnglish[warning] || warning))).join(" ") + "</p>" : "") +
@@ -4435,7 +4449,7 @@ const InformationFeed = (() => {
 // Community browsing has no access to album quantities, logs or personal photos.
 // Only an explicit bookmark action writes the separate saved-event key.
 const COMMUNITY_CONTENT = {"sources":[{"title":"Panini UK","label":"Listagem oficial · Reino Unido","url":"https://panini-clickdistribution.co.uk/collections/just-launched","description":"Consulta os lançamentos da loja oficial. Vários packs e latas podem pertencer ao mesmo álbum.","checkedOn":"2026-12-31","label_en":"Official listing · United Kingdom","description_en":"Browse launches in the official shop. Several packs and tins can belong to the same album."},{"title":"Topps UK","label":"Calendário oficial · Reino Unido","url":"https://uk.topps.com/release-calendar","description":"Consulta as datas e o estado de cada lançamento. Uma data incompleta mantém-se por confirmar.","checkedOn":"2026-12-31","checkNote":"Verificação parcial. Confirma os detalhes no calendário oficial.","label_en":"Official calendar · United Kingdom","description_en":"Check the date and status of each release. An incomplete date stays unconfirmed.","checkNote_en":"Partially checked. Confirm the details in the official calendar."}],"updates":[{"id":"community-v1","date":"2026-12-31","label":"Comunidade","title":"Encontros e novidades, no mesmo lugar","body":"Filtra os encontros por país, guarda os que te interessam e partilha a informação oficial. Podes levar as datas para o teu calendário.","action":"events","actionText":"Explorar encontros","label_en":"Community","title_en":"Events and updates in one place","body_en":"Filter events by country, save those that interest you and share the official information. You can add the dates to your calendar.","actionText_en":"Explore events"},{"id":"both-photos","date":"2026-12-31","label":"Álbuns","title":"Fotografias em Ídolos e Mundial","body":"As imagens em falta ficam esbatidas; as que já tens aparecem a cores. Ídolos tem 313 fotografias, com AU-9 ainda sem imagem. Mundial tem 980.","action":"albums","actionText":"Ver os meus álbuns","label_en":"Albums","title_en":"Photographs in Ídolos and Mundial","body_en":"Missing stickers appear faded; the ones you own appear in full colour. Ídolos has 313 photographs, with AU-9 still missing. Mundial has 980.","actionText_en":"View my albums"},{"id":"collection-tools","date":"2026-12-31","label":"Ferramentas","title":"Preparar a troca e guardar o álbum","body":"A lista de trocas exclui as repetidas prometidas. A cópia completa leva as tuas coleções, quantidades, histórico e promessas para outro telemóvel.","action":"backup","actionText":"Abrir cópia de segurança","label_en":"Tools","title_en":"Prepare a swap and back up your album","body_en":"Your swap list excludes duplicates promised to someone else. A full backup carries your collections, quantities, history and promises to another device.","actionText_en":"Open backup"}]};
-const INFORMATION_INSIDE = {"schema_version":1,"feed_id":"collectibles-uk-pt","revision":2,"generated_at":"2027-01-01","editorial_scope":["GB","PT"],"last_successful_source_check":"2027-01-01","collections":[{"id":"lib_paninififa365stickers2027","title":"FIFA 365 Official Sticker Collection 2027","publisher":"Panini","markets":["GB"],"release":{"precision":"unknown","value":null},"source_url":"https://panini-clickdistribution.co.uk/products/fifa-365-2026-27-sticker-collection","checked_on":"2026-12-31","states":{"discovered":true,"publisher_confirmed":true,"release_announced":true,"released":true,"checklist_complete":false,"images_verified":false,"importable":false},"note":"À venda segundo a Panini; data exata não indicada. A editora refere 586 cromos, mas o catálogo guardado indica 496. Falta confirmar a edição e os códigos completos. A página oficial da lista não ficou acessível nesta verificação.","note_en":"Marketed by Panini; no exact release date stated. The publisher states 586 stickers, while the saved catalogue lists 496. The edition and complete printed codes still need checking. The official checklist page could not be read in this check."},{"id":"lib_paninififa365adrenalyn2027","title":"FIFA 365 2026/27 Adrenalyn XL™ Trading Card Collection","publisher":"Panini","markets":["GB"],"release":{"precision":"unknown","value":null},"source_url":"https://panini-clickdistribution.co.uk/products/fifa-365-2026-27-adrenalyn-xl-trading-card-collection","checked_on":"2026-12-31","states":{"discovered":true,"publisher_confirmed":true,"release_announced":true,"released":true,"checklist_complete":false,"images_verified":false,"importable":false},"note":"A Panini anuncia esta coleção de cartas como disponível. É diferente da coleção de cromos FIFA 365. Falta validar a lista completa, a edição e os extras; caixas e latas não são álbuns separados.","note_en":"Panini describes this trading-card collection as available. It is separate from the FIFA 365 sticker collection. The full checklist, edition and extras still need validation; boxes and tins are not separate albums."},{"id":"lib_toppsreddevils202627","title":"Topps® The Red Devils Manchester United 2026/27","publisher":"Topps","markets":["GB"],"release":{"precision":"day","value":"2027-01-27"},"source_url":"https://uk.topps.com/products/topps-r-the-red-devils-manchester-united-2026-27","checked_on":"2026-12-31","states":{"discovered":true,"publisher_confirmed":true,"release_announced":true,"released":false,"checklist_complete":false,"images_verified":false,"importable":false},"note":"Lançamento previsto para 27 de janeiro de 2027, sujeito a alteração. Confirmado no texto oficial indexado; a página direta não ficou acessível. A lista completa e a edição ainda não foram validadas.","note_en":"Scheduled for 27 January 2027, subject to change. Confirmed in indexed official text; the direct page could not be read. The full checklist and edition have not yet been validated."},{"id":"lib_toppspremierleague202627","title":"Topps Premier League 2026/27","publisher":"Topps","markets":["GB"],"release":{"precision":"unknown","value":null},"source_url":"https://uk.topps.com/pages/topps-premier-league-stickers","checked_on":"2026-12-31","states":{"discovered":true,"publisher_confirmed":true,"release_announced":true,"released":true,"checklist_complete":false,"images_verified":false,"importable":false},"note":"563 cromos. Duas listas de colecionadores têm os mesmos 563 códigos. Falta conferir com a caderneta e confirmar que a lista pode ser publicada. Sem fotografias autorizadas.","note_en":"563 stickers. Two collector lists have the same 563 codes. They still need checking against the album, and permission to publish the list. No authorised photos."},{"id":"lib_paniniefl202627","title":"Panini EFL 2026/27","publisher":"Panini","markets":["GB"],"release":{"precision":"day","value":"2026-11-18"},"source_url":"https://www.efl.com/news/2026/november/18/get-stuck-in--efl-s-official-panini-sticker-collection-returns-for-2026-27/","checked_on":"2026-12-31","states":{"discovered":true,"publisher_confirmed":true,"release_announced":true,"released":true,"checklist_complete":false,"images_verified":false,"importable":false},"note":"A Panini indica 772 cromos na caderneta; a EFL fala em 789. As listas de colecionadores têm 772, mais 12 da revista Strike-It e 4 edições limitadas: 788. Falta explicar um. Na League Two, cada cromo duplo serve dois clubes e conta uma vez.","note_en":"Panini gives 772 stickers for the album; the EFL says 789. Collector lists have 772, plus 12 from Strike-It magazine and 4 limited editions: 788. One is still unexplained. In League Two, each double sticker serves two clubs and counts once."}],"events":[{"id":"evt-local-ukcs-norwich-009","title":"Norwich Card Show #9","startDate":"2027-01-31","endDateInclusive":"2027-01-31","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Norwich","venue":"The Forum","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-lcs-sandown-feb2027","title":"London Card Show — Sandown","startDate":"2027-02-12","endDateInclusive":"2027-02-14","datePrecision":"range","startTime":null,"endTime":null,"countryCode":"GB","city":"Esher","venue":"Sandown Racecourse","organiser":"London Card Show","sourceURL":"https://londoncardshow.co.uk/show-info/","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-milton-keynes-002","title":"Milton Keynes Card Show #2","startDate":"2027-02-27","endDateInclusive":"2027-02-27","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Milton Keynes","venue":"Unity Place","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-ipswich-007","title":"Ipswich Card Show #7","startDate":"2027-02-28","endDateInclusive":"2027-02-28","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Ipswich","venue":"Inspire: Sports Dome","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-harrow-mar2027","title":"National Card Shows — Harrow","startDate":"2027-03-06","endDateInclusive":"2027-03-06","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Harrow","venue":"Byron Hall, Harrow Leisure Centre","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-birmingham-008","title":"Birmingham Card Show #8","startDate":"2027-03-13","endDateInclusive":"2027-03-13","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Birmingham","venue":"The New Bingley Hall","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-derby-005","title":"Derby Card Show #5","startDate":"2027-03-20","endDateInclusive":"2027-03-20","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Derby","venue":"University of Derby Sports Centre","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-cambridge-013","title":"Cambridge Card Show #13","startDate":"2027-04-03","endDateInclusive":"2027-04-03","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Cambridge","venue":"Cambridge Regional College","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-lcs-excel-apr2027","title":"London Card Show — Excel","startDate":"2027-04-16","endDateInclusive":"2027-04-18","datePrecision":"range","startTime":null,"endTime":null,"countryCode":"GB","city":"London","venue":"Excel London","organiser":"London Card Show","sourceURL":"https://londoncardshow.co.uk/lcs-xl-info/","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-coimbra-2027","title":"Coimbra Card Show","startDate":"2027-05-08","endDateInclusive":"2027-05-09","datePrecision":"range","startTime":null,"endTime":null,"countryCode":"PT","city":"Coimbra","venue":"Caves de Coimbra","organiser":"Mercatus Ludi, Lda. / Coimbra Card Show","sourceURL":"https://coimbracardshow.pt/pt","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-ipswich-008","title":"Ipswich Card Show #8","startDate":"2027-05-09","endDateInclusive":"2027-05-09","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Ipswich","venue":"Inspire: Sports Dome","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-birmingham-009","title":"Birmingham Card Show #9 – Anniversary Edition","startDate":"2027-05-15","endDateInclusive":"2027-05-15","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Birmingham","venue":"The New Bingley Hall","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-milton-keynes-003","title":"Milton Keynes Card Show #3","startDate":"2027-05-23","endDateInclusive":"2027-05-23","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Milton Keynes","venue":"Unity Place","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-newmarket-004","title":"Newmarket Card Show #4","startDate":"2027-06-06","endDateInclusive":"2027-06-06","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Newmarket","venue":"Newmarket Racecourse","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-lcs-sportsfest-jun2027","title":"London Card Show — Sports Fest","startDate":"2027-06-19","endDateInclusive":"2027-06-19","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Esher","venue":"Sandown Racecourse","organiser":"London Card Show","sourceURL":"https://londoncardshow.co.uk/lcs-sports-fest/","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-lcs-tcgfest-jun2027","title":"London Card Show — TCG Fest","startDate":"2027-06-20","endDateInclusive":"2027-06-20","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Esher","venue":"Sandown Racecourse","organiser":"London Card Show","sourceURL":"https://londoncardshow.co.uk/tcg-fest/","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-birmingham-010","title":"Birmingham Card Show #10","startDate":"2027-07-10","endDateInclusive":"2027-07-10","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Birmingham","venue":"The New Bingley Hall","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-norwich-010","title":"Norwich Card Show #10","startDate":"2027-07-17","endDateInclusive":"2027-07-17","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Norwich","venue":"Norfolk Showground","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-cambridge-014","title":"Cambridge Card Show #14","startDate":"2027-07-31","endDateInclusive":"2027-07-31","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Cambridge","venue":"Cambridge Regional College","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-derby-006","title":"Derby Card Show #6","startDate":"2027-08-01","endDateInclusive":"2027-08-01","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Derby","venue":"University of Derby Sports Centre","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-ipswich-009","title":"Ipswich Card Show #9","startDate":"2027-10-03","endDateInclusive":"2027-10-03","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Ipswich","venue":"Inspire: Sports Dome","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-milton-keynes-004","title":"Milton Keynes Card Show #4","startDate":"2027-10-17","endDateInclusive":"2027-10-17","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Milton Keynes","venue":"Unity Place","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-birmingham-011","title":"Birmingham Card Show #11","startDate":"2027-11-06","endDateInclusive":"2027-11-06","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Birmingham","venue":"The New Bingley Hall","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-cambridge-015","title":"Cambridge Card Show #15","startDate":"2027-12-04","endDateInclusive":"2027-12-04","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Cambridge","venue":"Cambridge Regional College","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-derby-007","title":"Derby Card Show #7","startDate":"2027-12-05","endDateInclusive":"2027-12-05","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Derby","venue":"University of Derby Sports Centre","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"}]};   // the news of this version; a newer reviewed file can take its place
+const INFORMATION_INSIDE = {"schema_version":1,"feed_id":"collectibles-uk-pt","revision":3,"generated_at":"2027-01-01","editorial_scope":["GB","PT"],"last_successful_source_check":"2027-01-01","collections":[{"id":"lib_paninififa365stickers2027","title":"FIFA 365 2027","publisher":"Panini","markets":["GB","PT"],"release":{"precision":"unknown","value":null},"source_url":"https://panini-clickdistribution.co.uk/products/fifa-365-2026-27-sticker-collection","checked_on":"2027-01-01","states":{"discovered":true,"publisher_confirmed":true,"release_announced":true,"released":true,"checklist_complete":true,"images_verified":false,"importable":true},"note":"Os 496 códigos da caderneta são iguais em quatro listas independentes; os 5 Momentum, em duas. A Panini UK refere 586 porque soma 90 cromos extra (B 1 a B 90) de outra edição, que ficam de fora até estarem confirmados.","note_en":"The 496 album codes are the same in four lists; the 5 Momentum stickers in two. Panini UK says 586 because it adds 90 extra stickers (B 1 to B 90) from another edition, left out until confirmed."},{"id":"lib_toppspremierleague202627","title":"Topps Premier League 2026/27","publisher":"Topps","markets":["GB"],"release":{"precision":"unknown","value":null},"source_url":"https://uk.topps.com/pages/topps-premier-league-stickers","checked_on":"2027-01-01","states":{"discovered":true,"publisher_confirmed":true,"release_announced":true,"released":true,"checklist_complete":true,"images_verified":false,"importable":true},"note":"563 cromos, o número indicado pela Topps. Os códigos são iguais em duas listas.","note_en":"563 stickers, the number given by Topps. The codes are the same in two lists."},{"id":"lib_paniniefl202627","title":"Panini EFL 2026/27","publisher":"Panini","markets":["GB"],"release":{"precision":"day","value":"2026-11-18"},"source_url":"https://www.efl.com/news/2026/november/18/get-stuck-in--efl-s-official-panini-sticker-collection-returns-for-2026-27/","checked_on":"2026-12-31","states":{"discovered":true,"publisher_confirmed":true,"release_announced":true,"released":true,"checklist_complete":false,"images_verified":false,"importable":false},"note":"A Panini indica 772 cromos na caderneta; a EFL fala em 789. As listas de colecionadores têm 772, mais 12 da revista Strike-It e 4 edições limitadas: 788. Falta explicar um. Na League Two, cada cromo duplo serve dois clubes e conta uma vez.","note_en":"Panini gives 772 stickers for the album; the EFL says 789. Collector lists have 772, plus 12 from Strike-It magazine and 4 limited editions: 788. One is still unexplained. In League Two, each double sticker serves two clubs and counts once."},{"id":"lib_paninififa365adrenalyn2027","title":"FIFA 365 2027 Adrenalyn XL","publisher":"Panini","markets":["GB","PT"],"release":{"precision":"unknown","value":null},"source_url":"https://panini-clickdistribution.co.uk/products/fifa-365-2026-27-adrenalyn-xl-trading-card-collection","checked_on":"2026-12-31","states":{"discovered":true,"publisher_confirmed":true,"release_announced":true,"released":true,"checklist_complete":false,"images_verified":false,"importable":false},"note":"É diferente da coleção de cromos FIFA 365. As listas encontradas não têm os mesmos códigos (785 e 829). Caixas, latas e multipacks são a mesma coleção.","note_en":"This is separate from the FIFA 365 sticker collection. The lists found do not have the same codes (785 and 829). Boxes, tins and multipacks are the same collection."},{"id":"lib_toppsreddevils202627","title":"The Red Devils: Manchester United 2026/27","publisher":"Topps","markets":["GB"],"release":{"precision":"day","value":"2027-01-27"},"source_url":"https://uk.topps.com/products/topps-r-the-red-devils-manchester-united-2026-27","checked_on":"2026-12-31","states":{"discovered":true,"publisher_confirmed":true,"release_announced":true,"released":false,"checklist_complete":false,"images_verified":false,"importable":false},"note":"Lançamento previsto para 27 de janeiro de 2027, sujeito a alteração. Confirmado no texto oficial indexado; a página direta não ficou acessível. A lista completa e a edição ainda não foram validadas.","note_en":"Scheduled for 27 January 2027, subject to change. Confirmed in indexed official text; the direct page could not be read. The full checklist and edition have not yet been validated."}],"events":[{"id":"evt-local-ukcs-norwich-009","title":"Norwich Card Show #9","startDate":"2027-01-31","endDateInclusive":"2027-01-31","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Norwich","venue":"The Forum","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-lcs-sandown-feb2027","title":"London Card Show — Sandown","startDate":"2027-02-12","endDateInclusive":"2027-02-14","datePrecision":"range","startTime":null,"endTime":null,"countryCode":"GB","city":"Esher","venue":"Sandown Racecourse","organiser":"London Card Show","sourceURL":"https://londoncardshow.co.uk/show-info/","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-milton-keynes-002","title":"Milton Keynes Card Show #2","startDate":"2027-02-27","endDateInclusive":"2027-02-27","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Milton Keynes","venue":"Unity Place","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-ipswich-007","title":"Ipswich Card Show #7","startDate":"2027-02-28","endDateInclusive":"2027-02-28","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Ipswich","venue":"Inspire: Sports Dome","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-harrow-mar2027","title":"National Card Shows — Harrow","startDate":"2027-03-06","endDateInclusive":"2027-03-06","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Harrow","venue":"Byron Hall, Harrow Leisure Centre","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-birmingham-008","title":"Birmingham Card Show #8","startDate":"2027-03-13","endDateInclusive":"2027-03-13","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Birmingham","venue":"The New Bingley Hall","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-derby-005","title":"Derby Card Show #5","startDate":"2027-03-20","endDateInclusive":"2027-03-20","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Derby","venue":"University of Derby Sports Centre","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-cambridge-013","title":"Cambridge Card Show #13","startDate":"2027-04-03","endDateInclusive":"2027-04-03","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Cambridge","venue":"Cambridge Regional College","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-lcs-excel-apr2027","title":"London Card Show — Excel","startDate":"2027-04-16","endDateInclusive":"2027-04-18","datePrecision":"range","startTime":null,"endTime":null,"countryCode":"GB","city":"London","venue":"Excel London","organiser":"London Card Show","sourceURL":"https://londoncardshow.co.uk/lcs-xl-info/","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-coimbra-2027","title":"Coimbra Card Show","startDate":"2027-05-08","endDateInclusive":"2027-05-09","datePrecision":"range","startTime":null,"endTime":null,"countryCode":"PT","city":"Coimbra","venue":"Caves de Coimbra","organiser":"Mercatus Ludi, Lda. / Coimbra Card Show","sourceURL":"https://coimbracardshow.pt/pt","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-ipswich-008","title":"Ipswich Card Show #8","startDate":"2027-05-09","endDateInclusive":"2027-05-09","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Ipswich","venue":"Inspire: Sports Dome","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-birmingham-009","title":"Birmingham Card Show #9 – Anniversary Edition","startDate":"2027-05-15","endDateInclusive":"2027-05-15","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Birmingham","venue":"The New Bingley Hall","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-milton-keynes-003","title":"Milton Keynes Card Show #3","startDate":"2027-05-23","endDateInclusive":"2027-05-23","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Milton Keynes","venue":"Unity Place","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-newmarket-004","title":"Newmarket Card Show #4","startDate":"2027-06-06","endDateInclusive":"2027-06-06","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Newmarket","venue":"Newmarket Racecourse","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-lcs-sportsfest-jun2027","title":"London Card Show — Sports Fest","startDate":"2027-06-19","endDateInclusive":"2027-06-19","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Esher","venue":"Sandown Racecourse","organiser":"London Card Show","sourceURL":"https://londoncardshow.co.uk/lcs-sports-fest/","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-lcs-tcgfest-jun2027","title":"London Card Show — TCG Fest","startDate":"2027-06-20","endDateInclusive":"2027-06-20","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Esher","venue":"Sandown Racecourse","organiser":"London Card Show","sourceURL":"https://londoncardshow.co.uk/tcg-fest/","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-birmingham-010","title":"Birmingham Card Show #10","startDate":"2027-07-10","endDateInclusive":"2027-07-10","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Birmingham","venue":"The New Bingley Hall","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-norwich-010","title":"Norwich Card Show #10","startDate":"2027-07-17","endDateInclusive":"2027-07-17","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Norwich","venue":"Norfolk Showground","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-cambridge-014","title":"Cambridge Card Show #14","startDate":"2027-07-31","endDateInclusive":"2027-07-31","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Cambridge","venue":"Cambridge Regional College","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-derby-006","title":"Derby Card Show #6","startDate":"2027-08-01","endDateInclusive":"2027-08-01","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Derby","venue":"University of Derby Sports Centre","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-ipswich-009","title":"Ipswich Card Show #9","startDate":"2027-10-03","endDateInclusive":"2027-10-03","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Ipswich","venue":"Inspire: Sports Dome","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-milton-keynes-004","title":"Milton Keynes Card Show #4","startDate":"2027-10-17","endDateInclusive":"2027-10-17","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Milton Keynes","venue":"Unity Place","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-birmingham-011","title":"Birmingham Card Show #11","startDate":"2027-11-06","endDateInclusive":"2027-11-06","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Birmingham","venue":"The New Bingley Hall","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-cambridge-015","title":"Cambridge Card Show #15","startDate":"2027-12-04","endDateInclusive":"2027-12-04","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Cambridge","venue":"Cambridge Regional College","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"},{"id":"evt-local-ukcs-derby-007","title":"Derby Card Show #7","startDate":"2027-12-05","endDateInclusive":"2027-12-05","datePrecision":"day","startTime":null,"endTime":null,"countryCode":"GB","city":"Derby","venue":"University of Derby Sports Centre","organiser":"UK Card Shows","sourceURL":"https://www.ukcardshows.co.uk/tickets","capturedOn":"2027-01-01","status":"scheduled_by_organiser","calendarEligible":true,"verificationStatus":"organiser_verified"}]};   // the news of this version; a newer reviewed file can take its place
 (function communityView() {
   "use strict";
   const dialog = document.getElementById("community");
@@ -5045,6 +5059,11 @@ const CatalogueLibraryModel = (() => {
   const BUILT_INS = new Set(["idolos", "mundial26"]);
   const RESERVED = new Set(["__proto__", "prototype", "constructor"]);
   const MAX_ENTRIES = 200, MAX_NODES = 100000;
+  const FILE = /^catalogos\/(cat_[a-z0-9]{6,48})\.json$/, COUNTRIES = ["GB", "PT"], FORMATS = ["stickers", "cards"];
+  const folded = (value) => String(value ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/gu, " ").trim();
+  // The same album under two identifiers. Stickers and cards are different albums even when the name is the same.
+  const sameAlbum = (entry) => [entry.publisher, entry.season, entry.format, entry.edition, entry.market, entry.title].map(folded).join("|");
+  const targetOf = (entry) => entry.builtInId || entry.definition?.id || entry.reference?.id || null;
   const own = (value, key) => Object.prototype.hasOwnProperty.call(value, key);
   const plainRecord = (value) => {
     if (!value || typeof value !== "object" || Array.isArray(value)) return false;
@@ -5139,10 +5158,10 @@ const CatalogueLibraryModel = (() => {
     }
     const builtins = new Map(builtinList.filter((item) => item && BUILT_INS.has(item.id)).map((item) => [item.id, item]));
     const priorById = new Map(previous.map((entry) => [entry.id, entry]));
-    const ids = new Set(), targets = new Set(), catalogues = options.catalogues;
+    const ids = new Set(), targets = new Set(), albums = new Set(), catalogues = options.catalogues;
     for (const raw of input.entries) {
       const startErrors = errors.length;
-      if (!keys(raw, ["id", "title", "publisher", "season", "edition", "market", "release", "source", "checklist", "images", "builtInId", "catalogue", "note", "note_en"], "Entry")) continue;
+      if (!keys(raw, ["id", "title", "publisher", "season", "edition", "market", "release", "source", "checklist", "images", "builtInId", "catalogue", "note", "note_en", "format", "countries"], "Entry")) continue;
       const id = typeof raw.id === "string" && ID.test(raw.id) ? raw.id : "";
       if (!id || ids.has(id)) issue("Each entry needs a unique stable lib_ identifier.");
       ids.add(id);
@@ -5154,7 +5173,7 @@ const CatalogueLibraryModel = (() => {
         source: { label: "", url: null, checkedOn: null },
         checklist: { status: "unknown", baseTotal: null, optionalTotal: null, sourceURL: null },
         images: { status: "unknown", sourceURL: null }, builtInId: raw.builtInId ?? null,
-        revision: null, definition: null, note: raw.note == null ? "" : text(raw.note, label + " note", 1200),
+        revision: null, definition: null, reference: null, format: raw.format ?? null, countries: raw.countries === undefined ? [] : raw.countries, note: raw.note == null ? "" : text(raw.note, label + " note", 1200),
         note_en: raw.note_en == null ? "" : text(raw.note_en, label + " English note", 1200),
         action: { kind: "unavailable", reason: "checklist_pending", collectionId: null, importAction: null } };
       if (keys(raw.release, ["status", "precision", "value"], label + " release")) {
@@ -5187,7 +5206,17 @@ const CatalogueLibraryModel = (() => {
         if (entry.title !== builtins.get(entry.builtInId).title) issue(label + ": the built-in title does not match the app collection.");
         entry.action = { kind: "open_builtin", reason: "builtin_existing", collectionId: entry.builtInId, importAction: null };
       }
-      if (raw.catalogue != null) {
+      if (entry.format !== null && !FORMATS.includes(entry.format)) issue(label + ": unknown kind of collection.");
+      if (raw.countries !== undefined && (!Array.isArray(raw.countries) || !raw.countries.length || new Set(raw.countries).size !== raw.countries.length || !raw.countries.every((c) => COUNTRIES.includes(c)))) {
+        issue(label + ": countries must be GB, PT or both."); entry.countries = [];
+      } else entry.countries = [...entry.countries];
+      if (plainRecord(raw.catalogue) && own(raw.catalogue, "file")) {
+        const ref = raw.catalogue;
+        keys(ref, ["file", "id", "revision"], label + " list file");
+        if (typeof ref.file !== "string" || FILE.exec(ref.file)?.[1] !== ref.id || !Number.isSafeInteger(ref.revision) || ref.revision < 1) issue(label + ": the list file needs its own address, identifier and revision.");
+        else if (!catalogues || typeof catalogues.find !== "function") issue(label + ": the existing catalogue validator/import planner is required.");
+        else { entry.reference = { file: ref.file, id: ref.id, revision: ref.revision }; entry.revision = ref.revision; }
+      } else if (raw.catalogue != null) {
         if (!catalogues || typeof catalogues.validate !== "function" || typeof catalogues.plan !== "function") issue(label + ": the existing catalogue validator/import planner is required.");
         else {
           let checked;
@@ -5212,10 +5241,13 @@ const CatalogueLibraryModel = (() => {
         }
       }
       if (entry.checklist.status === "ready" && entry.builtInId === null) {
-        if (!entry.definition || !entry.checklist.sourceURL || !entry.source.checkedOn || !entry.definition.source.url ||
+        if (entry.reference) {
+          if (entry.checklist.baseTotal === null || entry.checklist.optionalTotal === null || !entry.checklist.sourceURL || !entry.source.checkedOn || !entry.edition || !entry.market) issue(label + ": a ready list needs its edition, market, totals and dated source.");
+        } else if (!entry.definition || !entry.checklist.sourceURL || !entry.source.checkedOn || !entry.definition.source.url ||
             safeSourceURL(entry.definition.source.url) !== entry.checklist.sourceURL) issue(label + ": a ready checklist needs a complete validated definition and its dated source.");
       }
-      const target = entry.builtInId || entry.definition?.id || null;
+      const target = targetOf(entry), album = sameAlbum(entry);
+      if (albums.has(album)) issue(label + ": this album already appears in the directory under another identifier."); albums.add(album);
       if (target) { if (targets.has(target)) issue(label + ": this collection target already appears in the directory."); targets.add(target); }
       const prior = priorById.get(entry.id);
       if (prior) {
@@ -5223,7 +5255,7 @@ const CatalogueLibraryModel = (() => {
           // Unknown edition/market may be refined; a known identity is never reassigned.
           if (prior[key] != null && prior[key] !== entry[key]) issue(label + ": a stable directory ID cannot change its " + key + ".");
         }
-        const priorTarget = prior.builtInId || prior.definition?.id || null;
+        const priorTarget = targetOf(prior);
         if (priorTarget && priorTarget !== target) issue(label + ": a stable directory ID cannot change its collection target.");
         if (prior.definition && entry.definition && catalogues?.plan) {
           try { if (!catalogues.plan(entry.definition, [prior.definition], []).ok) issue(label + ": catalogue revision conflicts with the previous directory definition."); }
@@ -5242,21 +5274,59 @@ const CatalogueLibraryModel = (() => {
           entry.action = { kind: duplicate ? "already_added" : "review_import", reason: duplicate ? "already_added" : "ready_for_review", collectionId: entry.definition.id, importAction: plan.action };
         }
       }
+      if (entry.reference && entry.checklist.status === "ready") {
+        const { id: list, revision } = entry.reference, old = catalogues.find(list, installed);
+        const conflict = builtinList.some((item) => item.id === list) || (old ? !catalogues.sameIdentity(old, entry) :
+          installed.some((other) => catalogues.sameIdentity(other, entry) && folded(other.title) === folded(entry.title)));
+        entry.action = conflict ? { kind: "unavailable", reason: "import_conflict", collectionId: list, importAction: null } :
+          old && old.revision >= revision ? { kind: "already_added", reason: "already_added", collectionId: list, importAction: "duplicate" } :
+          { kind: "review_import", reason: "ready_for_review", collectionId: list, importAction: old ? "update" : "add" };
+      }
       entries.push(entry);
     }
     return result();
   }
-  const folded = (value) => String(value ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/gu, " ").trim();
+  // Pages of the directory joined to the library in the page: the first record of an identifier, an album or a list stays.
+  function merge(lists) {
+    const seen = new Set(), result = [];
+    for (const entry of lists.flat()) {
+      const keys = ["id " + entry.id, "album " + sameAlbum(entry), ...(targetOf(entry) ? ["list " + targetOf(entry)] : [])];
+      if (keys.some((key) => seen.has(key))) continue;
+      keys.forEach((key) => seen.add(key)); result.push(entry);
+    }
+    return Object.freeze(result);
+  }
+  // A list read from its own file must be exactly the one the entry announced.
+  function matches(entry, input, catalogues) {
+    const errors = []; let checked = null;
+    try { checked = catalogues.validate(input); } catch (_) {}
+    const d = checked?.ok ? checked.value : null;
+    if (!entry?.reference || !d) errors.push("The list could not be validated.");
+    else {
+      const base = new Set(d.sections.filter((s) => s.kind === "base").map((s) => s.id)), baseTotal = d.cards.filter((card) => base.has(card.section)).length;
+      if (d.id !== entry.reference.id || d.revision !== entry.reference.revision) errors.push("Another list or revision.");
+      for (const key of ["title", "publisher", "season", "edition", "market"]) if (d[key] !== entry[key]) errors.push("The list disagrees on " + key + ".");
+      if (baseTotal !== entry.checklist.baseTotal || d.cards.length - baseTotal !== entry.checklist.optionalTotal) errors.push("The list has another number of codes.");
+      if (safeSourceURL(d.source.url) !== entry.checklist.sourceURL) errors.push("The list has another source.");
+    }
+    return freeze({ ok: !errors.length, definition: errors.length ? null : d, errors });
+  }
+  // Announced or released says nothing about the list, and photographs never stand in for it.
+  function readiness(entry) {
+    if (entry.builtInId === null && entry.checklist.status !== "ready") return "discovered";
+    return entry.images.status === "ready" ? "visual" : "ready";
+  }
   function filter(entries, options = {}) {
     if (!Array.isArray(entries) || !plainRecord(options)) throw new TypeError("Directory filtering requires an entries array and options.");
     const status = options.status ?? "all";
-    if (!["all", "available", "announced", "released", "checklist_pending", "images_ready"].includes(status)) throw new TypeError("Unknown catalogue-directory filter.");
+    if (!["all", "available", "announced", "released", "checklist_pending", "images_ready", "country_pt", "country_gb"].includes(status)) throw new TypeError("Unknown catalogue-directory filter.");
     const terms = folded(options.query || "").split(" ").filter(Boolean);
     return Object.freeze(entries.filter((entry) => {
       if (status === "available" && entry.action.kind === "unavailable") return false;
       if (["announced", "released"].includes(status) && entry.release.status !== status) return false;
       if (status === "checklist_pending" && (entry.builtInId !== null || entry.checklist.status === "ready")) return false;
       if (status === "images_ready" && entry.images.status !== "ready") return false;
+      if (status.startsWith("country_") && !entry.countries.includes(status.slice(8).toUpperCase())) return false;
       const haystack = folded([entry.title, entry.publisher, entry.season, entry.edition, entry.market, entry.note, entry.note_en].join(" "));
       return terms.every((term) => haystack.includes(term));
     }));
@@ -5282,21 +5352,26 @@ const CatalogueLibraryModel = (() => {
       import_conflict: tx("Esta edição precisa de revisão antes de ser adicionada ou atualizada.", "This edition needs review before it can be added or updated."),
       already_added: tx("Esta edição e revisão já estão nas tuas coleções.", "This edition and revision are already in your collections."),
       ready_for_review: tx("Só será adicionada ou atualizada depois de reveres e confirmares.", "It will only be added or updated after you review and confirm.") }[entry.action.reason];
-    return freeze({ release, checklist, images, date, edition: entry.edition || tx("Edição por confirmar", "Edition unconfirmed"),
+    const ready = { discovered: tx("Descoberta", "Discovered"), ready: tx("Pronta para colecionar", "Ready to collect"), visual: tx("Álbum visual completo", "Full visual album") }[readiness(entry)];
+    return freeze({ readiness: ready, release, checklist, images, date, edition: entry.edition || tx("Edição por confirmar", "Edition unconfirmed"),
       market: entry.market || tx("Mercado por confirmar", "Market unconfirmed"), action, reason, note: en ? entry.note_en || entry.note : entry.note });
   }
-  return Object.freeze({ build, filter, labels, safeSourceURL });
+  return Object.freeze({ build, filter, labels, matches, merge, readiness, safeSourceURL });
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = CatalogueLibraryModel;
 
-// An embedded release directory, separate from the collector's saved albums.
-// Browsing reads only. Adding opens the existing reviewed catalogue installer.
-const CATALOGUE_LIBRARY_CONTENT = {"schemaVersion":1,"updatedOn":"2026-12-31","entries":[{"id":"lib_idolos202627","title":"Ídolos 2026-27","publisher":"Panini","season":"2026/27","edition":null,"market":null,"release":{"status":"unknown","precision":"unknown","value":null},"source":{"label":"Catálogo incorporado na aplicação","url":null,"checkedOn":"2026-12-31"},"checklist":{"status":"unknown","baseTotal":null,"optionalTotal":null,"sourceURL":null},"images":{"status":"unknown","sourceURL":null},"builtInId":"idolos","catalogue":null,"note":"Abre o catálogo já incluído na aplicação. A edição comercial, o mercado e a divisão entre base e extras não foram confirmados nesta pesquisa.","note_en":"Opens the catalogue already included in the app. The commercial edition, market and base-versus-extra split were not confirmed in this review."},{"id":"lib_mundial2026","title":"Mundial 2026","publisher":"Panini","season":"2026","edition":null,"market":null,"release":{"status":"unknown","precision":"unknown","value":null},"source":{"label":"Catálogo incorporado na aplicação","url":null,"checkedOn":"2026-12-31"},"checklist":{"status":"unknown","baseTotal":null,"optionalTotal":null,"sourceURL":null},"images":{"status":"unknown","sourceURL":null},"builtInId":"mundial26","catalogue":null,"note":"Abre o catálogo já incluído na aplicação. A edição comercial e o mercado não foram confirmados nesta pesquisa. A disponibilidade das imagens depende da versão da aplicação.","note_en":"Opens the catalogue already included in the app. The commercial edition and market were not confirmed in this review. Image availability depends on the app version."},{"id":"lib_paninififa365stickers2027","title":"FIFA 365 Official Sticker Collection 2027","publisher":"Panini","season":"2026/27","edition":null,"market":null,"release":{"status":"released","precision":"unknown","value":null},"source":{"label":"Panini UK — official trade listing","url":"https://panini-clickdistribution.co.uk/products/fifa-365-2026-27-sticker-collection","checkedOn":"2026-12-31"},"checklist":{"status":"pending","baseTotal":null,"optionalTotal":null,"sourceURL":"https://www.panini.co.uk/shp_gbr_en/fifa-365-official-sticker-collection-2027-missing-stickers-005558b-its.html"},"images":{"status":"not_ready","sourceURL":null},"builtInId":null,"catalogue":null,"note":"À venda segundo a Panini; data exata não indicada. A editora refere 586 cromos, mas o catálogo guardado indica 496. Falta confirmar a edição e os códigos completos. A página oficial da lista não ficou acessível nesta verificação.","note_en":"Marketed by Panini; no exact release date stated. The publisher states 586 stickers, while the saved catalogue lists 496. The edition and complete printed codes still need checking. The official checklist page could not be read in this check."},{"id":"lib_paninififa365adrenalyn2027","title":"FIFA 365 2026/27 Adrenalyn XL™ Trading Card Collection","publisher":"Panini","season":"2026/27","edition":null,"market":null,"release":{"status":"released","precision":"unknown","value":null},"source":{"label":"Panini UK — official trade listing","url":"https://panini-clickdistribution.co.uk/products/fifa-365-2026-27-adrenalyn-xl-trading-card-collection","checkedOn":"2026-12-31"},"checklist":{"status":"pending","baseTotal":null,"optionalTotal":null,"sourceURL":null},"images":{"status":"not_ready","sourceURL":null},"builtInId":null,"catalogue":null,"note":"A Panini anuncia esta coleção de cartas como disponível. É diferente da coleção de cromos FIFA 365. Falta validar a lista completa, a edição e os extras; caixas e latas não são álbuns separados.","note_en":"Panini describes this trading-card collection as available. It is separate from the FIFA 365 sticker collection. The full checklist, edition and extras still need validation; boxes and tins are not separate albums."},{"id":"lib_toppsreddevils202627","title":"Topps® The Red Devils Manchester United 2026/27","publisher":"Topps","season":"2026/27","edition":null,"market":null,"release":{"status":"announced","precision":"day","value":"2027-01-27"},"source":{"label":"Topps UK — indexed official product listing","url":"https://uk.topps.com/products/topps-r-the-red-devils-manchester-united-2026-27","checkedOn":"2026-12-31"},"checklist":{"status":"pending","baseTotal":null,"optionalTotal":null,"sourceURL":null},"images":{"status":"not_ready","sourceURL":null},"builtInId":null,"catalogue":null,"note":"Lançamento previsto para 27 de janeiro de 2027, sujeito a alteração. Confirmado no texto oficial indexado; a página direta não ficou acessível. A lista completa e a edição ainda não foram validadas.","note_en":"Scheduled for 27 January 2027, subject to change. Confirmed in indexed official text; the direct page could not be read. The full checklist and edition have not yet been validated."},{"id":"lib_toppspremierleague202627","title":"Topps Premier League 2026/27","publisher":"Topps","season":"2026/27","edition":"Official Sticker Collection","market":"UK","release":{"status":"released","precision":"unknown","value":null},"source":{"label":"Topps UK — official sticker page","url":"https://uk.topps.com/pages/topps-premier-league-stickers","checkedOn":"2026-12-31"},"checklist":{"status":"pending","baseTotal":563,"optionalTotal":null,"sourceURL":null},"images":{"status":"not_ready","sourceURL":null},"builtInId":null,"catalogue":null,"note":"563 cromos. Duas listas de colecionadores têm os mesmos 563 códigos. Falta conferir com a caderneta e confirmar que a lista pode ser publicada. Sem fotografias autorizadas.","note_en":"563 stickers. Two collector lists have the same 563 codes. They still need checking against the album, and permission to publish the list. No authorised photos."},{"id":"lib_paniniefl202627","title":"Panini EFL 2026/27","publisher":"Panini","season":"2026/27","edition":"Official Sticker Collection","market":"UK","release":{"status":"released","precision":"day","value":"2026-11-18"},"source":{"label":"EFL — official announcement","url":"https://www.efl.com/news/2026/november/18/get-stuck-in--efl-s-official-panini-sticker-collection-returns-for-2026-27/","checkedOn":"2026-12-31"},"checklist":{"status":"pending","baseTotal":772,"optionalTotal":null,"sourceURL":null},"images":{"status":"not_ready","sourceURL":null},"builtInId":null,"catalogue":null,"note":"A Panini indica 772 cromos na caderneta; a EFL fala em 789. As listas de colecionadores têm 772, mais 12 da revista Strike-It e 4 edições limitadas: 788. Falta explicar um. Na League Two, cada cromo duplo serve dois clubes e conta uma vez.","note_en":"Panini gives 772 stickers for the album; the EFL says 789. Collector lists have 772, plus 12 from Strike-It magazine and 4 limited editions: 788. One is still unexplained. In League Two, each double sticker serves two clubs and counts once."}]};
+// The library of collections, separate from the collector's saved albums.
+// A short list travels inside the page and always works. The rest of the directory and every complete list are small
+// files beside the page, read only when they are needed. Browsing never writes. Adding opens the existing reviewed installer.
+const CATALOGUE_LIBRARY_CONTENT = {"schemaVersion":1,"updatedOn":"2027-01-01","entries":[{"id":"lib_idolos202627","title":"Ídolos 2026-27","publisher":"Panini","season":"2026/27","format":"cards","edition":null,"market":null,"countries":["PT"],"release":{"status":"unknown","precision":"unknown","value":null},"source":{"label":"Catálogo incorporado na aplicação","url":null,"checkedOn":"2026-12-31"},"checklist":{"status":"unknown","baseTotal":null,"optionalTotal":null,"sourceURL":null},"images":{"status":"unknown","sourceURL":null},"builtInId":"idolos","catalogue":null,"note":"Abre o catálogo já incluído na aplicação. A edição comercial, o mercado e a divisão entre base e extras não foram confirmados nesta pesquisa.","note_en":"Opens the catalogue already included in the app. The commercial edition, market and base-versus-extra split were not confirmed in this review."},{"id":"lib_mundial2026","title":"Mundial 2026","publisher":"Panini","season":"2026","format":"stickers","edition":null,"market":null,"countries":["GB","PT"],"release":{"status":"unknown","precision":"unknown","value":null},"source":{"label":"Catálogo incorporado na aplicação","url":null,"checkedOn":"2026-12-31"},"checklist":{"status":"unknown","baseTotal":null,"optionalTotal":null,"sourceURL":null},"images":{"status":"unknown","sourceURL":null},"builtInId":"mundial26","catalogue":null,"note":"Abre o catálogo já incluído na aplicação. A edição comercial e o mercado não foram confirmados nesta pesquisa. A disponibilidade das imagens depende da versão da aplicação.","note_en":"Opens the catalogue already included in the app. The commercial edition and market were not confirmed in this review. Image availability depends on the app version."},{"id":"lib_paninififa365stickers2027","title":"FIFA 365 2027","publisher":"Panini","season":"2026/27","format":"stickers","edition":"Official Sticker Collection","market":"PT / UK","countries":["GB","PT"],"release":{"status":"released","precision":"unknown","value":null},"source":{"label":"Panini UK","url":"https://panini-clickdistribution.co.uk/products/fifa-365-2026-27-sticker-collection","checkedOn":"2027-01-01"},"checklist":{"status":"ready","baseTotal":496,"optionalTotal":5,"sourceURL":"https://panini-clickdistribution.co.uk/products/fifa-365-2026-27-sticker-collection"},"images":{"status":"not_ready","sourceURL":null},"builtInId":null,"catalogue":{"file":"catalogos/cat_paninififa365s2027.json","id":"cat_paninififa365s2027","revision":1},"note":"Os 496 códigos da caderneta são iguais em quatro listas independentes; os 5 Momentum, em duas. A Panini UK refere 586 porque soma 90 cromos extra (B 1 a B 90) de outra edição, que ficam de fora até estarem confirmados.","note_en":"The 496 album codes are the same in four lists; the 5 Momentum stickers in two. Panini UK says 586 because it adds 90 extra stickers (B 1 to B 90) from another edition, left out until confirmed."},{"id":"lib_paninifutebol202526","title":"Futebol 2025/26","publisher":"Panini","season":"2025/26","format":"stickers","edition":"Coleção oficial de cromos","market":"Portugal","countries":["PT"],"release":{"status":"released","precision":"unknown","value":null},"source":{"label":"Panini Portugal","url":"https://www.paniniportugal.com/shp_prt_pt/futebol-2025-26-caderneta-cole-o-oficial-panini-005517aptw-es01.html","checkedOn":"2027-01-01"},"checklist":{"status":"ready","baseTotal":486,"optionalTotal":11,"sourceURL":"https://www.paniniportugal.com/shp_prt_pt/futebol-2025-26-caderneta-cole-o-oficial-panini-005517aptw-es01.html"},"images":{"status":"not_ready","sourceURL":null},"builtInId":null,"catalogue":{"file":"catalogos/cat_paninifutebol2526pt.json","id":"cat_paninifutebol2526pt","revision":1},"note":"497 cromos, o número indicado pela Panini Portugal: 486 da caderneta e 11 Premium. Os códigos são iguais em três listas.","note_en":"497 stickers, the number given by Panini Portugal: 486 in the album and 11 Premium. The codes are the same in three lists."},{"id":"lib_paniniidolos202526","title":"Ídolos 2025-26","publisher":"Panini","season":"2025/26","format":"cards","edition":"Ídolos do Futebol Português","market":"Portugal","countries":["PT"],"release":{"status":"released","precision":"unknown","value":null},"source":{"label":"Panini Portugal","url":"https://www.paniniportugal.com/shp_prt_pt/dolos-do-futebol-portugu-s-2025-26-megapack-cole-o-oficial-panini-005445sppt2w-es01.html","checkedOn":"2027-01-01"},"checklist":{"status":"ready","baseTotal":252,"optionalTotal":44,"sourceURL":"https://www.paniniportugal.com/shp_prt_pt/dolos-do-futebol-portugu-s-2025-26-megapack-cole-o-oficial-panini-005445sppt2w-es01.html"},"images":{"status":"not_ready","sourceURL":null},"builtInId":null,"catalogue":{"file":"catalogos/cat_paniniidolos2526pt.json","id":"cat_paniniidolos2526pt","revision":1},"note":"296 cartas com os mesmos códigos em três listas. As Power, Mágicos, Bem-Vindos e autógrafos contam como opcionais.","note_en":"296 cards with the same codes in three lists. Power, Mágicos, Bem-Vindos and autographs count as optional."},{"id":"lib_paninififa365stickers2026","title":"FIFA 365 2026","publisher":"Panini","season":"2025/26","format":"stickers","edition":"Official Sticker Collection","market":"Portugal","countries":["PT"],"release":{"status":"released","precision":"unknown","value":null},"source":{"label":"Panini Portugal","url":"https://www.paniniportugal.com/shp_prt_pt/panini-fifa-365-2026-megapack-cole-o-oficial-da-panini-005179spcptw-es01.html","checkedOn":"2027-01-01"},"checklist":{"status":"ready","baseTotal":524,"optionalTotal":0,"sourceURL":"https://www.paniniportugal.com/shp_prt_pt/panini-fifa-365-2026-megapack-cole-o-oficial-da-panini-005179spcptw-es01.html"},"images":{"status":"not_ready","sourceURL":null},"builtInId":null,"catalogue":{"file":"catalogos/cat_paninififa365s2026.json","id":"cat_paninififa365s2026","revision":1},"note":"524 cromos com os mesmos códigos e nomes em duas listas portuguesas. A Panini Portugal fala em mais de 500.","note_en":"524 stickers with the same codes and names in two Portuguese lists. Panini Portugal says more than 500."},{"id":"lib_toppspremierleague202627","title":"Topps Premier League 2026/27","publisher":"Topps","season":"2026/27","format":"stickers","edition":"Official Sticker Collection","market":"UK","countries":["GB"],"release":{"status":"released","precision":"unknown","value":null},"source":{"label":"Topps UK","url":"https://uk.topps.com/pages/topps-premier-league-stickers","checkedOn":"2027-01-01"},"checklist":{"status":"ready","baseTotal":563,"optionalTotal":0,"sourceURL":"https://uk.topps.com/pages/topps-premier-league-stickers"},"images":{"status":"not_ready","sourceURL":null},"builtInId":null,"catalogue":{"file":"catalogos/cat_toppspl2627gb.json","id":"cat_toppspl2627gb","revision":2},"note":"563 cromos, o número indicado pela Topps. Os códigos são iguais em duas listas.","note_en":"563 stickers, the number given by Topps. The codes are the same in two lists."},{"id":"lib_paniniwsl202627","title":"Women's Super League 2026/27","publisher":"Panini","season":"2026/27","format":"stickers","edition":"Official Sticker Collection","market":"UK","countries":["GB"],"release":{"status":"released","precision":"unknown","value":null},"source":{"label":"Panini UK","url":"https://panini-clickdistribution.co.uk/products/womens-super-league-2026-27-sticker-collection-packs","checkedOn":"2027-01-01"},"checklist":{"status":"ready","baseTotal":545,"optionalTotal":0,"sourceURL":"https://panini-clickdistribution.co.uk/products/womens-super-league-2026-27-sticker-collection-packs"},"images":{"status":"not_ready","sourceURL":null},"builtInId":null,"catalogue":{"file":"catalogos/cat_paniniwsl2627gb.json","id":"cat_paniniwsl2627gb","revision":1},"note":"545 cromos, o número indicado pela Panini UK. Os códigos são iguais em duas listas.","note_en":"545 stickers, the number given by Panini UK. The codes are the same in two lists."},{"id":"lib_toppsweuro2025","title":"Women's EURO 2025","publisher":"Topps","season":"2025","format":"stickers","edition":"Official Sticker Collection","market":"UK","countries":["GB"],"release":{"status":"released","precision":"unknown","value":null},"source":{"label":"Topps UK","url":"https://uk.topps.com/products/topps-official-womens-euros-2025-sticker-collection-packet","checkedOn":"2027-01-01"},"checklist":{"status":"ready","baseTotal":308,"optionalTotal":0,"sourceURL":"https://uk.topps.com/products/topps-official-womens-euros-2025-sticker-collection-packet"},"images":{"status":"not_ready","sourceURL":null},"builtInId":null,"catalogue":{"file":"catalogos/cat_toppsweuro2025gb.json","id":"cat_toppsweuro2025gb","revision":1},"note":"308 cromos, o número indicado pela Topps. Os códigos são iguais em duas listas.","note_en":"308 stickers, the number given by Topps. The codes are the same in two lists."},{"id":"lib_paniniefl202627","title":"Panini EFL 2026/27","publisher":"Panini","season":"2026/27","format":"stickers","edition":"Official Sticker Collection","market":"UK","countries":["GB"],"release":{"status":"released","precision":"day","value":"2026-11-18"},"source":{"label":"EFL — official announcement","url":"https://www.efl.com/news/2026/november/18/get-stuck-in--efl-s-official-panini-sticker-collection-returns-for-2026-27/","checkedOn":"2026-12-31"},"checklist":{"status":"pending","baseTotal":772,"optionalTotal":null,"sourceURL":null},"images":{"status":"not_ready","sourceURL":null},"builtInId":null,"catalogue":null,"note":"A Panini indica 772 cromos na caderneta; a EFL fala em 789. As listas de colecionadores têm 772, mais 12 da revista Strike-It e 4 edições limitadas: 788. Falta explicar um. Na League Two, cada cromo duplo serve dois clubes e conta uma vez.","note_en":"Panini gives 772 stickers for the album; the EFL says 789. Collector lists have 772, plus 12 from Strike-It magazine and 4 limited editions: 788. One is still unexplained. In League Two, each double sticker serves two clubs and counts once."},{"id":"lib_paninififa365adrenalyn2027","title":"FIFA 365 2027 Adrenalyn XL","publisher":"Panini","season":"2026/27","format":"cards","edition":null,"market":null,"countries":["GB","PT"],"release":{"status":"released","precision":"unknown","value":null},"source":{"label":"Panini UK — official trade listing","url":"https://panini-clickdistribution.co.uk/products/fifa-365-2026-27-adrenalyn-xl-trading-card-collection","checkedOn":"2026-12-31"},"checklist":{"status":"pending","baseTotal":null,"optionalTotal":null,"sourceURL":null},"images":{"status":"not_ready","sourceURL":null},"builtInId":null,"catalogue":null,"note":"É diferente da coleção de cromos FIFA 365. As listas encontradas não têm os mesmos códigos (785 e 829). Caixas, latas e multipacks são a mesma coleção.","note_en":"This is separate from the FIFA 365 sticker collection. The lists found do not have the same codes (785 and 829). Boxes, tins and multipacks are the same collection."},{"id":"lib_toppsreddevils202627","title":"The Red Devils: Manchester United 2026/27","publisher":"Topps","season":"2026/27","format":null,"edition":null,"market":null,"countries":["GB"],"release":{"status":"announced","precision":"day","value":"2027-01-27"},"source":{"label":"Topps UK — indexed official product listing","url":"https://uk.topps.com/products/topps-r-the-red-devils-manchester-united-2026-27","checkedOn":"2026-12-31"},"checklist":{"status":"pending","baseTotal":null,"optionalTotal":null,"sourceURL":null},"images":{"status":"not_ready","sourceURL":null},"builtInId":null,"catalogue":null,"note":"Lançamento previsto para 27 de janeiro de 2027, sujeito a alteração. Confirmado no texto oficial indexado; a página direta não ficou acessível. A lista completa e a edição ainda não foram validadas.","note_en":"Scheduled for 27 January 2027, subject to change. Confirmed in indexed official text; the direct page could not be read. The full checklist and edition have not yet been validated."}]};
 (function catalogueLibraryView() {
   "use strict";
   const byId = (id) => document.getElementById(id), dialog = byId("library");
   if (!dialog || typeof CatalogueLibraryModel === "undefined" || typeof CommunityI18n === "undefined") return;
   let language = "pt", sessionLanguage = null, opener = null, returnFocus = true, previousEntries = [];
+  const SHOWN = 24, WAIT_MS = 8000;                                         // cards at a time; the longest wait for one file
+  let limit = SHOWN, pages = [], directoryState = "idle", asked = 0;        // idle, loading, whole, partial
+  const built = new Map(), openDetails = new Set(), problems = new Map();
   const tx = (pt, en) => language === "en" ? en : pt;
   const viewing = () => typeof VIEW !== "undefined" && VIEW;
   const element = (tag, className, text) => {
@@ -5327,14 +5402,15 @@ const CATALOGUE_LIBRARY_CONTENT = {"schemaVersion":1,"updatedOn":"2026-12-31","e
       "library-intro": tx("Descobre coleções e escolhe quais queres acompanhar. Só entram nos teus álbuns depois de confirmares.", "Discover collections and choose which ones to follow. They enter your albums only after you confirm."),
       "library-query-label": tx("Procurar uma coleção", "Find a collection"),
       "library-status-label": tx("Mostrar", "Show"),
-      "library-note": tx("Um lançamento pode aparecer antes de termos a lista exata de códigos. Nesse caso, podes consultar a fonte e esperar pela coleção pronta.", "A release may appear before its exact checklist is ready. You can visit the source and wait for the album to be ready."),
+      "library-note": tx("Uma coleção pode aparecer antes de termos todos os códigos impressos. Só a podes juntar quando a lista estiver completa.", "A collection may appear before we have every printed code. You can add it only once its list is complete."),
+      "library-more": tx("Mostrar mais", "Show more"),
       "library-my-albums": tx("Ver os meus álbuns", "View my albums"),
-      "library-snapshot": tx("Informação guardada nesta versão da app.", "Information saved in this version of the app.")
+      "library-snapshot": tx("Consultar não muda nada nos teus álbuns.", "Browsing changes nothing in your albums.")
     };
     for (const [id, text] of Object.entries(texts)) byId(id).textContent = text;
     byId("library-query").placeholder = tx("Título, editora, época ou edição", "Title, publisher, season or edition");
     const options = {
-      all: tx("Todas as coleções", "All collections"), available: tx("Álbuns disponíveis", "Available albums"),
+      all: tx("Todas as coleções", "All collections"), available: tx("Prontas para colecionar", "Ready to collect"), country_pt: "Portugal", country_gb: tx("Reino Unido", "United Kingdom"),
       announced: tx("Anunciadas", "Announced"), released: tx("Lançadas", "Released"),
       checklist_pending: tx("À espera da lista de códigos", "Awaiting checklist")
     };
@@ -5342,16 +5418,47 @@ const CATALOGUE_LIBRARY_CONTENT = {"schemaVersion":1,"updatedOn":"2026-12-31","e
     byId("library-my-albums").disabled = viewing();
     for (const id of ["library-open", "library-from-cols"]) byId(id).lang = language;
   }
+  // One small file of this app, or an error: never a page, never endless waiting.
+  async function readFile(address) {
+    const stop = new AbortController(); let timer;
+    const late = new Promise((_, no) => { timer = setTimeout(() => { stop.abort(); no(new Error("late")); }, WAIT_MS); });
+    try {
+      return await Promise.race([late, fetch(address, { signal: stop.signal }).then((answer) => {
+        if (!answer.ok || !/json/i.test(answer.headers.get("Content-Type") || "")) throw new Error("no file");
+        return answer.json();
+      })]);
+    } finally { clearTimeout(timer); }
+  }
+  // The pages of the directory. A page that fails leaves the others, and the list inside the app, as they are.
+  async function readDirectory() {
+    if (directoryState === "loading" || directoryState === "whole") return;
+    directoryState = "loading";
+    try {
+      const index = await readFile("diretorio/indice.json"), names = index?.schemaVersion === 1 && Array.isArray(index.pages) ? index.pages : null;
+      if (!names || names.length > 100 || !names.every((name) => /^pagina-\d{1,3}-[a-f0-9]{12}\.json$/.test(name))) throw new Error("no index");
+      const read = await Promise.all(names.map((name) => readFile("diretorio/" + name).catch(() => null)));
+      pages = read.filter((page, i) => page && buildPage(page, "")?.ok);
+      directoryState = pages.length === names.length ? "whole" : "partial";
+    } catch (_) { directoryState = "partial"; }
+    if (dialog.open) render();
+  }
+  function buildPage(content, saved, options = {}) {
+    const ready = built.get(content);
+    if (ready && ready.saved === saved) return ready.result;
+    const result = CatalogueLibraryModel.build(content, { catalogues: Catalogues, builtIns: BUILT_IN, installedCatalogues: Catalogues.registry(saved || null), ...options });
+    built.set(content, { saved, result });
+    return result;
+  }
   function snapshot() {
     // A corrupt registry cannot be treated as an empty list of installed albums.
-    const installedCatalogues = Catalogues.registry(localStorage.getItem(CATALOGUE_KEY));
-    const result = CatalogueLibraryModel.build(CATALOGUE_LIBRARY_CONTENT, { catalogues: Catalogues, builtIns: BUILT_IN, installedCatalogues, previousEntries });
-    if (!result.ok) throw new Error("directory unavailable");
-    previousEntries = result.entries;
-    return result.entries;
+    const saved = localStorage.getItem(CATALOGUE_KEY) || "";
+    const own = buildPage(CATALOGUE_LIBRARY_CONTENT, saved, { previousEntries });
+    if (!own.ok) throw new Error("directory unavailable");
+    previousEntries = own.entries;
+    return CatalogueLibraryModel.merge([own.entries, ...pages.map((page) => buildPage(page, saved).entries)]);
   }
   function problem() {
-    byId("library-list").replaceChildren(); byId("library-count").textContent = "";
+    byId("library-list").replaceChildren(); byId("library-count").textContent = ""; byId("library-more").hidden = true;
     tell(tx("Não foi possível verificar a biblioteca e os álbuns guardados. Nenhum álbum foi adicionado. Fecha esta janela e volta a tentar; conserva os dados atuais.", "The library and your saved albums could not be checked. No album was added. Close this window and try again; keep your current data."));
   }
   function button(text, callback, primary = false) {
@@ -5378,33 +5485,68 @@ const CATALOGUE_LIBRARY_CONTENT = {"schemaVersion":1,"updatedOn":"2026-12-31","e
     returnFocus = false; dialog.close();
     openCollection(entry.action.collectionId);
   }
-  function reviewAlbum(id) {
+  async function reviewAlbum(id, pressed) {
     if (viewing()) return;
     const entry = currentEntry(id);
-    if (!entry || entry.action.kind !== "review_import" || !entry.definition) { render(); return; }
+    if (!entry || entry.action.kind !== "review_import") { render(); return; }
+    let definition = entry.definition;
+    if (entry.reference) {
+      const turn = ++asked;                                                 // closing the window or another tap makes this one old
+      problems.delete(id); pressed.disabled = true; pressed.textContent = tx("A abrir a lista…", "Opening the list…");
+      try { definition = CatalogueLibraryModel.matches(entry, await readFile(entry.reference.file), Catalogues).definition; } catch (_) { definition = null; }
+      if (turn !== asked || !dialog.open) return;
+      const now = currentEntry(id);                                         // another tab may have added it meanwhile
+      if (!now) return;
+      if (!definition) problems.set(id, true);
+      if (!definition || now.action.kind !== "review_import" || now.revision !== entry.revision) { render(); return; }
+    }
+    if (!definition) { render(); return; }
     // Opening this review does not write registry, selection, holdings or photos.
     showMyAlbums(); byId("catimport").open = true;
-    reviewCatalogueDefinition(entry.definition, { language });
+    reviewCatalogueDefinition(definition, { language });
     byId("catreview").scrollIntoView({ block: "nearest" });
     byId("catconfirm")?.focus({ preventScroll: true });
   }
+  // How many codes, in the same place on every card.
+  function size(entry, included) {
+    const { baseTotal: base, optionalTotal: optional } = entry.checklist;
+    if (included) return included.total + tx(" códigos", " codes");
+    if (entry.checklist.status === "ready") return base + optional + tx(" códigos", " codes") + (optional ? tx(" · " + optional + " opcionais", " · " + optional + " optional") : "");
+    return base === null ? tx("Número de códigos por confirmar", "Number of codes unconfirmed") : base + tx(" indicados pela editora", " stated by the publisher");
+  }
+  const kindOf = (entry) => entry.format === "stickers" ? tx("Cromos", "Stickers") : entry.format === "cards" ? tx("Cartas", "Cards") : "";
+  // Copies made with pictures show one on every card; the others show none, so that all cards look alike.
+  function cover(entry) {
+    const file = CATALOGUE_PICTURES.covers[entry.id], box = element("div", "library-cover");
+    const drawn = element("span", "library-cover-drawn", entry.publisher + " " + entry.season); drawn.setAttribute("aria-hidden", "true");
+    box.append(drawn);
+    if (file) {
+      const image = element("img"); image.alt = ""; image.loading = "lazy"; image.decoding = "async";
+      image.addEventListener("error", () => { image.hidden = true; drawn.hidden = false; });
+      drawn.hidden = true; image.src = "assets/capas/" + file; box.append(image);
+    }
+    return box;
+  }
   function card(entry) {
-    const text = CatalogueLibraryModel.labels(entry, language), kind = entry.action.kind;
+    const text = CatalogueLibraryModel.labels(entry, language), kind = entry.action.kind, level = CatalogueLibraryModel.readiness(entry);
     const included = kind === "open_builtin" ? BUILT_IN.find((album) => album.id === entry.action.collectionId) : null;
     const result = element("article", "library-card"); result.dataset.libraryEntry = entry.id;
-    const badges = element("div", "library-badges");
-    if (kind === "open_builtin") badges.append(element("span", "library-badge included", tx("Já incluído na app", "Already included in the app")));
-    else if (kind === "already_added") badges.append(element("span", "library-badge included", tx("Nos meus álbuns", "In my albums")));
-    badges.append(element("span", "library-badge", text.release));
-    const meta = element("dl", "library-meta");
-    for (const [label, value] of [[tx("Edição", "Edition"), text.edition], [tx("Mercado", "Market"), text.market], [tx("Lançamento", "Release date"), text.date], [tx("Lista de códigos", "Checklist"), text.checklist]]) {
+    const badges = element("div", "library-badges"), badge = (words, extra = "") => badges.append(element("span", "library-badge" + extra, words));
+    badge(text.readiness, level === "discovered" ? "" : " included");
+    if (kind === "open_builtin") badge(tx("Já incluído na app", "Already included in the app")); else if (kind === "already_added") badge(tx("Nos meus álbuns", "In my albums"));
+    if (CATALOGUE_PICTURES.albums?.[entry.builtInId || entry.reference?.id || entry.definition?.id]) badge(tx("Com fotografias", "With photographs"));
+    if (entry.release.status === "announced") badge(text.release);
+    const details = element("details", "library-details"), meta = element("dl", "library-meta");
+    details.open = openDetails.has(entry.id);
+    details.addEventListener("toggle", () => { if (details.open) openDetails.add(entry.id); else openDetails.delete(entry.id); });
+    for (const [label, value] of [[tx("Edição", "Edition"), text.edition], [tx("Mercado", "Market"), text.market], [tx("Lançamento", "Release date"), text.release + " · " + text.date], [tx("Lista de códigos", "Checklist"), included ? tx("Lista pronta", "Checklist ready") : text.checklist]]) {
       meta.append(element("dt", "", label), element("dd", "", value));
     }
-    const details = element("details", "library-details");
-    details.append(element("summary", "", tx("Ver detalhes e fontes", "View details and sources")));
-    const totals = tx("Base: ", "Base: ") + (entry.checklist.baseTotal === null ? tx("por confirmar", "unconfirmed") : entry.checklist.baseTotal) +
-      tx(" · Opcionais: ", " · Optional: ") + (entry.checklist.optionalTotal === null ? tx("por confirmar", "unconfirmed") : entry.checklist.optionalTotal);
-    details.append(element("p", "", totals), element("p", "", tx("Imagens: ", "Images: ") + text.images + (included ? tx(". As imagens que já tens neste álbum mantêm-se como estão.", ". Existing images in this album stay as they are.") : "")));
+    details.append(element("summary", "", tx("Ver detalhes e fontes", "View details and sources")), meta);
+    if (!included) {
+      const count = (n) => n === null ? tx("por confirmar", "unconfirmed") : n;
+      details.append(element("p", "", "Base: " + count(entry.checklist.baseTotal) + tx(" · Opcionais: ", " · Optional: ") + count(entry.checklist.optionalTotal)));
+    } else details.append(element("p", "", tx("As imagens que já tens neste álbum mantêm-se como estão.", "Existing images in this album stay as they are.")));
     if (entry.revision !== null) details.append(element("p", "", tx("Revisão do catálogo: ", "Catalogue revision: ") + entry.revision));
     details.append(element("p", "", tx("Fonte: ", "Source: ") + entry.source.label + tx(" · Consultada em ", " · Checked on ") + day(entry.source.checkedOn)));
     if (text.note) details.append(element("p", "", text.note));
@@ -5412,16 +5554,20 @@ const CATALOGUE_LIBRARY_CONTENT = {"schemaVersion":1,"updatedOn":"2026-12-31","e
     if (entry.source.url) evidence.append(sourceLink(tx("Consultar fonte", "Visit source"), entry.source.url));
     if (entry.checklist.sourceURL && entry.checklist.sourceURL !== entry.source.url) evidence.append(sourceLink(tx("Fonte da lista de códigos", "Checklist source"), entry.checklist.sourceURL));
     if (evidence.children.length) details.append(evidence);
-    result.append(badges, element("h3", "", entry.title), element("p", "library-publisher", entry.publisher + " · " + entry.season), meta, details);
-    if (included) result.append(element("p", "library-next", included.total + tx(" códigos no álbum já incluído.", " codes in the included album.")));
-    const actions = element("div", "library-actions");
-    let action = null;
-    if (kind === "open_builtin" || kind === "already_added") action = button(tx("Abrir o álbum", "Open album"), () => openAlbum(entry.id), true);
-    else if (kind === "review_import") action = button(entry.action.importAction === "update" ? tx("Rever atualização", "Review update") : tx("Adicionar aos meus álbuns", "Add to my albums"), () => reviewAlbum(entry.id), true);
-    if (action) {
-      action.disabled = viewing(); action.dataset.libraryAction = kind; actions.append(action); result.append(actions);
-      if (kind === "review_import") result.append(element("p", "library-next", tx("Primeiro revês a edição e os códigos. Adicionas só depois de confirmar.", "Review the edition and codes first. It is added only after you confirm.")));
-    } else result.append(element("p", "library-next", text.reason || tx("À espera de um catálogo completo e confirmado.", "Waiting for a complete, checked catalogue.")));
+    if (CATALOGUE_PICTURES.covers) result.append(cover(entry));
+    result.append(badges, element("h3", "", entry.title), element("p", "library-publisher", [entry.publisher, entry.season === "por confirmar" ? tx("época por confirmar", "season unconfirmed") : entry.season, kindOf(entry)].filter(Boolean).join(" · ")), element("p", "library-size", size(entry, included)), details);
+    if (entry.action.reason === "import_conflict") result.append(element("p", "library-next", text.reason));
+    if (problems.has(entry.id)) {
+      const failed = element("p", "library-next library-problem", tx("Não consegui abrir a lista desta coleção. Nada foi alterado. Verifica a ligação e toca outra vez.", "This collection's list could not be opened. Nothing was changed. Check your connection and tap again."));
+      failed.setAttribute("role", "status"); result.append(failed);
+    }
+    const actions = element("div", "library-actions"), open = kind === "open_builtin" || kind === "already_added";
+    const action = open ? button(tx("Abrir o álbum", "Open album"), () => openAlbum(entry.id), true) :
+      kind === "review_import" ? button(entry.action.importAction === "update" ? tx("Rever atualização", "Review update") : tx("Adicionar aos meus álbuns", "Add to my albums"), () => reviewAlbum(entry.id, action), true) :
+      button(entry.action.reason === "import_conflict" ? tx("Precisa de revisão", "Needs review") : tx("À espera da lista completa", "Waiting for the full list"), () => {});
+    action.disabled = viewing() || kind === "unavailable";
+    if (kind !== "unavailable") action.dataset.libraryAction = kind;
+    actions.append(action); result.append(actions);
     return result;
   }
   function render() {
@@ -5429,19 +5575,26 @@ const CATALOGUE_LIBRARY_CONTENT = {"schemaVersion":1,"updatedOn":"2026-12-31","e
     if (!dialog.open) return;
     try {
       const entries = snapshot(), visible = CatalogueLibraryModel.filter(entries, { query: byId("library-query").value, status: byId("library-status").value || "all" });
-      byId("library-list").replaceChildren(...visible.map(card));
+      byId("library-list").replaceChildren(...visible.slice(0, limit).map(card));
       if (!visible.length) byId("library-list").append(element("p", "library-empty", tx("Não há coleções nesta seleção. Experimenta outra pesquisa ou mostra todas.", "No collections match this selection. Try another search or show all collections.")));
+      byId("library-more").hidden = visible.length <= limit;
       byId("library-count").textContent = visible.length + (visible.length === 1 ? tx(" coleção nesta lista", " collection in this list") : tx(" coleções nesta lista", " collections in this list"));
-      byId("library-checked").textContent = tx("Lista atualizada em ", "List updated on ") + day(CATALOGUE_LIBRARY_CONTENT.updatedOn);
-      tell(viewing() ? tx("Estás a consultar um álbum partilhado. Volta ao teu álbum para escolher outra coleção.", "You are viewing a shared album. Return to your own album to choose another collection.") : "");
+      byId("library-checked").textContent = tx("Lista atualizada em ", "List updated on ") + day([CATALOGUE_LIBRARY_CONTENT, ...pages].map((page) => page.updatedOn).sort().at(-1));
+      tell(viewing() ? tx("Estás a consultar um álbum partilhado. Volta ao teu álbum para escolher outra coleção.", "You are viewing a shared album. Return to your own album to choose another collection.") :
+        directoryState === "partial" ? tx("Só consigo mostrar uma parte da biblioteca. Os teus álbuns estão iguais. Fecha e volta a abrir quando tiveres ligação.", "Only part of the library can be shown. Your albums are unchanged. Close and open it again once you are online.") : "");
     } catch (_) { problem(); }
+  }
+  function choose() { limit = SHOWN; render(); }
+  function more() {
+    const first = limit; limit += SHOWN; render();
+    byId("library-list").children[first]?.querySelector("summary")?.focus({ preventScroll: true });
   }
   function open(event) {
     opener = event.currentTarget; returnFocus = true;
     if (byId("cols").open) { clearCatalogueReview(); byId("cols").close(); }
     if (byId("community").open) byId("community").close();
     dialog.showModal(); document.body.classList.add("library-is-open"); dialog.scrollTop = 0;
-    render(); byId("library-close").focus({ preventScroll: true });
+    limit = SHOWN; problems.clear(); render(); readDirectory(); byId("library-close").focus({ preventScroll: true });
   }
   try {
     labels();
@@ -5449,10 +5602,11 @@ const CATALOGUE_LIBRARY_CONTENT = {"schemaVersion":1,"updatedOn":"2026-12-31","e
     byId("library-from-cols").addEventListener("click", open);
     byId("library-close").addEventListener("click", () => dialog.close());
     byId("library-my-albums").addEventListener("click", showMyAlbums);
-    byId("library-query").addEventListener("input", render);
-    byId("library-status").addEventListener("change", render);
+    byId("library-query").addEventListener("input", choose);
+    byId("library-more").addEventListener("click", more);
+    byId("library-status").addEventListener("change", choose);
     dialog.addEventListener("close", () => {
-      document.body.classList.remove("library-is-open");
+      document.body.classList.remove("library-is-open"); asked++;
       if (returnFocus) (opener?.id === "library-from-cols" ? byId("colbtn") : opener)?.focus({ preventScroll: true });
       returnFocus = true;
     });

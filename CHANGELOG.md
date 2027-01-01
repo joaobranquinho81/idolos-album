@@ -1,5 +1,14 @@
 # Alterações
 
+## 3.3 · em revisão · app `20270101-v15`
+
+- **Coleções 2027:** a app passa a ter este nome. Os álbuns guardados e o endereço são os mesmos.
+- **96 coleções do Reino Unido e de Portugal** numa biblioteca com procura e filtro por país. Os cartões são todos iguais; o que está por confirmar fica nos detalhes.
+- **Sete listas completas** que se juntam logo: FIFA 365 2027 e 2026, Futebol 2025/26, Ídolos 2025–26, Topps Premier League 2026/27, Women's Super League 2026/27 e Women's EURO 2025.
+- **Sem repetições:** dois toques, outro separador ou uma cópia reposta duas vezes dão um só álbum. Um registo evita rever e avisar duas vezes a mesma coleção.
+- **Listas à parte:** a página continua leve e cada lista só é pedida ao tocar em **Adicionar**. Sem internet, fica a última lista boa.
+- **Cópia privada:** pode ter fotografias nos álbuns novos e capas na biblioteca ([detalhes](docs/COLECOES-2027.md)).
+
 ## 3.2 · em revisão · app `20270101-v14`
 
 - **Encontros de 2027:** 25 datas confirmadas nas páginas de quem organiza, no Reino Unido e em Portugal.

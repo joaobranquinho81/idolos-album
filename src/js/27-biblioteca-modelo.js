@@ -8,6 +8,11 @@ const CatalogueLibraryModel = (() => {
   const BUILT_INS = new Set(["idolos", "mundial26"]);
   const RESERVED = new Set(["__proto__", "prototype", "constructor"]);
   const MAX_ENTRIES = 200, MAX_NODES = 100000;
+  const FILE = /^catalogos\/(cat_[a-z0-9]{6,48})\.json$/, COUNTRIES = ["GB", "PT"], FORMATS = ["stickers", "cards"];
+  const folded = (value) => String(value ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/gu, " ").trim();
+  // The same album under two identifiers. Stickers and cards are different albums even when the name is the same.
+  const sameAlbum = (entry) => [entry.publisher, entry.season, entry.format, entry.edition, entry.market, entry.title].map(folded).join("|");
+  const targetOf = (entry) => entry.builtInId || entry.definition?.id || entry.reference?.id || null;
   const own = (value, key) => Object.prototype.hasOwnProperty.call(value, key);
   const plainRecord = (value) => {
     if (!value || typeof value !== "object" || Array.isArray(value)) return false;
@@ -102,10 +107,10 @@ const CatalogueLibraryModel = (() => {
     }
     const builtins = new Map(builtinList.filter((item) => item && BUILT_INS.has(item.id)).map((item) => [item.id, item]));
     const priorById = new Map(previous.map((entry) => [entry.id, entry]));
-    const ids = new Set(), targets = new Set(), catalogues = options.catalogues;
+    const ids = new Set(), targets = new Set(), albums = new Set(), catalogues = options.catalogues;
     for (const raw of input.entries) {
       const startErrors = errors.length;
-      if (!keys(raw, ["id", "title", "publisher", "season", "edition", "market", "release", "source", "checklist", "images", "builtInId", "catalogue", "note", "note_en"], "Entry")) continue;
+      if (!keys(raw, ["id", "title", "publisher", "season", "edition", "market", "release", "source", "checklist", "images", "builtInId", "catalogue", "note", "note_en", "format", "countries"], "Entry")) continue;
       const id = typeof raw.id === "string" && ID.test(raw.id) ? raw.id : "";
       if (!id || ids.has(id)) issue("Each entry needs a unique stable lib_ identifier.");
       ids.add(id);
@@ -117,7 +122,7 @@ const CatalogueLibraryModel = (() => {
         source: { label: "", url: null, checkedOn: null },
         checklist: { status: "unknown", baseTotal: null, optionalTotal: null, sourceURL: null },
         images: { status: "unknown", sourceURL: null }, builtInId: raw.builtInId ?? null,
-        revision: null, definition: null, note: raw.note == null ? "" : text(raw.note, label + " note", 1200),
+        revision: null, definition: null, reference: null, format: raw.format ?? null, countries: raw.countries === undefined ? [] : raw.countries, note: raw.note == null ? "" : text(raw.note, label + " note", 1200),
         note_en: raw.note_en == null ? "" : text(raw.note_en, label + " English note", 1200),
         action: { kind: "unavailable", reason: "checklist_pending", collectionId: null, importAction: null } };
       if (keys(raw.release, ["status", "precision", "value"], label + " release")) {
@@ -150,7 +155,17 @@ const CatalogueLibraryModel = (() => {
         if (entry.title !== builtins.get(entry.builtInId).title) issue(label + ": the built-in title does not match the app collection.");
         entry.action = { kind: "open_builtin", reason: "builtin_existing", collectionId: entry.builtInId, importAction: null };
       }
-      if (raw.catalogue != null) {
+      if (entry.format !== null && !FORMATS.includes(entry.format)) issue(label + ": unknown kind of collection.");
+      if (raw.countries !== undefined && (!Array.isArray(raw.countries) || !raw.countries.length || new Set(raw.countries).size !== raw.countries.length || !raw.countries.every((c) => COUNTRIES.includes(c)))) {
+        issue(label + ": countries must be GB, PT or both."); entry.countries = [];
+      } else entry.countries = [...entry.countries];
+      if (plainRecord(raw.catalogue) && own(raw.catalogue, "file")) {
+        const ref = raw.catalogue;
+        keys(ref, ["file", "id", "revision"], label + " list file");
+        if (typeof ref.file !== "string" || FILE.exec(ref.file)?.[1] !== ref.id || !Number.isSafeInteger(ref.revision) || ref.revision < 1) issue(label + ": the list file needs its own address, identifier and revision.");
+        else if (!catalogues || typeof catalogues.find !== "function") issue(label + ": the existing catalogue validator/import planner is required.");
+        else { entry.reference = { file: ref.file, id: ref.id, revision: ref.revision }; entry.revision = ref.revision; }
+      } else if (raw.catalogue != null) {
         if (!catalogues || typeof catalogues.validate !== "function" || typeof catalogues.plan !== "function") issue(label + ": the existing catalogue validator/import planner is required.");
         else {
           let checked;
@@ -175,10 +190,13 @@ const CatalogueLibraryModel = (() => {
         }
       }
       if (entry.checklist.status === "ready" && entry.builtInId === null) {
-        if (!entry.definition || !entry.checklist.sourceURL || !entry.source.checkedOn || !entry.definition.source.url ||
+        if (entry.reference) {
+          if (entry.checklist.baseTotal === null || entry.checklist.optionalTotal === null || !entry.checklist.sourceURL || !entry.source.checkedOn || !entry.edition || !entry.market) issue(label + ": a ready list needs its edition, market, totals and dated source.");
+        } else if (!entry.definition || !entry.checklist.sourceURL || !entry.source.checkedOn || !entry.definition.source.url ||
             safeSourceURL(entry.definition.source.url) !== entry.checklist.sourceURL) issue(label + ": a ready checklist needs a complete validated definition and its dated source.");
       }
-      const target = entry.builtInId || entry.definition?.id || null;
+      const target = targetOf(entry), album = sameAlbum(entry);
+      if (albums.has(album)) issue(label + ": this album already appears in the directory under another identifier."); albums.add(album);
       if (target) { if (targets.has(target)) issue(label + ": this collection target already appears in the directory."); targets.add(target); }
       const prior = priorById.get(entry.id);
       if (prior) {
@@ -186,7 +204,7 @@ const CatalogueLibraryModel = (() => {
           // Unknown edition/market may be refined; a known identity is never reassigned.
           if (prior[key] != null && prior[key] !== entry[key]) issue(label + ": a stable directory ID cannot change its " + key + ".");
         }
-        const priorTarget = prior.builtInId || prior.definition?.id || null;
+        const priorTarget = targetOf(prior);
         if (priorTarget && priorTarget !== target) issue(label + ": a stable directory ID cannot change its collection target.");
         if (prior.definition && entry.definition && catalogues?.plan) {
           try { if (!catalogues.plan(entry.definition, [prior.definition], []).ok) issue(label + ": catalogue revision conflicts with the previous directory definition."); }
@@ -205,21 +223,59 @@ const CatalogueLibraryModel = (() => {
           entry.action = { kind: duplicate ? "already_added" : "review_import", reason: duplicate ? "already_added" : "ready_for_review", collectionId: entry.definition.id, importAction: plan.action };
         }
       }
+      if (entry.reference && entry.checklist.status === "ready") {
+        const { id: list, revision } = entry.reference, old = catalogues.find(list, installed);
+        const conflict = builtinList.some((item) => item.id === list) || (old ? !catalogues.sameIdentity(old, entry) :
+          installed.some((other) => catalogues.sameIdentity(other, entry) && folded(other.title) === folded(entry.title)));
+        entry.action = conflict ? { kind: "unavailable", reason: "import_conflict", collectionId: list, importAction: null } :
+          old && old.revision >= revision ? { kind: "already_added", reason: "already_added", collectionId: list, importAction: "duplicate" } :
+          { kind: "review_import", reason: "ready_for_review", collectionId: list, importAction: old ? "update" : "add" };
+      }
       entries.push(entry);
     }
     return result();
   }
-  const folded = (value) => String(value ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/gu, " ").trim();
+  // Pages of the directory joined to the library in the page: the first record of an identifier, an album or a list stays.
+  function merge(lists) {
+    const seen = new Set(), result = [];
+    for (const entry of lists.flat()) {
+      const keys = ["id " + entry.id, "album " + sameAlbum(entry), ...(targetOf(entry) ? ["list " + targetOf(entry)] : [])];
+      if (keys.some((key) => seen.has(key))) continue;
+      keys.forEach((key) => seen.add(key)); result.push(entry);
+    }
+    return Object.freeze(result);
+  }
+  // A list read from its own file must be exactly the one the entry announced.
+  function matches(entry, input, catalogues) {
+    const errors = []; let checked = null;
+    try { checked = catalogues.validate(input); } catch (_) {}
+    const d = checked?.ok ? checked.value : null;
+    if (!entry?.reference || !d) errors.push("The list could not be validated.");
+    else {
+      const base = new Set(d.sections.filter((s) => s.kind === "base").map((s) => s.id)), baseTotal = d.cards.filter((card) => base.has(card.section)).length;
+      if (d.id !== entry.reference.id || d.revision !== entry.reference.revision) errors.push("Another list or revision.");
+      for (const key of ["title", "publisher", "season", "edition", "market"]) if (d[key] !== entry[key]) errors.push("The list disagrees on " + key + ".");
+      if (baseTotal !== entry.checklist.baseTotal || d.cards.length - baseTotal !== entry.checklist.optionalTotal) errors.push("The list has another number of codes.");
+      if (safeSourceURL(d.source.url) !== entry.checklist.sourceURL) errors.push("The list has another source.");
+    }
+    return freeze({ ok: !errors.length, definition: errors.length ? null : d, errors });
+  }
+  // Announced or released says nothing about the list, and photographs never stand in for it.
+  function readiness(entry) {
+    if (entry.builtInId === null && entry.checklist.status !== "ready") return "discovered";
+    return entry.images.status === "ready" ? "visual" : "ready";
+  }
   function filter(entries, options = {}) {
     if (!Array.isArray(entries) || !plainRecord(options)) throw new TypeError("Directory filtering requires an entries array and options.");
     const status = options.status ?? "all";
-    if (!["all", "available", "announced", "released", "checklist_pending", "images_ready"].includes(status)) throw new TypeError("Unknown catalogue-directory filter.");
+    if (!["all", "available", "announced", "released", "checklist_pending", "images_ready", "country_pt", "country_gb"].includes(status)) throw new TypeError("Unknown catalogue-directory filter.");
     const terms = folded(options.query || "").split(" ").filter(Boolean);
     return Object.freeze(entries.filter((entry) => {
       if (status === "available" && entry.action.kind === "unavailable") return false;
       if (["announced", "released"].includes(status) && entry.release.status !== status) return false;
       if (status === "checklist_pending" && (entry.builtInId !== null || entry.checklist.status === "ready")) return false;
       if (status === "images_ready" && entry.images.status !== "ready") return false;
+      if (status.startsWith("country_") && !entry.countries.includes(status.slice(8).toUpperCase())) return false;
       const haystack = folded([entry.title, entry.publisher, entry.season, entry.edition, entry.market, entry.note, entry.note_en].join(" "));
       return terms.every((term) => haystack.includes(term));
     }));
@@ -245,9 +301,10 @@ const CatalogueLibraryModel = (() => {
       import_conflict: tx("Esta edição precisa de revisão antes de ser adicionada ou atualizada.", "This edition needs review before it can be added or updated."),
       already_added: tx("Esta edição e revisão já estão nas tuas coleções.", "This edition and revision are already in your collections."),
       ready_for_review: tx("Só será adicionada ou atualizada depois de reveres e confirmares.", "It will only be added or updated after you review and confirm.") }[entry.action.reason];
-    return freeze({ release, checklist, images, date, edition: entry.edition || tx("Edição por confirmar", "Edition unconfirmed"),
+    const ready = { discovered: tx("Descoberta", "Discovered"), ready: tx("Pronta para colecionar", "Ready to collect"), visual: tx("Álbum visual completo", "Full visual album") }[readiness(entry)];
+    return freeze({ readiness: ready, release, checklist, images, date, edition: entry.edition || tx("Edição por confirmar", "Edition unconfirmed"),
       market: entry.market || tx("Mercado por confirmar", "Market unconfirmed"), action, reason, note: en ? entry.note_en || entry.note : entry.note });
   }
-  return Object.freeze({ build, filter, labels, safeSourceURL });
+  return Object.freeze({ build, filter, labels, matches, merge, readiness, safeSourceURL });
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = CatalogueLibraryModel;

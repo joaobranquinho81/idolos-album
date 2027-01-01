@@ -50,11 +50,11 @@ function createBundlePictures(config, sections, onChange, isVisible = () => true
     if (text.length > MAX_BODY) throw invalid();
     let data;
     try { data = JSON.parse(text); } catch (e) { throw invalid(); }
-    if (!data || data.schema !== "wc26.front-bundle/1" || data.collection !== config.collection ||
+    if (!data || data.schema !== (config.schema || "wc26.front-bundle/1") || data.collection !== config.collection ||
         data.version !== config.version || data.section !== state.id || !data.images ||
         typeof data.images !== "object" || Array.isArray(data.images) ||
-        Object.keys(data.images).length !== state.codes.length || !state.codes.every((code) =>
-          Object.hasOwn(data.images, code) && jpeg(data.images[code]))) throw invalid();
+        !(config.partial ? Object.keys(data.images).every((code) => state.codes.includes(code) && jpeg(data.images[code])) :
+          Object.keys(data.images).length === state.codes.length && state.codes.every((code) => Object.hasOwn(data.images, code) && jpeg(data.images[code])))) throw invalid();
     return data.images;
   }
   function load(state) {
@@ -73,7 +73,7 @@ function createBundlePictures(config, sections, onChange, isVisible = () => true
     })).then((response) => read(response, state));
     state.promise = Promise.race([pending, expired]).then((data) => {
       if (!current()) return;
-      for (const code of state.codes) images.set(code, "data:image/jpeg;base64," + data[code]);
+      for (const code of state.codes) if (Object.hasOwn(data, code)) images.set(code, "data:image/jpeg;base64," + data[code]);
       state.status = "ready"; state.reload = false;
       if (isVisible(state.id)) onChange();
     }, (error) => {

@@ -21,12 +21,11 @@ Cada coleção tem sete estados separados: descoberta, confirmada pela editora, 
 
 | Coleção | País | Lançamento | Lista | Imagens |
 | --- | --- | --- | --- | --- |
-| Topps Premier League 2026/27 | Reino Unido | À venda | Por confirmar | Sem autorização |
+| Topps Premier League 2026/27 | Reino Unido | À venda | Completa | Sem autorização |
 | Panini EFL 2026/27 | Reino Unido | 18 de novembro de 2026 | Por confirmar | Sem autorização |
-| Panini FIFA 365 2027, cromos | Reino Unido | À venda | Por confirmar | Sem autorização |
-| Panini FIFA 365 2027, Adrenalyn XL | Reino Unido | À venda | Por confirmar | Sem autorização |
+| Panini FIFA 365 2027, cromos | Os dois | À venda | Completa | Sem autorização |
+| Panini FIFA 365 2027, Adrenalyn XL | Os dois | À venda | Por confirmar | Sem autorização |
 | Topps The Red Devils 2026/27 | Reino Unido | Anunciada para 27 de janeiro de 2027 | Por confirmar | Sem autorização |
-| Coleções de Portugal para 2027 | Portugal | Nenhuma confirmada pela editora | | |
 
 ## Encontros
 

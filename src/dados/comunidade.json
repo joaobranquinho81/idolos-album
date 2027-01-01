@@ -1,6 +1,6 @@
 {
   "schema": "collectibles.community/1",
-  "contentRevision": 2,
+  "contentRevision": 3,
   "checkedOn": "2027-01-01",
   "audience": "public",
   "events": [
@@ -620,10 +620,12 @@
   ],
   "releaseMarkets": {
     "lib_paninififa365stickers2027": [
-      "GB"
+      "GB",
+      "PT"
     ],
     "lib_paninififa365adrenalyn2027": [
-      "GB"
+      "GB",
+      "PT"
     ],
     "lib_toppsreddevils202627": [
       "GB"

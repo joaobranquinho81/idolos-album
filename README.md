@@ -31,7 +31,8 @@ O objetivo é simples: **ser a melhor app gratuita para quem coleciona e troca c
 | **Um plano para acabar o álbum:** o que falta, as repetidas livres e as secções mais perto do fim. | Teste [`37-concluir`](tests/navegador/37-concluir.mjs) |
 | **Privacidade por construção:** a coleção fica no telemóvel. Sem contas, sem publicidade e sem ferramentas de análise. | O código está todo aqui. |
 | **Funciona sem internet** depois da primeira visita. | [Registo de verificação](docs/VERIFICATION-3.0.md) |
-| **46 percursos automáticos** no navegador, além do teste do modo sem internet. | [`tests/`](tests/) |
+| **96 coleções do Reino Unido e de Portugal para procurar**, nove já prontas para colecionar. | [Coleções 2027](docs/COLECOES-2027.md) |
+| **47 percursos automáticos** no navegador, além do teste do modo sem internet. | [`tests/`](tests/) |
 | **Sem custos de servidor** nesta edição: são só ficheiros estáticos. | [Arquitetura](docs/ARCHITECTURE.md) |
 
 Os limites também estão escritos: a [verificação](docs/VERIFICATION-3.0.md) diz o que ainda não foi testado em telemóveis físicos.
@@ -53,7 +54,7 @@ Os limites também estão escritos: a [verificação](docs/VERIFICATION-3.0.md) 
 | Trocas por QR ou texto | Destacar as repetidas, comparar listas, rever e confirmar. Um autógrafo só é proposto por outro autógrafo. |
 | Prometidas | Guardar uma repetida para alguém. Sai da lista de trocas até ser entregue. |
 | Concluir este álbum | Ver o que falta, por secção, e copiar a lista para pedir. |
-| Biblioteca de coleções | Consultar lançamentos com a fonte oficial. Consultar nunca junta uma coleção. |
+| Biblioteca de coleções | Procurar entre 96 coleções e juntar as que têm a lista completa. Consultar nunca junta uma coleção. |
 | Comunidade | Encontros de trocas verificados, com calendário e favoritos guardados no telemóvel. |
 | As tuas fotografias | Pôr a tua fotografia em cada carta. Fica só no telemóvel e vai na cópia completa. |
 | Cópias de segurança | Todas as coleções num ficheiro, ou uma só numa mensagem de texto. |
@@ -141,6 +142,7 @@ O teste do modo sem internet não precisa de instalar nada: `node tests/service-
 | [`app/`](app/) | A app pronta a servir. `index.html` e `sw.js` são gerados: altera-os em `src/`. |
 | [`src/`](src/) | Código-fonte: página, estilos, dados e JavaScript por assunto. |
 | [`construir.py`](construir.py) | Junta `src/` em `app/`. |
+| [`ferramentas/`](ferramentas/) | O registo do que já foi visto, para nada se repetir. |
 | [`tests/`](tests/) | Testes no navegador e do modo sem internet. |
 | [`dados/`](dados/) | Lista Ídolos em CSV e JSON. |
 | [`CHANGELOG.md`](CHANGELOG.md) | O que mudou em cada versão. |
@@ -180,7 +182,8 @@ O código original do projeto está disponível sob a [licença MIT](LICENSE). E
 - The whole app in English and Portuguese, switched with one button.
 - Your own photo on any card, kept on the phone and included in the full backup.
 - A plan for finishing an album, a library of releases with official sources, and checked swap events.
-- 46 automated browser journeys, open source under the MIT licence.
+- A library of 96 UK and Portuguese collections to search, nine of them ready to collect.
+- 47 automated browser journeys, open source under the MIT licence.
 
 The goal is to be the best free app for collectors. The [verification record](docs/VERIFICATION-3.0.md) shows what has been tested and what has not.
 
@@ -194,6 +197,6 @@ The app follows the phone’s language. It is an independent, unofficial project
 
 ## Collection library
 
-A separate PT/EN catalogue directory lets collectors inspect releases and choose which verified catalogues to add. Browsing never adds an album. The current seed has the two existing built-ins and three additional release listings awaiting exact-checklist/edition verification, so none of those three can yet be installed. [Read scope and verification](docs/COLLECTION-LIBRARY-2026-12-31.md).
+A separate PT/EN catalogue directory lets collectors inspect releases and choose which verified catalogues to add. Browsing never adds an album. It lists 96 UK and Portuguese collections: nine are ready to collect and 87 are waiting for a complete checklist. [Read the details, in Portuguese](docs/COLECOES-2027.md).
 
 PT: A biblioteca de coleções é separada dos teus álbuns. Consultar lançamentos não junta coleções. Só um catálogo completo e verificado oferece a revisão e confirmação para adicionar.

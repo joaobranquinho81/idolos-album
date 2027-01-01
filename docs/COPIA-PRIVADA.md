@@ -18,8 +18,10 @@ Só o `config.json` é obrigatório.
 | `cartas.json` | A lista Ídolos com o nome do ficheiro de imagem em `file`: `{"1": {"name": "…", "club": "…", "file": "1.jpg"}}`. Uma carta sem `file` aparece desenhada, com número e cores. |
 | `nomes.json` | Os nomes do Mundial, 20 por seleção e pela ordem dos números: `{"POR": ["Emblema", "…"]}`. |
 | `biblioteca.json` | A biblioteca de coleções desta cópia, em vez da pública. Serve para experimentar um catálogo completo que ainda não se pode publicar. |
+| `catalogos/` | Listas completas desta cópia, com o mesmo nome das públicas (`cat_….json`) e, se for o caso, com nomes. Têm de corresponder à entrada da biblioteca. |
+| `imagens.json` | Que álbuns têm fotografias e que coleções têm capa: `{"albums": {"cat_…": "2027-01-01"}, "covers": {"lib_…": "lib_….jpg"}}`. |
 | `ingles.json` | Traduções extra para os textos que só existem nesses dados. |
-| `ficheiros/` | Tudo o que se junta ao lado da página, por exemplo `assets/idolos-fronts/1.jpg` e `assets/wc26-bundles/POR.json` ([formato](MUNDIAL-IMAGES.md)). |
+| `ficheiros/` | Tudo o que se junta ao lado da página, por exemplo `assets/idolos-fronts/1.jpg` e `assets/wc26-bundles/POR.json` ([formato](MUNDIAL-IMAGES.md)). As dos álbuns da biblioteca ficam em `assets/catalogos/<álbum>/<versão>/<secção>.json` e as capas em `assets/capas/`. |
 
 ## `config.json`
 

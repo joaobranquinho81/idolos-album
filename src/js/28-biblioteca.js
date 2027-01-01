@@ -1,11 +1,15 @@
-// An embedded release directory, separate from the collector's saved albums.
-// Browsing reads only. Adding opens the existing reviewed catalogue installer.
+// The library of collections, separate from the collector's saved albums.
+// A short list travels inside the page and always works. The rest of the directory and every complete list are small
+// files beside the page, read only when they are needed. Browsing never writes. Adding opens the existing reviewed installer.
 const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
 (function catalogueLibraryView() {
   "use strict";
   const byId = (id) => document.getElementById(id), dialog = byId("library");
   if (!dialog || typeof CatalogueLibraryModel === "undefined" || typeof CommunityI18n === "undefined") return;
   let language = "pt", sessionLanguage = null, opener = null, returnFocus = true, previousEntries = [];
+  const SHOWN = 24, WAIT_MS = 8000;                                         // cards at a time; the longest wait for one file
+  let limit = SHOWN, pages = [], directoryState = "idle", asked = 0;        // idle, loading, whole, partial
+  const built = new Map(), openDetails = new Set(), problems = new Map();
   const tx = (pt, en) => language === "en" ? en : pt;
   const viewing = () => typeof VIEW !== "undefined" && VIEW;
   const element = (tag, className, text) => {
@@ -36,14 +40,15 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
       "library-intro": tx("Descobre coleções e escolhe quais queres acompanhar. Só entram nos teus álbuns depois de confirmares.", "Discover collections and choose which ones to follow. They enter your albums only after you confirm."),
       "library-query-label": tx("Procurar uma coleção", "Find a collection"),
       "library-status-label": tx("Mostrar", "Show"),
-      "library-note": tx("Um lançamento pode aparecer antes de termos a lista exata de códigos. Nesse caso, podes consultar a fonte e esperar pela coleção pronta.", "A release may appear before its exact checklist is ready. You can visit the source and wait for the album to be ready."),
+      "library-note": tx("Uma coleção pode aparecer antes de termos todos os códigos impressos. Só a podes juntar quando a lista estiver completa.", "A collection may appear before we have every printed code. You can add it only once its list is complete."),
+      "library-more": tx("Mostrar mais", "Show more"),
       "library-my-albums": tx("Ver os meus álbuns", "View my albums"),
-      "library-snapshot": tx("Informação guardada nesta versão da app.", "Information saved in this version of the app.")
+      "library-snapshot": tx("Consultar não muda nada nos teus álbuns.", "Browsing changes nothing in your albums.")
     };
     for (const [id, text] of Object.entries(texts)) byId(id).textContent = text;
     byId("library-query").placeholder = tx("Título, editora, época ou edição", "Title, publisher, season or edition");
     const options = {
-      all: tx("Todas as coleções", "All collections"), available: tx("Álbuns disponíveis", "Available albums"),
+      all: tx("Todas as coleções", "All collections"), available: tx("Prontas para colecionar", "Ready to collect"), country_pt: "Portugal", country_gb: tx("Reino Unido", "United Kingdom"),
       announced: tx("Anunciadas", "Announced"), released: tx("Lançadas", "Released"),
       checklist_pending: tx("À espera da lista de códigos", "Awaiting checklist")
     };
@@ -51,16 +56,47 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
     byId("library-my-albums").disabled = viewing();
     for (const id of ["library-open", "library-from-cols"]) byId(id).lang = language;
   }
+  // One small file of this app, or an error: never a page, never endless waiting.
+  async function readFile(address) {
+    const stop = new AbortController(); let timer;
+    const late = new Promise((_, no) => { timer = setTimeout(() => { stop.abort(); no(new Error("late")); }, WAIT_MS); });
+    try {
+      return await Promise.race([late, fetch(address, { signal: stop.signal }).then((answer) => {
+        if (!answer.ok || !/json/i.test(answer.headers.get("Content-Type") || "")) throw new Error("no file");
+        return answer.json();
+      })]);
+    } finally { clearTimeout(timer); }
+  }
+  // The pages of the directory. A page that fails leaves the others, and the list inside the app, as they are.
+  async function readDirectory() {
+    if (directoryState === "loading" || directoryState === "whole") return;
+    directoryState = "loading";
+    try {
+      const index = await readFile("diretorio/indice.json"), names = index?.schemaVersion === 1 && Array.isArray(index.pages) ? index.pages : null;
+      if (!names || names.length > 100 || !names.every((name) => /^pagina-\d{1,3}-[a-f0-9]{12}\.json$/.test(name))) throw new Error("no index");
+      const read = await Promise.all(names.map((name) => readFile("diretorio/" + name).catch(() => null)));
+      pages = read.filter((page, i) => page && buildPage(page, "")?.ok);
+      directoryState = pages.length === names.length ? "whole" : "partial";
+    } catch (_) { directoryState = "partial"; }
+    if (dialog.open) render();
+  }
+  function buildPage(content, saved, options = {}) {
+    const ready = built.get(content);
+    if (ready && ready.saved === saved) return ready.result;
+    const result = CatalogueLibraryModel.build(content, { catalogues: Catalogues, builtIns: BUILT_IN, installedCatalogues: Catalogues.registry(saved || null), ...options });
+    built.set(content, { saved, result });
+    return result;
+  }
   function snapshot() {
     // A corrupt registry cannot be treated as an empty list of installed albums.
-    const installedCatalogues = Catalogues.registry(localStorage.getItem(CATALOGUE_KEY));
-    const result = CatalogueLibraryModel.build(CATALOGUE_LIBRARY_CONTENT, { catalogues: Catalogues, builtIns: BUILT_IN, installedCatalogues, previousEntries });
-    if (!result.ok) throw new Error("directory unavailable");
-    previousEntries = result.entries;
-    return result.entries;
+    const saved = localStorage.getItem(CATALOGUE_KEY) || "";
+    const own = buildPage(CATALOGUE_LIBRARY_CONTENT, saved, { previousEntries });
+    if (!own.ok) throw new Error("directory unavailable");
+    previousEntries = own.entries;
+    return CatalogueLibraryModel.merge([own.entries, ...pages.map((page) => buildPage(page, saved).entries)]);
   }
   function problem() {
-    byId("library-list").replaceChildren(); byId("library-count").textContent = "";
+    byId("library-list").replaceChildren(); byId("library-count").textContent = ""; byId("library-more").hidden = true;
     tell(tx("Não foi possível verificar a biblioteca e os álbuns guardados. Nenhum álbum foi adicionado. Fecha esta janela e volta a tentar; conserva os dados atuais.", "The library and your saved albums could not be checked. No album was added. Close this window and try again; keep your current data."));
   }
   function button(text, callback, primary = false) {
@@ -87,33 +123,68 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
     returnFocus = false; dialog.close();
     openCollection(entry.action.collectionId);
   }
-  function reviewAlbum(id) {
+  async function reviewAlbum(id, pressed) {
     if (viewing()) return;
     const entry = currentEntry(id);
-    if (!entry || entry.action.kind !== "review_import" || !entry.definition) { render(); return; }
+    if (!entry || entry.action.kind !== "review_import") { render(); return; }
+    let definition = entry.definition;
+    if (entry.reference) {
+      const turn = ++asked;                                                 // closing the window or another tap makes this one old
+      problems.delete(id); pressed.disabled = true; pressed.textContent = tx("A abrir a lista…", "Opening the list…");
+      try { definition = CatalogueLibraryModel.matches(entry, await readFile(entry.reference.file), Catalogues).definition; } catch (_) { definition = null; }
+      if (turn !== asked || !dialog.open) return;
+      const now = currentEntry(id);                                         // another tab may have added it meanwhile
+      if (!now) return;
+      if (!definition) problems.set(id, true);
+      if (!definition || now.action.kind !== "review_import" || now.revision !== entry.revision) { render(); return; }
+    }
+    if (!definition) { render(); return; }
     // Opening this review does not write registry, selection, holdings or photos.
     showMyAlbums(); byId("catimport").open = true;
-    reviewCatalogueDefinition(entry.definition, { language });
+    reviewCatalogueDefinition(definition, { language });
     byId("catreview").scrollIntoView({ block: "nearest" });
     byId("catconfirm")?.focus({ preventScroll: true });
   }
+  // How many codes, in the same place on every card.
+  function size(entry, included) {
+    const { baseTotal: base, optionalTotal: optional } = entry.checklist;
+    if (included) return included.total + tx(" códigos", " codes");
+    if (entry.checklist.status === "ready") return base + optional + tx(" códigos", " codes") + (optional ? tx(" · " + optional + " opcionais", " · " + optional + " optional") : "");
+    return base === null ? tx("Número de códigos por confirmar", "Number of codes unconfirmed") : base + tx(" indicados pela editora", " stated by the publisher");
+  }
+  const kindOf = (entry) => entry.format === "stickers" ? tx("Cromos", "Stickers") : entry.format === "cards" ? tx("Cartas", "Cards") : "";
+  // Copies made with pictures show one on every card; the others show none, so that all cards look alike.
+  function cover(entry) {
+    const file = CATALOGUE_PICTURES.covers[entry.id], box = element("div", "library-cover");
+    const drawn = element("span", "library-cover-drawn", entry.publisher + " " + entry.season); drawn.setAttribute("aria-hidden", "true");
+    box.append(drawn);
+    if (file) {
+      const image = element("img"); image.alt = ""; image.loading = "lazy"; image.decoding = "async";
+      image.addEventListener("error", () => { image.hidden = true; drawn.hidden = false; });
+      drawn.hidden = true; image.src = "assets/capas/" + file; box.append(image);
+    }
+    return box;
+  }
   function card(entry) {
-    const text = CatalogueLibraryModel.labels(entry, language), kind = entry.action.kind;
+    const text = CatalogueLibraryModel.labels(entry, language), kind = entry.action.kind, level = CatalogueLibraryModel.readiness(entry);
     const included = kind === "open_builtin" ? BUILT_IN.find((album) => album.id === entry.action.collectionId) : null;
     const result = element("article", "library-card"); result.dataset.libraryEntry = entry.id;
-    const badges = element("div", "library-badges");
-    if (kind === "open_builtin") badges.append(element("span", "library-badge included", tx("Já incluído na app", "Already included in the app")));
-    else if (kind === "already_added") badges.append(element("span", "library-badge included", tx("Nos meus álbuns", "In my albums")));
-    badges.append(element("span", "library-badge", text.release));
-    const meta = element("dl", "library-meta");
-    for (const [label, value] of [[tx("Edição", "Edition"), text.edition], [tx("Mercado", "Market"), text.market], [tx("Lançamento", "Release date"), text.date], [tx("Lista de códigos", "Checklist"), text.checklist]]) {
+    const badges = element("div", "library-badges"), badge = (words, extra = "") => badges.append(element("span", "library-badge" + extra, words));
+    badge(text.readiness, level === "discovered" ? "" : " included");
+    if (kind === "open_builtin") badge(tx("Já incluído na app", "Already included in the app")); else if (kind === "already_added") badge(tx("Nos meus álbuns", "In my albums"));
+    if (CATALOGUE_PICTURES.albums?.[entry.builtInId || entry.reference?.id || entry.definition?.id]) badge(tx("Com fotografias", "With photographs"));
+    if (entry.release.status === "announced") badge(text.release);
+    const details = element("details", "library-details"), meta = element("dl", "library-meta");
+    details.open = openDetails.has(entry.id);
+    details.addEventListener("toggle", () => { if (details.open) openDetails.add(entry.id); else openDetails.delete(entry.id); });
+    for (const [label, value] of [[tx("Edição", "Edition"), text.edition], [tx("Mercado", "Market"), text.market], [tx("Lançamento", "Release date"), text.release + " · " + text.date], [tx("Lista de códigos", "Checklist"), included ? tx("Lista pronta", "Checklist ready") : text.checklist]]) {
       meta.append(element("dt", "", label), element("dd", "", value));
     }
-    const details = element("details", "library-details");
-    details.append(element("summary", "", tx("Ver detalhes e fontes", "View details and sources")));
-    const totals = tx("Base: ", "Base: ") + (entry.checklist.baseTotal === null ? tx("por confirmar", "unconfirmed") : entry.checklist.baseTotal) +
-      tx(" · Opcionais: ", " · Optional: ") + (entry.checklist.optionalTotal === null ? tx("por confirmar", "unconfirmed") : entry.checklist.optionalTotal);
-    details.append(element("p", "", totals), element("p", "", tx("Imagens: ", "Images: ") + text.images + (included ? tx(". As imagens que já tens neste álbum mantêm-se como estão.", ". Existing images in this album stay as they are.") : "")));
+    details.append(element("summary", "", tx("Ver detalhes e fontes", "View details and sources")), meta);
+    if (!included) {
+      const count = (n) => n === null ? tx("por confirmar", "unconfirmed") : n;
+      details.append(element("p", "", "Base: " + count(entry.checklist.baseTotal) + tx(" · Opcionais: ", " · Optional: ") + count(entry.checklist.optionalTotal)));
+    } else details.append(element("p", "", tx("As imagens que já tens neste álbum mantêm-se como estão.", "Existing images in this album stay as they are.")));
     if (entry.revision !== null) details.append(element("p", "", tx("Revisão do catálogo: ", "Catalogue revision: ") + entry.revision));
     details.append(element("p", "", tx("Fonte: ", "Source: ") + entry.source.label + tx(" · Consultada em ", " · Checked on ") + day(entry.source.checkedOn)));
     if (text.note) details.append(element("p", "", text.note));
@@ -121,16 +192,20 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
     if (entry.source.url) evidence.append(sourceLink(tx("Consultar fonte", "Visit source"), entry.source.url));
     if (entry.checklist.sourceURL && entry.checklist.sourceURL !== entry.source.url) evidence.append(sourceLink(tx("Fonte da lista de códigos", "Checklist source"), entry.checklist.sourceURL));
     if (evidence.children.length) details.append(evidence);
-    result.append(badges, element("h3", "", entry.title), element("p", "library-publisher", entry.publisher + " · " + entry.season), meta, details);
-    if (included) result.append(element("p", "library-next", included.total + tx(" códigos no álbum já incluído.", " codes in the included album.")));
-    const actions = element("div", "library-actions");
-    let action = null;
-    if (kind === "open_builtin" || kind === "already_added") action = button(tx("Abrir o álbum", "Open album"), () => openAlbum(entry.id), true);
-    else if (kind === "review_import") action = button(entry.action.importAction === "update" ? tx("Rever atualização", "Review update") : tx("Adicionar aos meus álbuns", "Add to my albums"), () => reviewAlbum(entry.id), true);
-    if (action) {
-      action.disabled = viewing(); action.dataset.libraryAction = kind; actions.append(action); result.append(actions);
-      if (kind === "review_import") result.append(element("p", "library-next", tx("Primeiro revês a edição e os códigos. Adicionas só depois de confirmar.", "Review the edition and codes first. It is added only after you confirm.")));
-    } else result.append(element("p", "library-next", text.reason || tx("À espera de um catálogo completo e confirmado.", "Waiting for a complete, checked catalogue.")));
+    if (CATALOGUE_PICTURES.covers) result.append(cover(entry));
+    result.append(badges, element("h3", "", entry.title), element("p", "library-publisher", [entry.publisher, entry.season === "por confirmar" ? tx("época por confirmar", "season unconfirmed") : entry.season, kindOf(entry)].filter(Boolean).join(" · ")), element("p", "library-size", size(entry, included)), details);
+    if (entry.action.reason === "import_conflict") result.append(element("p", "library-next", text.reason));
+    if (problems.has(entry.id)) {
+      const failed = element("p", "library-next library-problem", tx("Não consegui abrir a lista desta coleção. Nada foi alterado. Verifica a ligação e toca outra vez.", "This collection's list could not be opened. Nothing was changed. Check your connection and tap again."));
+      failed.setAttribute("role", "status"); result.append(failed);
+    }
+    const actions = element("div", "library-actions"), open = kind === "open_builtin" || kind === "already_added";
+    const action = open ? button(tx("Abrir o álbum", "Open album"), () => openAlbum(entry.id), true) :
+      kind === "review_import" ? button(entry.action.importAction === "update" ? tx("Rever atualização", "Review update") : tx("Adicionar aos meus álbuns", "Add to my albums"), () => reviewAlbum(entry.id, action), true) :
+      button(entry.action.reason === "import_conflict" ? tx("Precisa de revisão", "Needs review") : tx("À espera da lista completa", "Waiting for the full list"), () => {});
+    action.disabled = viewing() || kind === "unavailable";
+    if (kind !== "unavailable") action.dataset.libraryAction = kind;
+    actions.append(action); result.append(actions);
     return result;
   }
   function render() {
@@ -138,19 +213,26 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
     if (!dialog.open) return;
     try {
       const entries = snapshot(), visible = CatalogueLibraryModel.filter(entries, { query: byId("library-query").value, status: byId("library-status").value || "all" });
-      byId("library-list").replaceChildren(...visible.map(card));
+      byId("library-list").replaceChildren(...visible.slice(0, limit).map(card));
       if (!visible.length) byId("library-list").append(element("p", "library-empty", tx("Não há coleções nesta seleção. Experimenta outra pesquisa ou mostra todas.", "No collections match this selection. Try another search or show all collections.")));
+      byId("library-more").hidden = visible.length <= limit;
       byId("library-count").textContent = visible.length + (visible.length === 1 ? tx(" coleção nesta lista", " collection in this list") : tx(" coleções nesta lista", " collections in this list"));
-      byId("library-checked").textContent = tx("Lista atualizada em ", "List updated on ") + day(CATALOGUE_LIBRARY_CONTENT.updatedOn);
-      tell(viewing() ? tx("Estás a consultar um álbum partilhado. Volta ao teu álbum para escolher outra coleção.", "You are viewing a shared album. Return to your own album to choose another collection.") : "");
+      byId("library-checked").textContent = tx("Lista atualizada em ", "List updated on ") + day([CATALOGUE_LIBRARY_CONTENT, ...pages].map((page) => page.updatedOn).sort().at(-1));
+      tell(viewing() ? tx("Estás a consultar um álbum partilhado. Volta ao teu álbum para escolher outra coleção.", "You are viewing a shared album. Return to your own album to choose another collection.") :
+        directoryState === "partial" ? tx("Só consigo mostrar uma parte da biblioteca. Os teus álbuns estão iguais. Fecha e volta a abrir quando tiveres ligação.", "Only part of the library can be shown. Your albums are unchanged. Close and open it again once you are online.") : "");
     } catch (_) { problem(); }
+  }
+  function choose() { limit = SHOWN; render(); }
+  function more() {
+    const first = limit; limit += SHOWN; render();
+    byId("library-list").children[first]?.querySelector("summary")?.focus({ preventScroll: true });
   }
   function open(event) {
     opener = event.currentTarget; returnFocus = true;
     if (byId("cols").open) { clearCatalogueReview(); byId("cols").close(); }
     if (byId("community").open) byId("community").close();
     dialog.showModal(); document.body.classList.add("library-is-open"); dialog.scrollTop = 0;
-    render(); byId("library-close").focus({ preventScroll: true });
+    limit = SHOWN; problems.clear(); render(); readDirectory(); byId("library-close").focus({ preventScroll: true });
   }
   try {
     labels();
@@ -158,10 +240,11 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
     byId("library-from-cols").addEventListener("click", open);
     byId("library-close").addEventListener("click", () => dialog.close());
     byId("library-my-albums").addEventListener("click", showMyAlbums);
-    byId("library-query").addEventListener("input", render);
-    byId("library-status").addEventListener("change", render);
+    byId("library-query").addEventListener("input", choose);
+    byId("library-more").addEventListener("click", more);
+    byId("library-status").addEventListener("change", choose);
     dialog.addEventListener("close", () => {
-      document.body.classList.remove("library-is-open");
+      document.body.classList.remove("library-is-open"); asked++;
       if (returnFocus) (opener?.id === "library-from-cols" ? byId("colbtn") : opener)?.focus({ preventScroll: true });
       returnFocus = true;
     });

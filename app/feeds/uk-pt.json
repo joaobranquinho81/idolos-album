@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "feed_id": "collectibles-uk-pt",
- "revision": 2,
+ "revision": 3,
  "generated_at": "2027-01-01",
  "editorial_scope": [
   "GB",
@@ -11,78 +11,29 @@
  "collections": [
   {
    "id": "lib_paninififa365stickers2027",
-   "title": "FIFA 365 Official Sticker Collection 2027",
+   "title": "FIFA 365 2027",
    "publisher": "Panini",
    "markets": [
-    "GB"
+    "GB",
+    "PT"
    ],
    "release": {
     "precision": "unknown",
     "value": null
    },
    "source_url": "https://panini-clickdistribution.co.uk/products/fifa-365-2026-27-sticker-collection",
-   "checked_on": "2026-12-31",
+   "checked_on": "2027-01-01",
    "states": {
     "discovered": true,
     "publisher_confirmed": true,
     "release_announced": true,
     "released": true,
-    "checklist_complete": false,
+    "checklist_complete": true,
     "images_verified": false,
-    "importable": false
+    "importable": true
    },
-   "note": "À venda segundo a Panini; data exata não indicada. A editora refere 586 cromos, mas o catálogo guardado indica 496. Falta confirmar a edição e os códigos completos. A página oficial da lista não ficou acessível nesta verificação.",
-   "note_en": "Marketed by Panini; no exact release date stated. The publisher states 586 stickers, while the saved catalogue lists 496. The edition and complete printed codes still need checking. The official checklist page could not be read in this check."
-  },
-  {
-   "id": "lib_paninififa365adrenalyn2027",
-   "title": "FIFA 365 2026/27 Adrenalyn XL™ Trading Card Collection",
-   "publisher": "Panini",
-   "markets": [
-    "GB"
-   ],
-   "release": {
-    "precision": "unknown",
-    "value": null
-   },
-   "source_url": "https://panini-clickdistribution.co.uk/products/fifa-365-2026-27-adrenalyn-xl-trading-card-collection",
-   "checked_on": "2026-12-31",
-   "states": {
-    "discovered": true,
-    "publisher_confirmed": true,
-    "release_announced": true,
-    "released": true,
-    "checklist_complete": false,
-    "images_verified": false,
-    "importable": false
-   },
-   "note": "A Panini anuncia esta coleção de cartas como disponível. É diferente da coleção de cromos FIFA 365. Falta validar a lista completa, a edição e os extras; caixas e latas não são álbuns separados.",
-   "note_en": "Panini describes this trading-card collection as available. It is separate from the FIFA 365 sticker collection. The full checklist, edition and extras still need validation; boxes and tins are not separate albums."
-  },
-  {
-   "id": "lib_toppsreddevils202627",
-   "title": "Topps® The Red Devils Manchester United 2026/27",
-   "publisher": "Topps",
-   "markets": [
-    "GB"
-   ],
-   "release": {
-    "precision": "day",
-    "value": "2027-01-27"
-   },
-   "source_url": "https://uk.topps.com/products/topps-r-the-red-devils-manchester-united-2026-27",
-   "checked_on": "2026-12-31",
-   "states": {
-    "discovered": true,
-    "publisher_confirmed": true,
-    "release_announced": true,
-    "released": false,
-    "checklist_complete": false,
-    "images_verified": false,
-    "importable": false
-   },
-   "note": "Lançamento previsto para 27 de janeiro de 2027, sujeito a alteração. Confirmado no texto oficial indexado; a página direta não ficou acessível. A lista completa e a edição ainda não foram validadas.",
-   "note_en": "Scheduled for 27 January 2027, subject to change. Confirmed in indexed official text; the direct page could not be read. The full checklist and edition have not yet been validated."
+   "note": "Os 496 códigos da caderneta são iguais em quatro listas independentes; os 5 Momentum, em duas. A Panini UK refere 586 porque soma 90 cromos extra (B 1 a B 90) de outra edição, que ficam de fora até estarem confirmados.",
+   "note_en": "The 496 album codes are the same in four lists; the 5 Momentum stickers in two. Panini UK says 586 because it adds 90 extra stickers (B 1 to B 90) from another edition, left out until confirmed."
   },
   {
    "id": "lib_toppspremierleague202627",
@@ -96,18 +47,18 @@
     "value": null
    },
    "source_url": "https://uk.topps.com/pages/topps-premier-league-stickers",
-   "checked_on": "2026-12-31",
+   "checked_on": "2027-01-01",
    "states": {
     "discovered": true,
     "publisher_confirmed": true,
     "release_announced": true,
     "released": true,
-    "checklist_complete": false,
+    "checklist_complete": true,
     "images_verified": false,
-    "importable": false
+    "importable": true
    },
-   "note": "563 cromos. Duas listas de colecionadores têm os mesmos 563 códigos. Falta conferir com a caderneta e confirmar que a lista pode ser publicada. Sem fotografias autorizadas.",
-   "note_en": "563 stickers. Two collector lists have the same 563 codes. They still need checking against the album, and permission to publish the list. No authorised photos."
+   "note": "563 cromos, o número indicado pela Topps. Os códigos são iguais em duas listas.",
+   "note_en": "563 stickers, the number given by Topps. The codes are the same in two lists."
   },
   {
    "id": "lib_paniniefl202627",
@@ -133,6 +84,57 @@
    },
    "note": "A Panini indica 772 cromos na caderneta; a EFL fala em 789. As listas de colecionadores têm 772, mais 12 da revista Strike-It e 4 edições limitadas: 788. Falta explicar um. Na League Two, cada cromo duplo serve dois clubes e conta uma vez.",
    "note_en": "Panini gives 772 stickers for the album; the EFL says 789. Collector lists have 772, plus 12 from Strike-It magazine and 4 limited editions: 788. One is still unexplained. In League Two, each double sticker serves two clubs and counts once."
+  },
+  {
+   "id": "lib_paninififa365adrenalyn2027",
+   "title": "FIFA 365 2027 Adrenalyn XL",
+   "publisher": "Panini",
+   "markets": [
+    "GB",
+    "PT"
+   ],
+   "release": {
+    "precision": "unknown",
+    "value": null
+   },
+   "source_url": "https://panini-clickdistribution.co.uk/products/fifa-365-2026-27-adrenalyn-xl-trading-card-collection",
+   "checked_on": "2026-12-31",
+   "states": {
+    "discovered": true,
+    "publisher_confirmed": true,
+    "release_announced": true,
+    "released": true,
+    "checklist_complete": false,
+    "images_verified": false,
+    "importable": false
+   },
+   "note": "É diferente da coleção de cromos FIFA 365. As listas encontradas não têm os mesmos códigos (785 e 829). Caixas, latas e multipacks são a mesma coleção.",
+   "note_en": "This is separate from the FIFA 365 sticker collection. The lists found do not have the same codes (785 and 829). Boxes, tins and multipacks are the same collection."
+  },
+  {
+   "id": "lib_toppsreddevils202627",
+   "title": "The Red Devils: Manchester United 2026/27",
+   "publisher": "Topps",
+   "markets": [
+    "GB"
+   ],
+   "release": {
+    "precision": "day",
+    "value": "2027-01-27"
+   },
+   "source_url": "https://uk.topps.com/products/topps-r-the-red-devils-manchester-united-2026-27",
+   "checked_on": "2026-12-31",
+   "states": {
+    "discovered": true,
+    "publisher_confirmed": true,
+    "release_announced": true,
+    "released": false,
+    "checklist_complete": false,
+    "images_verified": false,
+    "importable": false
+   },
+   "note": "Lançamento previsto para 27 de janeiro de 2027, sujeito a alteração. Confirmado no texto oficial indexado; a página direta não ficou acessível. A lista completa e a edição ainda não foram validadas.",
+   "note_en": "Scheduled for 27 January 2027, subject to change. Confirmed in indexed official text; the direct page could not be read. The full checklist and edition have not yet been validated."
   }
  ],
  "events": [

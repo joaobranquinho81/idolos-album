@@ -31,10 +31,11 @@ function readyEntry(definition = readyDefinition()) {
 }
 const withReady = (definition = readyDefinition()) => ({ ...clone(directory), entries: [...clone(directory.entries), readyEntry(definition)] });
 
-function fixture({ data = directory, seed = {}, language = 'pt', noLocks = false, viewing = false } = {}) {
+// `files`: what this site answers for its own small files (none = no network). Anything else asked for is counted as outside.
+function fixture({ data = directory, seed = {}, language = 'pt', noLocks = false, viewing = false, files = {} } = {}) {
   const values = new Map(Object.entries({ [LANGUAGE]: language, ...seed }));
   const nodes = new Map(), documentHandlers = new Map(), windowHandlers = new Map(), writes = [];
-  let failure = null, readFailure = null, queue = Promise.resolve(), reloads = 0, requests = 0;
+  let failure = null, readFailure = null, queue = Promise.resolve(), reloads = 0; const asked = [], outside = [];
   const document = { activeElement: null };
   class Element {
     constructor(tag = 'div', id = '') {
@@ -72,7 +73,7 @@ function fixture({ data = directory, seed = {}, language = 'pt', noLocks = false
     close() { this.open = false; return this.fire('close'); }
   }
   const node = (id) => { if (!nodes.has(id)) nodes.set(id, new Element(['library', 'cols', 'community'].includes(id) ? 'dialog' : 'div', id)); return nodes.get(id); };
-  for (const value of ['all', 'available', 'announced', 'released', 'checklist_pending']) { const option = new Element('option'); option.value = value; node('library-status').append(option); }
+  for (const value of ['all', 'available', 'announced', 'released', 'checklist_pending', 'country_pt', 'country_gb']) { const option = new Element('option'); option.value = value; node('library-status').append(option); }
   node('library-status').value = 'all';
   Object.assign(document, {
     body: new Element('body'), getElementById: node, createElement: (tag) => new Element(tag),
@@ -96,7 +97,14 @@ function fixture({ data = directory, seed = {}, language = 'pt', noLocks = false
     addEventListener(name, fn) { const handlers = windowHandlers.get(name) || []; handlers.push(fn); windowHandlers.set(name, handlers); },
     location: { hash: '', reload() { reloads++; } },
     NodeFilter: { SHOW_ELEMENT: 1, SHOW_TEXT: 4, FILTER_REJECT: 2, FILTER_ACCEPT: 1 },
-    fetch() { requests++; throw new Error('The directory must not fetch or install external data.'); }
+    AbortController,
+    async fetch(address) {
+      if (!/^(?:diretorio|catalogos)\/[a-z0-9_-]+\.json$/.test(address)) { outside.push(address); throw new Error('The directory must not fetch or install external data.'); }
+      asked.push(address);
+      const file = typeof files[address] === 'function' ? await files[address]() : files[address];
+      if (file === undefined) throw new TypeError('offline');
+      return file instanceof Response ? file : new Response(JSON.stringify(file), { headers: { 'Content-Type': 'application/json' } });
+    }
   });
   context.window = context;
   const run = (code) => vm.runInContext(code, context);
@@ -108,7 +116,7 @@ function fixture({ data = directory, seed = {}, language = 'pt', noLocks = false
   return {
     run, node, values, writes, document, snapshot: () => Object.fromEntries(values),
     json: (expression) => JSON.parse(run('JSON.stringify(' + expression + ')')),
-    get reloads() { return reloads; }, get requests() { return requests; },
+    get reloads() { return reloads; }, outside, asked, settle: () => new Promise((resolve) => setImmediate(resolve)),
     open: () => node('library-open').click(),
     cards: () => node('library-list').children.filter((child) => child.dataset.libraryEntry),
     card: (id) => node('library-list').children.find((child) => child.dataset.libraryEntry === id),
@@ -132,32 +140,33 @@ const inventorySeed = () => ({
 
 test('opening, searching, filtering and selecting directory details never adds an album or writes storage', async () => {
   const f = fixture({ seed: inventorySeed() }), before = f.snapshot();
-  await f.open(); assert.equal(f.node('library').open, true); assert.equal(f.cards().length, 7);
+  await f.open(); assert.equal(f.node('library').open, true); assert.equal(f.cards().length, 12);
   for (const card of f.cards()) { card.querySelector('details').open = true; await card.querySelector('summary').click(); }
   await f.query('panini'); assert.ok(f.cards().length >= 2);
-  await f.query(''); await f.filter('available'); assert.equal(f.cards().length, 2);
+  await f.query(''); await f.filter('available'); assert.equal(f.cards().length, 9);
   await f.filter('announced'); assert.equal(f.cards().length, 1);
   await f.node('library-close').click();
-  assert.deepEqual(f.snapshot(), before); assert.deepEqual(f.writes, []); assert.equal(f.requests, 0);
+  assert.deepEqual(f.snapshot(), before); assert.deepEqual(f.writes, []); assert.deepEqual(f.outside, []);
   assert.equal(f.run('collections().length'), 2);
 });
 
-test('the five real release entries cannot be added before their exact checklists are ready', async () => {
+test('the three waiting releases cannot be added before their exact checklists are ready', async () => {
   const f = fixture({ language: 'en' }); await f.open();
   const pending = f.cards().filter((card) => !card.querySelector('[data-library-action]'));
-  assert.equal(pending.length, 5);
+  assert.equal(pending.length, 3);
   for (const card of pending) {
     assert.match(card.textContent, /Checklist pending/);
-    const known = /lib_(?:toppspremierleague|paniniefl)202627/.test(card.dataset.libraryEntry);   // the only two with a stated edition and market
+    const known = card.dataset.libraryEntry === 'lib_paniniefl202627';   // the only one with a stated edition and market
+    assert.match(card.textContent, /Discovered/); assert.equal(card.querySelectorAll('button').every((b) => b.disabled), true);
     assert.equal(/Edition unconfirmed/.test(card.textContent), !known); assert.equal(/Market unconfirmed/.test(card.textContent), !known);
     assert.ok(card.querySelectorAll('a').every((a) => a.href.startsWith('https:') && a.rel === 'noopener noreferrer'));
   }
   const panini = pending.filter((card) => card.textContent.includes('Panini'));
-  assert.equal(panini.length, 3);
+  assert.equal(panini.length, 2);
   for (const card of panini) assert.match(card.textContent, card.dataset.libraryEntry === 'lib_paniniefl202627' ? /18 Nov 2026/ : /Date unconfirmed/);
   const topps = pending.find((card) => card.textContent.includes('Topps'));
   assert.match(topps.textContent, /27 Jan 2027/);
-  assert.deepEqual(f.writes, []); assert.equal(f.requests, 0);
+  assert.deepEqual(f.writes, []); assert.deepEqual(f.outside, []);
 });
 
 test('built-ins show current counts and open through the existing collection chooser without an import', async () => {
@@ -196,7 +205,7 @@ test('Add opens the real review without writes; explicit confirmation adds one e
   assert.equal(f.reloads, 1); assert.equal(f.values.get(CHOICE), 'cat_libraryfixture');
   assert.deepEqual(JSON.parse(f.values.get(CATS)).map((c) => c.id), ['cat_libraryfixture']);
   for (const [key, value] of Object.entries(before)) assert.equal(f.values.get(key), value);
-  assert.equal(f.values.has('colecoes-gravacao-pendente-v1'), false); assert.equal(f.requests, 0);
+  assert.equal(f.values.has('colecoes-gravacao-pendente-v1'), false); assert.deepEqual(f.outside, []);
 });
 
 test('cancelling a directory review leaves the registry and active collection unchanged', async () => {
@@ -284,4 +293,75 @@ test('a cancelled slow file read cannot replace the directory definition under r
   assert.equal(f.run('catalogueReview.definition.id'), 'cat_libraryfixture');
   assert.match(f.node('catreview').innerHTML, /Invented collection/); assert.doesNotMatch(f.node('catreview').innerHTML, /Delayed file/);
   assert.deepEqual(f.writes, []);
+});
+
+// ---- Lists and directory pages beside the page ----
+function separateList(change = {}) {
+  const whole = readyEntry(), definition = { ...whole.catalogue, ...change }, file = 'catalogos/' + whole.catalogue.id + '.json';
+  return { file, definition, data: { ...clone(directory), entries: [...clone(directory.entries), { ...whole, catalogue: { file, id: whole.catalogue.id, revision: 1 } }] } };
+}
+const page = (ids, extra = {}) => ({ schemaVersion: 1, updatedOn: '2027-01-02', entries: ids.map((id) => ({ ...clone(readyEntry()), id, title: id, catalogue: null,
+  checklist: { status: 'pending', baseTotal: 192, optionalTotal: null, sourceURL: null }, format: 'stickers', countries: ['GB'], ...extra })) });
+const INDEX = 'diretorio/indice.json', P1 = 'pagina-1-0123456789ab.json', P2 = 'pagina-2-ba9876543210.json';
+const pages = (one, two) => ({ [INDEX]: { schemaVersion: 1, updatedOn: '2027-01-02', total: 3, pages: two ? [P1, P2] : [P1] }, ['diretorio/' + P1]: one, ...(two ? { ['diretorio/' + P2]: two } : {}) });
+
+test('Add reads the list only then, checks it against its entry and opens the same review and single confirmation', async () => {
+  const { file, definition, data } = separateList(), f = fixture({ data, language: 'en', seed: inventorySeed(), files: { [file]: definition } }), before = f.snapshot();
+  await f.open(); await f.settle(); assert.equal(f.asked.includes(file), false);
+  await readyButton(f).click();
+  assert.match(f.node('catreview').innerHTML, /Add album/); assert.deepEqual(f.snapshot(), before); assert.deepEqual(f.writes, []);
+  await f.confirm();
+  assert.deepEqual(JSON.parse(f.values.get(CATS)).map((c) => c.id), ['cat_libraryfixture']);
+  for (const [key, value] of Object.entries(before)) assert.equal(f.values.get(key), value);
+});
+test('a list that is missing, wrong, or a web page adds nothing, says so, and can be tried again', async () => {
+  for (const [label, answer] of [['offline', undefined], ['page', new Response('<!doctype html>', { headers: { 'Content-Type': 'text/html' } })], ['error', new Response('{}', { status: 503, headers: { 'Content-Type': 'application/json' } })],
+    ['another revision', separateList({ revision: 9 }).definition], ['another album', separateList({ id: 'cat_notthisone' }).definition], ['one code fewer', { ...readyDefinition(), cards: readyDefinition().cards.slice(1) }]]) {
+    const { file, definition, data } = separateList(), files = { [file]: answer }, f = fixture({ data, language: 'en', seed: inventorySeed(), files }), before = f.snapshot();
+    await f.open(); await readyButton(f).click();
+    assert.match(f.card('lib_ready_fixture').textContent, /could not be opened. Nothing was changed/, label);
+    assert.equal(f.run('catalogueReview'), null, label); assert.deepEqual(f.snapshot(), before, label); assert.equal(f.node('library').open, true, label);
+    files[file] = definition; await readyButton(f).click();
+    assert.equal(f.run('catalogueReview.definition.id'), 'cat_libraryfixture', label);
+  }
+});
+test('closing the library, or adding the album in another tab, while the list arrives leaves everything as it is', async () => {
+  for (const other of [false, true]) {
+    let arrive; const { file, definition, data } = separateList(), files = { [file]: () => new Promise((resolve) => { arrive = () => resolve(definition); }) };
+    const f = fixture({ data, language: 'en', seed: inventorySeed(), files }); await f.open();
+    const button = readyButton(f), pressed = button.click(); await f.settle();
+    assert.equal(button.disabled, true);                                                    // a second tap does nothing
+    if (other) f.values.set(CATS, JSON.stringify([definition])); else await f.node('library-close').click();
+    const before = f.snapshot(); arrive(); await pressed;
+    assert.equal(f.run('catalogueReview'), null); assert.deepEqual(f.snapshot(), before); assert.deepEqual(f.writes, []);
+    if (other) assert.equal(readyButton(f).textContent, 'Open album');
+  }
+});
+test('directory pages join the library once, 24 cards at a time, without repeating a collection', async () => {
+  const many = Array.from({ length: 40 }, (_, i) => 'lib_extra' + String(i).padStart(2, '0'));
+  const f = fixture({ language: 'en', files: pages(page(many), page(['lib_extra00', 'lib_last', 'lib_mundial2026'])) }); await f.open(); await f.settle(); await f.settle();
+  assert.match(f.node('library-count').textContent, /^53 collections/);                     // 12 + 40 + 1
+  assert.equal(f.cards().length, 24); assert.equal(f.node('library-more').hidden, false);
+  await f.node('library-more').click(); await f.node('library-more').click();
+  const shown = f.cards().map((c) => c.dataset.libraryEntry); assert.equal(shown.length, 53); assert.equal(new Set(shown).size, 53); assert.equal(f.node('library-more').hidden, true);
+  await f.query('extra07'); assert.equal(f.cards().length, 1); assert.match(f.cards()[0].textContent, /192 stated by the publisher/);
+  await f.query(''); assert.equal(f.cards().length, 24);
+  const count = f.asked.length; await f.node('library-close').click(); await f.open(); await f.settle();
+  assert.equal(f.asked.length, count); assert.deepEqual(f.writes, []);
+});
+test('a failing directory keeps what the app has, says it is only a part, and asks again next time', async () => {
+  const broken = page(['lib_bad']); broken.entries[0].source.url = 'http://example.org/not-https';
+  for (const files of [{}, { [INDEX]: { schemaVersion: 1, pages: ['../config.json'] } }, pages(page(['lib_extra00']), broken), pages(page(['lib_extra00']), () => undefined)]) {
+    const f = fixture({ language: 'en', files }); await f.open(); for (let i = 0; i < 4; i++) await f.settle();
+    assert.ok(f.cards().length >= 12); assert.equal(f.card('lib_bad'), undefined); assert.match(f.node('library-message').textContent, /Only part of the library/);
+    const asked = f.asked.length; await f.node('library-close').click(); await f.open(); assert.ok(f.asked.length > asked);
+    assert.deepEqual(f.writes, []);
+  }
+});
+test('every card has the same parts: readiness, name, number of codes, details and one button', async () => {
+  const f = fixture({ data: withReady(), language: 'en' }); await f.open();
+  const shape = (card) => card.children.map((c) => c.tagName + '.' + c.className).join(' ');
+  assert.equal(new Set(f.cards().map(shape)).size, 1);
+  for (const card of f.cards()) assert.match(card.textContent, /Ready to collect|Discovered/);
+  assert.match(f.card('lib_paninififa365stickers2027').textContent, /501 codes · 5 optional/); assert.match(f.card('lib_mundial2026').textContent, /980 codes/);
 });
