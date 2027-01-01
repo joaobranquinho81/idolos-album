@@ -27,7 +27,7 @@ async function openPage() {
     return;
   }
   // COL/SET were resolved before recovery. Rebuild them from the restored registry and choice.
-  if (collectionWriteRecovered) { location.reload(); return; }
+  if (collectionWriteRecovered) { reloadPage(); return; }
   dressPage();
   const kept = readJson(COL.store, {});
   if (kept && typeof kept === "object") state = { ...state, ...kept };

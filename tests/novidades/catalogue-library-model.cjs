@@ -42,7 +42,7 @@ test("the pure browser API and Node export agree without storage, DOM or network
   assert.equal(externalReads, 0);
 });
 
-test("the real curated file offers the two built-ins and seven complete lists; three releases keep waiting", () => {
+test("the real curated file offers the two built-ins and nine lists; only the release without a list keeps waiting", () => {
   const input = clone(seed), before = JSON.stringify(input), result = model.build(input, options());
   assert.equal(result.ok, true, result.errors.join("\n"));
   const kinds = (kind) => json(result.entries.filter((entry) => entry.action.kind === kind).map((entry) => entry.id));
@@ -50,8 +50,8 @@ test("the real curated file offers the two built-ins and seven complete lists; t
   assert.deepEqual(json(result.entries.slice(0, 2).map((entry) => entry.action.collectionId)), ["idolos", "mundial26"]);
   assert.deepEqual(kinds("open_builtin"), ["lib_idolos202627", "lib_mundial2026"]);
   assert.deepEqual(kinds("review_import"), ["lib_paninififa365stickers2027", "lib_paninifutebol202526", "lib_paniniidolos202526", "lib_paninififa365stickers2026",
-    "lib_toppspremierleague202627", "lib_paniniwsl202627", "lib_toppsweuro2025"]);
-  assert.deepEqual(kinds("unavailable"), ["lib_paniniefl202627", "lib_paninififa365adrenalyn2027", "lib_toppsreddevils202627"]);
+    "lib_toppspremierleague202627", "lib_paniniwsl202627", "lib_toppsweuro2025", "lib_paniniefl202627", "lib_paninififa365adrenalyn2027"]);
+  assert.deepEqual(kinds("unavailable"), ["lib_toppsreddevils202627"]);
   assert.equal(result.entries.filter((entry) => entry.definition).length, 0);          // the lists are separate files, read only when asked for
   for (const entry of result.entries.filter((e) => e.reference)) {
     const definition = JSON.parse(fs.readFileSync(path.join(ROOT, "src/dados", entry.reference.file), "utf8"));
@@ -257,7 +257,7 @@ test("unsafe links, executable metadata, accessors and reserved keys cannot beco
 
 test("PT/EN labels preserve editorial notes, exact edition names and honest readiness", () => {
   const unknown = accepted(metadata()), pt = model.labels(unknown, "pt"), en = model.labels(unknown, "en");
-  assert.deepEqual(Object.keys(pt).sort(), ["readiness", "release", "checklist", "images", "date", "edition", "market", "action", "reason", "note"].sort());
+  assert.deepEqual(Object.keys(pt).sort(), ["readiness", "release", "checklist", "images", "date", "edition", "market", "action", "reason", "note", "evidence", "waiting"].sort());
   assert.equal(pt.note, "Lista por validar."); assert.equal(en.note, "Checklist pending validation.");
   assert.equal(pt.edition, "Edição por confirmar"); assert.equal(en.market, "Market unconfirmed");
   const exact = accepted(ready()); assert.equal(model.labels(exact, "en").edition, exact.definition.edition);
@@ -265,13 +265,30 @@ test("PT/EN labels preserve editorial notes, exact edition names and honest read
   assert.match(model.labels(exact, "en").reason, /after you review and confirm/);
 });
 
+test("a main collection may be used while its extras wait, and the card says both", () => {
+  const entry = ready(); Object.assign(entry.checklist, { evidence: "two_lists", waiting: [{ name: "Edições limitadas", name_en: "Limited editions", total: 12 }, { name: "Autógrafos", name_en: "Autographs", total: null }] });
+  const one = accepted(entry); assert.equal(one.action.kind, "review_import"); assert.equal(model.readiness(one), "ready");
+  assert.match(model.labels(one, "pt").checklist, /^Coleção principal pronta/); assert.match(model.labels(one, "en").checklist, /^Main collection ready/);
+  assert.equal(model.labels(one, "pt").evidence, "Duas listas independentes com os mesmos códigos"); assert.equal(model.labels(one, "pt").waiting, "Edições limitadas (12), Autógrafos"); assert.equal(model.labels(one, "en").waiting, "Limited editions (12), Autographs");
+  const whole = ready(); Object.assign(whole.checklist, { evidence: "publisher", waiting: [] }); assert.equal(model.labels(accepted(whole), "pt").checklist, "Lista pronta"); assert.equal(model.labels(accepted(whole), "pt").waiting, "");
+  assert.equal(model.labels(accepted(ready()), "pt").evidence, "");
+  for (const bad of [{ evidence: "a friend" }, { waiting: "LE" }, { waiting: [{ name: "LE" }] }, { waiting: [{ name: "<b>LE</b>", name_en: "LE", total: 1 }] }, { waiting: [{ name: "LE", name_en: "LE", total: 0 }] }, { waiting: Array(13).fill({ name: "LE", name_en: "LE", total: 1 }) }]) {
+    const e = ready(); Object.assign(e.checklist, bad); rejected(e); }
+  const early = metadata(); early.checklist.evidence = "two_lists"; rejected(early);                        // a list that still waits cannot claim proof
+});
+test("extras that arrive later are an update with more codes: nothing the collector has is touched", () => {
+  const first = ready(), have = catalogues.validate(first.catalogue).value, next = clone(first); next.catalogue.revision = first.catalogue.revision + 1;
+  next.catalogue.sections.push({ id: "limitadas", name: "Edições limitadas", kind: "optional" }); next.catalogue.cards.push({ code: "LE-AB", section: "limitadas" }); next.checklist.optionalTotal += 1;
+  const one = accepted(next, { installedCatalogues: [have] }); assert.deepEqual([one.action.kind, one.action.importAction], ["review_import", "update"]);
+  const plan = catalogues.plan(next.catalogue, [have], []); assert.equal(plan.ok, true); assert.deepEqual(json(plan.diff.addedCodes), ["LE-AB"]);
+});
 test("filters are accent-insensitive, stable and nonmutating and do not create collection records", () => {
   const built = model.build(clone(seed), options()); assert.equal(built.ok, true);
   const entries = json(built.entries), before = JSON.stringify(entries);
   assert.equal(model.filter(entries, { query: "idolos" })[0].id, "lib_idolos202627");
-  assert.equal(model.filter(entries, { status: "available" }).length, 9);
+  assert.equal(model.filter(entries, { status: "available" }).length, 11);
   assert.deepEqual(json(model.filter(entries, { status: "checklist_pending" }).map((entry) => entry.id)),
-    ["lib_paniniefl202627", "lib_paninififa365adrenalyn2027", "lib_toppsreddevils202627"]);
+    ["lib_toppsreddevils202627"]);
   assert.equal(model.filter(entries, { status: "announced" }).length, 1);
   assert.equal(model.filter(entries, { status: "released" }).length, 9);
   assert.equal(model.filter(entries, { status: "images_ready" }).length, 0);

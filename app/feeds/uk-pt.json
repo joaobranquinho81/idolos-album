@@ -80,10 +80,10 @@
     "released": true,
     "checklist_complete": false,
     "images_verified": false,
-    "importable": false
+    "importable": true
    },
-   "note": "A Panini indica 772 cromos na caderneta; a EFL fala em 789. As listas de colecionadores têm 772, mais 12 da revista Strike-It e 4 edições limitadas: 788. Falta explicar um. Na League Two, cada cromo duplo serve dois clubes e conta uma vez.",
-   "note_en": "Panini gives 772 stickers for the album; the EFL says 789. Collector lists have 772, plus 12 from Strike-It magazine and 4 limited editions: 788. One is still unexplained. In League Two, each double sticker serves two clubs and counts once."
+   "note": "Os 772 códigos principais são iguais em duas listas. A EFL fala em 789 cromos; com as séries especiais as listas somam 788.",
+   "note_en": "The 772 main codes are the same in two lists. The EFL says 789 stickers; with the special series the lists add up to 788."
   },
   {
    "id": "lib_paninififa365adrenalyn2027",
@@ -106,10 +106,10 @@
     "released": true,
     "checklist_complete": false,
     "images_verified": false,
-    "importable": false
+    "importable": true
    },
-   "note": "É diferente da coleção de cromos FIFA 365. As listas encontradas não têm os mesmos códigos (785 e 829). Caixas, latas e multipacks são a mesma coleção.",
-   "note_en": "This is separate from the FIFA 365 sticker collection. The lists found do not have the same codes (785 and 829). Boxes, tins and multipacks are the same collection."
+   "note": "477 cartas principais com os mesmos códigos em três listas. Mais 349 opcionais, cada um confirmado por duas listas.",
+   "note_en": "477 main cards with the same codes in three lists. Another 349 optional ones, each confirmed by two lists."
   },
   {
    "id": "lib_toppsreddevils202627",

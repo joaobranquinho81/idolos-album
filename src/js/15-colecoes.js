@@ -81,7 +81,7 @@ async function openCollection(id) {
   if (id === COL.id) { $("cols").close(); return; }
   if (canSave && !(await settleTaps())) { $("cols").close(); say("Há alterações por guardar. Tenta outra vez."); return; }
   try { localStorage.setItem(CHOICE_KEY, id); } catch (e) { $("cols").close(); say("Este telemóvel não está a deixar guardar."); return; }
-  location.reload();
+  reloadPage();
 }
 $("colbtn").addEventListener("click", () => { clearCatalogueReview(); editCollection(""); drawCollections(); $("cols").showModal(); });
 $("colclose").addEventListener("click", () => $("cols").close());
@@ -106,6 +106,6 @@ $("colform").addEventListener("submit", (e) => {
   const next = old ? all.map((x) => x.id === id ? { ...x, title, total, word } : x) : [...all, { id, title, total, word }];
   if (!tryWrite(OWN_KEY, next)) return tell(L("Não ficou guardado. Tenta outra vez."));
   if (!old) { openCollection(id); return; }
-  if (id === COL.id) { settleTaps().then(() => location.reload()); return; }
+  if (id === COL.id) { settleTaps().then(() => reloadPage()); return; }
   editCollection(""); drawCollections();
 });

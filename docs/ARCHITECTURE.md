@@ -79,7 +79,7 @@ O GitHub Pages serve os ficheiros estáticos; não executa [`app/_worker.js`](..
 
 ## Serviço opcional de partilha familiar
 
-[`app/_worker.js`](../app/_worker.js) contém a implementação para Cloudflare Pages, usando uma base D1 ligada com o nome `DB`. O esquema está em [`servidor/esquema.sql`](../servidor/esquema.sql).
+[`app/_worker.js`](../app/_worker.js) contém a implementação para Cloudflare Pages, usando uma base D1 ligada com o nome `DB`. O esquema está em [`servidor/esquema.sql`](../servidor/esquema.sql). [`app/_routes.json`](../app/_routes.json) envia para esta função só os pedidos `/v1/*`; a página, as listas e as fotografias são servidas diretamente e não gastam o limite diário gratuito.
 
 Para uma instalação própria com esta funcionalidade, é necessário ter esse alojamento, criar e aplicar a tabela, ligar a base como `DB` e verificar as operações do serviço. **Só depois** se deve publicar a cópia feita com `python3 construir.py --partilha --para PASTA` e validar a criação, atualização, leitura e interrupção da partilha em dispositivos distintos.
 

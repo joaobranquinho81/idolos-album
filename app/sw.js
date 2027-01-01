@@ -10,7 +10,7 @@
 //    so a changed file arrives without having to remember to rename a cache; an HTML answer is never stored as a file.
 // GitHub Pages projects share an origin. Cache names and cleanup belong only to this app's scope.
 const CACHE_PREFIX = "idolos:" + new URL(self.registration.scope).pathname + ":";
-const CACHE = CACHE_PREFIX + "shell-20270101-v15";
+const CACHE = CACHE_PREFIX + "shell-20270101-v16";
 const FRONTS = CACHE_PREFIX + "fronts-20261230-v2";   // kept between shell releases
 const READER = CACHE_PREFIX + "reader-7";
 const WORLD_FRONTS = CACHE_PREFIX + "world-fronts-20261231-v1";
@@ -19,7 +19,7 @@ const CATALOGUE_FRONTS = CACHE_PREFIX + "catalogue-fronts-v1";   // photographs 
 const CATALOGUE_PATH = new URL("assets/catalogos/", self.registration.scope).pathname;
 const WORLD_BUNDLE_LIMIT = 4 * 1024 * 1024, WORLD_IMAGE_LIMIT = 262144;
 const CORE = ["catalogue-template.json", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "lib/LICENSES/jsQR-Apache-2.0.txt", "lib/jsQR.js", "lib/qrcode.js", "manifest.webmanifest", "reader/reader.js"];
-const LIBRARY = ["catalogos/cat_paninififa365s2026.json", "catalogos/cat_paninififa365s2027.json", "catalogos/cat_paninifutebol2526pt.json", "catalogos/cat_paniniidolos2526pt.json", "catalogos/cat_paniniwsl2627gb.json", "catalogos/cat_toppspl2627gb.json", "catalogos/cat_toppsweuro2025gb.json", "diretorio/indice.json", "diretorio/pagina-1-2e83eabb16a1.json", "diretorio/pagina-2-b12c8a6e6b22.json"];                        // filled in by construir.py
+const LIBRARY = ["catalogos/cat_paniniballers26.json", "catalogos/cat_paninibluey26.json", "catalogos/cat_paninidbdaima.json", "catalogos/cat_paninidoomsday.json", "catalogos/cat_paniniefl2627gb.json", "catalogos/cat_paninieflcards2526.json", "catalogos/cat_paninififa365a2026.json", "catalogos/cat_paninififa365a2027.json", "catalogos/cat_paninififa365s2026.json", "catalogos/cat_paninififa365s2027.json", "catalogos/cat_paninifutebol2324pt.json", "catalogos/cat_paninifutebol2425pt.json", "catalogos/cat_paninifutebol2526pt.json", "catalogos/cat_paninifwc26axl.json", "catalogos/cat_paninihawkins.json", "catalogos/cat_paninihkfuntogether.json", "catalogos/cat_paninihkphotoalbum.json", "catalogos/cat_paninihpalways.json", "catalogos/cat_paniniidolos2526pt.json", "catalogos/cat_paniniinsideout2.json", "catalogos/cat_paninilionesses25.json", "catalogos/cat_paninionepiece26.json", "catalogos/cat_paninipawsearch.json", "catalogos/cat_paninistitchangel26.json", "catalogos/cat_paninistitchgood.json", "catalogos/cat_paninistitchworlds.json", "catalogos/cat_paninitoystory5.json", "catalogos/cat_paniniwsl2425gb.json", "catalogos/cat_paniniwsl2526gb.json", "catalogos/cat_paniniwsl2627gb.json", "catalogos/cat_paninizootropolis2.json", "catalogos/cat_toppsma2526.json", "catalogos/cat_toppsma2627.json", "catalogos/cat_toppsmax2526.json", "catalogos/cat_toppspl2627gb.json", "catalogos/cat_toppsturbo26.json", "catalogos/cat_toppsweuro2025gb.json", "diretorio/indice.json", "diretorio/pagina-1-4a87a8bd1123.json", "diretorio/pagina-2-b12c8a6e6b22.json"];                        // filled in by construir.py
 const SLOW_MS = 2500;
 const type = (r) => ((r && r.headers.get("Content-Type")) || "").trim();
 const isHtml = (r) => /^text\/html/i.test(type(r));

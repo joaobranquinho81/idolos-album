@@ -97,7 +97,7 @@ $("follows").addEventListener("click", (e) => {
   if (d.unfollow) { saveFollows(follows().filter((f) => f.id !== d.unfollow)); renderFollows(); say("Deixaste de seguir essa coleção."); return; }
   if (d.follow) location.hash = "ver=" + d.follow + ((follows().find((f) => f.id === d.follow) || {}).tail || "");
 });
-addEventListener("hashchange", () => location.reload());
+addEventListener("hashchange", () => reloadPage());
 async function pullView() {
   if (!VIEW) return;
   try {
@@ -135,5 +135,5 @@ function startViewer(id) {
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pullView(); });
 }
 $("viewname").addEventListener("input", () => { const v = $("viewname").value.trim() || L("Coleção partilhada"); $("who").textContent = v; saveFollows(follows().map((f) => f.id === VIEW.id ? { ...f, label: v } : f)); });
-$("viewback").addEventListener("click", () => { history.replaceState(null, "", location.pathname); location.reload(); });
+$("viewback").addEventListener("click", () => { history.replaceState(null, "", location.pathname); reloadPage(); });
 $("viewcopy").addEventListener("click", () => copyText(copyLine(held), $("viewcopied")));

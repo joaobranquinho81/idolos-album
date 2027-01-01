@@ -33,17 +33,17 @@ test("two different answers for the same record in one reading are a conflict, a
   assert.deepEqual(r.conflicts, ["loja_teste:1"]); assert.equal(r.ledger.rows["loja_teste:1"], undefined);
 });
 test("one notice for each real step of a collection; price, text, dates or country order give none", async () => {
-  const { notices } = await load(), now = clone(entries), e = now.find((x) => x.id === "lib_paniniefl202627");
+  const { notices } = await load(), now = clone(entries), e = now.find((x) => x.id === "lib_paninistitch2024");
   e.note += " Texto novo."; e.updatedOn = day; now.reverse(); assert.deepEqual(notices(saved, now, day).fresh, []);
-  e.checklist.status = "ready"; e.catalogue = { file: "catalogos/cat_paniniefl2627gb.json", id: "cat_paniniefl2627gb", revision: 1 };
-  const first = notices(saved, now, day); assert.deepEqual(first.fresh, ["lib_paniniefl202627|ready"]);
+  e.checklist.status = "ready"; e.catalogue = { file: "catalogos/cat_inventada26.json", id: "cat_inventada26", revision: 1 };
+  const first = notices(saved, now, day); assert.deepEqual(first.fresh, ["lib_paninistitch2024|ready"]);
   assert.deepEqual(notices(first.ledger, now, "2027-02-01").fresh, []);
   e.catalogue.revision = 2; assert.deepEqual(notices(first.ledger, now, day).fresh, []);         // a correction is not a release
 });
 test("the saved ledger is complete: every row decided, every approved row points at a collection of the library, each collection has a source", () => {
   const rows = Object.entries(saved.rows), ids = new Set(entries.map((e) => e.id)), count = {};
   for (const [key, row] of rows) { count[row.decision] = (count[row.decision] || 0) + 1; assert.match(key, /^[a-z][a-z0-9_]+:\S/); assert.match(row.seen, /^[0-9a-f]{12}$/); assert.equal(!!row.id, row.decision === "approved", key); if (row.id) assert.ok(ids.has(row.id), key + " " + row.id); assert.ok(saved.reasons[row.why], key); }
-  assert.deepEqual(count, { out_of_scope: 1253, approved: 158, held: 64 }); assert.equal(rows.length, 1475);
+  assert.deepEqual(count, { out_of_scope: 1253, approved: 160, held: 62 }); assert.equal(rows.length, 1475);
   const sourced = new Set(rows.map(([, r]) => r.id)); assert.deepEqual([...ids].filter((id) => !sourced.has(id)), []);
   assert.ok(!/https?:|"title"/.test(JSON.stringify(saved.rows)));
 });

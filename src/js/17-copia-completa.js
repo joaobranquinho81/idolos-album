@@ -220,7 +220,7 @@ $("fullout").addEventListener("click", async (e) => {
     if (result?.failed) { fullError(collectionWriteMessage(NO_ROOM)); return; }
     if (!result?.applied) return;
     tryWrite(NOTICE_KEY, restoring ? L("Cópia completa reposta.") : L("Reposição desfeita: as coleções estão como antes."));
-    location.reload();                                      // pending taps were settled before the transaction
+    reloadPage();                                      // pending taps were settled before the transaction
   } finally { fullBusy = false; }
 });
 // After the page opens again: what happened, and the way back.

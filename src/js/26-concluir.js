@@ -31,7 +31,7 @@
     }
     return COL.own
       ? tx("Coleção numerada criada por ti.", "Your custom numbered collection.")
-      : tx("A edição desta coleção não foi verificada de forma independente nesta vista. Confirma-a na tua caderneta antes de trocar.", "This collection's edition has not been independently verified in this view. Check your album before swapping.");
+      : tx("Antes de trocar, vê se a outra pessoa tem a mesma caderneta.", "Before swapping, check that the other person has the same album.");
   }
   function labels() {
     language = readLanguage(); dialog.lang = language; launch.lang = language;

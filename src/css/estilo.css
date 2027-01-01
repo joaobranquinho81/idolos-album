@@ -26,6 +26,8 @@ header p { margin: 6px 0 0; color: #cfe3da }
 #live:empty { display: none }
 #live { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom,0px)); transform: translateX(-50%); z-index: 8; max-width: min(92vw,520px); margin: 0; padding: 9px 16px; border-radius: 20px; background: #121714; color: #fff!important; font: 600 15px Barlow,sans-serif; box-shadow: 0 4px 14px rgba(0,0,0,.3); text-align: center; pointer-events: none }
 #sections>.sechead:first-child { margin-top: 0 }
+#sections:empty { min-height: 100vh }                                   /* until the cards are drawn, nothing below them shows and then jumps */
+.subline:empty::before { content: "\00a0" }
 footer.foot { padding-block: 14px 90px!important }
 footer.foot p { margin: 2px 0; font-size: 12px; line-height: 1.35 }
 #privacy:empty { display: none }
@@ -188,7 +190,7 @@ details.fold>summary::after { width: 8px; height: 8px; border-width: 2px }
 .btn.gold { background: var(--gold); border-color: var(--gold); color: #1b1400 }
 .copy select,.copy button.alt,.row button.alt,.btn.alt { background: var(--bg); color: var(--ink) }
 button:disabled { opacity: .45; cursor: default }
-a.wa { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--ok); color: #fff; font: 600 16px Barlow,sans-serif; text-decoration: none }
+a.wa { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; background: #187341; color: #fff; font: 600 16px Barlow,sans-serif; text-decoration: none }
 a.wa:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
 input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0 }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 22px; overflow: hidden }

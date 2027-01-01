@@ -35,8 +35,8 @@
    },
    "builtInId": null,
    "catalogue": null,
-   "note": "A editora indica 168 cromos. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 168 stickers. A second complete list of printed codes is still needed."
+   "note": "A editora indica 168 cromos. Falta uma lista completa com os códigos impressos.",
+   "note_en": "The publisher states 168 stickers. A complete list of printed codes is still needed."
   },
   {
    "id": "lib_paninibluey2026",
@@ -44,7 +44,7 @@
    "publisher": "Panini",
    "season": "2026",
    "format": "stickers",
-   "edition": null,
+   "edition": "Official Sticker Collection",
    "market": "PT / UK",
    "countries": [
     "GB",
@@ -61,19 +61,25 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
+    "status": "ready",
     "baseTotal": 192,
-    "optionalTotal": null,
-    "sourceURL": null
+    "optionalTotal": 0,
+    "sourceURL": "https://panini-clickdistribution.co.uk/products/bluey-3-sticker-collection",
+    "evidence": "two_lists",
+    "waiting": []
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "A editora indica 192 cromos. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 192 stickers. A second complete list of printed codes is still needed."
+   "catalogue": {
+    "file": "catalogos/cat_paninibluey26.json",
+    "id": "cat_paninibluey26",
+    "revision": 1
+   },
+   "note": "192 cromos principais com os mesmos códigos em duas listas, o número indicado pela editora.",
+   "note_en": "192 main stickers with the same codes in two lists, the number stated by the publisher."
   },
   {
    "id": "lib_paninidarkpals2026",
@@ -108,8 +114,8 @@
    },
    "builtInId": null,
    "catalogue": null,
-   "note": "A editora indica 140 cartas. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 140 cards. A second complete list of printed codes is still needed."
+   "note": "A editora indica 140 cartas. Falta uma lista completa com os códigos impressos.",
+   "note_en": "The publisher states 140 cards. A complete list of printed codes is still needed."
   },
   {
    "id": "lib_paninidragonballdaima2026",
@@ -117,7 +123,7 @@
    "publisher": "Panini",
    "season": "2026",
    "format": "cards",
-   "edition": null,
+   "edition": "Official Trading Cards",
    "market": "Portugal",
    "countries": [
     "PT"
@@ -133,19 +139,36 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
-    "baseTotal": null,
-    "optionalTotal": null,
-    "sourceURL": null
+    "status": "ready",
+    "baseTotal": 207,
+    "optionalTotal": 7,
+    "sourceURL": "https://www.paniniportugal.com/shp_prt_pt/cromos-e-cards/cromos-cards-em-falta.html",
+    "evidence": "two_lists",
+    "waiting": [
+     {
+      "name": "Edições limitadas",
+      "name_en": "Limited editions",
+      "total": null
+     },
+     {
+      "name": "Versões especiais",
+      "name_en": "Special versions",
+      "total": null
+     }
+    ]
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "Falta uma lista completa com os códigos impressos.",
-   "note_en": "A complete list of printed codes is still needed."
+   "catalogue": {
+    "file": "catalogos/cat_paninidbdaima.json",
+    "id": "cat_paninidbdaima",
+    "revision": 1
+   },
+   "note": "207 cartas principais com os mesmos códigos em três listas. Mais 7 opcionais, cada um confirmado por duas listas.",
+   "note_en": "207 main cards with the same codes in three lists. Another 7 optional ones, each confirmed by two lists."
   },
   {
    "id": "lib_paniniengland2026",
@@ -189,7 +212,7 @@
    "publisher": "Panini",
    "season": "2026",
    "format": "cards",
-   "edition": null,
+   "edition": "Adrenalyn XL",
    "market": "PT / UK",
    "countries": [
     "GB",
@@ -206,19 +229,36 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
+    "status": "ready",
     "baseTotal": 630,
-    "optionalTotal": null,
-    "sourceURL": null
+    "optionalTotal": 314,
+    "sourceURL": "https://panini-clickdistribution.co.uk/products/fifa-world-cup-2026-adrenalyn-xl",
+    "evidence": "two_lists",
+    "waiting": [
+     {
+      "name": "Dream Ball Legends com autógrafo",
+      "name_en": "Autographed Dream Ball Legends",
+      "total": 24
+     },
+     {
+      "name": "XXL Hologram",
+      "name_en": "XXL Hologram",
+      "total": 3
+     }
+    ]
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "Duas listas portuguesas não têm os mesmos códigos (929 e 913) e a editora indica 630 cartas de base. Fica em espera até se perceber a diferença.",
-   "note_en": "Two Portuguese lists do not have the same codes (929 and 913) and the publisher states 630 base cards. On hold until the difference is understood."
+   "catalogue": {
+    "file": "catalogos/cat_paninifwc26axl.json",
+    "id": "cat_paninifwc26axl",
+    "revision": 1
+   },
+   "note": "As 630 cartas principais têm os mesmos códigos em cinco listas, e a Panini UK indica 630. À parte ficam a Upgrade Edition (48), o Final Teams Set (80 e 2 limitadas), as Dream Ball Legends e as limitadas confirmadas por duas listas. A edição nórdica (631 a 648) vende-se na Escandinávia e não entra nesta lista.",
+   "note_en": "The 630 main cards have the same codes in five lists, and Panini UK states 630. Kept apart: the Upgrade Edition (48), the Final Teams Set (80 and 2 limited), the Dream Ball Legends and the limited editions confirmed by two lists. The Nordic edition (631 to 648) is sold in Scandinavia and is not part of this list."
   },
   {
    "id": "lib_toppsturboattax2026",
@@ -226,7 +266,7 @@
    "publisher": "Topps",
    "season": "2026",
    "format": "cards",
-   "edition": null,
+   "edition": "Official Trading Cards",
    "market": "UK",
    "countries": [
     "GB"
@@ -242,19 +282,25 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
-    "baseTotal": null,
-    "optionalTotal": null,
-    "sourceURL": null
+    "status": "ready",
+    "baseTotal": 353,
+    "optionalTotal": 70,
+    "sourceURL": "https://uk.topps.com/products/topps-formula-1%C2%AE-2026-turbo-attax-full-box",
+    "evidence": "two_lists",
+    "waiting": []
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "Falta uma lista completa com os códigos impressos.",
-   "note_en": "A complete list of printed codes is still needed."
+   "catalogue": {
+    "file": "catalogos/cat_toppsturbo26.json",
+    "id": "cat_toppsturbo26",
+    "revision": 1
+   },
+   "note": "353 cartas principais com os mesmos códigos em duas listas. Mais 70 opcionais, cada um confirmado por duas listas.",
+   "note_en": "353 main cards with the same codes in two lists. Another 70 optional ones, each confirmed by two lists."
   },
   {
    "id": "lib_paniniharrypotteralways2026",
@@ -262,7 +308,7 @@
    "publisher": "Panini",
    "season": "2026",
    "format": "cards",
-   "edition": null,
+   "edition": "Official Trading Cards",
    "market": "PT / UK",
    "countries": [
     "GB",
@@ -279,55 +325,36 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
-    "baseTotal": null,
-    "optionalTotal": null,
-    "sourceURL": null
+    "status": "ready",
+    "baseTotal": 210,
+    "optionalTotal": 46,
+    "sourceURL": "https://panini-clickdistribution.co.uk/products/harry-potter-always-trading-card-collection",
+    "evidence": "two_lists",
+    "waiting": [
+     {
+      "name": "Versões F",
+      "name_en": "F versions",
+      "total": 49
+     },
+     {
+      "name": "Edições limitadas",
+      "name_en": "Limited editions",
+      "total": 4
+     }
+    ]
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "As listas portuguesas não coincidem: uma tem 285 cartas, a outra 240, e escrevem os códigos de forma diferente. Falta confirmar os códigos impressos.",
-   "note_en": "The Portuguese lists disagree: one has 285 cards, the other 240, and they write the codes differently. The printed codes still need checking."
-  },
-  {
-   "id": "lib_paninihellokittyfriendstc2026",
-   "title": "Hello Kitty & Friends Trading Cards",
-   "publisher": "Panini",
-   "season": "2026",
-   "format": "cards",
-   "edition": null,
-   "market": "Portugal",
-   "countries": [
-    "PT"
-   ],
-   "release": {
-    "status": "released",
-    "precision": "unknown",
-    "value": null
+   "catalogue": {
+    "file": "catalogos/cat_paninihpalways.json",
+    "id": "cat_paninihpalways",
+    "revision": 1
    },
-   "source": {
-    "label": "Panini Portugal",
-    "url": "https://www.paniniportugal.com/shp_prt_pt/cromos-e-cards/infantil/hello-kitty/faltas-cromos-e-cards.html",
-    "checkedOn": "2027-01-01"
-   },
-   "checklist": {
-    "status": "pending",
-    "baseTotal": null,
-    "optionalTotal": null,
-    "sourceURL": null
-   },
-   "images": {
-    "status": "not_ready",
-    "sourceURL": null
-   },
-   "builtInId": null,
-   "catalogue": null,
-   "note": "Falta uma lista completa com os códigos impressos.",
-   "note_en": "A complete list of printed codes is still needed."
+   "note": "210 cartas principais com os mesmos códigos em quatro listas. Mais 46 opcionais, cada um confirmado por duas listas.",
+   "note_en": "210 main cards with the same codes in four lists. Another 46 optional ones, each confirmed by two lists."
   },
   {
    "id": "lib_paninihellokittyfriends2026",
@@ -335,7 +362,7 @@
    "publisher": "Panini",
    "season": "2026",
    "format": "stickers",
-   "edition": null,
+   "edition": "Official Sticker Collection",
    "market": "UK",
    "countries": [
     "GB"
@@ -351,19 +378,25 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
+    "status": "ready",
     "baseTotal": 216,
-    "optionalTotal": null,
-    "sourceURL": null
+    "optionalTotal": 0,
+    "sourceURL": "https://panini-clickdistribution.co.uk/products/hello-kitty-friends-photo-album-sticker-collection",
+    "evidence": "list_and_total",
+    "waiting": []
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "A editora indica 216 cromos. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 216 stickers. A second complete list of printed codes is still needed."
+   "catalogue": {
+    "file": "catalogos/cat_paninihkphotoalbum.json",
+    "id": "cat_paninihkphotoalbum",
+    "revision": 1
+   },
+   "note": "216 cromos numa lista completa, o número indicado pela editora.",
+   "note_en": "216 stickers in one complete list, the number stated by the publisher."
   },
   {
    "id": "lib_paninibrainrotcosmic2026",
@@ -398,8 +431,8 @@
    },
    "builtInId": null,
    "catalogue": null,
-   "note": "A editora indica 150 cartas. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 150 cards. A second complete list of printed codes is still needed."
+   "note": "A editora indica 150 cartas. Falta uma lista completa com os códigos impressos.",
+   "note_en": "The publisher states 150 cards. A complete list of printed codes is still needed."
   },
   {
    "id": "lib_paninikpopdemonhunters2026",
@@ -434,8 +467,8 @@
    },
    "builtInId": null,
    "catalogue": null,
-   "note": "A editora indica 18 cromos. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 18 stickers. A second complete list of printed codes is still needed."
+   "note": "A editora indica 18 cromos. Falta uma lista completa com os códigos impressos.",
+   "note_en": "The publisher states 18 stickers. A complete list of printed codes is still needed."
   },
   {
    "id": "lib_paniniavengersdoomsday2026",
@@ -443,7 +476,7 @@
    "publisher": "Panini",
    "season": "2026",
    "format": "stickers",
-   "edition": null,
+   "edition": "Official Sticker Collection",
    "market": "UK",
    "countries": [
     "GB"
@@ -459,19 +492,31 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
+    "status": "ready",
     "baseTotal": 192,
-    "optionalTotal": null,
-    "sourceURL": null
+    "optionalTotal": 50,
+    "sourceURL": "https://panini-clickdistribution.co.uk/products/marvel-avengers-doomsday-sticker-collection",
+    "evidence": "list_and_total",
+    "waiting": [
+     {
+      "name": "Postais de edição limitada",
+      "name_en": "Limited edition postcards",
+      "total": null
+     }
+    ]
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "A editora indica 192 cromos. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 192 stickers. A second complete list of printed codes is still needed."
+   "catalogue": {
+    "file": "catalogos/cat_paninidoomsday.json",
+    "id": "cat_paninidoomsday",
+    "revision": 1
+   },
+   "note": "192 cromos numa lista completa, o número indicado pela editora. Mais 50 cartas, também indicadas pela Panini UK.",
+   "note_en": "192 stickers in one complete list, the number stated by the publisher. Another 50 cards, also stated by Panini UK."
   },
   {
    "id": "lib_toppsmatchattax202627",
@@ -479,7 +524,7 @@
    "publisher": "Topps",
    "season": "2026/27",
    "format": "cards",
-   "edition": null,
+   "edition": "Official Trading Cards",
    "market": "UK",
    "countries": [
     "GB"
@@ -495,19 +540,31 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
-    "baseTotal": null,
-    "optionalTotal": null,
-    "sourceURL": null
+    "status": "ready",
+    "baseTotal": 491,
+    "optionalTotal": 67,
+    "sourceURL": "https://uk.topps.com/pages/match-attax",
+    "evidence": "two_lists",
+    "waiting": [
+     {
+      "name": "Carta de tática",
+      "name_en": "Tactic card",
+      "total": 1
+     }
+    ]
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "Falta uma lista completa com os códigos impressos.",
-   "note_en": "A complete list of printed codes is still needed."
+   "catalogue": {
+    "file": "catalogos/cat_toppsma2627.json",
+    "id": "cat_toppsma2627",
+    "revision": 1
+   },
+   "note": "491 cartas principais com os mesmos códigos em duas listas. Mais 67 opcionais, cada um confirmado por duas listas.",
+   "note_en": "491 main cards with the same codes in two lists. Another 67 optional ones, each confirmed by two lists."
   },
   {
    "id": "lib_paniniminecraftstay2026",
@@ -542,8 +599,8 @@
    },
    "builtInId": null,
    "catalogue": null,
-   "note": "A editora indica 240 cromos. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 240 stickers. A second complete list of printed codes is still needed."
+   "note": "A editora indica 240 cromos. Falta uma lista completa com os códigos impressos.",
+   "note_en": "The publisher states 240 stickers. A complete list of printed codes is still needed."
   },
   {
    "id": "lib_paninionepiecepirates2026",
@@ -551,7 +608,7 @@
    "publisher": "Panini",
    "season": "2026",
    "format": "cards",
-   "edition": null,
+   "edition": "Official Trading Cards",
    "market": "UK",
    "countries": [
     "GB"
@@ -567,19 +624,36 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
+    "status": "ready",
     "baseTotal": 250,
-    "optionalTotal": null,
-    "sourceURL": null
+    "optionalTotal": 0,
+    "sourceURL": "https://panini-clickdistribution.co.uk/products/one-piece-trading-card-collection",
+    "evidence": "list_and_total",
+    "waiting": [
+     {
+      "name": "Cartas douradas G",
+      "name_en": "Gold G cards",
+      "total": 25
+     },
+     {
+      "name": "Cartas pretas B",
+      "name_en": "Black B cards",
+      "total": 5
+     }
+    ]
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "A editora indica 250 cartas. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 250 cards. A second complete list of printed codes is still needed."
+   "catalogue": {
+    "file": "catalogos/cat_paninionepiece26.json",
+    "id": "cat_paninionepiece26",
+    "revision": 1
+   },
+   "note": "250 cartas numa lista completa, o número indicado pela editora.",
+   "note_en": "250 cards in one complete list, the number stated by the publisher."
   },
   {
    "id": "lib_paniniballers2026",
@@ -587,7 +661,7 @@
    "publisher": "Panini",
    "season": "2026",
    "format": "cards",
-   "edition": null,
+   "edition": "Official Trading Cards",
    "market": "UK",
    "countries": [
     "GB"
@@ -603,19 +677,31 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
+    "status": "ready",
     "baseTotal": 158,
-    "optionalTotal": null,
-    "sourceURL": null
+    "optionalTotal": 0,
+    "sourceURL": "https://panini-clickdistribution.co.uk/products/panini-ballers-2025-trading-card-collection",
+    "evidence": "list_and_total",
+    "waiting": [
+     {
+      "name": "Edições limitadas",
+      "name_en": "Limited editions",
+      "total": 15
+     }
+    ]
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "A editora indica 158 cartas. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 158 cards. A second complete list of printed codes is still needed."
+   "catalogue": {
+    "file": "catalogos/cat_paniniballers26.json",
+    "id": "cat_paniniballers26",
+    "revision": 1
+   },
+   "note": "158 cartas, o número indicado pela Panini UK. Cada carta tem dois lados, A e B, com o mesmo número.",
+   "note_en": "158 cards, the number stated by Panini UK. Each card has two sides, A and B, with the same number."
   },
   {
    "id": "lib_paninipawpatrol2026",
@@ -623,7 +709,7 @@
    "publisher": "Panini",
    "season": "2026",
    "format": "stickers",
-   "edition": null,
+   "edition": "Official Sticker Collection",
    "market": "UK",
    "countries": [
     "GB"
@@ -639,19 +725,25 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
+    "status": "ready",
     "baseTotal": 184,
-    "optionalTotal": null,
-    "sourceURL": null
+    "optionalTotal": 0,
+    "sourceURL": "https://panini-clickdistribution.co.uk/products/paw-patrol-search-rescue-sticker-collection",
+    "evidence": "list_and_total",
+    "waiting": []
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "A editora indica 184 cromos. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 184 stickers. A second complete list of printed codes is still needed."
+   "catalogue": {
+    "file": "catalogos/cat_paninipawsearch.json",
+    "id": "cat_paninipawsearch",
+    "revision": 1
+   },
+   "note": "184 cromos numa lista completa, o número indicado pela editora.",
+   "note_en": "184 stickers in one complete list, the number stated by the publisher."
   },
   {
    "id": "lib_paninipdctopflight2027",
@@ -686,8 +778,8 @@
    },
    "builtInId": null,
    "catalogue": null,
-   "note": "Falta uma lista completa com os códigos impressos.",
-   "note_en": "A complete list of printed codes is still needed."
+   "note": "Só há uma lista (390 cromos) e a editora não indica o total. Falta uma segunda.",
+   "note_en": "There is only one list (390 stickers) and the publisher gives no total. A second one is needed."
   },
   {
    "id": "lib_paninipdcworldchamps2026",
@@ -758,8 +850,8 @@
    },
    "builtInId": null,
    "catalogue": null,
-   "note": "A editora indica 192 cromos. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 192 stickers. A second complete list of printed codes is still needed."
+   "note": "A editora indica 192 cromos. Falta uma lista completa com os códigos impressos.",
+   "note_en": "The publisher states 192 stickers. A complete list of printed codes is still needed."
   },
   {
    "id": "lib_paninisquishmallows2026",
@@ -794,8 +886,8 @@
    },
    "builtInId": null,
    "catalogue": null,
-   "note": "A editora indica 176 cromos. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 176 stickers. A second complete list of printed codes is still needed."
+   "note": "A editora indica 176 cromos. Falta uma lista completa com os códigos impressos.",
+   "note_en": "The publisher states 176 stickers. A complete list of printed codes is still needed."
   },
   {
    "id": "lib_paninistitchangel2026",
@@ -803,7 +895,7 @@
    "publisher": "Panini",
    "season": "2026",
    "format": "stickers",
-   "edition": null,
+   "edition": "Official Sticker Collection",
    "market": "PT / UK",
    "countries": [
     "GB",
@@ -820,19 +912,25 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
+    "status": "ready",
     "baseTotal": 192,
-    "optionalTotal": null,
-    "sourceURL": null
+    "optionalTotal": 0,
+    "sourceURL": "https://panini-clickdistribution.co.uk/products/stitch-2026-sticker-collection",
+    "evidence": "two_lists",
+    "waiting": []
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "A editora indica 192 cromos. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 192 stickers. A second complete list of printed codes is still needed."
+   "catalogue": {
+    "file": "catalogos/cat_paninistitchangel26.json",
+    "id": "cat_paninistitchangel26",
+    "revision": 1
+   },
+   "note": "192 cromos principais com os mesmos códigos em duas listas, o número indicado pela editora.",
+   "note_en": "192 main stickers with the same codes in two lists, the number stated by the publisher."
   },
   {
    "id": "lib_paninistitchgoodvibes2026",
@@ -840,7 +938,7 @@
    "publisher": "Panini",
    "season": "2026",
    "format": "cards",
-   "edition": null,
+   "edition": "Official Trading Cards",
    "market": "UK",
    "countries": [
     "GB"
@@ -856,19 +954,31 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
+    "status": "ready",
     "baseTotal": 209,
-    "optionalTotal": null,
-    "sourceURL": null
+    "optionalTotal": 0,
+    "sourceURL": "https://panini-clickdistribution.co.uk/products/stitch-good-vibes-trading-card-collection",
+    "evidence": "list_and_total",
+    "waiting": [
+     {
+      "name": "Edições limitadas",
+      "name_en": "Limited editions",
+      "total": 9
+     }
+    ]
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "A editora indica 209 cartas. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 209 cards. A second complete list of printed codes is still needed."
+   "catalogue": {
+    "file": "catalogos/cat_paninistitchgood.json",
+    "id": "cat_paninistitchgood",
+    "revision": 1
+   },
+   "note": "209 cartas numa lista completa, o número indicado pela editora.",
+   "note_en": "209 cards in one complete list, the number stated by the publisher."
   },
   {
    "id": "lib_paninistrangerthings2026",
@@ -876,7 +986,7 @@
    "publisher": "Panini",
    "season": "2026",
    "format": "cards",
-   "edition": null,
+   "edition": "Official Trading Cards",
    "market": "UK",
    "countries": [
     "GB"
@@ -892,19 +1002,31 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
+    "status": "ready",
     "baseTotal": 198,
-    "optionalTotal": null,
-    "sourceURL": null
+    "optionalTotal": 0,
+    "sourceURL": "https://panini-clickdistribution.co.uk/products/stranger-things-the-hawkins-legends-trading-card-collection",
+    "evidence": "list_and_total",
+    "waiting": [
+     {
+      "name": "Edições limitadas",
+      "name_en": "Limited editions",
+      "total": 10
+     }
+    ]
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "A editora indica 198 cartas. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 198 cards. A second complete list of printed codes is still needed."
+   "catalogue": {
+    "file": "catalogos/cat_paninihawkins.json",
+    "id": "cat_paninihawkins",
+    "revision": 1
+   },
+   "note": "198 cartas numa lista completa, o número indicado pela editora.",
+   "note_en": "198 cards in one complete list, the number stated by the publisher."
   },
   {
    "id": "lib_paninitoystory52026",
@@ -912,7 +1034,7 @@
    "publisher": "Panini",
    "season": "2026",
    "format": "stickers",
-   "edition": null,
+   "edition": "Official Sticker Collection",
    "market": "UK",
    "countries": [
     "GB"
@@ -928,19 +1050,25 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
+    "status": "ready",
     "baseTotal": 192,
-    "optionalTotal": null,
-    "sourceURL": null
+    "optionalTotal": 0,
+    "sourceURL": "https://panini-clickdistribution.co.uk/products/toy-story-5-sticker-collection",
+    "evidence": "list_and_total",
+    "waiting": []
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "A editora indica 192 cromos. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 192 stickers. A second complete list of printed codes is still needed."
+   "catalogue": {
+    "file": "catalogos/cat_paninitoystory5.json",
+    "id": "cat_paninitoystory5",
+    "revision": 1
+   },
+   "note": "192 cromos numa lista completa, o número indicado pela editora.",
+   "note_en": "192 stickers in one complete list, the number stated by the publisher."
   },
   {
    "id": "lib_paniniasterix2025",
@@ -975,8 +1103,8 @@
    },
    "builtInId": null,
    "catalogue": null,
-   "note": "Falta uma lista completa com os códigos impressos.",
-   "note_en": "A complete list of printed codes is still needed."
+   "note": "Só há uma lista (192 cartas) e a editora não indica o total. Falta uma segunda.",
+   "note_en": "There is only one list (192 cards) and the publisher gives no total. A second one is needed."
   },
   {
    "id": "lib_paniniboavista202526",
@@ -1047,8 +1175,8 @@
    },
    "builtInId": null,
    "catalogue": null,
-   "note": "Falta uma lista completa com os códigos impressos.",
-   "note_en": "A complete list of printed codes is still needed."
+   "note": "A editora indica 788 cromos. A única lista mostra as metades dos cromos duplos, mas não diz que metades estão juntas.",
+   "note_en": "The publisher states 788 stickers. The only list shows the halves of the double stickers, but not which halves go together."
   },
   {
    "id": "lib_paniniefleternity2026",
@@ -1092,7 +1220,7 @@
    "publisher": "Panini",
    "season": "2025",
    "format": "stickers",
-   "edition": null,
+   "edition": "Official Sticker Collection",
    "market": "UK",
    "countries": [
     "GB"
@@ -1108,19 +1236,25 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
+    "status": "ready",
     "baseTotal": 160,
-    "optionalTotal": null,
-    "sourceURL": null
+    "optionalTotal": 0,
+    "sourceURL": "https://panini-clickdistribution.co.uk/products/england-lionesses-2025-sticker-collection",
+    "evidence": "two_lists",
+    "waiting": []
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "A editora indica 160 cromos. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 160 stickers. A second complete list of printed codes is still needed."
+   "catalogue": {
+    "file": "catalogos/cat_paninilionesses25.json",
+    "id": "cat_paninilionesses25",
+    "revision": 1
+   },
+   "note": "160 cromos principais com os mesmos códigos em duas listas, o número indicado pela editora.",
+   "note_en": "160 main stickers with the same codes in two lists, the number stated by the publisher."
   },
   {
    "id": "lib_paninififa365adrenalyn2026",
@@ -1128,7 +1262,7 @@
    "publisher": "Panini",
    "season": "2025/26",
    "format": "cards",
-   "edition": null,
+   "edition": "Adrenalyn XL",
    "market": "UK",
    "countries": [
     "GB"
@@ -1144,30 +1278,68 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
-    "baseTotal": null,
-    "optionalTotal": null,
-    "sourceURL": null
+    "status": "ready",
+    "baseTotal": 452,
+    "optionalTotal": 1,
+    "sourceURL": "https://panini-clickdistribution.co.uk/products/fifa-365-2025-26-adrenalyn-xl-trading-card-collection",
+    "evidence": "two_lists",
+    "waiting": [
+     {
+      "name": "Road to FIFA World Cup 26, 37 a 63",
+      "name_en": "Road to FIFA World Cup 26, 37 to 63",
+      "total": 27
+     },
+     {
+      "name": "Rising Star, Club 99 e Star Signing",
+      "name_en": "Rising Star, Club 99 and Star Signing",
+      "total": 78
+     },
+     {
+      "name": "Excellence e Momentum",
+      "name_en": "Excellence and Momentum",
+      "total": 62
+     },
+     {
+      "name": "Edições limitadas",
+      "name_en": "Limited editions",
+      "total": 208
+     },
+     {
+      "name": "XXL e Platinum",
+      "name_en": "XXL and Platinum",
+      "total": 52
+     },
+     {
+      "name": "Autógrafos",
+      "name_en": "Autographs",
+      "total": 33
+     }
+    ]
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "Falta uma lista completa com os códigos impressos.",
-   "note_en": "A complete list of printed codes is still needed."
+   "catalogue": {
+    "file": "catalogos/cat_paninififa365a2026.json",
+    "id": "cat_paninififa365a2026",
+    "revision": 1
+   },
+   "note": "452 cartas principais com os mesmos códigos em duas listas. Mais 1 opcionais, cada um confirmado por duas listas.",
+   "note_en": "452 main cards with the same codes in two lists. Another 1 optional ones, each confirmed by two lists."
   },
   {
    "id": "lib_paninihellokittycards2025",
-   "title": "Hello Kitty Trading Cards",
+   "title": "Hello Kitty & Friends: Fun Together",
    "publisher": "Panini",
    "season": "2025",
    "format": "cards",
-   "edition": null,
-   "market": "UK",
+   "edition": "Fun Together",
+   "market": "PT / UK",
    "countries": [
-    "GB"
+    "GB",
+    "PT"
    ],
    "release": {
     "status": "released",
@@ -1180,19 +1352,36 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
-    "baseTotal": null,
-    "optionalTotal": null,
-    "sourceURL": null
+    "status": "ready",
+    "baseTotal": 209,
+    "optionalTotal": 6,
+    "sourceURL": "https://panini-clickdistribution.co.uk/products/hello-kitty-trading-card-collection",
+    "evidence": "two_lists",
+    "waiting": [
+     {
+      "name": "Cartas F",
+      "name_en": "F cards",
+      "total": 9
+     },
+     {
+      "name": "Edições limitadas",
+      "name_en": "Limited editions",
+      "total": 3
+     }
+    ]
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "Falta uma lista completa com os códigos impressos.",
-   "note_en": "A complete list of printed codes is still needed."
+   "catalogue": {
+    "file": "catalogos/cat_paninihkfuntogether.json",
+    "id": "cat_paninihkfuntogether",
+    "revision": 1
+   },
+   "note": "209 cartas principais com os mesmos códigos em duas listas, o número indicado pela editora. Mais 6 opcionais, cada um confirmado por duas listas.",
+   "note_en": "209 main cards with the same codes in two lists, the number stated by the publisher. Another 6 optional ones, each confirmed by two lists."
   },
   {
    "id": "lib_paninihotwheels2025",
@@ -1227,8 +1416,8 @@
    },
    "builtInId": null,
    "catalogue": null,
-   "note": "A editora indica 216 cartas. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 216 cards. A second complete list of printed codes is still needed."
+   "note": "A editora indica 216 cartas. Falta uma lista completa com os códigos impressos.",
+   "note_en": "The publisher states 216 cards. A complete list of printed codes is still needed."
   },
   {
    "id": "lib_paninibrainrot2025",
@@ -1263,8 +1452,8 @@
    },
    "builtInId": null,
    "catalogue": null,
-   "note": "A editora indica 150 cartas. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 150 cards. A second complete list of printed codes is still needed."
+   "note": "A editora indica 150 cartas. Falta uma lista completa com os códigos impressos.",
+   "note_en": "The publisher states 150 cards. A complete list of printed codes is still needed."
   },
   {
    "id": "lib_paninilol2025",
@@ -1371,8 +1560,8 @@
    },
    "builtInId": null,
    "catalogue": null,
-   "note": "A editora indica 216 cromos. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 216 stickers. A second complete list of printed codes is still needed."
+   "note": "A editora indica 216 cromos. Falta uma lista completa com os códigos impressos.",
+   "note_en": "The publisher states 216 stickers. A complete list of printed codes is still needed."
   },
   {
    "id": "lib_toppsmatchattax202526",
@@ -1380,7 +1569,7 @@
    "publisher": "Topps",
    "season": "2025/26",
    "format": "cards",
-   "edition": null,
+   "edition": "Official Trading Cards",
    "market": "UK",
    "countries": [
     "GB"
@@ -1396,19 +1585,89 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
-    "baseTotal": null,
-    "optionalTotal": null,
-    "sourceURL": null
+    "status": "ready",
+    "baseTotal": 468,
+    "optionalTotal": 269,
+    "sourceURL": "https://uk.topps.com/products/ucc-match-attax-2025-26-mega-match-attax-bundle",
+    "evidence": "two_lists",
+    "waiting": [
+     {
+      "name": "Cartas da revista",
+      "name_en": "Magazine cards",
+      "total": 4
+     }
+    ]
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "Falta uma lista completa com os códigos impressos.",
-   "note_en": "A complete list of printed codes is still needed."
+   "catalogue": {
+    "file": "catalogos/cat_toppsma2526.json",
+    "id": "cat_toppsma2526",
+    "revision": 1
+   },
+   "note": "468 cartas principais com os mesmos códigos em três listas. Mais 269 opcionais, cada um confirmado por duas listas.",
+   "note_en": "468 main cards with the same codes in three lists. Another 269 optional ones, each confirmed by two lists."
+  },
+  {
+   "id": "lib_toppsmatchattaxextra202526",
+   "title": "Match Attax Extra UCC 2025/26",
+   "publisher": "Topps",
+   "season": "2025/26",
+   "format": "cards",
+   "edition": "Official Trading Cards",
+   "market": "UK",
+   "countries": [
+    "GB"
+   ],
+   "release": {
+    "status": "released",
+    "precision": "unknown",
+    "value": null
+   },
+   "source": {
+    "label": "Topps UK",
+    "url": "https://ripped.topps.com/uk/guide-to-ucc-match-attax-extra-2025-26-packs-tins",
+    "checkedOn": "2027-01-01"
+   },
+   "checklist": {
+    "status": "ready",
+    "baseTotal": 319,
+    "optionalTotal": 89,
+    "sourceURL": "https://ripped.topps.com/uk/guide-to-ucc-match-attax-extra-2025-26-packs-tins",
+    "evidence": "two_lists",
+    "waiting": [
+     {
+      "name": "Edições limitadas",
+      "name_en": "Limited editions",
+      "total": 5
+     },
+     {
+      "name": "Relíquias e autógrafos",
+      "name_en": "Relics and autographs",
+      "total": 39
+     },
+     {
+      "name": "Outras cartas especiais",
+      "name_en": "Other special cards",
+      "total": null
+     }
+    ]
+   },
+   "images": {
+    "status": "not_ready",
+    "sourceURL": null
+   },
+   "builtInId": null,
+   "catalogue": {
+    "file": "catalogos/cat_toppsmax2526.json",
+    "id": "cat_toppsmax2526",
+    "revision": 1
+   },
+   "note": "319 cartas principais com os mesmos códigos em duas listas. Mais 89 opcionais, cada um confirmado por duas listas.",
+   "note_en": "319 main cards with the same codes in two lists. Another 89 optional ones, each confirmed by two lists."
   },
   {
    "id": "lib_paninieflcards202526",
@@ -1416,7 +1675,7 @@
    "publisher": "Panini",
    "season": "2025/26",
    "format": "cards",
-   "edition": null,
+   "edition": "Official Trading Cards",
    "market": "UK",
    "countries": [
     "GB"
@@ -1432,19 +1691,41 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
-    "baseTotal": null,
-    "optionalTotal": null,
-    "sourceURL": null
+    "status": "ready",
+    "baseTotal": 200,
+    "optionalTotal": 0,
+    "sourceURL": "https://panini-clickdistribution.co.uk/products/paninis-football-efl-2025-26-official-trading-cards",
+    "evidence": "list_and_total",
+    "waiting": [
+     {
+      "name": "Inserts",
+      "name_en": "Inserts",
+      "total": 150
+     },
+     {
+      "name": "Autógrafos",
+      "name_en": "Autographs",
+      "total": 180
+     },
+     {
+      "name": "Platinum Parola, Rewind e outras",
+      "name_en": "Platinum Parola, Rewind and others",
+      "total": 100
+     }
+    ]
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "Falta uma lista completa com os códigos impressos.",
-   "note_en": "A complete list of printed codes is still needed."
+   "catalogue": {
+    "file": "catalogos/cat_paninieflcards2526.json",
+    "id": "cat_paninieflcards2526",
+    "revision": 1
+   },
+   "note": "200 cartas de base, o número indicado pela Panini UK. Inserts, autógrafos e outras séries esperam por uma segunda lista.",
+   "note_en": "200 base cards, the number stated by Panini UK. Inserts, autographs and other series wait for a second list."
   },
   {
    "id": "lib_paninipopstars2025",
@@ -1479,8 +1760,8 @@
    },
    "builtInId": null,
    "catalogue": null,
-   "note": "A editora indica 170 cromos. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 170 stickers. A second complete list of printed codes is still needed."
+   "note": "A editora indica 170 cromos. Falta uma lista completa com os códigos impressos.",
+   "note_en": "The publisher states 170 stickers. A complete list of printed codes is still needed."
   },
   {
    "id": "lib_paninistitchworlds2025",
@@ -1488,7 +1769,7 @@
    "publisher": "Panini",
    "season": "2025",
    "format": "cards",
-   "edition": null,
+   "edition": "Official Trading Cards",
    "market": "UK",
    "countries": [
     "GB"
@@ -1504,19 +1785,31 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
-    "baseTotal": null,
-    "optionalTotal": null,
-    "sourceURL": null
+    "status": "ready",
+    "baseTotal": 108,
+    "optionalTotal": 0,
+    "sourceURL": "https://panini-clickdistribution.co.uk/products/stitch-amazing-worlds-photocard-collection",
+    "evidence": "list_and_total",
+    "waiting": [
+     {
+      "name": "Edições limitadas",
+      "name_en": "Limited editions",
+      "total": 6
+     }
+    ]
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "Falta uma lista completa com os códigos impressos.",
-   "note_en": "A complete list of printed codes is still needed."
+   "catalogue": {
+    "file": "catalogos/cat_paninistitchworlds.json",
+    "id": "cat_paninistitchworlds",
+    "revision": 1
+   },
+   "note": "108 cartas numa lista completa, o número indicado pela editora.",
+   "note_en": "108 cards in one complete list, the number stated by the publisher."
   },
   {
    "id": "lib_paninitmnt32025",
@@ -1551,8 +1844,8 @@
    },
    "builtInId": null,
    "catalogue": null,
-   "note": "A editora indica 225 cartas. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 225 cards. A second complete list of printed codes is still needed."
+   "note": "A editora indica 225 cartas. Falta uma lista completa com os códigos impressos.",
+   "note_en": "The publisher states 225 cards. A complete list of printed codes is still needed."
   },
   {
    "id": "lib_paniniwednesday22025",
@@ -1587,8 +1880,8 @@
    },
    "builtInId": null,
    "catalogue": null,
-   "note": "A editora indica 192 cromos. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 192 stickers. A second complete list of printed codes is still needed."
+   "note": "A editora indica 192 cromos. Falta uma lista completa com os códigos impressos.",
+   "note_en": "The publisher states 192 stickers. A complete list of printed codes is still needed."
   },
   {
    "id": "lib_paniniwsl202526",
@@ -1596,7 +1889,7 @@
    "publisher": "Panini",
    "season": "2025/26",
    "format": "stickers",
-   "edition": null,
+   "edition": "Official Sticker Collection",
    "market": "UK",
    "countries": [
     "GB"
@@ -1612,19 +1905,25 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
+    "status": "ready",
     "baseTotal": 511,
-    "optionalTotal": null,
-    "sourceURL": null
+    "optionalTotal": 0,
+    "sourceURL": "https://panini-clickdistribution.co.uk/products/womens-super-league-2025-26-sticker-collection",
+    "evidence": "two_lists",
+    "waiting": []
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "A editora indica 511 cromos. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 511 stickers. A second complete list of printed codes is still needed."
+   "catalogue": {
+    "file": "catalogos/cat_paniniwsl2526gb.json",
+    "id": "cat_paniniwsl2526gb",
+    "revision": 1
+   },
+   "note": "511 cromos principais com os mesmos códigos em duas listas, o número indicado pela editora.",
+   "note_en": "511 main stickers with the same codes in two lists, the number stated by the publisher."
   },
   {
    "id": "lib_paniniwsleternity202526",
@@ -1668,7 +1967,7 @@
    "publisher": "Panini",
    "season": "2025",
    "format": "stickers",
-   "edition": null,
+   "edition": "Official Sticker Collection",
    "market": "UK",
    "countries": [
     "GB"
@@ -1684,19 +1983,25 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
+    "status": "ready",
     "baseTotal": 204,
-    "optionalTotal": null,
-    "sourceURL": null
+    "optionalTotal": 0,
+    "sourceURL": "https://panini-clickdistribution.co.uk/products/zootopia-movie-2-sticker-collection-packs",
+    "evidence": "list_and_total",
+    "waiting": []
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "A editora indica 204 cromos. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 204 stickers. A second complete list of printed codes is still needed."
+   "catalogue": {
+    "file": "catalogos/cat_paninizootropolis2.json",
+    "id": "cat_paninizootropolis2",
+    "revision": 1
+   },
+   "note": "204 cromos numa lista completa, o número indicado pela editora.",
+   "note_en": "204 stickers in one complete list, the number stated by the publisher."
   },
   {
    "id": "lib_paninistitch2024",
@@ -1731,8 +2036,8 @@
    },
    "builtInId": null,
    "catalogue": null,
-   "note": "Falta uma lista completa com os códigos impressos.",
-   "note_en": "A complete list of printed codes is still needed."
+   "note": "A Panini UK indica 192 cromos e a única lista encontrada tem 186. Faltam seis códigos.",
+   "note_en": "Panini UK states 192 stickers and the only list found has 186. Six codes are missing."
   },
   {
    "id": "lib_paniniencanto2024",
@@ -1767,8 +2072,8 @@
    },
    "builtInId": null,
    "catalogue": null,
-   "note": "A editora indica 192 cromos. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 192 stickers. A second complete list of printed codes is still needed."
+   "note": "A editora indica 192 cromos. Falta uma lista completa com os códigos impressos.",
+   "note_en": "The publisher states 192 stickers. A complete list of printed codes is still needed."
   },
   {
    "id": "lib_paninilionesseseternity202425",
@@ -1828,19 +2133,25 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
-    "baseTotal": 477,
-    "optionalTotal": null,
-    "sourceURL": null
+    "status": "ready",
+    "baseTotal": 486,
+    "optionalTotal": 42,
+    "sourceURL": "https://www.paniniportugal.com/shp_prt_pt/futebol-2024-25-cromos-em-falta-005307b-its.html",
+    "evidence": "two_lists",
+    "waiting": []
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "Duas listas portuguesas têm os mesmos 528 códigos, mas a Panini indica 477 cromos. Fica em espera até se explicar a diferença.",
-   "note_en": "Two Portuguese lists have the same 528 codes, but Panini states 477 stickers. On hold until the difference is explained."
+   "catalogue": {
+    "file": "catalogos/cat_paninifutebol2425pt.json",
+    "id": "cat_paninifutebol2425pt",
+    "revision": 1
+   },
+   "note": "Os 486 números da caderneta são iguais em três listas. A Panini Portugal fala em 477; as listas mostram até ao 486. As atualizações (bis) e os Premium contam como opcionais.",
+   "note_en": "The 486 album numbers are the same in three lists. Panini Portugal says 477; the lists go up to 486. The updates (bis) and the Premium stickers count as optional."
   },
   {
    "id": "lib_paninihellokitty502024",
@@ -1875,8 +2186,8 @@
    },
    "builtInId": null,
    "catalogue": null,
-   "note": "Falta uma lista completa com os códigos impressos.",
-   "note_en": "A complete list of printed codes is still needed."
+   "note": "Só há uma lista (192 cromos) e a editora não indica o total. Falta uma segunda.",
+   "note_en": "There is only one list (192 stickers) and the publisher gives no total. A second one is needed."
   },
   {
    "id": "lib_paniniinsideout22024",
@@ -1884,7 +2195,7 @@
    "publisher": "Panini",
    "season": "2024",
    "format": "stickers",
-   "edition": null,
+   "edition": "Official Sticker Collection",
    "market": "UK",
    "countries": [
     "GB"
@@ -1900,19 +2211,25 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
+    "status": "ready",
     "baseTotal": 192,
-    "optionalTotal": null,
-    "sourceURL": null
+    "optionalTotal": 0,
+    "sourceURL": "https://panini-clickdistribution.co.uk/products/inside-out-2-sticker-collection",
+    "evidence": "list_and_total",
+    "waiting": []
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "A editora indica 192 cromos. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 192 stickers. A second complete list of printed codes is still needed."
+   "catalogue": {
+    "file": "catalogos/cat_paniniinsideout2.json",
+    "id": "cat_paniniinsideout2",
+    "revision": 1
+   },
+   "note": "192 cromos numa lista completa, o número indicado pela editora.",
+   "note_en": "192 stickers in one complete list, the number stated by the publisher."
   },
   {
    "id": "lib_paniniminecraft2024",
@@ -1947,8 +2264,8 @@
    },
    "builtInId": null,
    "catalogue": null,
-   "note": "A editora indica 240 cromos. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 240 stickers. A second complete list of printed codes is still needed."
+   "note": "A editora indica 240 cromos. Falta uma lista completa com os códigos impressos.",
+   "note_en": "The publisher states 240 stickers. A complete list of printed codes is still needed."
   },
   {
    "id": "lib_panininaruto2024",
@@ -1983,8 +2300,8 @@
    },
    "builtInId": null,
    "catalogue": null,
-   "note": "A editora indica 176 cromos. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 176 stickers. A second complete list of printed codes is still needed."
+   "note": "A editora indica 176 cromos. Falta uma lista completa com os códigos impressos.",
+   "note_en": "The publisher states 176 stickers. A complete list of printed codes is still needed."
   },
   {
    "id": "lib_paninisonic2024",
@@ -2019,8 +2336,8 @@
    },
    "builtInId": null,
    "catalogue": null,
-   "note": "A editora indica 243 cartas. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 243 cards. A second complete list of printed codes is still needed."
+   "note": "A editora indica 243 cartas. Falta uma lista completa com os códigos impressos.",
+   "note_en": "The publisher states 243 cards. A complete list of printed codes is still needed."
   },
   {
    "id": "lib_paniniwsl202425",
@@ -2028,7 +2345,7 @@
    "publisher": "Panini",
    "season": "2024/25",
    "format": "stickers",
-   "edition": null,
+   "edition": "Official Sticker Collection",
    "market": "UK",
    "countries": [
     "GB"
@@ -2044,19 +2361,25 @@
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
+    "status": "ready",
     "baseTotal": 397,
-    "optionalTotal": null,
-    "sourceURL": null
+    "optionalTotal": 0,
+    "sourceURL": "https://panini-clickdistribution.co.uk/products/barclays-women-s-super-league-2024-25-sticker-collection",
+    "evidence": "list_and_total",
+    "waiting": []
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "A editora indica 397 cromos. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 397 stickers. A second complete list of printed codes is still needed."
+   "catalogue": {
+    "file": "catalogos/cat_paniniwsl2425gb.json",
+    "id": "cat_paniniwsl2425gb",
+    "revision": 1
+   },
+   "note": "397 cromos numa lista completa, o número indicado pela editora.",
+   "note_en": "397 stickers in one complete list, the number stated by the publisher."
   },
   {
    "id": "lib_paniniwslcards202425",
@@ -2091,8 +2414,8 @@
    },
    "builtInId": null,
    "catalogue": null,
-   "note": "A editora indica 360 cartas. Falta uma segunda lista completa com os códigos impressos.",
-   "note_en": "The publisher states 360 cards. A second complete list of printed codes is still needed."
+   "note": "A editora indica 360 cartas. Falta uma lista completa com os códigos impressos.",
+   "note_en": "The publisher states 360 cards. A complete list of printed codes is still needed."
   },
   {
    "id": "lib_paninifutebol202324",
@@ -2100,7 +2423,7 @@
    "publisher": "Panini",
    "season": "2023/24",
    "format": "stickers",
-   "edition": null,
+   "edition": "Coleção oficial de cromos",
    "market": "Portugal",
    "countries": [
     "PT"
@@ -2111,24 +2434,41 @@
     "value": null
    },
    "source": {
-    "label": "Catálogo português de colecionadores",
-    "url": null,
+    "label": "Panini Portugal",
+    "url": "https://www.paniniportugal.com/shp_prt_pt/cromos-e-cards/cromos-cards-em-falta.html",
     "checkedOn": "2027-01-01"
    },
    "checklist": {
-    "status": "pending",
-    "baseTotal": null,
-    "optionalTotal": null,
-    "sourceURL": null
+    "status": "ready",
+    "baseTotal": 477,
+    "optionalTotal": 0,
+    "sourceURL": "https://www.paniniportugal.com/shp_prt_pt/cromos-e-cards/cromos-cards-em-falta.html",
+    "evidence": "two_lists",
+    "waiting": [
+     {
+      "name": "Atualizações (bis)",
+      "name_en": "Updates (bis)",
+      "total": 38
+     },
+     {
+      "name": "Premium",
+      "name_en": "Premium",
+      "total": 10
+     }
+    ]
    },
    "images": {
     "status": "not_ready",
     "sourceURL": null
    },
    "builtInId": null,
-   "catalogue": null,
-   "note": "Duas listas portuguesas diferem num código (525 e 526). Falta confirmar qual está certa.",
-   "note_en": "Two Portuguese lists differ by one code (525 and 526). It still has to be confirmed which one is right."
+   "catalogue": {
+    "file": "catalogos/cat_paninifutebol2324pt.json",
+    "id": "cat_paninifutebol2324pt",
+    "revision": 1
+   },
+   "note": "477 cromos principais com os mesmos códigos em duas listas.",
+   "note_en": "477 main stickers with the same codes in two lists."
   },
   {
    "id": "lib_paniniwednesdaynevermore2023",

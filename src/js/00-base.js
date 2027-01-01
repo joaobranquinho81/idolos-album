@@ -17,6 +17,13 @@ function L(text) {
 const titleOf = (c) => (c.own || c.catalogue ? c.title : L(c.title));      // names given by a person or a catalogue stay as they are
 
 // ---- Small helpers used everywhere ----
+// Every change of page goes through here. A step back in the history that is still on its way (29-voltar.js) would
+// cancel it, so the page waits for that step, and no new one starts.
+let pageLeaving = false, backOnItsWay = null;
+function reloadPage() {
+  pageLeaving = true;
+  if (backOnItsWay) backOnItsWay.then(() => location.reload()); else location.reload();
+}
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const plain = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();   // no accents, capitals

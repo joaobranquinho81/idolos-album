@@ -99,7 +99,7 @@ async function confirmCatalogue(button) {
       if (!writeAll({ [CATALOGUE_KEY]: JSON.stringify(next), [CHOICE_KEY]: c.id })) return false;
       return { committed: true };
     });
-    if (result?.committed) { location.reload(); return; }
+    if (result?.committed) { reloadPage(); return; }
     if (result?.cancelled || reviewed.generation !== catalogueFileGeneration) return;
     if (result?.refuse) { catalogueReviewError(result.refuse); return; }
     const failed = collectionWriteProblem === WRITE_NO_LOCKS ? "Update this browser to add catalogues safely. You can continue using your current albums." :

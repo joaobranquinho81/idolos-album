@@ -1,0 +1,232 @@
+{
+ "schemaVersion": 1,
+ "id": "cat_paninistitchworlds",
+ "revision": 1,
+ "title": "Stitch: Amazing Worlds",
+ "word": "carta",
+ "publisher": "Panini",
+ "season": "2025",
+ "edition": "Official Trading Cards",
+ "market": "UK",
+ "release": {
+  "precision": "unknown",
+  "value": null
+ },
+ "source": {
+  "label": "Panini UK",
+  "url": "https://panini-clickdistribution.co.uk/products/stitch-amazing-worlds-photocard-collection",
+  "recordedOn": "2027-01-01"
+ },
+ "sections": [
+  {
+   "id": "foodie",
+   "name": "Foodie",
+   "kind": "base"
+  },
+  {
+   "id": "love-attack",
+   "name": "Love Attack!",
+   "kind": "base"
+  },
+  {
+   "id": "teen-spirit",
+   "name": "Teen Spirit",
+   "kind": "base"
+  },
+  {
+   "id": "let-s-dance",
+   "name": "Let's Dance",
+   "kind": "base"
+  },
+  {
+   "id": "festive-hugs",
+   "name": "Festive Hugs",
+   "kind": "base"
+  },
+  {
+   "id": "catching-waves",
+   "name": "Catching Waves",
+   "kind": "base"
+  },
+  {
+   "id": "spooky-and-cute",
+   "name": "Spooky & Cute",
+   "kind": "base"
+  },
+  {
+   "id": "time-for-a-pyjama-party",
+   "name": "Time for a Pyjama Party!",
+   "kind": "base"
+  },
+  {
+   "id": "stitch-and-friends",
+   "name": "Stitch & Friends",
+   "kind": "base"
+  },
+  {
+   "id": "fun-in-the-sun",
+   "name": "Fun in the Sun",
+   "kind": "base"
+  },
+  {
+   "id": "small-alien-big-heart",
+   "name": "Small Alien... Big Heart",
+   "kind": "base"
+  },
+  {
+   "id": "cuddly-stitch",
+   "name": "Cuddly Stitch",
+   "kind": "base"
+  },
+  {
+   "id": "tropical-techno",
+   "name": "Tropical Techno",
+   "kind": "base"
+  },
+  {
+   "id": "cosmically-chaotic",
+   "name": "Cosmically Chaotic",
+   "kind": "base"
+  },
+  {
+   "id": "keep-palm-and-carry-on",
+   "name": "Keep Palm & Carry On",
+   "kind": "base"
+  },
+  {
+   "id": "sweet-angel",
+   "name": "Sweet Angel",
+   "kind": "base"
+  },
+  {
+   "id": "freestyle-move",
+   "name": "Freestyle Move!",
+   "kind": "base"
+  },
+  {
+   "id": "little-dreamer",
+   "name": "Little Dreamer",
+   "kind": "base"
+  },
+  {
+   "id": "cosmic-attitude",
+   "name": "Cosmic Attitude",
+   "kind": "base"
+  },
+  {
+   "id": "galactic-groove",
+   "name": "Galactic Groove",
+   "kind": "base"
+  }
+ ],
+ "cards": [
+  {"code": "1", "section": "foodie"},
+  {"code": "2", "section": "foodie"},
+  {"code": "3", "section": "love-attack"},
+  {"code": "4", "section": "love-attack"},
+  {"code": "5", "section": "love-attack"},
+  {"code": "6", "section": "love-attack"},
+  {"code": "7", "section": "love-attack"},
+  {"code": "8", "section": "love-attack"},
+  {"code": "9", "section": "love-attack"},
+  {"code": "10", "section": "love-attack"},
+  {"code": "11", "section": "teen-spirit"},
+  {"code": "12", "section": "teen-spirit"},
+  {"code": "13", "section": "teen-spirit"},
+  {"code": "14", "section": "teen-spirit"},
+  {"code": "15", "section": "teen-spirit"},
+  {"code": "16", "section": "teen-spirit"},
+  {"code": "17", "section": "let-s-dance"},
+  {"code": "18", "section": "let-s-dance"},
+  {"code": "19", "section": "let-s-dance"},
+  {"code": "20", "section": "let-s-dance"},
+  {"code": "21", "section": "let-s-dance"},
+  {"code": "22", "section": "let-s-dance"},
+  {"code": "23", "section": "festive-hugs"},
+  {"code": "24", "section": "festive-hugs"},
+  {"code": "25", "section": "festive-hugs"},
+  {"code": "26", "section": "festive-hugs"},
+  {"code": "27", "section": "catching-waves"},
+  {"code": "28", "section": "catching-waves"},
+  {"code": "29", "section": "catching-waves"},
+  {"code": "30", "section": "catching-waves"},
+  {"code": "31", "section": "spooky-and-cute"},
+  {"code": "32", "section": "spooky-and-cute"},
+  {"code": "33", "section": "spooky-and-cute"},
+  {"code": "34", "section": "spooky-and-cute"},
+  {"code": "35", "section": "time-for-a-pyjama-party"},
+  {"code": "36", "section": "time-for-a-pyjama-party"},
+  {"code": "37", "section": "time-for-a-pyjama-party"},
+  {"code": "38", "section": "time-for-a-pyjama-party"},
+  {"code": "39", "section": "time-for-a-pyjama-party"},
+  {"code": "40", "section": "time-for-a-pyjama-party"},
+  {"code": "41", "section": "time-for-a-pyjama-party"},
+  {"code": "42", "section": "time-for-a-pyjama-party"},
+  {"code": "43", "section": "stitch-and-friends"},
+  {"code": "44", "section": "stitch-and-friends"},
+  {"code": "45", "section": "stitch-and-friends"},
+  {"code": "46", "section": "stitch-and-friends"},
+  {"code": "47", "section": "stitch-and-friends"},
+  {"code": "48", "section": "stitch-and-friends"},
+  {"code": "49", "section": "stitch-and-friends"},
+  {"code": "50", "section": "stitch-and-friends"},
+  {"code": "51", "section": "fun-in-the-sun"},
+  {"code": "52", "section": "fun-in-the-sun"},
+  {"code": "53", "section": "fun-in-the-sun"},
+  {"code": "54", "section": "fun-in-the-sun"},
+  {"code": "55", "section": "small-alien-big-heart"},
+  {"code": "56", "section": "small-alien-big-heart"},
+  {"code": "57", "section": "small-alien-big-heart"},
+  {"code": "58", "section": "small-alien-big-heart"},
+  {"code": "59", "section": "cuddly-stitch"},
+  {"code": "60", "section": "cuddly-stitch"},
+  {"code": "61", "section": "cuddly-stitch"},
+  {"code": "62", "section": "cuddly-stitch"},
+  {"code": "63", "section": "tropical-techno"},
+  {"code": "64", "section": "tropical-techno"},
+  {"code": "65", "section": "tropical-techno"},
+  {"code": "66", "section": "tropical-techno"},
+  {"code": "67", "section": "tropical-techno"},
+  {"code": "68", "section": "tropical-techno"},
+  {"code": "69", "section": "tropical-techno"},
+  {"code": "70", "section": "tropical-techno"},
+  {"code": "71", "section": "cosmically-chaotic"},
+  {"code": "72", "section": "cosmically-chaotic"},
+  {"code": "73", "section": "cosmically-chaotic"},
+  {"code": "74", "section": "cosmically-chaotic"},
+  {"code": "75", "section": "cosmically-chaotic"},
+  {"code": "76", "section": "cosmically-chaotic"},
+  {"code": "77", "section": "cosmically-chaotic"},
+  {"code": "78", "section": "cosmically-chaotic"},
+  {"code": "79", "section": "keep-palm-and-carry-on"},
+  {"code": "80", "section": "keep-palm-and-carry-on"},
+  {"code": "81", "section": "keep-palm-and-carry-on"},
+  {"code": "82", "section": "keep-palm-and-carry-on"},
+  {"code": "83", "section": "sweet-angel"},
+  {"code": "84", "section": "sweet-angel"},
+  {"code": "85", "section": "sweet-angel"},
+  {"code": "86", "section": "sweet-angel"},
+  {"code": "87", "section": "freestyle-move"},
+  {"code": "88", "section": "freestyle-move"},
+  {"code": "89", "section": "freestyle-move"},
+  {"code": "90", "section": "freestyle-move"},
+  {"code": "91", "section": "freestyle-move"},
+  {"code": "92", "section": "freestyle-move"},
+  {"code": "93", "section": "freestyle-move"},
+  {"code": "94", "section": "freestyle-move"},
+  {"code": "95", "section": "little-dreamer"},
+  {"code": "96", "section": "little-dreamer"},
+  {"code": "97", "section": "little-dreamer"},
+  {"code": "98", "section": "little-dreamer"},
+  {"code": "99", "section": "cosmic-attitude"},
+  {"code": "100", "section": "cosmic-attitude"},
+  {"code": "101", "section": "cosmic-attitude"},
+  {"code": "102", "section": "cosmic-attitude"},
+  {"code": "103", "section": "cosmic-attitude"},
+  {"code": "104", "section": "cosmic-attitude"},
+  {"code": "105", "section": "galactic-groove"},
+  {"code": "106", "section": "galactic-groove"},
+  {"code": "107", "section": "galactic-groove"},
+  {"code": "108", "section": "galactic-groove"}
+ ]
+}

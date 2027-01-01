@@ -31,8 +31,8 @@ const library = JSON.parse(fs.readFileSync(path.join(root, "src/dados/biblioteca
 test("no state implies a later one, and nothing pending is called ready", () => {
   for (const c of published.collections) { assert.deepEqual(Object.keys(c.states), ["discovered", "publisher_confirmed", "release_announced", "released", "checklist_complete", "images_verified", "importable"]);
     const e = library.entries.find((x) => x.id === c.id), ready = e.checklist.status === "ready" && !!e.catalogue;
-    assert.ok(c.states.discovered && !c.states.images_verified, c.id); assert.equal(c.states.checklist_complete, ready, c.id); assert.equal(c.states.importable, ready, c.id); }
-  assert.deepEqual(published.collections.filter((c) => c.states.importable).map((c) => c.id), ["lib_paninififa365stickers2027", "lib_toppspremierleague202627"]);
+    assert.ok(c.states.discovered && !c.states.images_verified, c.id); assert.equal(c.states.checklist_complete, ready && !e.checklist.waiting.length, c.id); assert.equal(c.states.importable, ready, c.id); }
+  assert.deepEqual(published.collections.filter((c) => c.states.importable).map((c) => c.id), ["lib_paninififa365stickers2027", "lib_toppspremierleague202627", "lib_paniniefl202627", "lib_paninififa365adrenalyn2027"]);
   const red = published.collections.find((c) => /reddevils/.test(c.id)); assert.ok(red.states.release_announced && !red.states.released);
   const alone = clone(published); alone.collections[0].states.released = true; alone.collections[0].states.publisher_confirmed = false;
   assert.equal(read(alone).collections[0].states.publisher_confirmed, false);

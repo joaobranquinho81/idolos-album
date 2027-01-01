@@ -12,7 +12,7 @@ import argparse, hashlib, json, pathlib, re, shutil, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 SRC, APP = HERE / "src", HERE / "app"
-VERSION = "20270101-v15"       # muda em cada versão: é o que diz aos telemóveis que há uma página nova
+VERSION = "20270101-v16"       # muda em cada versão: é o que diz aos telemóveis que há uma página nova
 GENERATED = ("diretorio", "catalogos")
 CONFIG = {"storeKey": "idolos-album", "sync": False, "language": "auto", "photos": True}
 
@@ -41,7 +41,7 @@ def information():
         releases.append({"id": e["id"], "title": e["title"], "publisher": e["publisher"], "markets": news["releaseMarkets"][e["id"]],
             "release": {k: e["release"][k] for k in ("precision", "value")}, "source_url": e["source"]["url"], "checked_on": e["source"]["checkedOn"],
             "states": {"discovered": True, "publisher_confirmed": status != "unknown", "release_announced": status != "unknown", "released": status == "released",
-                "checklist_complete": e["checklist"]["status"] == "ready", "images_verified": e["images"]["status"] == "ready", "importable": e["checklist"]["status"] == "ready" and e["catalogue"] is not None},
+                "checklist_complete": e["checklist"]["status"] == "ready" and not e["checklist"].get("waiting"), "images_verified": e["images"]["status"] == "ready", "importable": e["checklist"]["status"] == "ready" and e["catalogue"] is not None},
             "note": e["note"], "note_en": e["note_en"]})
     return {"schema_version": 1, "feed_id": "collectibles-uk-pt", "revision": news["contentRevision"], "generated_at": news["checkedOn"],
         "editorial_scope": ["GB", "PT"], "last_successful_source_check": news["checkedOn"], "collections": releases, "events": events}
@@ -69,6 +69,7 @@ def library(private=None):
         if said != real or len({c["code"] for c in d["cards"]}) != len(d["cards"]): sys.exit("A lista " + ref["id"] + " não corresponde à entrada " + e["id"])
         if d["id"] in used: sys.exit("A lista " + d["id"] + " está em duas entradas")
         used.add(d["id"])
+        if e["checklist"].get("evidence") not in ("publisher", "two_lists", "list_and_total"): sys.exit("Falta dizer o que confirma a lista de " + e["id"])
         files[ref["file"]] = json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "\n"
     pages = []
     for i in range(0, len(rest["entries"]), PAGE):

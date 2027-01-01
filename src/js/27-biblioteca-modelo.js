@@ -8,6 +8,7 @@ const CatalogueLibraryModel = (() => {
   const BUILT_INS = new Set(["idolos", "mundial26"]);
   const RESERVED = new Set(["__proto__", "prototype", "constructor"]);
   const MAX_ENTRIES = 200, MAX_NODES = 100000;
+  const EVIDENCE = ["publisher", "two_lists", "list_and_total"];
   const FILE = /^catalogos\/(cat_[a-z0-9]{6,48})\.json$/, COUNTRIES = ["GB", "PT"], FORMATS = ["stickers", "cards"];
   const folded = (value) => String(value ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/gu, " ").trim();
   // The same album under two identifiers. Stickers and cards are different albums even when the name is the same.
@@ -120,7 +121,7 @@ const CatalogueLibraryModel = (() => {
         market: text(raw.market, label + " market", 100, true),
         release: { status: "unknown", precision: "unknown", value: null },
         source: { label: "", url: null, checkedOn: null },
-        checklist: { status: "unknown", baseTotal: null, optionalTotal: null, sourceURL: null },
+        checklist: { status: "unknown", baseTotal: null, optionalTotal: null, sourceURL: null, evidence: null, waiting: [] },
         images: { status: "unknown", sourceURL: null }, builtInId: raw.builtInId ?? null,
         revision: null, definition: null, reference: null, format: raw.format ?? null, countries: raw.countries === undefined ? [] : raw.countries, note: raw.note == null ? "" : text(raw.note, label + " note", 1200),
         note_en: raw.note_en == null ? "" : text(raw.note_en, label + " English note", 1200),
@@ -139,10 +140,20 @@ const CatalogueLibraryModel = (() => {
         if (entry.source.checkedOn !== null && (!validDay(entry.source.checkedOn) || entry.source.checkedOn > input.updatedOn)) issue(label + ": source check must be a valid day no later than updatedOn.");
       }
       if (entry.release.status !== "unknown" && (!entry.source.url || !entry.source.checkedOn)) issue(label + ": a release claim needs a dated public source.");
-      if (keys(raw.checklist, ["status", "baseTotal", "optionalTotal", "sourceURL"], label + " checklist")) {
+      if (keys(raw.checklist, ["status", "baseTotal", "optionalTotal", "sourceURL", "evidence", "waiting"], label + " checklist")) {
         if (!["unknown", "pending", "ready"].includes(raw.checklist.status)) issue(label + ": unknown checklist status.");
         entry.checklist = { status: raw.checklist.status, baseTotal: total(raw.checklist.baseTotal, label + " base total"),
-          optionalTotal: total(raw.checklist.optionalTotal, label + " optional total"), sourceURL: link(raw.checklist.sourceURL, label + " checklist URL") };
+          optionalTotal: total(raw.checklist.optionalTotal, label + " optional total"), sourceURL: link(raw.checklist.sourceURL, label + " checklist URL"),
+          evidence: raw.checklist.evidence ?? null, waiting: [] };
+        // What confirms the main collection, and which extras still wait beside it without holding it.
+        const { evidence, waiting = [] } = raw.checklist;
+        if (evidence != null && (!EVIDENCE.includes(evidence) || raw.checklist.status !== "ready")) issue(label + ": unknown or early proof of the list.");
+        if (!Array.isArray(waiting) || waiting.length > 12 || (waiting.length && raw.checklist.status !== "ready")) issue(label + ": the extras that wait must be a short list beside a ready main collection.");
+        else for (const part of waiting) {
+          if (!keys(part, ["name", "name_en", "total"], label + " waiting part")) continue;
+          if (part.total != null && (!Number.isSafeInteger(part.total) || part.total < 1)) issue(label + ": a part that waits needs a number of cards or null.");
+          entry.checklist.waiting.push({ name: text(part.name, label + " part name", 80), name_en: text(part.name_en, label + " English part name", 80), total: part.total ?? null });
+        }
       }
       if (keys(raw.images, ["status", "sourceURL"], label + " images")) {
         if (!["unknown", "not_ready", "partial", "ready"].includes(raw.images.status)) issue(label + ": unknown image status.");
@@ -283,7 +294,12 @@ const CatalogueLibraryModel = (() => {
   function labels(entry, language = "pt") {
     const en = language === "en", tx = (pt, english) => en ? english : pt;
     const release = { unknown: tx("Lançamento por confirmar", "Release unconfirmed"), announced: tx("Anunciada", "Announced"), released: tx("Lançada", "Released") }[entry.release.status];
-    const checklist = { unknown: tx("Lista por confirmar", "Checklist unconfirmed"), pending: tx("Lista em preparação", "Checklist pending"), ready: tx("Lista pronta", "Checklist ready") }[entry.checklist.status];
+    const waits = entry.checklist.waiting || [];
+    const checklist = { unknown: tx("Lista por confirmar", "Checklist unconfirmed"), pending: tx("Lista em preparação", "Checklist pending"),
+      ready: waits.length ? tx("Coleção principal pronta; extras por confirmar", "Main collection ready; extras unconfirmed") : tx("Lista pronta", "Checklist ready") }[entry.checklist.status];
+    const evidence = { publisher: tx("Lista da própria editora", "The publisher's own list"), two_lists: tx("Duas listas independentes com os mesmos códigos", "Two independent lists with the same codes"),
+      list_and_total: tx("Uma lista completa com o número de códigos indicado pela editora", "One complete list with the number of codes stated by the publisher") }[entry.checklist.evidence] || "";
+    const waiting = waits.map((part) => (en ? part.name_en : part.name) + (part.total ? " (" + part.total + ")" : "")).join(", ");
     const images = { unknown: tx("Imagens por confirmar", "Images unconfirmed"), not_ready: tx("Imagens ainda não disponíveis", "Images not ready"), partial: tx("Algumas imagens disponíveis", "Some images available"), ready: tx("Imagens prontas", "Images ready") }[entry.images.status];
     let date = tx("Data por confirmar", "Date unconfirmed");
     if (entry.release.precision === "year") date = tx("Ano indicado: ", "Year stated: ") + entry.release.value;
@@ -297,13 +313,13 @@ const CatalogueLibraryModel = (() => {
       review_import: entry.action.importAction === "update" ? tx("Rever atualização", "Review update") : tx("Rever e adicionar", "Review and add"),
       unavailable: tx("Ainda não disponível", "Not available yet") }[entry.action.kind];
     const reason = { builtin_existing: tx("Catálogo já incluído na aplicação.", "Catalogue already included in the app."),
-      checklist_pending: tx("A lista completa de códigos ainda precisa de validação.", "The complete printed-code checklist still needs validation."),
+      checklist_pending: tx("A lista da coleção principal ainda precisa de validação.", "The main collection's list still needs validation."),
       import_conflict: tx("Esta edição precisa de revisão antes de ser adicionada ou atualizada.", "This edition needs review before it can be added or updated."),
       already_added: tx("Esta edição e revisão já estão nas tuas coleções.", "This edition and revision are already in your collections."),
       ready_for_review: tx("Só será adicionada ou atualizada depois de reveres e confirmares.", "It will only be added or updated after you review and confirm.") }[entry.action.reason];
     const ready = { discovered: tx("Descoberta", "Discovered"), ready: tx("Pronta para colecionar", "Ready to collect"), visual: tx("Álbum visual completo", "Full visual album") }[readiness(entry)];
     return freeze({ readiness: ready, release, checklist, images, date, edition: entry.edition || tx("Edição por confirmar", "Edition unconfirmed"),
-      market: entry.market || tx("Mercado por confirmar", "Market unconfirmed"), action, reason, note: en ? entry.note_en || entry.note : entry.note });
+      market: entry.market || tx("Mercado por confirmar", "Market unconfirmed"), action, reason, evidence, waiting, note: en ? entry.note_en || entry.note : entry.note });
   }
   return Object.freeze({ build, filter, labels, matches, merge, readiness, safeSourceURL });
 })();

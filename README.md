@@ -54,7 +54,7 @@ Os limites também estão escritos: a [verificação](docs/VERIFICATION-3.0.md) 
 | Trocas por QR ou texto | Destacar as repetidas, comparar listas, rever e confirmar. Um autógrafo só é proposto por outro autógrafo. |
 | Prometidas | Guardar uma repetida para alguém. Sai da lista de trocas até ser entregue. |
 | Concluir este álbum | Ver o que falta, por secção, e copiar a lista para pedir. |
-| Biblioteca de coleções | Procurar entre 96 coleções e juntar as que têm a lista completa. Consultar nunca junta uma coleção. |
+| Biblioteca de coleções | Procurar entre 96 coleções e juntar as que têm a lista principal confirmada. Consultar nunca junta uma coleção. |
 | Comunidade | Encontros de trocas verificados, com calendário e favoritos guardados no telemóvel. |
 | As tuas fotografias | Pôr a tua fotografia em cada carta. Fica só no telemóvel e vai na cópia completa. |
 | Cópias de segurança | Todas as coleções num ficheiro, ou uma só numa mensagem de texto. |
@@ -197,6 +197,6 @@ The app follows the phone’s language. It is an independent, unofficial project
 
 ## Collection library
 
-A separate PT/EN catalogue directory lets collectors inspect releases and choose which verified catalogues to add. Browsing never adds an album. It lists 96 UK and Portuguese collections: nine are ready to collect and 87 are waiting for a complete checklist. [Read the details, in Portuguese](docs/COLECOES-2027.md).
+A separate PT/EN catalogue directory lets collectors inspect releases and choose which verified catalogues to add. Browsing never adds an album. It lists 96 UK and Portuguese collections: 39 are ready to collect and 57 are waiting for a confirmed main checklist. Unconfirmed extras never hold a main collection back. [Read the details, in Portuguese](docs/COLECOES-2027.md).
 
-PT: A biblioteca de coleções é separada dos teus álbuns. Consultar lançamentos não junta coleções. Só um catálogo completo e verificado oferece a revisão e confirmação para adicionar.
+PT: A biblioteca de coleções é separada dos teus álbuns. Consultar lançamentos não junta coleções. Só uma coleção com a lista principal confirmada oferece a revisão e confirmação para adicionar.

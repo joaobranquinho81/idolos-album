@@ -40,7 +40,7 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
       "library-intro": tx("Descobre coleções e escolhe quais queres acompanhar. Só entram nos teus álbuns depois de confirmares.", "Discover collections and choose which ones to follow. They enter your albums only after you confirm."),
       "library-query-label": tx("Procurar uma coleção", "Find a collection"),
       "library-status-label": tx("Mostrar", "Show"),
-      "library-note": tx("Uma coleção pode aparecer antes de termos todos os códigos impressos. Só a podes juntar quando a lista estiver completa.", "A collection may appear before we have every printed code. You can add it only once its list is complete."),
+      "library-note": tx("Uma coleção pode aparecer antes de termos todos os códigos impressos. Podes juntá-la assim que a coleção principal estiver confirmada; os extras entram depois, sem mexer no que já tens.", "A collection may appear before we have every printed code. You can add it as soon as its main collection is confirmed; extras come later and change nothing you have."),
       "library-more": tx("Mostrar mais", "Show more"),
       "library-my-albums": tx("Ver os meus álbuns", "View my albums"),
       "library-snapshot": tx("Consultar não muda nada nos teus álbuns.", "Browsing changes nothing in your albums.")
@@ -183,6 +183,8 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
     details.append(element("summary", "", tx("Ver detalhes e fontes", "View details and sources")), meta);
     if (!included) {
       const count = (n) => n === null ? tx("por confirmar", "unconfirmed") : n;
+      if (text.evidence) details.append(element("p", "", tx("Confirmada por: ", "Confirmed by: ") + text.evidence));
+      if (text.waiting) details.append(element("p", "library-waiting", tx("Ainda por confirmar: ", "Still unconfirmed: ") + text.waiting));
       details.append(element("p", "", "Base: " + count(entry.checklist.baseTotal) + tx(" · Opcionais: ", " · Optional: ") + count(entry.checklist.optionalTotal)));
     } else details.append(element("p", "", tx("As imagens que já tens neste álbum mantêm-se como estão.", "Existing images in this album stay as they are.")));
     if (entry.revision !== null) details.append(element("p", "", tx("Revisão do catálogo: ", "Catalogue revision: ") + entry.revision));
@@ -202,7 +204,7 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
     const actions = element("div", "library-actions"), open = kind === "open_builtin" || kind === "already_added";
     const action = open ? button(tx("Abrir o álbum", "Open album"), () => openAlbum(entry.id), true) :
       kind === "review_import" ? button(entry.action.importAction === "update" ? tx("Rever atualização", "Review update") : tx("Adicionar aos meus álbuns", "Add to my albums"), () => reviewAlbum(entry.id, action), true) :
-      button(entry.action.reason === "import_conflict" ? tx("Precisa de revisão", "Needs review") : tx("À espera da lista completa", "Waiting for the full list"), () => {});
+      button(entry.action.reason === "import_conflict" ? tx("Precisa de revisão", "Needs review") : tx("À espera da lista principal", "Waiting for the main list"), () => {});
     action.disabled = viewing() || kind === "unavailable";
     if (kind !== "unavailable") action.dataset.libraryAction = kind;
     actions.append(action); result.append(actions);

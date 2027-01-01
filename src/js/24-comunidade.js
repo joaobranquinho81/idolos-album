@@ -184,7 +184,7 @@ const INFORMATION_INSIDE = {/*INFORMACAO*/};   // the news of this version; a ne
     const s = c.states, card = element("article", "community-event"), states = element("ul", "community-states"); card.dataset.communityRelease = c.id;
     const line = (good, yes, no) => states.append(element("li", good ? "done" : "", good ? yes : no));
     line(s.released, tx("À venda", "On sale"), s.release_announced ? tx("Anunciada", "Announced") : tx("Por confirmar pela editora", "Not confirmed by the publisher"));
-    line(s.checklist_complete, tx("Lista confirmada", "Checklist confirmed"), tx("Lista por confirmar", "Checklist to be confirmed"));
+    line(s.checklist_complete || s.importable, s.checklist_complete ? tx("Lista confirmada", "Checklist confirmed") : tx("Coleção principal confirmada", "Main collection confirmed"), tx("Lista por confirmar", "Checklist to be confirmed"));
     line(s.images_verified, tx("Imagens autorizadas", "Authorised images"), tx("Sem imagens autorizadas", "No authorised images"));
     if (s.importable) line(true, tx("Podes juntar na biblioteca", "You can add it from the library"), "");
     card.append(element("span", "community-country-label", c.publisher + " · " + c.markets.map((m) => m === "GB" ? tx("Reino Unido", "United Kingdom") : "Portugal").join(" · ")), element("h4", "", c.title),

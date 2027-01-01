@@ -143,27 +143,28 @@ test('opening, searching, filtering and selecting directory details never adds a
   await f.open(); assert.equal(f.node('library').open, true); assert.equal(f.cards().length, 12);
   for (const card of f.cards()) { card.querySelector('details').open = true; await card.querySelector('summary').click(); }
   await f.query('panini'); assert.ok(f.cards().length >= 2);
-  await f.query(''); await f.filter('available'); assert.equal(f.cards().length, 9);
+  await f.query(''); await f.filter('available'); assert.equal(f.cards().length, 11);
   await f.filter('announced'); assert.equal(f.cards().length, 1);
   await f.node('library-close').click();
   assert.deepEqual(f.snapshot(), before); assert.deepEqual(f.writes, []); assert.deepEqual(f.outside, []);
   assert.equal(f.run('collections().length'), 2);
 });
 
-test('the three waiting releases cannot be added before their exact checklists are ready', async () => {
+test('a release without a list cannot be added; a confirmed main collection can, and its card says what still waits', async () => {
   const f = fixture({ language: 'en' }); await f.open();
   const pending = f.cards().filter((card) => !card.querySelector('[data-library-action]'));
-  assert.equal(pending.length, 3);
+  assert.equal(pending.length, 1);
   for (const card of pending) {
     assert.match(card.textContent, /Checklist pending/);
-    const known = card.dataset.libraryEntry === 'lib_paniniefl202627';   // the only one with a stated edition and market
     assert.match(card.textContent, /Discovered/); assert.equal(card.querySelectorAll('button').every((b) => b.disabled), true);
-    assert.equal(/Edition unconfirmed/.test(card.textContent), !known); assert.equal(/Market unconfirmed/.test(card.textContent), !known);
+    assert.match(card.textContent, /Edition unconfirmed/); assert.match(card.textContent, /Market unconfirmed/);
     assert.ok(card.querySelectorAll('a').every((a) => a.href.startsWith('https:') && a.rel === 'noopener noreferrer'));
   }
-  const panini = pending.filter((card) => card.textContent.includes('Panini'));
-  assert.equal(panini.length, 2);
-  for (const card of panini) assert.match(card.textContent, card.dataset.libraryEntry === 'lib_paniniefl202627' ? /18 Nov 2026/ : /Date unconfirmed/);
+  for (const [id, date] of [['lib_paniniefl202627', /18 Nov 2026/], ['lib_paninififa365adrenalyn2027', /Date unconfirmed/]]) {
+    const card = f.cards().find((c) => c.dataset.libraryEntry === id);
+    assert.equal(card.querySelector('[data-library-action]').dataset.libraryAction, 'review_import');
+    assert.match(card.textContent, date); assert.match(card.textContent, /Main collection ready; extras unconfirmed/); assert.match(card.textContent, /Still unconfirmed: /);
+  }
   const topps = pending.find((card) => card.textContent.includes('Topps'));
   assert.match(topps.textContent, /27 Jan 2027/);
   assert.deepEqual(f.writes, []); assert.deepEqual(f.outside, []);

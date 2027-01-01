@@ -1,5 +1,17 @@
 # Alterações
 
+## 3.4 · em revisão · app `20270101-v16`
+
+- **Começar mais cedo:** uma coleção abre assim que a lista principal está confirmada. Os extras por confirmar ficam nos detalhes e não a prendem.
+- **39 coleções prontas, em vez de 9.** Entram, entre outras, Mundial 2026 Adrenalyn XL (630 cartas principais), Panini EFL 2026/27, Match Attax, FIFA 365 Adrenalyn XL e Futebol 2024/25 ([lista e provas](docs/COLECOES-2027.md)).
+- **Uma só regra para todas**, em `ferramentas/listas.mjs`: lista da editora, duas listas iguais, ou uma lista com o total da editora. Um número em falta bloqueia; nenhum código é inventado.
+- **Os extras chegam como atualização do mesmo álbum**, com as quantidades, os repetidos e as reservas intactos.
+- **Botão Voltar do telemóvel:** fecha a janela ou a troca aberta, uma de cada vez, sem sair da app.
+- **Abertura mais estável:** a página já não salta quando as cartas aparecem.
+- **Leitura:** os botões do WhatsApp e as capas desenhadas têm mais contraste, e o aviso sobre a edição ficou simples.
+- **Partilha familiar:** só os pedidos de partilha passam pela função do servidor.
+- **Hello Kitty & Friends** aparecia duas vezes, com o nome inglês e o português. Passa a uma só entrada.
+
 ## 3.3 · em revisão · app `20270101-v15`
 
 - **Coleções 2027:** a app passa a ter este nome. Os álbuns guardados e o endereço são os mesmos.
