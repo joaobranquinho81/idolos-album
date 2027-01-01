@@ -1,0 +1,31 @@
+// The entrance: the app opens on a page with every album, one tap from each; the collection itself is never touched.
+import { KEY } from './apoio/lib.mjs';
+const MOVES = JSON.stringify([{ id: 'inventado-56', type: 'typed', at: '2026-12-31T12:00:00.000Z', add: { 4: 1, 5: 2, 7: 1 }, remove: {}, note: '', undone: false }]);
+export default { title: 'Entrada: a app abre com todos os álbuns, um toque leva a cada um, e nada muda na coleção', home: true, async run(t) {
+  const p = await t.open({ width: 390, height: 844, noReady: true }); p.setDefaultTimeout(8000);
+  const at = () => p.evaluate(() => [document.body.classList.contains('at-home'), getComputedStyle(document.querySelector('main')).display !== 'none', getComputedStyle(document.querySelector('.dock')).display !== 'none'].join());
+  const HOME = 'true,false,false', ALBUM = 'false,true,true';
+  await p.waitForSelector('#home-go'); t.eq(await at(), HOME, 'um telemóvel novo abre na entrada');
+  t.match(await p.textContent('#home-go'), /Começar/, 'sem cartas, o botão convida a começar');
+  await p.evaluate(([k, m]) => localStorage.setItem(k, m), [KEY, MOVES]); await p.reload(); await p.waitForSelector('#home-go');
+  const kept = await p.evaluate((k) => localStorage.getItem(k), KEY); t.eq(kept, MOVES, 'abrir a entrada não escreve na coleção');
+  t.match(await p.textContent('#home'), /3\s*de 314/, 'mostra quantas cartas há'); t.eq(await p.locator('#home .hand-card.have').count(), 3, 'e as últimas cartas em leque');
+  t.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'nada sai do ecrã');
+  await p.click('#home-go'); await p.waitForSelector('#quickadd'); t.eq(await at(), ALBUM, 'um toque abre o álbum, pronto a juntar números');
+  await p.reload(); await p.waitForSelector('#sections .slot'); t.eq(await at(), ALBUM, 'recarregar dentro do álbum fica no álbum');
+  await p.click('#community-open'); await p.waitForSelector('#community[open]'); await p.goBack(); await p.waitForFunction(() => !document.querySelector('dialog[open]')); await p.waitForTimeout(300); t.eq(await at(), ALBUM, 'Voltar fecha a janela e não sai do álbum');
+  await p.goBack(); await p.waitForSelector('#home-go'); t.eq(await at(), HOME, 'Voltar outra vez regressa à entrada');
+  await p.click('#home-go'); await p.click('#homebtn'); await p.waitForSelector('#home-go'); t.eq(await at(), HOME, 'o botão da casa também');
+  await p.click('#home-community'); await p.waitForSelector('#community[open]'); await p.keyboard.press('Escape'); await p.waitForFunction(() => !document.querySelector('dialog[open]')); await p.waitForTimeout(300); t.eq(await at(), HOME, 'fechar a Comunidade fica na entrada');
+  t.eq(await p.evaluate(() => document.activeElement.id), 'home-community', 'e o foco volta ao botão');
+  await p.click('#home-library'); await p.waitForSelector('#library[open]'); await p.keyboard.press('Escape'); await p.waitForTimeout(400);
+  await p.click('#home-lang'); await p.waitForFunction(() => /Your collections/.test(document.getElementById('home').textContent)); t.ok(!/Coleções|Abrir|Comunidade|Nova|começar/i.test(await p.textContent('#home')), 'em inglês, tudo em inglês'); await p.click('#home-lang');
+  await Promise.all([p.waitForNavigation(), p.click('#home [data-home=mundial26]')]); await p.waitForSelector('#sections .sechead'); await p.waitForTimeout(400);
+  t.eq(await at(), ALBUM, 'um toque noutro álbum abre esse álbum'); t.match(await p.textContent('#coltitle'), /Mundial/, 'o Mundial');
+  await p.goBack(); await p.waitForSelector('#home-go'); t.match(await p.textContent('#home-go-name'), /Mundial/, 'na entrada, o último álbum aberto fica à frente');
+  t.eq(await p.evaluate((k) => localStorage.getItem(k), KEY), MOVES, 'no fim, a coleção está igual');
+  await p.evaluate((k) => { sessionStorage.clear(); localStorage.setItem('escolha', '1'); }, KEY);
+  const second = await p.context().newPage(); await second.goto(p.url()); await second.waitForSelector('#home-go'); await second.evaluate(([k]) => { localStorage.setItem(k, '{estragado'); }, [KEY]);
+  await second.click('#home [data-home=idolos]'); await second.waitForSelector('#live'); await second.evaluate(() => sessionStorage.clear()); await second.reload(); await second.waitForTimeout(700);
+  t.ok(await second.evaluate(() => !document.body.classList.contains('at-home')), 'com dados estragados, o aviso aparece logo, sem a entrada à frente');
+} };

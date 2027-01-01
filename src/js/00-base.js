@@ -20,8 +20,12 @@ const titleOf = (c) => (c.own || c.catalogue ? c.title : L(c.title));      // na
 // Every change of page goes through here. A step back in the history that is still on its way (29-voltar.js) would
 // cancel it, so the page waits for that step, and no new one starts.
 let pageLeaving = false, backOnItsWay = null;
+// The entrance shows once for each time the app is opened (see 17-entrada.js).
+const ENTERED_KEY = "collectibles.entered.v1";
+function enteredAlbum() { try { sessionStorage.setItem(ENTERED_KEY, "1"); } catch (e) { /* the entrance shows again, nothing is lost */ } }
 function reloadPage() {
   pageLeaving = true;
+  enteredAlbum();                                      // the page comes back where the person was: in the album
   if (backOnItsWay) backOnItsWay.then(() => location.reload()); else location.reload();
 }
 const $ = (id) => document.getElementById(id);

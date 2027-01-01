@@ -62,4 +62,5 @@ const leaving = () => { flushTaps(); pushIfPending(); };
 addEventListener("pagehide", leaving);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") leaving(); });
 
-openPage();
+startHome();
+openPage().finally(() => { if (atHome() && !canSave) enterAlbum(); });      // a warning about the saved data is never behind the entrance

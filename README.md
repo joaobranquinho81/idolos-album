@@ -32,7 +32,7 @@ O objetivo é simples: **ser a melhor app gratuita para quem coleciona e troca c
 | **Privacidade por construção:** a coleção fica no telemóvel. Sem contas, sem publicidade e sem ferramentas de análise. | O código está todo aqui. |
 | **Funciona sem internet** depois da primeira visita. | [Registo de verificação](docs/VERIFICATION-3.0.md) |
 | **96 coleções do Reino Unido e de Portugal para procurar**, 39 já prontas para colecionar. | [Coleções 2027](docs/COLECOES-2027.md) |
-| **55 percursos automáticos** no navegador, além do teste do modo sem internet. | [`tests/`](tests/) |
+| **56 percursos automáticos** no navegador, além do teste do modo sem internet. | [`tests/`](tests/) |
 | **Sem custos de servidor** nesta edição: são só ficheiros estáticos. | [Arquitetura](docs/ARCHITECTURE.md) |
 
 Os limites também estão escritos: a [verificação](docs/VERIFICATION-3.0.md) diz o que ainda não foi testado em telemóveis físicos.
@@ -184,7 +184,7 @@ O código original do projeto está disponível sob a [licença MIT](LICENSE). E
 - Your own photo on any card, kept on the phone and included in the full backup.
 - A plan for finishing an album, a library of releases with official sources, and checked swap events.
 - A library of 96 UK and Portuguese collections to search, 39 of them ready to collect.
-- 55 automated browser journeys, open source under the MIT licence.
+- 56 automated browser journeys, open source under the MIT licence.
 
 The goal is to be the best free app for collectors. The [verification record](docs/VERIFICATION-3.0.md) shows what has been tested and what has not.
 

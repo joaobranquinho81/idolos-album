@@ -39,6 +39,7 @@ async function phone(recovery = false) {
     const schedulePush = () => {}, pushIfPending = () => {}, render = () => {},
       updateTile = () => {}, scheduleRender = () => {}, loadPromises = () => {},
       isPromised = () => false, promisedOf = () => 0, dressPage = () => {},
+      startHome = () => {}, atHome = () => false,
       remindCopy = () => {}, showFullNotice = () => {}, updateAddBar = () => {},
       renderShare = () => {}, renderFollows = () => {}, loadMyPhotos = () => {};`);
   load('05-transacoes.js');

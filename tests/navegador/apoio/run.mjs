@@ -21,6 +21,9 @@ const only = arg('only', '') ? String(arg('only')).split(',') : null;
 const fast = !!arg('fast', false);
 
 const browser = await pw.chromium.launch();
+// Most tests start inside the album, as after one tap on the entrance. A test about the entrance itself says `home: true`.
+let wantsHome = false; const plainContext = browser.newContext.bind(browser);
+browser.newContext = async (...a) => { const c = await plainContext(...a); if (!wantsHome) await c.addInitScript(() => { try { sessionStorage.setItem('collectibles.entered.v1', '1'); } catch (e) {} }); return c; };
 const results = [];
 const files = fs.readdirSync(testsDir).filter((f) => /^\d+.*\.mjs$/.test(f)).sort();
 for (const f of files) {
@@ -28,6 +31,7 @@ for (const f of files) {
   const mod = (await import(pathToFileURL(path.join(testsDir, f)).href)).default;
   if (mod.sharing && !SHARES) { results.push({ file: f, title: mod.title, status: 'SKIP', fails: [], ms: 0 }); console.log('SKIP  ' + f + ' (this copy has no sharing)'); continue; }
   if (fast && mod.slow) { results.push({ file: f, title: mod.title, status: 'SKIP', fails: [], ms: 0 }); console.log('SKIP  ' + f + ' — ' + mod.title + ' (slow)'); continue; }
+  wantsHome = !!mod.home;
   const fails = []; const pageErrors = []; const closers = []; let site = null;
   const t = {
     siteDir, appDir: APP,

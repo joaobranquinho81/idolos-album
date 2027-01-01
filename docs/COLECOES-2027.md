@@ -1,6 +1,6 @@
 # Coleções 2027: todas as coleções do Reino Unido e de Portugal
 
-**Fontes consultadas até:** 1 de janeiro de 2027 · **App:** `20270101-v21`
+**Fontes consultadas até:** 1 de janeiro de 2027 · **App:** `20270101-v22`
 
 A biblioteca mostra 96 coleções de cromos e cartas vendidas no Reino Unido ou em Portugal. Todas se procuram da mesma maneira e têm o mesmo cartão. As que têm a **lista principal confirmada** juntam-se logo, mesmo sem fotografias e mesmo que falte confirmar algum extra.
 

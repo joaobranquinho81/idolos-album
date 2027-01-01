@@ -1,5 +1,11 @@
 # Alterações
 
+## 3.8 · janeiro de 2027 · app `20270101-v22`
+
+- **Página de entrada.** A app abre com todas as coleções numa só página: as últimas cartas em leque, um botão para voltar ao álbum aberto e os outros álbuns por baixo. Um toque abre cada um.
+- A casa, ao lado do nome do álbum, e o botão Voltar do telemóvel regressam à entrada. Um link de partilha abre logo a coleção partilhada.
+- A entrada só lê: nada muda nas coleções guardadas.
+
 ## 3.7 · janeiro de 2027 · app `20270101-v21`
 
 - **A lista para enviar sai toda na mesma língua.** Num telemóvel em inglês que já usava as primeiras versões, saía metade em português. A escolha feita na própria lista continua a valer.
