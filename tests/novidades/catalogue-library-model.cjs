@@ -400,4 +400,7 @@ test("country and year narrow the library; years come newest first and the unkno
   assert.deepEqual(shown({ year: "none" }), ["lib_c"]); assert.deepEqual(shown({ year: "all" }), ["lib_a", "lib_b", "lib_c", "lib_d", "lib_e"]);
   assert.deepEqual(json(model.years(model.filter(entries, { country: "GB" }))), [2027]);
   assert.throws(() => model.filter(entries, { country: "FR" }), /country/); assert.throws(() => model.filter(entries, { year: "soon" }), /year/);   // errors of the page's own world
+  const year = (season) => model.yearOf({ season });
+  assert.equal(year("2026/1927"), 2026);                                    // only a two-figure second year is completed with the century
+  assert.equal(year("1900"), 1900); assert.doesNotThrow(() => model.filter(entries, { year: 1900 }));                  // every year that can be read can also be chosen
 });

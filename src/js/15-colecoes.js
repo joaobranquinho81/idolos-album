@@ -117,5 +117,5 @@ $("colform").addEventListener("submit", (e) => {
   if (!tryWrite(OWN_KEY, next)) return tell(L("Não ficou guardado. Tenta outra vez."));
   if (!old) { openCollection(id); return; }
   if (id === COL.id) { settleTaps().then(() => reloadPage()); return; }
-  editCollection(""); drawCollections();
+  editCollection(""); drawCollections(); refreshShelf();
 });

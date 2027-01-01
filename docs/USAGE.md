@@ -16,7 +16,7 @@ No Mundial 2026 os cromos estão por seleção. Toca numa seleção para a abrir
 
 ### Importar uma coleção com os códigos impressos
 
-Importar um ficheiro de catálogo é uma ferramenta de administração. Abre a app com o endereço terminado em `#administrador`: a janela **A tua estante** passa a mostrar **Importar catálogo** nesse telemóvel, até tocares em **Sair do modo de administrador**. O link **Descarregar modelo fictício** dá um JSON de exemplo, com os códigos `00`, `AU-1` e `POR 15`. Preenche uma coleção a partir de uma lista verificada, mantendo cada código exatamente como está impresso. Não adivinhes nomes ou numeração.
+Importar um ficheiro de catálogo é uma ferramenta de administração. Abre a app com o endereço terminado em `#administrador`: a janela **A tua estante** passa a mostrar **Importar catálogo** nesse telemóvel, até tocares em **Sair do modo de administrador**. Num iPhone, faz isto no Safari: a app instalada no ecrã principal não tem barra de endereço e guarda os seus dados à parte, por isso o que importares no Safari não aparece nela. O link **Descarregar modelo fictício** dá um JSON de exemplo, com os códigos `00`, `AU-1` e `POR 15`. Preenche uma coleção a partir de uma lista verificada, mantendo cada código exatamente como está impresso. Não adivinhes nomes ou numeração.
 
 O ficheiro indica a edição, o mercado, a fonte, a data com a precisão disponível e as secções base e opcionais. Depois de o escolheres, revê o resumo e só então confirma em **Juntar à estante**. Uma atualização usa o mesmo identificador e uma revisão superior; não pode retirar códigos existentes nem mudar a edição dessa coleção. Podes corrigir e escolher novamente o mesmo ficheiro.
 

@@ -20,11 +20,15 @@ body.library-is-open { overflow: hidden }
 #library .library-rail::-webkit-scrollbar { display: none }
 #library .library-chip { flex: none; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font: 650 .95rem/1.2 Barlow,system-ui,sans-serif; white-space: nowrap; cursor: pointer }
 #library .library-chip[aria-pressed="true"] { background: #0e3b2e; border-color: #0e3b2e; color: #fff }
+#library .library-chip:focus-visible { outline-offset: 1px }            /* the ring fits inside the row, which clips what leaves it */
+/* The row of years ends in a fade: there is more to the right. Its last year stops before the fade. */
+#library #library-years { padding-right: 30px; -webkit-mask-image: linear-gradient(90deg,#000 calc(100% - 30px),transparent); mask-image: linear-gradient(90deg,#000 calc(100% - 30px),transparent) }
 #library #library-countries .library-chip { flex: 1 1 auto; padding-inline: 8px }
 #library .library-find { grid-column: 1/-1; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; align-items: center }
 #library .library-find label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+#library .library-find input::placeholder { color: var(--soft); opacity: 1 }
 #library .library-find input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--bg); font: 1rem Barlow,system-ui,sans-serif }
-#library .library-year { grid-column: 1/-1; display: flex; align-items: baseline; gap: 10px; margin: 14px 0 0; padding-bottom: 4px; border-bottom: 2px solid #0e3b2e; font: 700 1.7rem/1 "Barlow Condensed",system-ui,sans-serif }
+#library .library-year { position: sticky; top: 0; z-index: 1; background: var(--bg); padding-top: 6px; grid-column: 1/-1; display: flex; align-items: baseline; gap: 10px; margin: 8px 0 0; padding-bottom: 4px; border-bottom: 2px solid #0e3b2e; font: 700 1.7rem/1 "Barlow Condensed",system-ui,sans-serif }
 #library .library-year:first-child { margin-top: 0 }
 #library .library-year span { font: 600 .85rem/1 Barlow,system-ui,sans-serif; color: var(--soft) }
 #library .library-count-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 12px 0 }
@@ -72,14 +76,14 @@ body.library-is-open { overflow: hidden }
   #library .library-top { gap: 10px }
   #library .library-actions .library-button { flex: 1 1 auto }
 }
-@media (max-width:360px) {
+@media (max-width:340px) {
   /* On the narrowest phones the two rows speak for themselves; their names stay for screen readers. */
   #library .library-filters { grid-template-columns: minmax(0,1fr) }
   #library .library-row-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 }
-:root[data-theme=dark] #library .library-chip[aria-pressed="true"] { background: #2e6b55; border-color: #2e6b55 }
+:root[data-theme=dark] #library .library-chip[aria-pressed="true"] { background: #8fe0b5; border-color: #8fe0b5; color: #0b1f17 }
 :root[data-theme=dark] #library .library-year { border-bottom-color: #2e6b55 }
 @media (prefers-color-scheme:dark) {
-  :root:not([data-theme=light]) #library .library-chip[aria-pressed="true"] { background: #2e6b55; border-color: #2e6b55 }
+  :root:not([data-theme=light]) #library .library-chip[aria-pressed="true"] { background: #8fe0b5; border-color: #8fe0b5; color: #0b1f17 }
   :root:not([data-theme=light]) #library .library-year { border-bottom-color: #2e6b55 }
 }

@@ -371,7 +371,6 @@ test('every card has the same parts: readiness, name, number of codes, details a
 });
 test('the library is arranged by year, newest first, and narrows by country and year without a list to open', async () => {
   const f = fixture({ language: 'pt' }); await f.open();
-  assert.equal(f.node('library-status').children.length, 0);                                 // no drop-down is filled any more
   assert.deepEqual(f.node('library-countries').children.map((b) => [b.dataset.libraryCountry, b.textContent]), [['all', 'Todos'], ['PT', 'Portugal'], ['GB', 'Reino Unido']]);
   assert.deepEqual(f.pressed('library-countries'), ['all']); assert.deepEqual(f.pressed('library-years'), ['all']);
   const years = f.years(); assert.equal(years[0], 'all'); assert.deepEqual(years.slice(1), [...years.slice(1)].sort((a, b) => b - a)); assert.ok(years.includes('2027') && years.includes('2026'));
@@ -383,8 +382,8 @@ test('the library is arranged by year, newest first, and narrows by country and 
   await f.country('GB'); assert.deepEqual(f.pressed('library-countries'), ['GB']); assert.ok(f.cards().every((card) => /Reino Unido/.test(card.textContent)));
   assert.equal(f.card('lib_paninifutebol202526'), undefined);
   await f.country('PT'); assert.ok(f.card('lib_paninifutebol202526')); assert.match(f.card('lib_paninifutebol202526').textContent, /Portugal/);
-  await f.query('não existe nenhuma assim'); assert.equal(f.cards().length, 0); assert.deepEqual(f.pressed('library-years'), ['all']);     // a year with nothing left goes back to all
-  await f.query(''); await f.country('all'); assert.equal(f.cards().length, 12);
+  await f.query('não existe nenhuma assim'); assert.equal(f.cards().length, 0); assert.deepEqual(f.pressed('library-years'), ['2026']);     // a search with no result never takes the chosen year away
+  await f.query(''); await f.year('all'); await f.country('all'); assert.equal(f.cards().length, 12);
   f.language('en'); assert.deepEqual(f.node('library-countries').children.map((b) => b.textContent), ['All', 'Portugal', 'United Kingdom']);
   assert.deepEqual(f.writes, []); assert.deepEqual(f.outside, []);
 });

@@ -1,11 +1,12 @@
 # Alterações
 
-## 3.6 · em revisão · app `20270101-v18`
+## 3.6 · em revisão · app `20270101-v19`
 
-- **Biblioteca por ano e por país.** A lista pendente desapareceu: o país (Todos, Portugal, Reino Unido) e o ano escolhem-se em botões sempre à vista, e as coleções aparecem arrumadas por ano, do mais recente para o mais antigo.
+- **Biblioteca por ano e por país.** A lista pendente desapareceu: o país (Todos, Portugal, Reino Unido) e o ano escolhem-se em botões no topo, e as coleções aparecem arrumadas por ano, do mais recente para o mais antigo. Os anos ficam numa fila que desliza para o lado; o ano escolhido fica sempre à vista e o título de cada ano acompanha a lista.
 - Uma época como 2026/27 fica no ano em que acaba, 2027. As coleções sem ano indicado ficam no fim.
-- Os anos acompanham o país e a procura: só aparecem os que têm coleções. **Só as prontas** mostra as que já se podem juntar.
-- Cada cartão diz o país, ocupa menos espaço e, nas cópias com capas, mostra a capa ao lado.
+- Os anos acompanham o país: só aparecem os que têm coleções nesse país. A procura e **Só as prontas** reduzem a lista sem mudar o ano escolhido.
+- Deixou de haver as escolhas Anunciadas, Lançadas e À espera da lista; cada cartão continua a dizer o estado.
+- Cada cartão começa pelo país, ocupa menos espaço e, nas cópias com capas, mostra a capa ao lado.
 - Consultar, procurar e escolher continua a não gravar nada.
 
 ## 3.5 · em revisão · app `20270101-v17`
@@ -16,6 +17,8 @@
 - **Importar ficheiros de catálogo** é uma ferramenta de administração: abre com o endereço terminado em `#administrador` e fecha num botão. Fica só nesse telemóvel.
 - **Lista oficial em PDF:** quando a editora publica uma, há uma ligação nos detalhes da coleção e no álbum. Os cromos continuam organizados por secções e códigos.
 - **Comunidade** tem o seu próprio botão e uma página nova, **Entre amigos**: uma tabela do álbum com as coleções de quem te deu o link, o que cada um pode dar ao outro e uma proposta de troca para enviar pelo WhatsApp. Só existe nas cópias com partilha; nada de novo sai do telemóvel.
+- **Depois de uma revisão independente da abertura:** o estado da gravação lê-se sempre inteiro; a bolsa **Nova coleção** fica sempre à vista e a estante mostra o álbum aberto; tocar em EN/PT nunca abre uma carta; o leque fala de cromos nos álbuns de cromos e não diz "teus" na coleção de outra pessoa; uma recusa ao juntar uma coleção devolve a estante e explica-se sem falar de ficheiros; com o telemóvel deitado vê-se a caixa dos números.
+- **Entre amigos:** a tabela atualiza-se cada vez que abres a Comunidade; um autógrafo só entra numa proposta contra outro autógrafo; quem tem as mesmas cartas fica no mesmo lugar; um amigo sem cópia guardada aparece com a razão; toques repetidos não repetem pedidos.
 
 ## 3.4 · em revisão · app `20270101-v16`
 

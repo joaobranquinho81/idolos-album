@@ -283,7 +283,8 @@ const CatalogueLibraryModel = (() => {
     const first = Number(found[1]);
     if (!found[2]) return first;
     const second = found[2].length === 4 ? Number(found[2]) : Math.floor(first / 100) * 100 + Number(found[2]);
-    return second === first + 1 ? second : second + 100 === first + 1 ? second + 100 : first;       // 1999/00 is 2000
+    if (second === first + 1) return second;
+    return found[2].length === 2 && second + 100 === first + 1 ? second + 100 : first;       // 1999/00 is 2000; only two figures are completed with the century
   }
   const newestFirst = (a, b) => a === null ? (b === null ? 0 : 1) : b === null ? -1 : b - a;
   // The years that have a collection, newest first; the collections without a year come last.
@@ -295,7 +296,7 @@ const CatalogueLibraryModel = (() => {
     const status = options.status ?? "all", country = options.country ?? "all", year = options.year ?? "all";
     if (!["all", "available", "announced", "released", "checklist_pending", "images_ready", "country_pt", "country_gb"].includes(status)) throw new TypeError("Unknown catalogue-directory filter.");
     if (!["all", "PT", "GB"].includes(country)) throw new TypeError("Unknown catalogue-directory country.");
-    if (year !== "all" && year !== "none" && !(Number.isInteger(year) && year > 1900 && year < 2200)) throw new TypeError("Unknown catalogue-directory year.");
+    if (year !== "all" && year !== "none" && !Number.isInteger(year)) throw new TypeError("Unknown catalogue-directory year.");       // every year yearOf can read can be asked for
     const terms = folded(options.query || "").split(" ").filter(Boolean);
     return Object.freeze(entries.filter((entry) => {
       if (country !== "all" && !entry.countries.includes(country)) return false;
@@ -305,6 +306,7 @@ const CatalogueLibraryModel = (() => {
       if (status === "checklist_pending" && (entry.builtInId !== null || entry.checklist.status === "ready")) return false;
       if (status === "images_ready" && entry.images.status !== "ready") return false;
       if (status.startsWith("country_") && !entry.countries.includes(status.slice(8).toUpperCase())) return false;
+      if (!terms.length) return true;                 // nothing typed: no text to fold
       const haystack = folded([entry.title, entry.publisher, entry.season, entry.edition, entry.market, entry.note, entry.note_en].join(" "));
       return terms.every((term) => haystack.includes(term));
     }));

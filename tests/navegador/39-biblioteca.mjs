@@ -93,7 +93,7 @@ export default {
     t.match(await page.textContent('[data-library-entry="' + pendingIds[0] + '"]'), /Anunciada[\s\S]*27.*2027/, 'a coleção só anunciada diz que é anunciada e conserva o dia e o ano publicados');
     await page.fill('#library-query', '');
     await page.click('#library-ready');
-    t.eq(new Set((await ids(page)).slice(0, 11)), new Set(['lib_idolos202627', 'lib_mundial2026', ...inPage]), 'Só as prontas mostra primeiro os álbuns incluídos e as listas completas, sem criar nenhum');
+    { while (await page.isVisible('#library-more')) await page.click('#library-more'); const shown = await ids(page), wanted = ['lib_idolos202627', 'lib_mundial2026', ...inPage]; t.eq([wanted.filter((id) => !shown.includes(id)), await page.locator('#library-list [data-library-entry]:not(:has([data-library-action]))').count()], [[], 0], 'Só as prontas mostra os álbuns incluídos e as listas completas, e só coleções que se podem abrir ou juntar'); }
     t.eq((await ids(page)).includes(pendingIds[0]), false, 'e deixa de fora a que espera pela lista');
     await page.click('#library-countries [data-library-country="PT"]');
     t.ok((await ids(page)).includes('lib_paninifutebol202526') && !(await ids(page)).includes('lib_toppspremierleague202627'), 'Portugal mostra só o que se vende em Portugal');

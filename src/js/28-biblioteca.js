@@ -38,7 +38,7 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
       "library-from-cols": tx("Explorar outras coleções", "Explore other collections"),
       "library-close": tx("Fechar", "Close"),
       "library-intro": tx("Escolhe o país e o ano. Uma coleção só entra na tua estante depois de confirmares.", "Choose a country and a year. A collection enters your shelf only after you confirm."),
-      "library-query-label": tx("Procurar uma coleção", "Find a collection"),
+      "library-query-label": tx("Procurar uma coleção por título ou editora", "Find a collection by title or publisher"),
       "library-country-label": tx("País", "Country"), "library-year-label": tx("Ano", "Year"), "library-ready": tx("Só as prontas", "Ready only"),
       "library-note": tx("Uma coleção pode aparecer antes de termos todos os códigos impressos. Podes juntá-la assim que a coleção principal estiver confirmada; os extras entram depois, sem mexer no que já tens.", "A collection may appear before we have every printed code. You can add it as soon as its main collection is confirmed; extras come later and change nothing you have."),
       "library-more": tx("Mostrar mais", "Show more"),
@@ -46,7 +46,7 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
       "library-snapshot": tx("Consultar não muda nada nos teus álbuns.", "Browsing changes nothing in your albums.")
     };
     for (const [id, text] of Object.entries(texts)) byId(id).textContent = text;
-    byId("library-query").placeholder = tx("Procurar por título ou editora", "Search by title or publisher");
+    byId("library-query").placeholder = tx("Procurar…", "Search…");
     byId("library-ready").setAttribute("aria-pressed", String(onlyReady));
     byId("library-my-albums").disabled = viewing();
     for (const id of ["library-open", "library-from-cols"]) byId(id).lang = language;
@@ -161,6 +161,9 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
     byId("library-years").replaceChildren(chip(tx("Todos", "All"), year === "all", "libraryYear", "all", () => { year = "all"; choose(); }),
       ...years.map((value) => { const key = value === null ? "none" : value; return chip(yearName(value), year === key, "libraryYear", String(key), () => { year = key; choose(); }); }));
     if (at) [...byId(at[0] === "libraryCountry" ? "library-countries" : "library-years").children].find((node) => node.dataset[at[0]] === at[1])?.focus({ preventScroll: true });
+    // The chosen year stays in sight: only the row of years moves, never the window.
+    const rail = byId("library-years"), on = [...rail.children].find((node) => node.getAttribute("aria-pressed") === "true");
+    if (on?.getBoundingClientRect) { const a = on.getBoundingClientRect(), b = rail.getBoundingClientRect(); if (a.left < b.left || a.right > b.right - 24) rail.scrollLeft += a.left - b.left - 8; }
   }
   function yearTitle(value, total) {
     const title = element("h3", "library-year", yearName(value)); title.dataset.libraryYearTitle = value === null ? "none" : String(value);
@@ -210,7 +213,7 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
     if (entry.checklist.sourceURL && entry.checklist.sourceURL !== entry.source.url) evidence.append(sourceLink(tx("Fonte da lista de códigos", "Checklist source"), entry.checklist.sourceURL));
     if (evidence.children.length) details.append(evidence);
     if (CATALOGUE_PICTURES.covers) result.append(cover(entry));
-    result.append(element("h4", "", entry.title), element("p", "library-publisher", [entry.publisher, entry.season === "por confirmar" ? tx("época por confirmar", "season unconfirmed") : entry.season, kindOf(entry), ...entry.countries.map(countryName)].filter(Boolean).join(" · ")), element("p", "library-size", size(entry, included)), badges, details);
+    result.append(element("h4", "", entry.title), element("p", "library-publisher", [...entry.countries.map(countryName), entry.publisher, entry.season === "por confirmar" ? tx("época por confirmar", "season unconfirmed") : entry.season, kindOf(entry)].filter(Boolean).join(" · ")), element("p", "library-size", size(entry, included)), badges, details);
     if (entry.action.reason === "import_conflict") result.append(element("p", "library-next", text.reason));
     if (problems.has(entry.id)) {
       const failed = element("p", "library-next library-problem", tx("Não consegui abrir a lista desta coleção. Nada foi alterado. Verifica a ligação e toca outra vez.", "This collection's list could not be opened. Nothing was changed. Check your connection and tap again."));
@@ -229,10 +232,12 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
     labels();
     if (!dialog.open) return;
     try {
-      // Country, search and "ready only" decide which years exist; a chosen year that no longer has anything goes back to all.
-      const within = CatalogueLibraryModel.filter(snapshot(), { query: byId("library-query").value, status: onlyReady ? "available" : "all", country }), years = CatalogueLibraryModel.years(within);
+      // The country decides which years exist: a chosen year goes back to all only when that country has nothing in it.
+      // The search and "ready only" narrow the list under the chosen year; they never take the year away.
+      const inCountry = CatalogueLibraryModel.filter(snapshot(), { country }), years = CatalogueLibraryModel.years(inCountry);
       if (year !== "all" && !years.includes(year === "none" ? null : year)) year = "all";
-      const visible = CatalogueLibraryModel.byYear(CatalogueLibraryModel.filter(within, { year })), totals = new Map(), drawn = [];
+      const wanted = year === "none" ? null : year, within = CatalogueLibraryModel.filter(inCountry, { query: byId("library-query").value, status: onlyReady ? "available" : "all" });
+      const visible = CatalogueLibraryModel.byYear(year === "all" ? within : within.filter((entry) => CatalogueLibraryModel.yearOf(entry) === wanted)), totals = new Map(), drawn = [];
       for (const entry of visible) { const of = CatalogueLibraryModel.yearOf(entry); totals.set(of, (totals.get(of) || 0) + 1); }
       let last;
       for (const entry of visible.slice(0, limit)) {

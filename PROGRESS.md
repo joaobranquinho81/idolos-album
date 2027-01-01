@@ -1,6 +1,6 @@
 # Progresso: Coleções 2027
 
-**Atualizado:** 1 de janeiro de 2027 · **App:** `20270101-v18` · **Estado:** em revisão, nada publicado
+**Atualizado:** 1 de janeiro de 2027 · **App:** `20270101-v19` · **Estado:** em revisão, nada publicado
 
 ## Resultados
 
@@ -18,9 +18,10 @@
 | Abertura com as últimas cartas e a estante; importar só para administração; lista oficial como ligação | Passa | Percurso 50 |
 | Entre amigos: tabela, trocas possíveis e proposta, sem escrever no álbum nem no serviço | Passa na cópia com partilha | Percurso 51 |
 | Biblioteca por ano e por país, sem lista pendente; consultar não grava nada | Passa | Percurso 52 e `catalogue-library-model.cjs` |
+| Abertura afinada depois da revisão independente: nada cortado, bolsa à vista, porta do administrador de ponta a ponta | Passa | Percurso 53 |
 | Código errado ou lista trocada: nada muda | Passa | `catalogue-library-ui.cjs` |
 | Dois toques, dois separadores, página antiga | Passa | Percurso 47 |
-| 2 012 coleções: desenha 24 e procura depressa | Passa, 19 ms em computador | Percurso 47 |
+| 2 012 coleções: desenha 24 e procura depressa | Passa | Percurso 47 |
 | Uma fonte falha: fica a última informação boa | Passa | `service-worker.cjs` |
 | Cópia reposta duas vezes: mesmas quantidades e reservas | Passa | Percurso 47 |
 | Filtro por país nos encontros, lançamentos e biblioteca | Passa | Percursos 39 e 46 |
@@ -28,7 +29,7 @@
 | iPhone e Android físicos | Por testar | |
 | Listas contra uma caderneta na mão | Por testar | |
 
-Percursos no navegador: 50 passam e 2 não se aplicam à edição pública, porque só existem na cópia com partilha. Nessa cópia passam os 52.
+Percursos no navegador: 51 passam e 2 não se aplicam à edição pública, porque só existem na cópia com partilha. Nessa cópia passam os 53.
 
 ## Falta
 

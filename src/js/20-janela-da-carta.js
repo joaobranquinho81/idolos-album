@@ -44,7 +44,7 @@ function closeViewer(fromBack) {
   endShot(); showShot(); $("viewer").hidden = true; showPicture("");
   for (const el of document.body.children) el.inert = false;
   clearTimeout(pressTimer); longPressed = false;
-  (tileOf(vcode) || opener)?.focus({ preventScroll: true });
+  (opener?.isConnected && !opener.closest("#sections") ? opener : tileOf(vcode) || opener)?.focus({ preventScroll: true });     // the hand of cards gets the keyboard back
 }
 $("vimg").addEventListener("load", () => pictureLoaded($("vimg"), vcode));
 $("vimg").addEventListener("error", () => { if (!$("viewer").hidden) pictureFailed($("vimg"), vcode, () => showPicture("")); });
