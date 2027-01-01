@@ -34,7 +34,7 @@ async function readPhotos(files) {
   let n = 0, cards = 0;
   for (const file of files) {
     n++;
-    st.textContent = "A ler a fotografia " + n + " de " + files.length + "…";
+    st.textContent = L("A ler a fotografia ") + n + L(" de ") + files.length + "…";
     try {
       const canvas = await imageCanvas(file, 4200);
       const r = await reader.readPhoto(canvas, VENDOR());
@@ -47,12 +47,12 @@ async function readPhotos(files) {
       if (!r.cards.length) st.textContent = W("Nenhuma carta encontrada na fotografia ") + n + ".";
       canvas.width = 0; canvas.height = 0;
     } catch (e) {
-      found.push({ id: ++fid, blob: null, url: "", code: "", how: "none", inc: false, failed: file.name || "uma fotografia" });
+      found.push({ id: ++fid, blob: null, url: "", code: "", how: "none", inc: false, failed: file.name || L("uma fotografia") });
     }
     renderFound();
   }
   const ask = found.filter((f) => f.how !== "read" && f.inc).length;
-  st.textContent = plural(files.length, W("fotografia lida"), "fotografias lidas") + ": " + plural(cards, W("carta encontrada"), W("cartas encontradas")) + "." + (ask ? " Confirma " + (ask === 1 ? W("a carta") : "as " + ask + W(" cartas")) + " com contorno amarelo." : " Confirma os números e toca em Adicionar.");
+  st.textContent = plural(files.length, W("fotografia lida"), L("fotografias lidas")) + ": " + plural(cards, W("carta encontrada"), W("cartas encontradas")) + "." + (ask ? L(" Confirma ") + (ask === 1 ? W("a carta") : L("as ") + ask + W(" cartas")) + L(" com contorno amarelo.") : L(" Confirma os números e toca em Adicionar."));
   reading = false;
 }
 function addTyped() {
@@ -61,29 +61,29 @@ function addTyped() {
     return;
   }
   const r = readCodes(state.addtype, true);
-  if (!r.codes.length) { $("readstatus").textContent = r.unknown.length ? "Não são desta coleção: " + r.unknown.join(", ") + "." : W("Escreve os números das cartas novas."); return; }
+  if (!r.codes.length) { $("readstatus").textContent = r.unknown.length ? L("Não são desta coleção: ") + r.unknown.join(", ") + "." : W("Escreve os números das cartas novas."); return; }
   for (const c of r.codes) found.push({ id: ++fid, blob: null, url: "", code: c, how: "typed", inc: true });
   state.addtype = $("addtype").value = ""; save();
-  $("readstatus").textContent = r.unknown.length ? "Não são desta coleção: " + r.unknown.join(", ") + "." : "";
+  $("readstatus").textContent = r.unknown.length ? L("Não são desta coleção: ") + r.unknown.join(", ") + "." : "";
   renderFound();
 }
 const normCode = (s) => { const r = readCodes(String(s)); return r.codes.length === 1 && !r.unknown.length ? r.codes[0] : ""; };
 function foundHint(f) {
-  if (f.failed) return "Não foi possível ler esta fotografia.";
+  if (f.failed) return L("Não foi possível ler esta fotografia.");
   const c = normCode(f.code);
   if (!f.code.trim()) return f.how === "none" ? W("Escreve o número desta carta.") : "";
-  if (!c) return "Este número não existe nesta coleção.";
+  if (!c) return L("Este número não existe nesta coleção.");
   const already = found.filter((x) => x.inc && x.id < f.id && normCode(x.code) === c).length;
   const total = held(c) + already;
   const what = total ? W("Já tens: fica repetida.") : W("Carta nova para o teu álbum.");
-  return (f.how === "check" ? "Confirma este número. " : f.how === "read" ? "Lido na fotografia. " : "") + what;
+  return (f.how === "check" ? L("Confirma este número. ") : f.how === "read" ? L("Lido na fotografia. ") : "") + what;
 }
 function renderFound() {
   $("found").innerHTML = found.map((f) => {
     const c = normCode(f.code);
     const ask = f.inc && (f.how !== "read" && f.how !== "typed" || (f.code && !c));
     return '<li class="' + (f.inc ? "" : "skip ") + (ask ? "ask" : "") + '" data-id="' + f.id + '">' +
-      (f.url ? '<img src="' + esc(f.url) + W('" alt="Carta ') + esc(f.code || W("não lida")) + '">' : '<span class="nophoto">' + (f.how === "typed" ? "Escrita" : "Sem fotografia") + "</span>") +
+      (f.url ? '<img src="' + esc(f.url) + W('" alt="Carta ') + esc(f.code || W("não lida")) + '">' : '<span class="nophoto">' + (f.how === "typed" ? L("Escrita") : L("Sem fotografia")) + "</span>") +
       '<input class="num" data-num="' + f.id + '" value="' + esc(f.code) + W('" inputmode="text" autocapitalize="characters" aria-label="Número da carta">') +
       '<span class="hint" data-hint="' + f.id + '">' + esc(foundHint(f)) + "</span>" +
       '<label class="inc"><input type="checkbox" data-inc="' + f.id + '"' + (f.inc ? " checked" : "") + W(">Adicionar esta carta</label></li>");
@@ -95,19 +95,19 @@ function updateAddBar() {
   const ok = addable(), bad = found.filter((f) => f.inc && !normCode(f.code));
   $("addbar").hidden = !found.length;
   $("addgo").disabled = !ok.length || bad.length > 0;
-  $("addgo").textContent = "Adicionar " + plural(ok.length, W("carta"), W("cartas"));
-  if (found.length) $("addout").innerHTML = bad.length ? '<p class="err">' + plural(bad.length, W("carta precisa"), W("cartas precisam")) + " de número, ou desmarca.</p>" : "";
+  $("addgo").textContent = L("Adicionar ") + plural(ok.length, W("carta"), W("cartas"));
+  if (found.length) $("addout").innerHTML = bad.length ? '<p class="err">' + plural(bad.length, W("carta precisa"), W("cartas precisam")) + L(" de número, ou desmarca.</p>") : "";
 }
 function clearFound() { for (const f of found) if (f.url) URL.revokeObjectURL(f.url); found = []; renderFound(); }
 async function addFound() {
   const ok = addable();
   if (!ok.length) return;
-  if (!canSave) { $("addout").innerHTML = '<p class="err">Esta página não consegue guardar.</p>'; return; }
+  if (!canSave) { $("addout").innerHTML = L('<p class="err">Esta página não consegue guardar.</p>'); return; }
   $("addgo").disabled = true;
   const add = countOf(ok.map((f) => normCode(f.code))), fromPhotos = ok.filter((f) => f.blob).length;
   await settleTaps();
   try {
-    await saveMove({ type: fromPhotos ? "photos" : "typed", add, note: fromPhotos ? plural(fromPhotos, W("carta"), W("cartas")) + " de fotografias" : W("escritas") });
+    await saveMove({ type: fromPhotos ? "photos" : "typed", add, note: inPortuguese(fromPhotos ? plural(fromPhotos, "carta", "cartas") + " de fotografias" : "escritas") });
   } catch (e) {
     $("addout").innerHTML = W('<p class="err">Não foi possível guardar as cartas. Nada foi adicionado. Tenta outra vez.</p>');
     $("addgo").disabled = false; return;

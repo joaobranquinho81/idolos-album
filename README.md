@@ -1,6 +1,6 @@
 # Álbum Ídolos 2026–27
 
-**Todas as tuas coleções no telemóvel. A próxima troca à vista.**
+**Todas as tuas coleções no telemóvel. A próxima troca à vista.** Em português e em inglês.
 
 Uma app gratuita para colecionadores: regista o que tens, vê o que te falta e combina trocas cara a cara com um código QR. Sem conta, sem anúncios e sem instalar nada de uma loja. Inclui a coleção portuguesa Ídolos 2026–27 e o Mundial 2026, e podes juntar as tuas.
 
@@ -26,13 +26,16 @@ O objetivo é simples: **ser a melhor app gratuita para quem coleciona e troca c
 | **Várias coleções na mesma app**, sem misturar nada: Ídolos 2026–27 (314 cartas), Mundial 2026 (980 cromos) e as que cada pessoa criar. | Toca no título da app. |
 | **Troca completa entre dois telemóveis só com códigos QR**, com lista de entrega antes de confirmar. | [Guia: combinar uma troca](docs/USAGE.md#combinar-uma-troca) |
 | **Um toque junta uma carta**, e o toque fica guardado mesmo que se feche a página logo a seguir. | Teste [`36-sair-logo`](tests/navegador/36-sair-logo.mjs) |
-| **Cópia completa num ficheiro**, com pré-visualização, reposição exata e forma de voltar atrás. Um ficheiro estragado é recusado sem mexer no álbum. | Teste [`33-copia-completa`](tests/navegador/33-copia-completa.mjs) |
+| **Cópia completa num ficheiro**, com as tuas fotografias, pré-visualização, reposição exata noutro telemóvel e forma de voltar atrás. Um ficheiro estragado é recusado sem mexer no álbum. | Testes [`33-copia-completa`](tests/navegador/33-copia-completa.mjs) e [`42-copia-com-fotografias`](tests/navegador/42-copia-com-fotografias.mjs) |
+| **Toda a app em português e inglês**, sem textos esquecidos. | Testes [`40-ingles`](tests/navegador/40-ingles.mjs) e [`ingles.cjs`](tests/novidades/ingles.cjs) |
+| **Um plano para acabar o álbum:** o que falta, as repetidas livres e as secções mais perto do fim. | Teste [`37-concluir`](tests/navegador/37-concluir.mjs) |
 | **Privacidade por construção:** a coleção fica no telemóvel. Sem contas, sem publicidade e sem ferramentas de análise. | O código está todo aqui. |
-| **Funciona sem internet** depois da primeira visita. | [Registo de verificação](docs/VERIFICATION.md) |
-| **36 percursos automáticos** no navegador, além do teste do modo sem internet. | [`tests/`](tests/) |
+| **Funciona sem internet** depois da primeira visita. | [Registo de verificação](docs/VERIFICATION-3.0.md) |
+| **96 coleções do Reino Unido e de Portugal para procurar**, 39 já prontas para colecionar. | [Coleções 2027](docs/COLECOES-2027.md) |
+| **54 percursos automáticos** no navegador, além do teste do modo sem internet. | [`tests/`](tests/) |
 | **Sem custos de servidor** nesta edição: são só ficheiros estáticos. | [Arquitetura](docs/ARCHITECTURE.md) |
 
-Os limites também estão escritos: a [verificação](docs/VERIFICATION.md) diz o que ainda não foi testado em telemóveis físicos.
+Os limites também estão escritos: a [verificação](docs/VERIFICATION-3.0.md) diz o que ainda não foi testado em telemóveis físicos.
 
 ## Começar em três passos
 
@@ -50,12 +53,21 @@ Os limites também estão escritos: a [verificação](docs/VERIFICATION.md) diz 
 | Procurar pelo nome | Encontrar as cartas de um jogador, com ou sem acentos. Procurar nunca junta cartas. Só no Ídolos. |
 | Trocas por QR ou texto | Destacar as repetidas, comparar listas, rever e confirmar. Um autógrafo só é proposto por outro autógrafo. |
 | Prometidas | Guardar uma repetida para alguém. Sai da lista de trocas até ser entregue. |
+| Concluir este álbum | Ver o que falta, por secção, e copiar a lista para pedir. |
+| Biblioteca de coleções | Ver 96 coleções por ano e por país, procurar, e juntar as que têm a lista principal confirmada. Consultar nunca junta uma coleção. |
+| Comunidade | Encontros de trocas verificados, com calendário e favoritos guardados no telemóvel. |
+| Entre amigos | Nas cópias com partilha: uma tabela do álbum com quem te deu o link, as trocas possíveis e uma proposta para enviar. |
+| As tuas fotografias | Pôr a tua fotografia em cada carta. Fica só no telemóvel e vai na cópia completa. |
 | Cópias de segurança | Todas as coleções num ficheiro, ou uma só numa mensagem de texto. |
 | Histórico | Consultar e desfazer movimentos. |
 | Leitura por fotografia | Propor números a partir do verso das cartas Ídolos, no próprio telemóvel. Confirmas sempre antes de adicionar. |
 | Acesso sem internet | Reabrir o álbum depois da primeira visita completa. |
 
 O **link familiar que se atualiza sozinho** existe no código, mas está desligado nesta edição porque precisa de um servidor. Quem quiser pode ligá-lo na sua própria instalação: ver [Arquitetura e alojamento](docs/ARCHITECTURE.md).
+
+### Ainda não existe
+
+Procurar parceiros de troca pelo mundo, proteção de trocas por correio, contas de loja e pagamentos **não estão disponíveis**. São ideias para o futuro, que precisam de regras de segurança e de testes próprios antes de aparecerem na app.
 
 ## Colaborar com marcas
 
@@ -131,10 +143,11 @@ O teste do modo sem internet não precisa de instalar nada: `node tests/service-
 | [`app/`](app/) | A app pronta a servir. `index.html` e `sw.js` são gerados: altera-os em `src/`. |
 | [`src/`](src/) | Código-fonte: página, estilos, dados e JavaScript por assunto. |
 | [`construir.py`](construir.py) | Junta `src/` em `app/`. |
+| [`ferramentas/`](ferramentas/) | O registo do que já foi visto, para nada se repetir. |
 | [`tests/`](tests/) | Testes no navegador e do modo sem internet. |
 | [`dados/`](dados/) | Lista Ídolos em CSV e JSON. |
 | [`CHANGELOG.md`](CHANGELOG.md) | O que mudou em cada versão. |
-| [`docs/`](docs/) | [Guia](docs/USAGE.md), [arquitetura](docs/ARCHITECTURE.md) e [verificação](docs/VERIFICATION.md). |
+| [`docs/`](docs/) | [Guia](docs/USAGE.md), [arquitetura](docs/ARCHITECTURE.md) e [verificação](docs/VERIFICATION-3.0.md) e [cópia privada](docs/COPIA-PRIVADA.md). |
 | [`servidor/`](servidor/) | Esquema do serviço opcional de partilha familiar. |
 | [`index.html`](index.html), [`assets/`](assets/), [`imagens/`](imagens/) | Apresentação pública e capturas de demonstração. |
 
@@ -167,12 +180,24 @@ O código original do projeto está disponível sob a [licença MIT](LICENSE). E
 - Player search with or without accents, and spares that can be set aside for someone.
 - Private by design: in this edition the collection stays on the phone. No accounts, adverts or analytics.
 - Works offline after the first full visit, with no server costs.
-- 36 automated browser journeys, open source under the MIT licence.
+- The whole app in English and Portuguese, switched with one button.
+- Your own photo on any card, kept on the phone and included in the full backup.
+- A plan for finishing an album, a library of releases with official sources, and checked swap events.
+- A library of 96 UK and Portuguese collections to search, 39 of them ready to collect.
+- 54 automated browser journeys, open source under the MIT licence.
 
-The goal is to be the best free app for collectors. The [verification record](docs/VERIFICATION.md) shows what has been tested and what has not.
+The goal is to be the best free app for collectors. The [verification record](docs/VERIFICATION-3.0.md) shows what has been tested and what has not.
 
 **Open to collaborating with any brand.** Sticker and card publishers, clubs, leagues, federations, shops and events are welcome: an official checklist, licensed artwork, a new collection, a swap event or a branded edition. Rights holders’ written permission always comes first, and any collaboration will be clearly labelled. There are no partnerships or sponsorships today. **[Propose a collaboration →](https://github.com/joaobranquinho81/idolos-album/issues/new?template=colaboracao.yml)** (GitHub issues are public, so share only the general idea and a business contact.)
 
-The app interface is in Portuguese. It is an independent, unofficial project with no affiliation to Panini, FIFA or any league, club or player, and it does not distribute official card images, photographs, crests or logos.
+Worldwide partner matching, postal swap protection, shop accounts and payments are **not available**: they are future ideas that need their own safety rules and testing.
+
+The app follows the phone’s language. It is an independent, unofficial project with no affiliation to Panini, FIFA or any league, club or player, and it does not distribute official card images, photographs, crests or logos.
 
 **[Open the app](https://joaobranquinho81.github.io/idolos-album/app/)** · [Project overview](https://joaobranquinho81.github.io/idolos-album/?lang=en) · [Report an issue](https://github.com/joaobranquinho81/idolos-album/issues)
+
+## Collection library
+
+A separate PT/EN catalogue directory lets collectors inspect releases and choose which verified catalogues to add. Browsing never adds an album. It lists 96 UK and Portuguese collections: 39 are ready to collect and 57 are waiting for a confirmed main checklist. Unconfirmed extras never hold a main collection back. [Read the details, in Portuguese](docs/COLECOES-2027.md).
+
+PT: A biblioteca de coleções é separada dos teus álbuns. Consultar lançamentos não junta coleções. Só uma coleção com a lista principal confirmada oferece a revisão e confirmação para adicionar.

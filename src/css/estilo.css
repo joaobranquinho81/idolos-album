@@ -26,6 +26,8 @@ header p { margin: 6px 0 0; color: #cfe3da }
 #live:empty { display: none }
 #live { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom,0px)); transform: translateX(-50%); z-index: 8; max-width: min(92vw,520px); margin: 0; padding: 9px 16px; border-radius: 20px; background: #121714; color: #fff!important; font: 600 15px Barlow,sans-serif; box-shadow: 0 4px 14px rgba(0,0,0,.3); text-align: center; pointer-events: none }
 #sections>.sechead:first-child { margin-top: 0 }
+#sections:empty { min-height: 100vh }                                   /* until the cards are drawn, nothing below them shows and then jumps */
+.subline:empty::before { content: "\00a0" }
 footer.foot { padding-block: 14px 90px!important }
 footer.foot p { margin: 2px 0; font-size: 12px; line-height: 1.35 }
 #privacy:empty { display: none }
@@ -188,7 +190,7 @@ details.fold>summary::after { width: 8px; height: 8px; border-width: 2px }
 .btn.gold { background: var(--gold); border-color: var(--gold); color: #1b1400 }
 .copy select,.copy button.alt,.row button.alt,.btn.alt { background: var(--bg); color: var(--ink) }
 button:disabled { opacity: .45; cursor: default }
-a.wa { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--ok); color: #fff; font: 600 16px Barlow,sans-serif; text-decoration: none }
+a.wa { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; background: #187341; color: #fff; font: 600 16px Barlow,sans-serif; text-decoration: none }
 a.wa:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
 input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0 }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 22px; overflow: hidden }
@@ -278,6 +280,7 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 14px;
 }
 .front-drawn { padding: 0; color: #fff; background: linear-gradient(var(--club),var(--club)) 0 0/100% 84% no-repeat,var(--trim); position: relative; box-shadow: inset 0 0 0 1px rgba(20,37,29,.14); border-radius: 6px }
 .front-drawn i[data-long] { font-size: clamp(14px,5.2vw,30px)!important; white-space: nowrap }
+.front-drawn i[data-long="2"] { font-size: clamp(13px,4.6vw,26px)!important; line-height: 1.05!important; text-align: center; white-space: normal; overflow-wrap: anywhere }
 .front-drawn i { font: 800 clamp(20px,8.4vw,44px)/1 "Barlow Condensed",Barlow,system-ui,sans-serif; letter-spacing: -.02em; padding-bottom: 12% }
 #vnone.front-drawn:not([hidden]) { width: min(62vw,280px); aspect-ratio: .716; display: flex; align-items: center; justify-content: center; border-radius: 14px; overflow: hidden; font-size: 0 }
 #vnone.front-drawn i { font-size: min(26vw,118px); padding-bottom: 12% }
@@ -355,6 +358,16 @@ footer.foot .wrap { padding-block: 0!important; margin-block: 0!important }
 #colform .seg { justify-self: start }
 #colform p { margin: 0 }
 #colform .row { margin-top: 0 }
+#catimport { margin: 16px 0; padding-top: 12px; border-top: 1px solid var(--line) }
+#catimport summary { font-weight: 700; cursor: pointer }
+#catimport p { margin: 10px 0 }
+#catimport .catfile { display: grid; gap: 6px; font-weight: 600 }
+#catfile { max-width: 100%; font: inherit }
+#catreview { overflow-wrap: anywhere }
+.catmeta { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 4px 12px }
+.catmeta dt { font-weight: 600 }
+.catmeta dd { margin: 0 }
+.catalogue-info { margin: 8px 0 14px; font-size: 14px }
 #sections.teams { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-flow: dense; gap: 7px }
 @media(min-width:760px) {
   #sections.teams { grid-template-columns: repeat(4,minmax(0,1fr)) }
@@ -371,7 +384,7 @@ footer.foot .wrap { padding-block: 0!important; margin-block: 0!important }
 #vnone.front-drawn small { font-size: 26px; margin-bottom: 8px }
 .sechead.team .ring circle { stroke-linecap: butt }
 #coltitle { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal }
-h1 #colbtn { white-space: normal; line-height: 1.1 }
+h1 #colbtn { white-space: normal; line-height: 1.25 }
 .sechead.team small { white-space: nowrap }
 @media(max-width:375px) {
   h1 { font-size: 19px!important }
@@ -387,4 +400,27 @@ h1 #colbtn { white-space: normal; line-height: 1.1 }
 @media (max-width:480px) {
   #pform { grid-template-columns: 1fr auto }
   #pcodes { grid-column: 1 / -1 }
+}
+/* A drawn national-team card already says "POR 15"; with a photograph the code stays below it. */
+.front-media:has(.front-drawn:not([hidden]) small)+.front-caption .front-code { display: none }
+.front-media:has(.front-drawn:not([hidden]) small)+.front-caption:not(:has(.front-player)) { display: none }
+header .wrap { position: relative }
+.lang { position: absolute; top: 4px; right: 0; min-width: 36px; min-height: 24px; margin: 0; padding: 2px 8px; border: 1px solid currentColor; border-radius: 12px; background: none; color: inherit; font: 700 11px/1.4 Barlow,system-ui,sans-serif }
+
+/* ---- My own photographs ---- */
+#vfit { display: flex; flex-direction: column; align-items: center; gap: 10px }
+#vfit[hidden],.fitting #vimg,.fitting #vnone,.fitting .vcount,.fitting #vnext,.fitting #vphoto,.fitting #vunphoto,.fitting #vclose { display: none!important }
+#vcrop { width: min(68vw,300px,38vh); aspect-ratio: 43/60; border-radius: 12px; outline: 2px solid #fff; touch-action: none; cursor: grab }
+#viewer .vhint { font-weight: 500; font-size: 14px; color: #cfd6d1 }
+.vzoom { display: flex; align-items: center; gap: 10px; color: #fff; font-size: 14px }
+.vzoom input { width: min(48vw,220px); accent-color: var(--gold,#f2b705) }
+#viewer button.ghost { background: transparent; color: #fff; border: 1.5px solid #888 }
+#viewer .row { flex-wrap: wrap; gap: 8px }
+#viewer button[hidden] { display: none }
+@media (max-height: 680px) {
+  #viewer { gap: 8px; padding: 10px }
+  #viewer #vimg { max-height: calc(100vh - 290px) }
+  #vnone.front-drawn:not([hidden]) { width: min(62vw,280px,calc((100vh - 290px) * .716)) }
+  #viewer .vcount button { width: 48px; height: 48px }
+  #viewer button { padding: 0 16px }
 }

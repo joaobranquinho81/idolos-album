@@ -1,0 +1,49 @@
+{
+  "baseCommit": "0a2d7594d60f78cb8a308aef700594579d8e8730",
+  "appVersion": "20261231-v8-pr",
+  "indexSha256": "ba6c81da31050ba9ec3dabd1f1da630750f5900277c1bc792d042f6843535611",
+  "buildConsistent": true,
+  "serviceWorkerChecks": {
+    "pass": 12,
+    "fail": 0,
+    "unit": "VM test groups",
+    "worldCupGroups": 5,
+    "invalidWorldCupResponses": 14
+  },
+  "newModuleRegressions": {
+    "lifecycle": 5,
+    "promisesTransactions": 25,
+    "fullBackup": 20,
+    "catalogues": 27,
+    "pass": 123,
+    "fail": 0,
+    "imageLoader": 36,
+    "imagePresentation": 10
+  },
+  "browser": {
+    "status": "blocked before first case",
+    "reason": "No automated browser was available for this check",
+    "existingTestCasesUnchanged": 36,
+    "existingSupportFilesUnchanged": 3,
+    "test02Unchanged": true
+  },
+  "npmTestExitCode": 1,
+  "preservedFiles": [
+    "src/js/06-album.js",
+    "src/js/19-tocar.js",
+    "src/js/00-config.js",
+    "src/dados/idolos.json",
+    "app/_worker.js",
+    "app/_headers",
+    "src/css/estilo.css"
+  ],
+  "physicalPhonesTested": false,
+  "deployed": false,
+  "worldCupImages": {
+    "loaderImplemented": true,
+    "includedInRepository": false,
+    "newPlayerNamesIncluded": false,
+    "liveDeploymentChanged": false,
+    "currentSourceUsed": true
+  }
+}

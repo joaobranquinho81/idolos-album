@@ -1,0 +1,36 @@
+import { openTool, ownedOf } from './apoio/lib.mjs';
+// Failures around the photographs: a page that dies half way, restores one after another, many photographs, no database.
+const NOTE = '\u0000antes|';
+const db = (p, act, arg) => p.evaluate(([act, arg]) => new Promise((ok, fail) => { const r = indexedDB.open('colecoes-fotografias', 1); r.onupgradeneeded = () => r.result.createObjectStore('fotos'); r.onerror = () => fail(r.error); r.onsuccess = async () => { const base = r.result, all = () => new Promise((yes) => { const s = base.transaction('fotos').objectStore('fotos'), k = s.getAllKeys(), v = s.getAll(); v.onsuccess = () => yes(k.result.map((key, i) => [key, v.result[i]])); });
+  const picture = async (text) => { const c = document.createElement('canvas'); c.width = 430; c.height = 600; const g = c.getContext('2d'); for (let y = 0; y < 60; y++) for (let x = 0; x < 43; x++) { g.fillStyle = 'hsl(' + ((x * 53 + y * 97 + text.length * 31 + text.charCodeAt(text.length - 1) * 7) % 360) + ' 70% 50%)'; g.fillRect(x * 10, y * 10, 10, 10); } g.fillStyle = '#000'; g.font = '60px sans-serif'; g.fillText(text, 20, 300); return new Promise((yes) => c.toBlob(yes, 'image/jpeg', .85)); };
+  if (act === 'put') { const files = []; for (const [key, text] of arg) files.push([key, await picture(text)]); const t = base.transaction('fotos', 'readwrite'); for (const [key, f] of files) t.objectStore('fotos').put(f, key); await new Promise((yes) => { t.oncomplete = yes; }); }
+  const out = {}; for (const [key, v] of await all()) out[key] = v instanceof Blob ? [...new Uint8Array(await crypto.subtle.digest('SHA-1', await v.arrayBuffer()))].map((x) => x.toString(16).padStart(2, '0')).join('').slice(0, 12) : 'note'; base.close(); ok(out); }; }), [act, arg]);
+const photos = async (p) => Object.fromEntries(Object.entries(await db(p, 'read')).filter(([k]) => !k.startsWith(NOTE))), notes = async (p) => Object.keys(await db(p, 'read')).filter((k) => k.startsWith(NOTE)).length;
+const save = async (p) => { await openTool(p, 'fullsave'); const [f] = await Promise.all([p.waitForEvent('download'), p.click('#fullsave')]); const { readFileSync } = await import('node:fs'); return readFileSync(await f.path(), 'utf8'); };
+const review = async (p, text) => { await openTool(p, 'fullfile'); await p.setInputFiles('#fullfile', { name: 'c.txt', mimeType: 'text/plain', buffer: Buffer.from(text) }); await p.waitForSelector('#fullgo'); };
+const go = async (p, id) => { await openTool(p, id.slice(1)); await Promise.all([p.waitForNavigation(), p.click(id)]); await p.waitForSelector('.slot'); await p.waitForTimeout(300); };
+const add = async (p, text) => { await p.fill('#quickadd', text); await p.press('#quickadd', 'Enter'); await p.waitForTimeout(500); };
+export default { title: 'Fotografias e falhas: página que morre a meio, duas reposições seguidas, álbum inteiro de fotografias e telemóvel sem base de dados', async run(t) {
+  const a = await t.open(); a.setDefaultTimeout(20000);
+  if (/photos: false/.test(await a.content())) { t.note('esta cópia não usa fotografias próprias'); return; }
+  const store = (await a.content()).match(/storeKey: "([\w-]+)"/)[1], K = (c) => store + '|' + c, KEY = store + '-moves', have = async (p) => ownedOf(JSON.parse(await p.evaluate((k) => localStorage.getItem(k), KEY) || '[]'));
+  // A whole album of photographs: 252 cards.
+  const codes = Array.from({ length: 252 }, (_, i) => String(i + 1)); await add(a, '1-252'); await db(a, 'put', codes.map((c) => [K(c), 'n' + c])); await a.reload(); await a.waitForSelector('.slot');
+  const started = Date.now(), big = await save(a), bigPhotos = await photos(a); t.eq(Object.keys(JSON.parse(big).photos.idolos).length, 252, 'as 252 vão no ficheiro'); t.ok(big.length > 20e6 / 2, 'é um ficheiro grande'); t.note('252 fotografias: ' + (big.length / 1e6).toFixed(1) + ' MB, guardar em ' + ((Date.now() - started) / 1000).toFixed(1) + ' s');
+  const b = await t.open(); b.setDefaultTimeout(20000); const t1 = Date.now(); await review(b, big); await go(b, '#fullgo'); t.note('repor noutro telemóvel em ' + ((Date.now() - t1) / 1000).toFixed(1) + ' s'); t.eq(await photos(b), bigPhotos, 'todas iguais no outro telemóvel, byte a byte'); t.eq(Object.keys(await have(b)).length, 252, 'e as quantidades');
+
+  // Two restores one after another: undoing brings back what the first one left.
+  const c = await t.open(); c.setDefaultTimeout(20000); await add(c, '1 2'); await db(c, 'put', [[K(1), 'mine'], [K(2), 'minetoo']]); const first = await photos(c); const small = (n, text) => { const x = JSON.parse(big); x.photos = { idolos: { [n]: x.photos.idolos[text] } }; x.collections[0].moves = [{ id: 'm' + text, at: '2026-12-30T10:00:00.000Z', type: 'add', add: { [n]: 1 } }]; x.collections[0].cards = 1; return JSON.stringify(x); };
+  await review(c, small(1, 10)); await go(c, '#fullgo'); const second = await photos(c); t.eq(second, { [K(1)]: bigPhotos[K(10)], [K(2)]: first[K(2)] }, 'a primeira reposição'); await review(c, small(2, 20)); await go(c, '#fullgo'); t.eq(await notes(c), 1, 'só fica um registo para voltar atrás'); await go(c, '#fullundo'); t.eq(await photos(c), second, 'desfazer volta ao que a primeira deixou'); t.eq(await have(c), { 1: 1 }, 'também nas quantidades'); t.eq(await notes(c), 0, 'sem restos guardados');
+  // A photograph changed by hand after the restore is newer: undoing leaves it alone.
+  await review(c, small(1, 30)); await go(c, '#fullgo'); await db(c, 'put', [[K(1), 'taken later by hand']]); const hand = (await photos(c))[K(1)]; await go(c, '#fullundo'); t.eq((await photos(c))[K(1)], hand, 'uma fotografia tirada depois não se perde ao desfazer');
+
+  // The page dies after the photographs were written and before the quantities.
+  const d = await t.open({}); d.setDefaultTimeout(20000); await add(d, '5'); await db(d, 'put', [[K(5), 'before']]); const safe = await photos(d), had = await have(d);
+  await review(d, small(5, 40)); await d.evaluate(() => { const set = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (/moves$/.test(k)) { document.title = 'parada'; for (;;); } return set.call(this, k, v); }; });
+  const cdp = await d.context().newCDPSession(d); d.click('#fullgo', { noWaitAfter: true }).catch(() => {}); await new Promise((r) => setTimeout(r, 2500)); cdp.send('Page.crash').catch(() => {}); await new Promise((r) => setTimeout(r, 500));
+  const e = await t.open({ context: d.context() }); await e.waitForTimeout(800); t.eq(await photos(e), safe, 'depois de morrer a meio, as fotografias são as de antes'); t.eq(await have(e), had, 'e as quantidades também'); t.eq(await notes(e), 0, 'sem restos');
+
+  // A browser that refuses the database: the album works, and the copy says why it stops instead of leaving photographs out.
+  const f = await t.open({ init: { fn: () => { Object.defineProperty(window, 'indexedDB', { value: { open() { const r = {}; setTimeout(() => r.onerror?.(), 0); return r; } } }); } } }); await add(f, '7x2'); t.eq(await have(f), { 7: 2 }, 'sem base de dados o álbum continua a funcionar'); await openTool(f, 'fullsave'); await f.click('#fullsave'); await f.waitForFunction(() => document.getElementById('fullout').textContent); t.match(await f.textContent('#fullout'), /fotografias.*não foi criada/i, 'e a cópia não fica incompleta em silêncio');
+} };

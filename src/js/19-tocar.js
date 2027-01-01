@@ -12,7 +12,7 @@ function tapCard(tile, minus, x, y) {
   const c = tile.dataset.code, now = Date.now();
   // "−" appears under a finger that is adding quickly at the corner of a card: the same spot goes on adding
   if (minus && lastAdd && lastAdd.c === c && now - lastAdd.at < 900 && Math.hypot(x - lastAdd.x, y - lastAdd.y) < 12) minus = false;
-  if (!canSave) { say(damaged ? DAMAGED : "Esta página ainda não consegue guardar."); return; }
+  if (!canSave) { say(damaged ? DAMAGED : L("Esta página ainda não consegue guardar.")); return; }
   if (!minus && c === lastGone.code && held(c) === 0 && now - lastGone.at < 350) { lastGone.code = ""; return; }      // second half of a double touch on "−"
   if (minus && isPromised(c)) { say(promisedText(c)); return; }
   lastGone = { code: minus && held(c) === 1 ? c : "", at: now };
@@ -20,7 +20,7 @@ function tapCard(tile, minus, x, y) {
   if (minus && held(c) === 0) return;
   TAP[c] = (TAP[c] || 0) + (minus ? -1 : 1);
   if (!TAP[c]) delete TAP[c];
-  say((minus ? "− " : "+ ") + c + " · tens " + held(c));
+  say((minus ? "− " : "+ ") + c + L(" · tens ") + held(c));
   updateTile(tile); scheduleRender(); scheduleFlush();      // the card now, the rest of the page a moment later
 }
 document.addEventListener("pointerdown", () => { longPressed = false; }, true);

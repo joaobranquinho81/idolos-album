@@ -8,5 +8,11 @@
   Cache-Control: no-cache
 /index.html
   Cache-Control: no-cache
+/feeds/*
+  Cache-Control: no-cache
+/diretorio/indice.json
+  Cache-Control: no-cache
+/catalogos/*
+  Cache-Control: no-cache
 /assets/idolos-fronts/*
   Cache-Control: public, max-age=604800

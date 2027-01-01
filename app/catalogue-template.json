@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "cat_demoexactcodes",
+  "revision": 1,
+  "title": "Exemplo fictício — códigos impressos",
+  "word": "cromo",
+  "publisher": "Editora de demonstração (fictícia)",
+  "season": "Exemplo",
+  "edition": "Demonstração — sem produto comercial",
+  "market": "Exemplo",
+  "release": { "precision": "unknown", "value": null },
+  "source": { "label": "Modelo fictício criado para experimentar o importador", "url": null, "recordedOn": null },
+  "sections": [
+    { "id": "base", "name": "Coleção base", "kind": "base" },
+    { "id": "extras", "name": "Opcionais", "kind": "optional" }
+  ],
+  "cards": [
+    { "code": "00", "section": "base", "name": "Logótipo de exemplo", "club": "Demonstração", "image": { "status": "none", "url": null } },
+    { "code": "F1", "section": "base", "name": "Figura de exemplo", "club": "Demonstração", "image": { "status": "none", "url": null } },
+    { "code": "POR 15", "section": "base", "name": "Nome fictício com código e espaço", "club": "Demonstração", "image": { "status": "pending", "url": null } },
+    { "code": "A/B 2", "section": "base", "name": "Código com separador impresso", "club": "Demonstração", "image": { "status": "none", "url": null } },
+    { "code": "AU-1", "section": "extras", "name": "Autógrafo fictício", "club": "Demonstração", "image": { "status": "none", "url": null } },
+    { "code": "1P", "section": "extras", "name": "Variante fictícia", "club": "Demonstração", "image": { "status": "none", "url": null } }
+  ]
+}

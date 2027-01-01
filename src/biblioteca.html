@@ -1,0 +1,20 @@
+<dialog id="library" aria-labelledby="library-title" aria-describedby="library-intro">
+  <div class="library-shell">
+    <div class="library-top">
+      <h2 id="library-title">Biblioteca de coleções</h2>
+      <button type="button" id="library-close" class="library-button">Fechar</button>
+    </div>
+    <p class="library-intro" id="library-intro">Escolhe o país e o ano. Uma coleção só entra na tua estante depois de confirmares.</p>
+    <div class="library-filters">
+      <div class="library-row" role="group" aria-labelledby="library-country-label"><span class="library-row-name" id="library-country-label">País</span><div class="library-chips library-rail" id="library-countries"></div></div>
+      <div class="library-row" role="group" aria-labelledby="library-year-label"><span class="library-row-name" id="library-year-label">Ano</span><div class="library-chips library-rail" id="library-years"></div></div>
+      <div class="library-find"><label for="library-query" id="library-query-label">Procurar uma coleção por título ou editora</label><input id="library-query" type="search" autocomplete="off" placeholder="Procurar…"><button type="button" id="library-ready" class="library-chip" aria-pressed="false">Só as prontas</button></div>
+    </div>
+    <div class="library-count-row"><p id="library-count" aria-live="polite"></p><p id="library-checked"></p></div>
+    <p id="library-message" class="library-message" role="status" hidden></p>
+    <div id="library-list" class="library-grid"></div>
+    <button type="button" id="library-more" class="library-button" hidden>Mostrar mais</button>
+    <p class="library-footnote" id="library-note">Um lançamento pode aparecer antes de termos a lista exata de códigos. Nesse caso, podes consultar a fonte e esperar pela coleção pronta.</p>
+    <div class="library-bottom"><button type="button" id="library-my-albums" class="library-button">Ver os meus álbuns</button><p id="library-snapshot">Informação guardada nesta versão da app.</p></div>
+  </div>
+</dialog>
