@@ -1,5 +1,13 @@
 # Alterações
 
+## 3.6 · em revisão · app `20270101-v18`
+
+- **Biblioteca por ano e por país.** A lista pendente desapareceu: o país (Todos, Portugal, Reino Unido) e o ano escolhem-se em botões sempre à vista, e as coleções aparecem arrumadas por ano, do mais recente para o mais antigo.
+- Uma época como 2026/27 fica no ano em que acaba, 2027. As coleções sem ano indicado ficam no fim.
+- Os anos acompanham o país e a procura: só aparecem os que têm coleções. **Só as prontas** mostra as que já se podem juntar.
+- Cada cartão diz o país, ocupa menos espaço e, nas cópias com capas, mostra a capa ao lado.
+- Consultar, procurar e escolher continua a não gravar nada.
+
 ## 3.5 · em revisão · app `20270101-v17`
 
 - **A abertura passa a ser de colecionador:** as últimas três cartas em leque, ao lado da contagem, e uma estante com a capa de cada álbum. Num álbum vazio aparecem, esbatidas, as primeiras a procurar.

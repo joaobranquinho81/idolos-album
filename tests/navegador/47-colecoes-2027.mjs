@@ -6,7 +6,7 @@ const fixture = JSON.parse(fs.readFileSync(path.join(SITE, 'catalogos/' + FIFA +
 const library = async (p, total = 96) => { if (!await p.evaluate(() => document.getElementById('library').open)) await p.click('#library-open'); await p.waitForFunction((n) => document.getElementById('library-count').textContent.startsWith(n + ' '), total); };
 const card = (id) => `#library-list [data-library-entry="${id}"]`, keep = (p) => p.evaluate(() => JSON.stringify(Object.entries({ ...localStorage }).filter(([k]) => !/colecao-aberta|colecoes-ui/.test(k)).sort()));
 const albums = (p) => p.evaluate((k) => JSON.parse(localStorage.getItem(k) || '[]').map((c) => c.id + '@' + c.revision), CATS);
-const add = async (p, id) => { await p.fill('#library-query', ''); await p.selectOption('#library-status', 'available'); await p.click(card(id) + ' [data-library-action]'); await p.waitForSelector('#catconfirm'); };
+const add = async (p, id) => { await p.fill('#library-query', ''); await p.evaluate(() => { const b = document.getElementById('library-ready'); if (b.getAttribute('aria-pressed') !== 'true') b.click(); }); await p.click(card(id) + ' [data-library-action]'); await p.waitForSelector('#catconfirm'); };
 
 export default { title: 'Coleções 2027: juntar só uma vez, outro separador, sem rede, cópia noutro telemóvel e 2 000 coleções', async run(t) {
   const p = await t.open({ width: 390 }), asked = []; p.setDefaultTimeout(8000); p.on('request', (r) => { if (/\/(diretorio|catalogos)\//.test(r.url())) asked.push(new URL(r.url()).pathname); });
@@ -16,7 +16,7 @@ export default { title: 'Coleções 2027: juntar só uma vez, outro separador, s
   const other = await t.open({ context: p.context() }); other.setDefaultTimeout(8000); await library(other); await add(other, 'lib_paninififa365stickers2027');   // the same review waits in another tab
 
   // A double tap makes one review, and one confirmation makes one album.
-  await p.selectOption('#library-status', 'available'); await p.evaluate((s) => { const b = document.querySelector(s); b.click(); b.click(); }, card('lib_paninififa365stickers2027') + ' [data-library-action]'); await p.waitForSelector('#catconfirm');
+  await p.evaluate(() => { const b = document.getElementById('library-ready'); if (b.getAttribute('aria-pressed') !== 'true') b.click(); }); await p.evaluate((s) => { const b = document.querySelector(s); b.click(); b.click(); }, card('lib_paninififa365stickers2027') + ' [data-library-action]'); await p.waitForSelector('#catconfirm');
   t.eq(asked.filter((x) => x.includes(FIFA)).length, 1, 'dois toques pedem a lista uma vez'); t.match(await p.textContent('#catreview'), /FIFA 365 2027[\s\S]*501 códigos/, 'revisão antes de juntar'); t.eq(await albums(p), [], 'antes de confirmar nada mudou');
   await Promise.all([p.waitForNavigation(), p.evaluate(() => { const b = document.getElementById('catconfirm'); b.click(); b.click(); })]); await p.waitForSelector('#sections .sechead');
   t.eq(await albums(p), [FIFA + '@1'], 'um álbum'); t.match(await p.textContent('#count'), /0\s*de 501/, 'o total certo');
@@ -25,7 +25,7 @@ export default { title: 'Coleções 2027: juntar só uma vez, outro separador, s
   // The other tab still shows its old review: confirming it adds nothing and empties nothing.
   await other.evaluate(() => document.getElementById('catconfirm')?.click()); await other.waitForTimeout(600);
   t.eq(await albums(p), [FIFA + '@1'], 'o outro separador não cria um segundo álbum'); t.eq(await p.evaluate((k) => localStorage.getItem(k), MOVES), album, 'nem mexe nos cromos'); await other.close();
-  await library(p); await p.selectOption('#library-status', 'available'); t.eq(await p.textContent(card('lib_paninififa365stickers2027') + ' [data-library-action]'), 'Abrir o álbum', 'na biblioteca passa a abrir, não a juntar'); await p.click('#library-close');
+  await library(p); await p.evaluate(() => { const b = document.getElementById('library-ready'); if (b.getAttribute('aria-pressed') !== 'true') b.click(); }); t.eq(await p.textContent(card('lib_paninififa365stickers2027') + ' [data-library-action]'), 'Abrir o álbum', 'na biblioteca passa a abrir, não a juntar'); await p.click('#library-close');
   await openTool(p, 'catfile'); await p.setInputFiles('#catfile', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(fixture)) }); await p.waitForFunction(() => document.getElementById('catreview').textContent.trim()); t.eq(await albums(p), [FIFA + '@1'], 'escolher o mesmo ficheiro também não duplica');
 
   // A full copy goes to another phone with its reservation, twice, and the result is the same.

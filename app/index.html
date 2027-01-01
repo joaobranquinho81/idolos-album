@@ -445,56 +445,84 @@ header .wrap { position: relative }
 #library::backdrop { background: #051d20b8 }
 body.library-is-open { overflow: hidden }
 #library .library-shell { padding: 24px 28px }
-#library .library-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px }
-#library .library-eyebrow { margin: 0 0 6px; font-size: .75rem; font-weight: 700; letter-spacing: .08em; color: var(--soft) }
-#library h2 { margin: 0; font: 700 clamp(1.8rem,4vw,2.5rem)/1.1 "Barlow Condensed",system-ui,sans-serif }
-#library .library-intro { max-width: 720px; margin: 0 0 24px; color: var(--soft); line-height: 1.5 }
+#library .library-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 6px }
+#library h2 { margin: 0; font: 700 clamp(1.55rem,4vw,2.2rem)/1.1 "Barlow Condensed",system-ui,sans-serif }
+#library .library-intro { max-width: 720px; margin: 0 0 14px; color: var(--soft); font-size: .9rem; line-height: 1.45 }
 #library .library-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 9px 15px; border: 1px solid var(--line); border-radius: 11px; background: var(--bg); color: var(--ink); font: 650 .95rem/1.3 Barlow,system-ui,sans-serif; text-decoration: none; cursor: pointer; text-align: center }
 #library .library-button.primary { background: #0e3b2e; color: #fff; border-color: #0e3b2e }
 #library .library-button:disabled { cursor: default; opacity: .65 }
 #library :is(button,a,input,select,summary):focus-visible { outline: 3px solid #d99b00; outline-offset: 3px }
-#library .library-filters { display: grid; grid-template-columns: minmax(0,1fr) minmax(210px,.65fr); gap: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 16px }
-#library .library-filters label { display: grid; gap: 6px; font-size: .875rem; font-weight: 650; min-width: 0 }
-#library .library-filters :is(input,select) { width: 100%; min-width: 0; min-height: 44px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: var(--bg); font: 1rem Barlow,system-ui,sans-serif }
+/* Country and year are always in sight: two rows of choices, the chosen one filled in. */
+#library .library-filters { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 10px 8px; align-items: center }
+#library .library-row { display: contents }
+#library .library-row-name { font-size: .8rem; font-weight: 700; color: var(--soft) }
+#library .library-chips { display: flex; gap: 6px; min-width: 0 }
+#library .library-rail { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 4px; margin: -4px }
+#library .library-rail::-webkit-scrollbar { display: none }
+#library .library-chip { flex: none; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font: 650 .95rem/1.2 Barlow,system-ui,sans-serif; white-space: nowrap; cursor: pointer }
+#library .library-chip[aria-pressed="true"] { background: #0e3b2e; border-color: #0e3b2e; color: #fff }
+#library #library-countries .library-chip { flex: 1 1 auto; padding-inline: 8px }
+#library .library-find { grid-column: 1/-1; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; align-items: center }
+#library .library-find label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+#library .library-find input { width: 100%; min-width: 0; min-height: 40px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--bg); font: 1rem Barlow,system-ui,sans-serif }
+#library .library-year { grid-column: 1/-1; display: flex; align-items: baseline; gap: 10px; margin: 14px 0 0; padding-bottom: 4px; border-bottom: 2px solid #0e3b2e; font: 700 1.7rem/1 "Barlow Condensed",system-ui,sans-serif }
+#library .library-year:first-child { margin-top: 0 }
+#library .library-year span { font: 600 .85rem/1 Barlow,system-ui,sans-serif; color: var(--soft) }
 #library .library-count-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 12px 0 }
 #library .library-count-row p { margin: 0; font-size: .85rem; color: var(--soft) }
-#library .library-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px }
-#library .library-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 16px; padding: 20px; background: var(--bg) }
-#library .library-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px }
+#library .library-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 16px; align-items: start }
+#library .library-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: var(--bg) }
+/* With a cover: the cover stands on the left like an album on a shelf, the facts beside it. */
+#library .library-card.with-cover { display: grid; grid-template-columns: 76px minmax(0,1fr); column-gap: 12px; align-content: start }
+#library .library-card.with-cover > .library-cover { grid-row: 1 / span 4; align-self: start }
+#library .library-card.with-cover > :is(.library-details,.library-next,.library-actions) { grid-column: 1/-1 }
+#library .library-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px }
 #library .library-badge { display: inline-block; padding: 4px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); color: var(--soft); font-size: .75rem; font-weight: 700; line-height: 1.4 }
 #library .library-badge.included { background: #edf4ed; border-color: #b9cebe; color: #24452a }
-#library h3 { margin: 0 0 6px; font-size: 1.25rem; line-height: 1.25; overflow-wrap: anywhere }
-#library .library-publisher { margin: 0 0 14px; color: var(--soft); font-size: .875rem }
+#library h4 { margin: 0 0 4px; font-size: 1.08rem; line-height: 1.2; overflow-wrap: anywhere }
+#library .library-publisher { margin: 0 0 6px; color: var(--soft); font-size: .85rem; line-height: 1.35 }
 #library .library-meta { display: grid; grid-template-columns: minmax(85px,.65fr) minmax(0,1fr); gap: 5px 12px; margin: 0; font-size: .875rem; line-height: 1.45 }
 #library .library-meta dt { color: var(--soft); margin: 0 }
 #library .library-meta dd { margin: 0; overflow-wrap: anywhere }
-#library .library-details { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line) }
-#library .library-details summary { min-height: 44px; display: flex; align-items: center; font-weight: 650; cursor: pointer }
+#library .library-details { margin-top: 10px; border-top: 1px solid var(--line) }
+#library .library-details summary { min-height: 40px; display: flex; align-items: center; font-size: .85rem; font-weight: 650; color: var(--soft); cursor: pointer }
 #library .library-details p { margin: 8px 0; color: var(--soft); font-size: .875rem; line-height: 1.5; overflow-wrap: anywhere }
-#library .library-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 18px; margin-top: auto }
+#library .library-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; margin-top: auto }
+#library .library-details .library-actions { padding-top: 10px }
 #library .library-next { margin: 12px 0 0; font-size: .85rem; color: var(--soft); line-height: 1.45 }
 #library .library-footnote { margin: 20px 0; color: var(--soft); font-size: .9rem; line-height: 1.5 }
 #library .library-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 16px }
 #library .library-bottom p { margin: 0; max-width: 420px; color: var(--soft); font-size: .85rem }
 #library .library-empty,#library .library-message { grid-column: 1/-1; border: 1px solid var(--line); border-radius: 12px; padding: 18px; color: var(--soft); line-height: 1.5 }
 #library .library-message { border-left: 4px solid #c99b1e; background: var(--panel) }
-#library .library-size { margin: 0; font-weight: 650; font-size: .95rem }
+#library .library-size { margin: 0; font-weight: 650; font-size: .9rem }
 #library .library-problem { border-left: 4px solid #c99b1e; padding-left: 10px; color: var(--ink) }
 #library #library-more { width: 100%; margin-top: 16px }
 #library .library-button[hidden] { display: none }
 #library .library-details .library-meta { margin: 4px 0 12px }
-#library .library-cover { height: 132px; margin: 0 0 14px; border-radius: 12px; overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center }
+#library .library-cover { width: 76px; height: 102px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center; text-align: center }
 #library .library-cover img { width: 100%; height: 100%; object-fit: contain }
-#library .library-cover-drawn { font: 700 1.5rem/1.1 "Barlow Condensed",system-ui,sans-serif; color: #4b5750 }
+#library .library-cover-drawn { padding: 4px; font: 700 .95rem/1.1 "Barlow Condensed",system-ui,sans-serif; color: #4b5750; overflow-wrap: anywhere }
 #library .library-cover [hidden] { display: none }
 @media (max-width:700px) {
   #library { width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0 }
   #library .library-shell { padding: max(18px,env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom)) }
-  #library .library-filters,#library .library-grid { grid-template-columns: 1fr }
-  #library .library-card { padding: 16px }
+  #library .library-grid { grid-template-columns: 1fr }
+  #library .library-rail { margin-right: -16px; padding-right: 16px }
+  #library .library-card { padding: 12px }
   #library .library-top { gap: 10px }
-  #library .library-eyebrow { font-size: .65rem }
   #library .library-actions .library-button { flex: 1 1 auto }
+}
+@media (max-width:360px) {
+  /* On the narrowest phones the two rows speak for themselves; their names stay for screen readers. */
+  #library .library-filters { grid-template-columns: minmax(0,1fr) }
+  #library .library-row-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+}
+:root[data-theme=dark] #library .library-chip[aria-pressed="true"] { background: #2e6b55; border-color: #2e6b55 }
+:root[data-theme=dark] #library .library-year { border-bottom-color: #2e6b55 }
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme=light]) #library .library-chip[aria-pressed="true"] { background: #2e6b55; border-color: #2e6b55 }
+  :root:not([data-theme=light]) #library .library-year { border-bottom-color: #2e6b55 }
 }
 /* Community is a separate, read-only view over an editorial snapshot. */
 #community { width: min(1120px,calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--line); border-radius: 22px; color: var(--ink); background: var(--bg); box-shadow: 0 24px 80px #001c2280; overflow-y: auto; overscroll-behavior: contain }
@@ -1053,13 +1081,14 @@ body.viewing .shelf { visibility: hidden }
 <dialog id="library" aria-labelledby="library-title" aria-describedby="library-intro">
   <div class="library-shell">
     <div class="library-top">
-      <div><p class="library-eyebrow" id="library-eyebrow">Escolhe a tua próxima coleção</p><h2 id="library-title">Biblioteca de coleções</h2></div>
+      <h2 id="library-title">Biblioteca de coleções</h2>
       <button type="button" id="library-close" class="library-button">Fechar</button>
     </div>
-    <p class="library-intro" id="library-intro">Descobre coleções e escolhe quais queres acompanhar. Só entram nos teus álbuns depois de confirmares.</p>
+    <p class="library-intro" id="library-intro">Escolhe o país e o ano. Uma coleção só entra na tua estante depois de confirmares.</p>
     <div class="library-filters">
-      <label for="library-query"><span id="library-query-label">Procurar uma coleção</span><input id="library-query" type="search" autocomplete="off" placeholder="Título, editora, época ou edição"></label>
-      <label for="library-status"><span id="library-status-label">Mostrar</span><select id="library-status"><option value="all">Todas as coleções</option><option value="available">Prontas para colecionar</option><option value="country_pt">Portugal</option><option value="country_gb">Reino Unido</option><option value="announced">Anunciadas</option><option value="released">Lançadas</option><option value="checklist_pending">À espera da lista de códigos</option></select></label>
+      <div class="library-row" role="group" aria-labelledby="library-country-label"><span class="library-row-name" id="library-country-label">País</span><div class="library-chips library-rail" id="library-countries"></div></div>
+      <div class="library-row" role="group" aria-labelledby="library-year-label"><span class="library-row-name" id="library-year-label">Ano</span><div class="library-chips library-rail" id="library-years"></div></div>
+      <div class="library-find"><label for="library-query" id="library-query-label">Procurar uma coleção</label><input id="library-query" type="search" autocomplete="off" placeholder="Procurar por título ou editora"><button type="button" id="library-ready" class="library-chip" aria-pressed="false">Só as prontas</button></div>
     </div>
     <div class="library-count-row"><p id="library-count" aria-live="polite"></p><p id="library-checked"></p></div>
     <p id="library-message" class="library-message" role="status" hidden></p>
@@ -5482,12 +5511,30 @@ const CatalogueLibraryModel = (() => {
     if (entry.builtInId === null && entry.checklist.status !== "ready") return "discovered";
     return entry.images.status === "ready" ? "visual" : "ready";
   }
+  // The year a collection is kept under: the later year of its season, so 2026/27 sits with 2027. No year in the season, no year.
+  function yearOf(entry) {
+    const found = /(?:^|\D)((?:19|20)\d\d)(?:\s*[\/\-–]\s*(\d\d(?:\d\d)?))?(?!\d)/.exec(String(entry?.season ?? ""));
+    if (!found) return null;
+    const first = Number(found[1]);
+    if (!found[2]) return first;
+    const second = found[2].length === 4 ? Number(found[2]) : Math.floor(first / 100) * 100 + Number(found[2]);
+    return second === first + 1 ? second : second + 100 === first + 1 ? second + 100 : first;       // 1999/00 is 2000
+  }
+  const newestFirst = (a, b) => a === null ? (b === null ? 0 : 1) : b === null ? -1 : b - a;
+  // The years that have a collection, newest first; the collections without a year come last.
+  function years(entries) { return Object.freeze([...new Set(entries.map(yearOf))].sort(newestFirst)); }
+  // The same collections under their years, newest first, keeping the given order inside each year.
+  function byYear(entries) { return Object.freeze(entries.map((entry, at) => [yearOf(entry), at, entry]).sort((a, b) => newestFirst(a[0], b[0]) || a[1] - b[1]).map((row) => row[2])); }
   function filter(entries, options = {}) {
     if (!Array.isArray(entries) || !plainRecord(options)) throw new TypeError("Directory filtering requires an entries array and options.");
-    const status = options.status ?? "all";
+    const status = options.status ?? "all", country = options.country ?? "all", year = options.year ?? "all";
     if (!["all", "available", "announced", "released", "checklist_pending", "images_ready", "country_pt", "country_gb"].includes(status)) throw new TypeError("Unknown catalogue-directory filter.");
+    if (!["all", "PT", "GB"].includes(country)) throw new TypeError("Unknown catalogue-directory country.");
+    if (year !== "all" && year !== "none" && !(Number.isInteger(year) && year > 1900 && year < 2200)) throw new TypeError("Unknown catalogue-directory year.");
     const terms = folded(options.query || "").split(" ").filter(Boolean);
     return Object.freeze(entries.filter((entry) => {
+      if (country !== "all" && !entry.countries.includes(country)) return false;
+      if (year !== "all" && yearOf(entry) !== (year === "none" ? null : year)) return false;
       if (status === "available" && entry.action.kind === "unavailable") return false;
       if (["announced", "released"].includes(status) && entry.release.status !== status) return false;
       if (status === "checklist_pending" && (entry.builtInId !== null || entry.checklist.status === "ready")) return false;
@@ -5527,7 +5574,7 @@ const CatalogueLibraryModel = (() => {
     return freeze({ readiness: ready, release, checklist, images, date, edition: entry.edition || tx("Edição por confirmar", "Edition unconfirmed"),
       market: entry.market || tx("Mercado por confirmar", "Market unconfirmed"), action, reason, evidence, waiting, note: en ? entry.note_en || entry.note : entry.note });
   }
-  return Object.freeze({ build, filter, labels, matches, merge, readiness, safeSourceURL });
+  return Object.freeze({ build, byYear, filter, labels, matches, merge, readiness, safeSourceURL, yearOf, years });
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = CatalogueLibraryModel;
 
@@ -5543,6 +5590,7 @@ const CATALOGUE_LIBRARY_CONTENT = {"schemaVersion":1,"updatedOn":"2027-01-01","e
   const SHOWN = 24, WAIT_MS = 8000;                                         // cards at a time; the longest wait for one file
   let limit = SHOWN, pages = [], directoryState = "idle", asked = 0;        // idle, loading, whole, partial
   const built = new Map(), openDetails = new Set(), problems = new Map();
+  let country = "all", year = "all", onlyReady = false;                     // what the person chose to see; kept while the page is open, never saved
   const tx = (pt, en) => language === "en" ? en : pt;
   const viewing = () => typeof VIEW !== "undefined" && VIEW;
   const element = (tag, className, text) => {
@@ -5565,27 +5613,21 @@ const CATALOGUE_LIBRARY_CONTENT = {"schemaVersion":1,"updatedOn":"2027-01-01","e
   function labels() {
     language = resolveLanguage(); dialog.lang = language;
     const texts = {
-      "library-eyebrow": tx("Escolhe a tua próxima coleção", "Choose your next collection"),
       "library-title": tx("Biblioteca de coleções", "Collection library"),
       "library-open": tx("Nova coleção", "New collection"),
       "library-from-cols": tx("Explorar outras coleções", "Explore other collections"),
       "library-close": tx("Fechar", "Close"),
-      "library-intro": tx("Descobre coleções e escolhe quais queres acompanhar. Só entram nos teus álbuns depois de confirmares.", "Discover collections and choose which ones to follow. They enter your albums only after you confirm."),
+      "library-intro": tx("Escolhe o país e o ano. Uma coleção só entra na tua estante depois de confirmares.", "Choose a country and a year. A collection enters your shelf only after you confirm."),
       "library-query-label": tx("Procurar uma coleção", "Find a collection"),
-      "library-status-label": tx("Mostrar", "Show"),
+      "library-country-label": tx("País", "Country"), "library-year-label": tx("Ano", "Year"), "library-ready": tx("Só as prontas", "Ready only"),
       "library-note": tx("Uma coleção pode aparecer antes de termos todos os códigos impressos. Podes juntá-la assim que a coleção principal estiver confirmada; os extras entram depois, sem mexer no que já tens.", "A collection may appear before we have every printed code. You can add it as soon as its main collection is confirmed; extras come later and change nothing you have."),
       "library-more": tx("Mostrar mais", "Show more"),
       "library-my-albums": tx("Ver os meus álbuns", "View my albums"),
       "library-snapshot": tx("Consultar não muda nada nos teus álbuns.", "Browsing changes nothing in your albums.")
     };
     for (const [id, text] of Object.entries(texts)) byId(id).textContent = text;
-    byId("library-query").placeholder = tx("Título, editora, época ou edição", "Title, publisher, season or edition");
-    const options = {
-      all: tx("Todas as coleções", "All collections"), available: tx("Prontas para colecionar", "Ready to collect"), country_pt: "Portugal", country_gb: tx("Reino Unido", "United Kingdom"),
-      announced: tx("Anunciadas", "Announced"), released: tx("Lançadas", "Released"),
-      checklist_pending: tx("À espera da lista de códigos", "Awaiting checklist")
-    };
-    for (const option of byId("library-status").querySelectorAll("option")) option.textContent = options[option.value] || option.value;
+    byId("library-query").placeholder = tx("Procurar por título ou editora", "Search by title or publisher");
+    byId("library-ready").setAttribute("aria-pressed", String(onlyReady));
     byId("library-my-albums").disabled = viewing();
     for (const id of ["library-open", "library-from-cols"]) byId(id).lang = language;
   }
@@ -5685,6 +5727,25 @@ const CATALOGUE_LIBRARY_CONTENT = {"schemaVersion":1,"updatedOn":"2027-01-01","e
     if (entry.checklist.status === "ready") return base + optional + tx(" códigos", " codes") + (optional ? tx(" · " + optional + " opcionais", " · " + optional + " optional") : "");
     return base === null ? tx("Número de códigos por confirmar", "Number of codes unconfirmed") : base + tx(" indicados pela editora", " stated by the publisher");
   }
+  const countryName = (code) => code === "PT" ? "Portugal" : code === "GB" ? tx("Reino Unido", "United Kingdom") : "";
+  const yearName = (value) => value === null ? tx("Sem ano indicado", "No year stated") : String(value);
+  // One choice among a few, always in sight: the chosen one is pressed.
+  function chip(text, pressed, data, value, callback) {
+    const node = button(text, callback); node.className = "library-chip";
+    node.dataset[data] = value; node.setAttribute("aria-pressed", String(pressed)); return node;
+  }
+  function drawChoices(years) {
+    // The choices are drawn again each time: whoever is on one with the keyboard stays on it.
+    const held = document.activeElement?.dataset || {}, at = held.libraryCountry ? ["libraryCountry", held.libraryCountry] : held.libraryYear ? ["libraryYear", held.libraryYear] : null;
+    byId("library-countries").replaceChildren(...["all", "PT", "GB"].map((code) => chip(code === "all" ? tx("Todos", "All") : countryName(code), country === code, "libraryCountry", code, () => { country = code; choose(); })));
+    byId("library-years").replaceChildren(chip(tx("Todos", "All"), year === "all", "libraryYear", "all", () => { year = "all"; choose(); }),
+      ...years.map((value) => { const key = value === null ? "none" : value; return chip(yearName(value), year === key, "libraryYear", String(key), () => { year = key; choose(); }); }));
+    if (at) [...byId(at[0] === "libraryCountry" ? "library-countries" : "library-years").children].find((node) => node.dataset[at[0]] === at[1])?.focus({ preventScroll: true });
+  }
+  function yearTitle(value, total) {
+    const title = element("h3", "library-year", yearName(value)); title.dataset.libraryYearTitle = value === null ? "none" : String(value);
+    title.append(element("span", "", total + (total === 1 ? tx(" coleção", " collection") : tx(" coleções", " collections")))); return title;
+  }
   const kindOf = (entry) => entry.format === "stickers" ? tx("Cromos", "Stickers") : entry.format === "cards" ? tx("Cartas", "Cards") : "";
   // Copies made with pictures show one on every card; the others show none, so that all cards look alike.
   function cover(entry) {
@@ -5701,7 +5762,7 @@ const CATALOGUE_LIBRARY_CONTENT = {"schemaVersion":1,"updatedOn":"2027-01-01","e
   function card(entry) {
     const text = CatalogueLibraryModel.labels(entry, language), kind = entry.action.kind, level = CatalogueLibraryModel.readiness(entry);
     const included = kind === "open_builtin" ? BUILT_IN.find((album) => album.id === entry.action.collectionId) : null;
-    const result = element("article", "library-card"); result.dataset.libraryEntry = entry.id;
+    const result = element("article", "library-card" + (CATALOGUE_PICTURES.covers ? " with-cover" : "")); result.dataset.libraryEntry = entry.id;
     const badges = element("div", "library-badges"), badge = (words, extra = "") => badges.append(element("span", "library-badge" + extra, words));
     badge(text.readiness, level === "discovered" ? "" : " included");
     if (kind === "open_builtin") badge(tx("Já incluído na app", "Already included in the app")); else if (kind === "already_added") badge(tx("Nos meus álbuns", "In my albums"));
@@ -5729,7 +5790,7 @@ const CATALOGUE_LIBRARY_CONTENT = {"schemaVersion":1,"updatedOn":"2027-01-01","e
     if (entry.checklist.sourceURL && entry.checklist.sourceURL !== entry.source.url) evidence.append(sourceLink(tx("Fonte da lista de códigos", "Checklist source"), entry.checklist.sourceURL));
     if (evidence.children.length) details.append(evidence);
     if (CATALOGUE_PICTURES.covers) result.append(cover(entry));
-    result.append(badges, element("h3", "", entry.title), element("p", "library-publisher", [entry.publisher, entry.season === "por confirmar" ? tx("época por confirmar", "season unconfirmed") : entry.season, kindOf(entry)].filter(Boolean).join(" · ")), element("p", "library-size", size(entry, included)), details);
+    result.append(element("h4", "", entry.title), element("p", "library-publisher", [entry.publisher, entry.season === "por confirmar" ? tx("época por confirmar", "season unconfirmed") : entry.season, kindOf(entry), ...entry.countries.map(countryName)].filter(Boolean).join(" · ")), element("p", "library-size", size(entry, included)), badges, details);
     if (entry.action.reason === "import_conflict") result.append(element("p", "library-next", text.reason));
     if (problems.has(entry.id)) {
       const failed = element("p", "library-next library-problem", tx("Não consegui abrir a lista desta coleção. Nada foi alterado. Verifica a ligação e toca outra vez.", "This collection's list could not be opened. Nothing was changed. Check your connection and tap again."));
@@ -5748,9 +5809,19 @@ const CATALOGUE_LIBRARY_CONTENT = {"schemaVersion":1,"updatedOn":"2027-01-01","e
     labels();
     if (!dialog.open) return;
     try {
-      const entries = snapshot(), visible = CatalogueLibraryModel.filter(entries, { query: byId("library-query").value, status: byId("library-status").value || "all" });
-      byId("library-list").replaceChildren(...visible.slice(0, limit).map(card));
-      if (!visible.length) byId("library-list").append(element("p", "library-empty", tx("Não há coleções nesta seleção. Experimenta outra pesquisa ou mostra todas.", "No collections match this selection. Try another search or show all collections.")));
+      // Country, search and "ready only" decide which years exist; a chosen year that no longer has anything goes back to all.
+      const within = CatalogueLibraryModel.filter(snapshot(), { query: byId("library-query").value, status: onlyReady ? "available" : "all", country }), years = CatalogueLibraryModel.years(within);
+      if (year !== "all" && !years.includes(year === "none" ? null : year)) year = "all";
+      const visible = CatalogueLibraryModel.byYear(CatalogueLibraryModel.filter(within, { year })), totals = new Map(), drawn = [];
+      for (const entry of visible) { const of = CatalogueLibraryModel.yearOf(entry); totals.set(of, (totals.get(of) || 0) + 1); }
+      let last;
+      for (const entry of visible.slice(0, limit)) {
+        const of = CatalogueLibraryModel.yearOf(entry);
+        if (of !== last) { drawn.push(yearTitle(of, totals.get(of))); last = of; }
+        drawn.push(card(entry));
+      }
+      drawChoices(years); byId("library-list").replaceChildren(...drawn);
+      if (!visible.length) byId("library-list").append(element("p", "library-empty", tx("Não há coleções nesta seleção. Experimenta outra pesquisa, outro país ou outro ano.", "No collections match this selection. Try another search, country or year.")));
       byId("library-more").hidden = visible.length <= limit;
       byId("library-count").textContent = visible.length + (visible.length === 1 ? tx(" coleção nesta lista", " collection in this list") : tx(" coleções nesta lista", " collections in this list"));
       byId("library-checked").textContent = tx("Lista atualizada em ", "List updated on ") + day([CATALOGUE_LIBRARY_CONTENT, ...pages].map((page) => page.updatedOn).sort().at(-1));
@@ -5761,7 +5832,7 @@ const CATALOGUE_LIBRARY_CONTENT = {"schemaVersion":1,"updatedOn":"2027-01-01","e
   function choose() { limit = SHOWN; render(); }
   function more() {
     const first = limit; limit += SHOWN; render();
-    byId("library-list").children[first]?.querySelector("summary")?.focus({ preventScroll: true });
+    [...byId("library-list").children].filter((child) => child.dataset.libraryEntry)[first]?.querySelector("summary")?.focus({ preventScroll: true });
   }
   // "Not now" on the review comes back to the same card.
   function reopen(id) {
@@ -5785,7 +5856,7 @@ const CATALOGUE_LIBRARY_CONTENT = {"schemaVersion":1,"updatedOn":"2027-01-01","e
     byId("library-my-albums").addEventListener("click", showMyAlbums);
     byId("library-query").addEventListener("input", choose);
     byId("library-more").addEventListener("click", more);
-    byId("library-status").addEventListener("change", choose);
+    byId("library-ready").addEventListener("click", () => { onlyReady = !onlyReady; choose(); });
     dialog.addEventListener("close", () => {
       document.body.classList.remove("library-is-open"); asked++;
       if (returnFocus) (opener?.id === "library-from-cols" ? byId("colbtn") : opener)?.focus({ preventScroll: true });

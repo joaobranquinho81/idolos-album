@@ -73,8 +73,6 @@ function fixture({ data = directory, seed = {}, language = 'pt', noLocks = false
     close() { this.open = false; return this.fire('close'); }
   }
   const node = (id) => { if (!nodes.has(id)) nodes.set(id, new Element(['library', 'cols', 'community'].includes(id) ? 'dialog' : 'div', id)); return nodes.get(id); };
-  for (const value of ['all', 'available', 'announced', 'released', 'checklist_pending', 'country_pt', 'country_gb']) { const option = new Element('option'); option.value = value; node('library-status').append(option); }
-  node('library-status').value = 'all';
   Object.assign(document, {
     body: new Element('body'), getElementById: node, createElement: (tag) => new Element(tag),
     querySelectorAll: () => [], querySelector: () => null,
@@ -121,7 +119,11 @@ function fixture({ data = directory, seed = {}, language = 'pt', noLocks = false
     cards: () => node('library-list').children.filter((child) => child.dataset.libraryEntry),
     card: (id) => node('library-list').children.find((child) => child.dataset.libraryEntry === id),
     async query(text) { node('library-query').value = text; await node('library-query').fire('input'); },
-    async filter(value) { node('library-status').value = value; await node('library-status').fire('change'); },
+    country: (value) => node('library-countries').children.find((b) => b.dataset.libraryCountry === value).click(),
+    year: (value) => node('library-years').children.find((b) => b.dataset.libraryYear === String(value)).click(),
+    years: () => node('library-years').children.map((b) => b.dataset.libraryYear),
+    headings: () => node('library-list').children.filter((child) => child.dataset.libraryYearTitle).map((child) => child.dataset.libraryYearTitle),
+    pressed: (id) => node(id).children.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.libraryCountry || b.dataset.libraryYear),
     confirm: () => run('confirmCatalogue(document.getElementById("catconfirm"))'),
     cancel: () => run('clearCatalogueReview()'),
     fail: (fn) => { failure = fn; }, failRead: (fn) => { readFailure = fn; },
@@ -143,8 +145,9 @@ test('opening, searching, filtering and selecting directory details never adds a
   await f.open(); assert.equal(f.node('library').open, true); assert.equal(f.cards().length, 12);
   for (const card of f.cards()) { card.querySelector('details').open = true; await card.querySelector('summary').click(); }
   await f.query('panini'); assert.ok(f.cards().length >= 2);
-  await f.query(''); await f.filter('available'); assert.equal(f.cards().length, 11);
-  await f.filter('announced'); assert.equal(f.cards().length, 1);
+  await f.query(''); await f.node('library-ready').click(); assert.equal(f.cards().length, 11); assert.equal(f.node('library-ready').getAttribute('aria-pressed'), 'true');
+  await f.country('PT'); assert.ok(f.cards().length > 0 && f.cards().length < 11); await f.year(f.years()[1]); await f.country('all'); await f.year('all');
+  await f.node('library-ready').click(); assert.equal(f.cards().length, 12);
   await f.node('library-close').click();
   assert.deepEqual(f.snapshot(), before); assert.deepEqual(f.writes, []); assert.deepEqual(f.outside, []);
   assert.equal(f.run('collections().length'), 2);
@@ -365,4 +368,23 @@ test('every card has the same parts: readiness, name, number of codes, details a
   assert.equal(new Set(f.cards().map(shape)).size, 1);
   for (const card of f.cards()) assert.match(card.textContent, /Ready to collect|Discovered/);
   assert.match(f.card('lib_paninififa365stickers2027').textContent, /501 codes · 5 optional/); assert.match(f.card('lib_mundial2026').textContent, /980 codes/);
+});
+test('the library is arranged by year, newest first, and narrows by country and year without a list to open', async () => {
+  const f = fixture({ language: 'pt' }); await f.open();
+  assert.equal(f.node('library-status').children.length, 0);                                 // no drop-down is filled any more
+  assert.deepEqual(f.node('library-countries').children.map((b) => [b.dataset.libraryCountry, b.textContent]), [['all', 'Todos'], ['PT', 'Portugal'], ['GB', 'Reino Unido']]);
+  assert.deepEqual(f.pressed('library-countries'), ['all']); assert.deepEqual(f.pressed('library-years'), ['all']);
+  const years = f.years(); assert.equal(years[0], 'all'); assert.deepEqual(years.slice(1), [...years.slice(1)].sort((a, b) => b - a)); assert.ok(years.includes('2027') && years.includes('2026'));
+  assert.deepEqual(f.headings(), years.slice(1));                                           // one heading for each year, in the same order
+  const order = f.node('library-list').children.map((c) => c.dataset.libraryYearTitle ? 'Y' + c.dataset.libraryYearTitle : c.dataset.libraryEntry);
+  assert.equal(order[0], 'Y2027'); assert.ok(order.indexOf('lib_paninififa365stickers2027') < order.indexOf('Y2026') && order.indexOf('Y2026') < order.indexOf('lib_mundial2026'));
+  await f.year(2026); assert.deepEqual(f.headings(), ['2026']); assert.deepEqual(f.pressed('library-years'), ['2026']); const in2026 = f.cards().length; assert.ok(in2026 > 0 && in2026 < 12);
+  assert.ok(f.cards().every((card) => /2026|2025\/26/.test(card.textContent)));
+  await f.country('GB'); assert.deepEqual(f.pressed('library-countries'), ['GB']); assert.ok(f.cards().every((card) => /Reino Unido/.test(card.textContent)));
+  assert.equal(f.card('lib_paninifutebol202526'), undefined);
+  await f.country('PT'); assert.ok(f.card('lib_paninifutebol202526')); assert.match(f.card('lib_paninifutebol202526').textContent, /Portugal/);
+  await f.query('não existe nenhuma assim'); assert.equal(f.cards().length, 0); assert.deepEqual(f.pressed('library-years'), ['all']);     // a year with nothing left goes back to all
+  await f.query(''); await f.country('all'); assert.equal(f.cards().length, 12);
+  f.language('en'); assert.deepEqual(f.node('library-countries').children.map((b) => b.textContent), ['All', 'Portugal', 'United Kingdom']);
+  assert.deepEqual(f.writes, []); assert.deepEqual(f.outside, []);
 });

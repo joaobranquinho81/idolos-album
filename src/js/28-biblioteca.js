@@ -10,6 +10,7 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
   const SHOWN = 24, WAIT_MS = 8000;                                         // cards at a time; the longest wait for one file
   let limit = SHOWN, pages = [], directoryState = "idle", asked = 0;        // idle, loading, whole, partial
   const built = new Map(), openDetails = new Set(), problems = new Map();
+  let country = "all", year = "all", onlyReady = false;                     // what the person chose to see; kept while the page is open, never saved
   const tx = (pt, en) => language === "en" ? en : pt;
   const viewing = () => typeof VIEW !== "undefined" && VIEW;
   const element = (tag, className, text) => {
@@ -32,27 +33,21 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
   function labels() {
     language = resolveLanguage(); dialog.lang = language;
     const texts = {
-      "library-eyebrow": tx("Escolhe a tua próxima coleção", "Choose your next collection"),
       "library-title": tx("Biblioteca de coleções", "Collection library"),
       "library-open": tx("Nova coleção", "New collection"),
       "library-from-cols": tx("Explorar outras coleções", "Explore other collections"),
       "library-close": tx("Fechar", "Close"),
-      "library-intro": tx("Descobre coleções e escolhe quais queres acompanhar. Só entram nos teus álbuns depois de confirmares.", "Discover collections and choose which ones to follow. They enter your albums only after you confirm."),
+      "library-intro": tx("Escolhe o país e o ano. Uma coleção só entra na tua estante depois de confirmares.", "Choose a country and a year. A collection enters your shelf only after you confirm."),
       "library-query-label": tx("Procurar uma coleção", "Find a collection"),
-      "library-status-label": tx("Mostrar", "Show"),
+      "library-country-label": tx("País", "Country"), "library-year-label": tx("Ano", "Year"), "library-ready": tx("Só as prontas", "Ready only"),
       "library-note": tx("Uma coleção pode aparecer antes de termos todos os códigos impressos. Podes juntá-la assim que a coleção principal estiver confirmada; os extras entram depois, sem mexer no que já tens.", "A collection may appear before we have every printed code. You can add it as soon as its main collection is confirmed; extras come later and change nothing you have."),
       "library-more": tx("Mostrar mais", "Show more"),
       "library-my-albums": tx("Ver os meus álbuns", "View my albums"),
       "library-snapshot": tx("Consultar não muda nada nos teus álbuns.", "Browsing changes nothing in your albums.")
     };
     for (const [id, text] of Object.entries(texts)) byId(id).textContent = text;
-    byId("library-query").placeholder = tx("Título, editora, época ou edição", "Title, publisher, season or edition");
-    const options = {
-      all: tx("Todas as coleções", "All collections"), available: tx("Prontas para colecionar", "Ready to collect"), country_pt: "Portugal", country_gb: tx("Reino Unido", "United Kingdom"),
-      announced: tx("Anunciadas", "Announced"), released: tx("Lançadas", "Released"),
-      checklist_pending: tx("À espera da lista de códigos", "Awaiting checklist")
-    };
-    for (const option of byId("library-status").querySelectorAll("option")) option.textContent = options[option.value] || option.value;
+    byId("library-query").placeholder = tx("Procurar por título ou editora", "Search by title or publisher");
+    byId("library-ready").setAttribute("aria-pressed", String(onlyReady));
     byId("library-my-albums").disabled = viewing();
     for (const id of ["library-open", "library-from-cols"]) byId(id).lang = language;
   }
@@ -152,6 +147,25 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
     if (entry.checklist.status === "ready") return base + optional + tx(" códigos", " codes") + (optional ? tx(" · " + optional + " opcionais", " · " + optional + " optional") : "");
     return base === null ? tx("Número de códigos por confirmar", "Number of codes unconfirmed") : base + tx(" indicados pela editora", " stated by the publisher");
   }
+  const countryName = (code) => code === "PT" ? "Portugal" : code === "GB" ? tx("Reino Unido", "United Kingdom") : "";
+  const yearName = (value) => value === null ? tx("Sem ano indicado", "No year stated") : String(value);
+  // One choice among a few, always in sight: the chosen one is pressed.
+  function chip(text, pressed, data, value, callback) {
+    const node = button(text, callback); node.className = "library-chip";
+    node.dataset[data] = value; node.setAttribute("aria-pressed", String(pressed)); return node;
+  }
+  function drawChoices(years) {
+    // The choices are drawn again each time: whoever is on one with the keyboard stays on it.
+    const held = document.activeElement?.dataset || {}, at = held.libraryCountry ? ["libraryCountry", held.libraryCountry] : held.libraryYear ? ["libraryYear", held.libraryYear] : null;
+    byId("library-countries").replaceChildren(...["all", "PT", "GB"].map((code) => chip(code === "all" ? tx("Todos", "All") : countryName(code), country === code, "libraryCountry", code, () => { country = code; choose(); })));
+    byId("library-years").replaceChildren(chip(tx("Todos", "All"), year === "all", "libraryYear", "all", () => { year = "all"; choose(); }),
+      ...years.map((value) => { const key = value === null ? "none" : value; return chip(yearName(value), year === key, "libraryYear", String(key), () => { year = key; choose(); }); }));
+    if (at) [...byId(at[0] === "libraryCountry" ? "library-countries" : "library-years").children].find((node) => node.dataset[at[0]] === at[1])?.focus({ preventScroll: true });
+  }
+  function yearTitle(value, total) {
+    const title = element("h3", "library-year", yearName(value)); title.dataset.libraryYearTitle = value === null ? "none" : String(value);
+    title.append(element("span", "", total + (total === 1 ? tx(" coleção", " collection") : tx(" coleções", " collections")))); return title;
+  }
   const kindOf = (entry) => entry.format === "stickers" ? tx("Cromos", "Stickers") : entry.format === "cards" ? tx("Cartas", "Cards") : "";
   // Copies made with pictures show one on every card; the others show none, so that all cards look alike.
   function cover(entry) {
@@ -168,7 +182,7 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
   function card(entry) {
     const text = CatalogueLibraryModel.labels(entry, language), kind = entry.action.kind, level = CatalogueLibraryModel.readiness(entry);
     const included = kind === "open_builtin" ? BUILT_IN.find((album) => album.id === entry.action.collectionId) : null;
-    const result = element("article", "library-card"); result.dataset.libraryEntry = entry.id;
+    const result = element("article", "library-card" + (CATALOGUE_PICTURES.covers ? " with-cover" : "")); result.dataset.libraryEntry = entry.id;
     const badges = element("div", "library-badges"), badge = (words, extra = "") => badges.append(element("span", "library-badge" + extra, words));
     badge(text.readiness, level === "discovered" ? "" : " included");
     if (kind === "open_builtin") badge(tx("Já incluído na app", "Already included in the app")); else if (kind === "already_added") badge(tx("Nos meus álbuns", "In my albums"));
@@ -196,7 +210,7 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
     if (entry.checklist.sourceURL && entry.checklist.sourceURL !== entry.source.url) evidence.append(sourceLink(tx("Fonte da lista de códigos", "Checklist source"), entry.checklist.sourceURL));
     if (evidence.children.length) details.append(evidence);
     if (CATALOGUE_PICTURES.covers) result.append(cover(entry));
-    result.append(badges, element("h3", "", entry.title), element("p", "library-publisher", [entry.publisher, entry.season === "por confirmar" ? tx("época por confirmar", "season unconfirmed") : entry.season, kindOf(entry)].filter(Boolean).join(" · ")), element("p", "library-size", size(entry, included)), details);
+    result.append(element("h4", "", entry.title), element("p", "library-publisher", [entry.publisher, entry.season === "por confirmar" ? tx("época por confirmar", "season unconfirmed") : entry.season, kindOf(entry), ...entry.countries.map(countryName)].filter(Boolean).join(" · ")), element("p", "library-size", size(entry, included)), badges, details);
     if (entry.action.reason === "import_conflict") result.append(element("p", "library-next", text.reason));
     if (problems.has(entry.id)) {
       const failed = element("p", "library-next library-problem", tx("Não consegui abrir a lista desta coleção. Nada foi alterado. Verifica a ligação e toca outra vez.", "This collection's list could not be opened. Nothing was changed. Check your connection and tap again."));
@@ -215,9 +229,19 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
     labels();
     if (!dialog.open) return;
     try {
-      const entries = snapshot(), visible = CatalogueLibraryModel.filter(entries, { query: byId("library-query").value, status: byId("library-status").value || "all" });
-      byId("library-list").replaceChildren(...visible.slice(0, limit).map(card));
-      if (!visible.length) byId("library-list").append(element("p", "library-empty", tx("Não há coleções nesta seleção. Experimenta outra pesquisa ou mostra todas.", "No collections match this selection. Try another search or show all collections.")));
+      // Country, search and "ready only" decide which years exist; a chosen year that no longer has anything goes back to all.
+      const within = CatalogueLibraryModel.filter(snapshot(), { query: byId("library-query").value, status: onlyReady ? "available" : "all", country }), years = CatalogueLibraryModel.years(within);
+      if (year !== "all" && !years.includes(year === "none" ? null : year)) year = "all";
+      const visible = CatalogueLibraryModel.byYear(CatalogueLibraryModel.filter(within, { year })), totals = new Map(), drawn = [];
+      for (const entry of visible) { const of = CatalogueLibraryModel.yearOf(entry); totals.set(of, (totals.get(of) || 0) + 1); }
+      let last;
+      for (const entry of visible.slice(0, limit)) {
+        const of = CatalogueLibraryModel.yearOf(entry);
+        if (of !== last) { drawn.push(yearTitle(of, totals.get(of))); last = of; }
+        drawn.push(card(entry));
+      }
+      drawChoices(years); byId("library-list").replaceChildren(...drawn);
+      if (!visible.length) byId("library-list").append(element("p", "library-empty", tx("Não há coleções nesta seleção. Experimenta outra pesquisa, outro país ou outro ano.", "No collections match this selection. Try another search, country or year.")));
       byId("library-more").hidden = visible.length <= limit;
       byId("library-count").textContent = visible.length + (visible.length === 1 ? tx(" coleção nesta lista", " collection in this list") : tx(" coleções nesta lista", " collections in this list"));
       byId("library-checked").textContent = tx("Lista atualizada em ", "List updated on ") + day([CATALOGUE_LIBRARY_CONTENT, ...pages].map((page) => page.updatedOn).sort().at(-1));
@@ -228,7 +252,7 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
   function choose() { limit = SHOWN; render(); }
   function more() {
     const first = limit; limit += SHOWN; render();
-    byId("library-list").children[first]?.querySelector("summary")?.focus({ preventScroll: true });
+    [...byId("library-list").children].filter((child) => child.dataset.libraryEntry)[first]?.querySelector("summary")?.focus({ preventScroll: true });
   }
   // "Not now" on the review comes back to the same card.
   function reopen(id) {
@@ -252,7 +276,7 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
     byId("library-my-albums").addEventListener("click", showMyAlbums);
     byId("library-query").addEventListener("input", choose);
     byId("library-more").addEventListener("click", more);
-    byId("library-status").addEventListener("change", choose);
+    byId("library-ready").addEventListener("click", () => { onlyReady = !onlyReady; choose(); });
     dialog.addEventListener("close", () => {
       document.body.classList.remove("library-is-open"); asked++;
       if (returnFocus) (opener?.id === "library-from-cols" ? byId("colbtn") : opener)?.focus({ preventScroll: true });

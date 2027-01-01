@@ -1,13 +1,14 @@
 <dialog id="library" aria-labelledby="library-title" aria-describedby="library-intro">
   <div class="library-shell">
     <div class="library-top">
-      <div><p class="library-eyebrow" id="library-eyebrow">Escolhe a tua próxima coleção</p><h2 id="library-title">Biblioteca de coleções</h2></div>
+      <h2 id="library-title">Biblioteca de coleções</h2>
       <button type="button" id="library-close" class="library-button">Fechar</button>
     </div>
-    <p class="library-intro" id="library-intro">Descobre coleções e escolhe quais queres acompanhar. Só entram nos teus álbuns depois de confirmares.</p>
+    <p class="library-intro" id="library-intro">Escolhe o país e o ano. Uma coleção só entra na tua estante depois de confirmares.</p>
     <div class="library-filters">
-      <label for="library-query"><span id="library-query-label">Procurar uma coleção</span><input id="library-query" type="search" autocomplete="off" placeholder="Título, editora, época ou edição"></label>
-      <label for="library-status"><span id="library-status-label">Mostrar</span><select id="library-status"><option value="all">Todas as coleções</option><option value="available">Prontas para colecionar</option><option value="country_pt">Portugal</option><option value="country_gb">Reino Unido</option><option value="announced">Anunciadas</option><option value="released">Lançadas</option><option value="checklist_pending">À espera da lista de códigos</option></select></label>
+      <div class="library-row" role="group" aria-labelledby="library-country-label"><span class="library-row-name" id="library-country-label">País</span><div class="library-chips library-rail" id="library-countries"></div></div>
+      <div class="library-row" role="group" aria-labelledby="library-year-label"><span class="library-row-name" id="library-year-label">Ano</span><div class="library-chips library-rail" id="library-years"></div></div>
+      <div class="library-find"><label for="library-query" id="library-query-label">Procurar uma coleção</label><input id="library-query" type="search" autocomplete="off" placeholder="Procurar por título ou editora"><button type="button" id="library-ready" class="library-chip" aria-pressed="false">Só as prontas</button></div>
     </div>
     <div class="library-count-row"><p id="library-count" aria-live="polite"></p><p id="library-checked"></p></div>
     <p id="library-message" class="library-message" role="status" hidden></p>

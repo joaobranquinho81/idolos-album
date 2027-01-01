@@ -15,7 +15,7 @@ const isOpen = (page, id) => page.locator('#' + id).evaluate((dialog) => dialog.
 async function openLibrary(page, from = 'library-open') {
   await page.click('#' + from);
   await page.waitForSelector('#library[open]');
-  await page.waitForFunction((total) => document.querySelector('#library-count').textContent.startsWith(total + ' ') || document.querySelector('#library-query').value || document.querySelector('#library-status').value !== 'all', TOTAL);
+  await page.waitForFunction((total) => document.querySelector('#library-count').textContent.startsWith(total + ' ') || document.querySelector('#library-query').value || document.querySelector('#library [aria-pressed="true"]:not([data-library-country="all"]):not([data-library-year="all"])'), TOTAL);
 }
 async function closeLibrary(page, escape = false) {
   if (escape) await page.press('#library-close', 'Escape'); else await page.click('#library-close');
@@ -62,7 +62,7 @@ export default {
     t.eq([all.length, new Set(all).size], [TOTAL, TOTAL], 'a biblioteca real tem todas as coleções, cada uma só uma vez');
     t.eq(await page.isVisible('#library-more'), false, 'no fim já não há mais para mostrar');
     const offered = await page.locator('#library [data-library-action="review_import"]').evaluateAll((buttons) => buttons.map((b) => b.closest('[data-library-entry]').dataset.libraryEntry));
-    t.eq([offered.slice(0, 9), offered.length, offered.includes(stitch)], [inPage, READY, false], 'só as coleções com a lista principal confirmada oferecem Adicionar');
+    t.eq([inPage.every((id) => offered.includes(id)), offered.length, offered.includes(stitch)], [true, READY, false], 'só as coleções com a lista principal confirmada oferecem Adicionar');
     const shapes = await page.locator('#library-list [data-library-entry]').evaluateAll((cards) => [...new Set(cards.map((c) => [...c.children].map((x) => x.className || x.tagName).join(' ')))]);
     t.eq(shapes.length, 1, 'todos os cartões têm a mesma forma');
     t.eq(await page.locator('#library [data-library-action="open_builtin"]').count(), 2, 'só os dois álbuns incluídos oferecem Abrir');
@@ -87,22 +87,19 @@ export default {
     t.eq(await inventory(page), before, 'abrir e consultar todas as fontes mantém registos, quantidades e prometidas byte a byte');
     t.eq(await page.evaluate((key) => localStorage.getItem(key), choice), 'idolos', 'consultar não muda o álbum escolhido');
 
-    await page.selectOption('#library-status', 'released');
-    t.eq((await ids(page)).slice(0, 9), inPage, 'Lançadas mostra só produtos com esse estado declarado');
-    t.eq((await ids(page)).includes(pendingIds[0]), false, 'uma coleção só anunciada não aparece em Lançadas');
     await page.fill('#library-query', '2027 Adrenalyn');
     t.eq(await ids(page), [axl], 'a pesquisa filtra os registos existentes');
+    await page.fill('#library-query', pendingIds[0].slice(4, 9));
+    t.match(await page.textContent('[data-library-entry="' + pendingIds[0] + '"]'), /Anunciada[\s\S]*27.*2027/, 'a coleção só anunciada diz que é anunciada e conserva o dia e o ano publicados');
     await page.fill('#library-query', '');
-    await page.selectOption('#library-status', 'announced');
-    t.eq(await ids(page), [pendingIds[0]], 'Anunciadas mantém separado o lançamento anunciado');
-    t.match(await page.textContent('#library-list'), /27.*2027/, 'a data anunciada conserva o ano e o dia publicados');
-    await page.selectOption('#library-status', 'available');
-    t.eq((await ids(page)).slice(0, 11), ['lib_idolos202627', 'lib_mundial2026', ...inPage], 'Prontas mostra os álbuns incluídos e as listas completas, sem criar nenhum');
-    await page.selectOption('#library-status', 'country_pt');
+    await page.click('#library-ready');
+    t.eq(new Set((await ids(page)).slice(0, 11)), new Set(['lib_idolos202627', 'lib_mundial2026', ...inPage]), 'Só as prontas mostra primeiro os álbuns incluídos e as listas completas, sem criar nenhum');
+    t.eq((await ids(page)).includes(pendingIds[0]), false, 'e deixa de fora a que espera pela lista');
+    await page.click('#library-countries [data-library-country="PT"]');
     t.ok((await ids(page)).includes('lib_paninifutebol202526') && !(await ids(page)).includes('lib_toppspremierleague202627'), 'Portugal mostra só o que se vende em Portugal');
-    await page.selectOption('#library-status', 'country_gb');
+    await page.click('#library-countries [data-library-country="GB"]');
     t.ok((await ids(page)).includes('lib_toppspremierleague202627') && !(await ids(page)).includes('lib_paninifutebol202526'), 'Reino Unido mostra só o que se vende no Reino Unido');
-    await page.selectOption('#library-status', 'available');
+    await page.click('#library-countries [data-library-country="all"]');
     t.match(await page.textContent('[data-library-entry="lib_idolos202627"]'), /314 códigos/, 'Ídolos mantém os 314 códigos atuais');
     t.match(await page.textContent('[data-library-entry="lib_mundial2026"]'), /980 códigos/, 'Mundial mantém os 980 códigos atuais');
     t.eq(await inventory(page), before, 'pesquisar e mudar filtros não grava nenhum catálogo nem inventário');
@@ -123,7 +120,7 @@ export default {
 
     await language(page, 'en');
     await openLibrary(page);
-    await page.selectOption('#library-status', 'all');
+    await page.click('#library-ready');
     t.eq(await page.textContent('#library-title'), 'Collection library', 'a preferência inglesa existente chega à biblioteca');
     t.eq(await page.locator('#library').getAttribute('lang'), 'en', 'o idioma acessível também muda');
     for (const id of pendingIds) {

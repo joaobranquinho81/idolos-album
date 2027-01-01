@@ -12,7 +12,7 @@ import argparse, hashlib, json, pathlib, re, shutil, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 SRC, APP = HERE / "src", HERE / "app"
-VERSION = "20270101-v17"       # muda em cada versão: é o que diz aos telemóveis que há uma página nova
+VERSION = "20270101-v18"       # muda em cada versão: é o que diz aos telemóveis que há uma página nova
 GENERATED = ("diretorio", "catalogos")
 CONFIG = {"storeKey": "idolos-album", "sync": False, "language": "auto", "photos": True}
 

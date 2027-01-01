@@ -5,7 +5,7 @@ const CATS = 'colecoes-catalogos-v1', EFL = 'cat_paniniefl2627gb', WC = 'cat_pan
 const base = new Set(now.sections.filter((s) => s.kind === 'base').map((s) => s.id));
 const first = { ...now, revision: 1, sections: now.sections.filter((s) => base.has(s.id)), cards: now.cards.filter((c) => base.has(c.section)) };
 const card = (id) => `#library-list [data-library-entry="${id}"]`, get = (p, k) => p.evaluate((x) => localStorage.getItem(x), k), albums = async (p) => JSON.parse(await get(p, CATS) || '[]').map((c) => c.id + '@' + c.revision);
-const ready = async (p) => { await p.click('#library-open'); await p.waitForFunction(() => /^96 /.test(document.getElementById('library-count').textContent)); await p.selectOption('#library-status', 'available'); };
+const ready = async (p) => { await p.click('#library-open'); await p.waitForFunction(() => /^96 /.test(document.getElementById('library-count').textContent)); await p.evaluate(() => { const b = document.getElementById('library-ready'); if (b.getAttribute('aria-pressed') !== 'true') b.click(); }); };
 const confirm = async (p) => { await p.waitForSelector('#catconfirm'); const text = await p.textContent('#catreview'); await Promise.all([p.waitForNavigation(), p.click('#catconfirm')]); await p.waitForSelector('#sections .sechead'); return text; };
 
 export default { title: 'Começar com a coleção principal; os extras chegam depois e nada do que já existe muda', async run(t) {

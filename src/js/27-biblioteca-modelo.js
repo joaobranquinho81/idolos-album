@@ -276,12 +276,30 @@ const CatalogueLibraryModel = (() => {
     if (entry.builtInId === null && entry.checklist.status !== "ready") return "discovered";
     return entry.images.status === "ready" ? "visual" : "ready";
   }
+  // The year a collection is kept under: the later year of its season, so 2026/27 sits with 2027. No year in the season, no year.
+  function yearOf(entry) {
+    const found = /(?:^|\D)((?:19|20)\d\d)(?:\s*[\/\-–]\s*(\d\d(?:\d\d)?))?(?!\d)/.exec(String(entry?.season ?? ""));
+    if (!found) return null;
+    const first = Number(found[1]);
+    if (!found[2]) return first;
+    const second = found[2].length === 4 ? Number(found[2]) : Math.floor(first / 100) * 100 + Number(found[2]);
+    return second === first + 1 ? second : second + 100 === first + 1 ? second + 100 : first;       // 1999/00 is 2000
+  }
+  const newestFirst = (a, b) => a === null ? (b === null ? 0 : 1) : b === null ? -1 : b - a;
+  // The years that have a collection, newest first; the collections without a year come last.
+  function years(entries) { return Object.freeze([...new Set(entries.map(yearOf))].sort(newestFirst)); }
+  // The same collections under their years, newest first, keeping the given order inside each year.
+  function byYear(entries) { return Object.freeze(entries.map((entry, at) => [yearOf(entry), at, entry]).sort((a, b) => newestFirst(a[0], b[0]) || a[1] - b[1]).map((row) => row[2])); }
   function filter(entries, options = {}) {
     if (!Array.isArray(entries) || !plainRecord(options)) throw new TypeError("Directory filtering requires an entries array and options.");
-    const status = options.status ?? "all";
+    const status = options.status ?? "all", country = options.country ?? "all", year = options.year ?? "all";
     if (!["all", "available", "announced", "released", "checklist_pending", "images_ready", "country_pt", "country_gb"].includes(status)) throw new TypeError("Unknown catalogue-directory filter.");
+    if (!["all", "PT", "GB"].includes(country)) throw new TypeError("Unknown catalogue-directory country.");
+    if (year !== "all" && year !== "none" && !(Number.isInteger(year) && year > 1900 && year < 2200)) throw new TypeError("Unknown catalogue-directory year.");
     const terms = folded(options.query || "").split(" ").filter(Boolean);
     return Object.freeze(entries.filter((entry) => {
+      if (country !== "all" && !entry.countries.includes(country)) return false;
+      if (year !== "all" && yearOf(entry) !== (year === "none" ? null : year)) return false;
       if (status === "available" && entry.action.kind === "unavailable") return false;
       if (["announced", "released"].includes(status) && entry.release.status !== status) return false;
       if (status === "checklist_pending" && (entry.builtInId !== null || entry.checklist.status === "ready")) return false;
@@ -321,6 +339,6 @@ const CatalogueLibraryModel = (() => {
     return freeze({ readiness: ready, release, checklist, images, date, edition: entry.edition || tx("Edição por confirmar", "Edition unconfirmed"),
       market: entry.market || tx("Mercado por confirmar", "Market unconfirmed"), action, reason, evidence, waiting, note: en ? entry.note_en || entry.note : entry.note });
   }
-  return Object.freeze({ build, filter, labels, matches, merge, readiness, safeSourceURL });
+  return Object.freeze({ build, byYear, filter, labels, matches, merge, readiness, safeSourceURL, yearOf, years });
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = CatalogueLibraryModel;

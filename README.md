@@ -54,7 +54,7 @@ Os limites também estão escritos: a [verificação](docs/VERIFICATION-3.0.md) 
 | Trocas por QR ou texto | Destacar as repetidas, comparar listas, rever e confirmar. Um autógrafo só é proposto por outro autógrafo. |
 | Prometidas | Guardar uma repetida para alguém. Sai da lista de trocas até ser entregue. |
 | Concluir este álbum | Ver o que falta, por secção, e copiar a lista para pedir. |
-| Biblioteca de coleções | Procurar entre 96 coleções e juntar as que têm a lista principal confirmada. Consultar nunca junta uma coleção. |
+| Biblioteca de coleções | Ver 96 coleções por ano e por país, procurar, e juntar as que têm a lista principal confirmada. Consultar nunca junta uma coleção. |
 | Comunidade | Encontros de trocas verificados, com calendário e favoritos guardados no telemóvel. |
 | Entre amigos | Nas cópias com partilha: uma tabela do álbum com quem te deu o link, as trocas possíveis e uma proposta para enviar. |
 | As tuas fotografias | Pôr a tua fotografia em cada carta. Fica só no telemóvel e vai na cópia completa. |

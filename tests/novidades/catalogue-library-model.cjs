@@ -38,7 +38,7 @@ function rejected(entry, extra) { const result = buildOne(entry, extra); assert.
 
 test("the pure browser API and Node export agree without storage, DOM or network services", () => {
   assert.equal(model, context.module.exports);
-  assert.deepEqual(Object.keys(model).sort(), ["build", "filter", "labels", "matches", "merge", "readiness", "safeSourceURL"].sort());
+  assert.deepEqual(Object.keys(model).sort(), ["build", "byYear", "filter", "labels", "matches", "merge", "readiness", "safeSourceURL", "yearOf", "years"].sort());
   assert.equal(externalReads, 0);
 });
 
@@ -383,4 +383,21 @@ test("every real directory page is valid, and no collection appears twice in the
   assert.equal(pages.reduce((n, page) => n + page.entries.length, 0), index.total);
   assert.equal(model.merge(everything).length, everything.flat().length);
   assert.ok(everything.flat().every((entry) => entry.countries.length));
+});
+test("a collection belongs to the later year of its season", () => {
+  const year = (season) => model.yearOf(accepted({ ...metadata(), season }));
+  assert.equal(year("2026/27"), 2027); assert.equal(year("2026-27"), 2027); assert.equal(year("2026/2027"), 2027); assert.equal(year("1999/00"), 2000);
+  assert.equal(year("2026"), 2026); assert.equal(year("Época 2025/26"), 2026); assert.equal(year("por confirmar"), null); assert.equal(year("12345"), null);
+});
+test("country and year narrow the library; years come newest first and the unknown one last", () => {
+  const entries = [["lib_a", "2025/26", ["PT"]], ["lib_b", "2026/27", ["GB"]], ["lib_c", "por confirmar", ["PT"]], ["lib_d", "2027", ["GB", "PT"]], ["lib_e", "2026", ["PT"]]]
+    .map(([id, season, countries]) => accepted({ ...metadata(), id, title: id, season, countries }));
+  const shown = (options) => json(model.filter(entries, options).map((e) => e.id));
+  assert.deepEqual(json(model.years(entries)), [2027, 2026, null]);
+  assert.deepEqual(json(model.byYear(entries).map((e) => e.id)), ["lib_b", "lib_d", "lib_a", "lib_e", "lib_c"]);      // newest year first, the given order inside a year
+  assert.deepEqual(shown({ country: "PT" }), ["lib_a", "lib_c", "lib_d", "lib_e"]); assert.deepEqual(shown({ country: "GB" }), ["lib_b", "lib_d"]);
+  assert.deepEqual(shown({ country: "all", year: 2026 }), ["lib_a", "lib_e"]); assert.deepEqual(shown({ country: "PT", year: 2027 }), ["lib_d"]);
+  assert.deepEqual(shown({ year: "none" }), ["lib_c"]); assert.deepEqual(shown({ year: "all" }), ["lib_a", "lib_b", "lib_c", "lib_d", "lib_e"]);
+  assert.deepEqual(json(model.years(model.filter(entries, { country: "GB" }))), [2027]);
+  assert.throws(() => model.filter(entries, { country: "FR" }), /country/); assert.throws(() => model.filter(entries, { year: "soon" }), /year/);   // errors of the page's own world
 });
