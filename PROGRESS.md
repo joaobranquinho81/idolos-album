@@ -27,16 +27,21 @@
 | Cópia reposta duas vezes: mesmas quantidades e reservas | Passa | Percurso 47 |
 | Filtro por país nos encontros, lançamentos e biblioteca | Passa | Percursos 39 e 46 |
 | Fotografias na edição pública | Bloqueado | Falta a autorização das editoras |
-| iPhone e Android físicos | Por testar | |
+| iPhone e Android físicos | V22 confirmada pelo responsável do projeto | Confirmação recebida em 1 de janeiro de 2027; não equivale a uma bateria completa de testes por dispositivo. |
 | Listas contra uma caderneta na mão | Por testar | |
 
 Percursos no navegador: 54 passam e 2 não se aplicam à edição pública, porque só existem na cópia com partilha. Nessa cópia passam os 56.
 
+## Versões de referência
+
+- V22 (3.8): [commit confirmado](https://github.com/joaobranquinho81/idolos-album/commit/633849429890b1eada97fe7ff9d6f76d1522d8a3).
+- V21 (3.7): [commit anterior, recuperável](https://github.com/joaobranquinho81/idolos-album/commit/a21b8345237eed2b51f34fdb83c50f9493649236).
+- A confirmação em dois telemóveis foi comunicada pelo responsável do projeto. Não foram fornecidos modelos, versões do sistema, matriz de testes ou evidência independente. A edição exata usada nesses testes não foi identificada; não se presume que todos os cenários da edição pública tenham sido validados.
+
 ## Falta
 
-1. Testar num iPhone e num Android.
-2. Conferir pelo menos uma lista nova com a caderneta.
-3. Comparar o Mundial 2026 Adrenalyn XL com o PDF oficial e explicar o cromo em falta da EFL.
-4. Encontrar a lista principal das 57 coleções à espera e confirmar os extras das que já abriram.
-5. Pedir autorização às editoras para nomes e imagens.
-6. Rever o inglês com um leitor nativo.
+1. Conferir pelo menos uma lista nova com a caderneta.
+2. Comparar o Mundial 2026 Adrenalyn XL com o PDF oficial e explicar o cromo em falta da EFL.
+3. Encontrar a lista principal das 57 coleções à espera e confirmar os extras das que já abriram.
+4. Pedir autorização às editoras para nomes e imagens.
+5. Rever o inglês com um leitor nativo.
