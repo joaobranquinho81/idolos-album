@@ -1,6 +1,7 @@
 // Community browsing has no access to album quantities, logs or personal photos.
 // Only an explicit bookmark action writes the separate saved-event key.
 const COMMUNITY_CONTENT = {/*COMUNIDADE*/};
+const INFORMATION_INSIDE = {/*INFORMACAO*/};   // the news of this version; a newer reviewed file can take its place
 (function communityView() {
   "use strict";
   const dialog = document.getElementById("community");
@@ -24,9 +25,36 @@ const COMMUNITY_CONTENT = {/*COMUNIDADE*/};
   const locale = () => language === "en" ? "en-GB" : "pt-PT";
   const contentText = (record, key) => language === "en" && record[key + "_en"] ? record[key + "_en"] : record[key];
   let savedIds = [], country = "all", opener = null, savedReadable = true, restoreFocus = true;
-  const events = CommunityModel.validEvents(COMMUNITY_CONTENT.events);
+  const INFORMATION_KEY = "collectibles.information.v1", INFORMATION_LIMIT = 400000, INFORMATION_WAIT = 6000;
+  let news = { revision: 0, checkedOn: INFORMATION_INSIDE.last_successful_source_check, events: [], collections: [] }, newsState = "saved", market = "all";
   const day = (value) => new Intl.DateTimeFormat(locale(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(value + "T12:00:00Z"));
   const today = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Lisbon", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  // ---- News: what came with the app, or the last good file. Nothing here reads or writes an album. ----
+  const utcDay = (ms) => new Date(ms).toISOString().slice(0, 10);
+  const acceptNews = (raw) => {
+    const got = InformationFeed.read(raw, { revision: news.revision, today: utcDay(Date.now() + 864e5) });
+    if (got) news = got;
+    return !!got;
+  };
+  acceptNews(INFORMATION_INSIDE);
+  try { const kept = localStorage.getItem(INFORMATION_KEY); if (kept) acceptNews(JSON.parse(kept)); } catch (_) { /* the copy inside the app stays */ }
+  async function refreshNews() {
+    if (newsState === "asking") return;
+    newsState = "asking"; connectionLabel();
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), INFORMATION_WAIT);
+    let good = false;
+    try {
+      const r = await fetch("feeds/uk-pt.json", { cache: "no-cache", credentials: "omit", signal: stop.signal });
+      const body = r.ok ? await r.text() : "";
+      if (body && body.length <= INFORMATION_LIMIT && acceptNews(JSON.parse(body))) {
+        good = true;
+        try { localStorage.setItem(INFORMATION_KEY, body); } catch (_) { /* no space: it is asked again next time */ }
+      }
+    } catch (_) { /* no network, too slow or not the right file */ }
+    clearTimeout(timer); newsState = good ? "fresh" : "saved";
+    if (good) { const at = dialog.scrollTop; if (!dialog.querySelector(".community-share:not([hidden])")) { renderEvents(); renderReleases(); } dialog.scrollTop = at; }
+    connectionLabel();
+  }
   const tell = (message) => { byId("community-message").textContent = message; byId("community-message").hidden = !message; };
   const button = (text, onClick, className = "") => {
     const b = element("button", "community-button" + (className ? " " + className : ""), text);
@@ -124,7 +152,7 @@ const COMMUNITY_CONTENT = {/*COMUNIDADE*/};
     }); share.setAttribute("aria-expanded", "false"); actions.append(share); card.append(actions); return card;
   }
   function renderEvents() {
-    const visible = CommunityModel.filterEvents(events, { country, query: byId("community-query").value, savedOnly: byId("community-saved").checked, savedIds, today: today(), includePast: byId("community-past").checked });
+    const visible = CommunityModel.filterEvents(news.events, { country, query: byId("community-query").value, savedOnly: byId("community-saved").checked, savedIds, today: today(), includePast: byId("community-past").checked });
     byId("community-event-list").replaceChildren(...visible.map(eventCard));
     if (!visible.length) byId("community-event-list").append(element("p", "community-empty", tx("Não há encontros nesta seleção. Experimenta outro país, retira a pesquisa ou consulta os anteriores.", "No events match this selection. Try another country, clear the search or include past events.")));
     byId("community-result-count").textContent = visible.length + (visible.length === 1 ? tx(" encontro nesta lista", " event in this list") : tx(" encontros nesta lista", " events in this list"));
@@ -147,6 +175,28 @@ const COMMUNITY_CONTENT = {/*COMUNIDADE*/};
     const focus = byId(name === "backup" ? "fullsave" : "swap");
     panel.scrollIntoView({ block: "start", behavior: "instant" }); focus.focus({ preventScroll: true });
   }
+  function releaseDate({ precision, value }) {
+    if (precision === "unknown") return tx("Data exata por confirmar", "Exact date to be confirmed");
+    if (precision === "day") return new Intl.DateTimeFormat(locale(), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(value + "T12:00:00Z"));
+    return precision === "year" ? value : new Intl.DateTimeFormat(locale(), { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(value + "-15T12:00:00Z"));
+  }
+  function releaseCard(c) {
+    const s = c.states, card = element("article", "community-event"), states = element("ul", "community-states"); card.dataset.communityRelease = c.id;
+    const line = (good, yes, no) => states.append(element("li", good ? "done" : "", good ? yes : no));
+    line(s.released, tx("À venda", "On sale"), s.release_announced ? tx("Anunciada", "Announced") : tx("Por confirmar pela editora", "Not confirmed by the publisher"));
+    line(s.checklist_complete, tx("Lista confirmada", "Checklist confirmed"), tx("Lista por confirmar", "Checklist to be confirmed"));
+    line(s.images_verified, tx("Imagens autorizadas", "Authorised images"), tx("Sem imagens autorizadas", "No authorised images"));
+    if (s.importable) line(true, tx("Podes juntar na biblioteca", "You can add it from the library"), "");
+    card.append(element("span", "community-country-label", c.publisher + " · " + c.markets.map((m) => m === "GB" ? tx("Reino Unido", "United Kingdom") : "Portugal").join(" · ")), element("h4", "", c.title),
+      element("p", "community-when", releaseDate(c.release)), states, element("p", "community-evidence", contentText(c, "note")), element("p", "community-evidence", tx("Fonte consultada em ", "Source checked on ") + day(c.checked_on)));
+    const actions = element("div", "community-event-actions"); actions.append(link(tx("Informação oficial", "Official information"), c.source_url, "primary")); card.append(actions); return card;
+  }
+  function renderReleases() {
+    const order = (c) => c.release.value || "0", visible = InformationFeed.byMarket(news.collections, market).sort((a, b) => order(b).localeCompare(order(a)) || a.title.localeCompare(b.title));
+    byId("community-release-list").replaceChildren(...visible.map(releaseCard));
+    if (!visible.length) byId("community-release-list").append(element("p", "community-empty", tx("Ainda não há nenhuma coleção nova confirmada pela editora para este país.", "The publishers have not confirmed a new collection for this country yet.")));
+    for (const b of dialog.querySelectorAll("[data-release-market]")) b.setAttribute("aria-pressed", String(b.dataset.releaseMarket === market));
+  }
   function renderSources() {
     const sources = Array.isArray(COMMUNITY_CONTENT.sources) ? COMMUNITY_CONTENT.sources : [];
     byId("community-source-list").replaceChildren(...sources.flatMap((source) => {
@@ -168,7 +218,11 @@ const COMMUNITY_CONTENT = {/*COMUNIDADE*/};
     }));
   }
   function connectionLabel() {
-    byId("community-offline").textContent = (navigator.onLine ? tx("Fontes consultadas em ", "Sources checked on ") : tx("Sem ligação · informação guardada de ", "Offline · saved information from ")) + day(COMMUNITY_CONTENT.checkedOn);
+    const on = day(news.checkedOn);
+    byId("community-offline").textContent = newsState === "asking" ? tx("A procurar novidades…", "Looking for updates…") :
+      newsState === "fresh" ? tx("Fontes consultadas em " + on + " · confirmada agora", "Sources checked on " + on + " · confirmed just now") :
+      tx("Fontes consultadas em " + on + " · última informação guardada", "Sources checked on " + on + " · last saved information");
+    byId("community-checked").textContent = tx("Consultado em ", "Checked on ") + on;
   }
   function renderLanguage() {
     language = CommunityI18n.resolve(preference, phoneLanguages());
@@ -179,8 +233,7 @@ const COMMUNITY_CONTENT = {/*COMUNIDADE*/};
     byId("community-open").lang = byId("community-from-cols").lang = language;
     const entry = document.querySelector(".community-entry .wrap>span");
     entry.textContent = tx("O teu álbum. A próxima troca.", "Your album. Your next swap."); entry.lang = language;
-    renderSources(); renderUpdates(); renderEvents(); connectionLabel();
-    byId("community-checked").textContent = tx("Consultado em ", "Checked on ") + day(COMMUNITY_CONTENT.checkedOn);
+    renderSources(); renderUpdates(); renderEvents(); renderReleases(); connectionLabel();
     document.dispatchEvent(new CustomEvent("collectibles-language-change", { detail: { language } }));
   }
   function changeLanguage() {
@@ -194,8 +247,7 @@ const COMMUNITY_CONTENT = {/*COMUNIDADE*/};
   function open(event) {
     opener = event.currentTarget; restoreFocus = true;
     if (byId("cols").open) byId("cols").close();
-    tell(""); readSaved(); renderEvents(); connectionLabel();
-    byId("community-checked").textContent = tx("Consultado em ", "Checked on ") + day(COMMUNITY_CONTENT.checkedOn);
+    tell(""); readSaved(); renderEvents(); renderReleases(); refreshNews();
     dialog.showModal(); document.body.classList.add("community-is-open"); dialog.scrollTop = 0;
   }
   try {
@@ -218,10 +270,11 @@ const COMMUNITY_CONTENT = {/*COMUNIDADE*/};
       renderEvents();
     });
     for (const b of dialog.querySelectorAll("[data-community-action]")) b.addEventListener("click", () => action(b.dataset.communityAction));
+    for (const b of dialog.querySelectorAll("[data-release-market]")) b.addEventListener("click", () => { market = b.dataset.releaseMarket; renderReleases(); });
     byId("community-query").addEventListener("input", renderEvents);
     byId("community-saved").addEventListener("change", renderEvents);
     byId("community-past").addEventListener("change", renderEvents);
-    addEventListener("online", connectionLabel); addEventListener("offline", connectionLabel);
+    addEventListener("online", () => { if (dialog.open) refreshNews(); else connectionLabel(); }); addEventListener("offline", connectionLabel);
     addEventListener("storage", (event) => { if (event.key === SAVED_KEY && dialog.open) { readSaved(); renderEvents(); }
       if (event.key === LANGUAGE_KEY) { preference = readLanguagePreference(); renderLanguage(); } });
   } catch (error) {

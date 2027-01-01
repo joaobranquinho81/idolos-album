@@ -12,7 +12,7 @@ import argparse, json, pathlib, re, shutil, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 SRC, APP = HERE / "src", HERE / "app"
-VERSION = "20261231-v13"       # muda em cada versão: é o que diz aos telemóveis que há uma página nova
+VERSION = "20270101-v14"       # muda em cada versão: é o que diz aos telemóveis que há uma página nova
 CONFIG = {"storeKey": "idolos-album", "sync": False, "language": "auto", "photos": True}
 
 def read(path):
@@ -21,8 +21,29 @@ def read(path):
 def data(*paths):
     """JSON files (the later ones add to the first) as text that is safe inside a script of the page."""
     parts = [json.loads(read(p)) for p in paths if p]
-    text = json.dumps({k: v for part in parts for k, v in part.items()} if len(parts) > 1 else parts[0], ensure_ascii=False, separators=(",", ":"))
+    return safe({k: v for part in parts for k, v in part.items()} if len(parts) > 1 else parts[0])
+
+def safe(value):
+    text = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
     return text.replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+
+def information():
+    """The reviewed news: releases and events. The page carries a copy, and the same file is published on its own."""
+    news, library = (json.loads(read(SRC / "dados" / n)) for n in ("comunidade.json", "biblioteca.json"))
+    shown = ("id title startDate endDateInclusive datePrecision startTime endTime countryCode city venue organiser sourceURL capturedOn "
+             "status calendarEligible verificationStatus").split()
+    events = [{k: e[k] for k in shown} for e in news["events"] if e["publicationStatus"] == "reviewed" and e["verificationStatus"] == "organiser_verified"]
+    releases = []
+    for e in library["entries"]:
+        if e["id"] not in news["releaseMarkets"]: continue
+        status = e["release"]["status"]
+        releases.append({"id": e["id"], "title": e["title"], "publisher": e["publisher"], "markets": news["releaseMarkets"][e["id"]],
+            "release": {k: e["release"][k] for k in ("precision", "value")}, "source_url": e["source"]["url"], "checked_on": e["source"]["checkedOn"],
+            "states": {"discovered": True, "publisher_confirmed": status != "unknown", "release_announced": status != "unknown", "released": status == "released",
+                "checklist_complete": e["checklist"]["status"] == "ready", "images_verified": e["images"]["status"] == "ready", "importable": e["catalogue"] is not None},
+            "note": e["note"], "note_en": e["note_en"]})
+    return {"schema_version": 1, "feed_id": "collectibles-uk-pt", "revision": news["contentRevision"], "generated_at": news["checkedOn"],
+        "editorial_scope": ["GB", "PT"], "last_successful_source_check": news["checkedOn"], "collections": releases, "events": events}
 
 def fill(text, place, content):
     assert text.count(place) == 1, place
@@ -36,9 +57,11 @@ def page(config, private=None):
     own = lambda name: private and (private / name).is_file() and private / name
     data_folder = SRC / "dados"
     for place, path in (("CARTAS", own("cartas.json") or data_folder / "idolos.json"), ("INGLES", (data_folder / "ingles.json", own("ingles.json"))),
-                        ("COMUNIDADE", data_folder / "comunidade.json"), ("COMUNIDADE_IDIOMAS", data_folder / "comunidade-traducoes.json"),
+                        ("COMUNIDADE_IDIOMAS", data_folder / "comunidade-traducoes.json"),
                         ("BIBLIOTECA", own("biblioteca.json") or data_folder / "biblioteca.json")):
         script = fill(script, "{/*" + place + "*/}", data(*path) if isinstance(path, tuple) else data(path))
+    script = fill(script, "{/*INFORMACAO*/}", safe(information()))
+    script = fill(script, "{/*COMUNIDADE*/}", safe({k: json.loads(read(data_folder / "comunidade.json"))[k] for k in ("sources", "updates")}))
     script = fill(script, "{/*NOMES*/}", data(own("nomes.json")) if own("nomes.json") else "{}")
     body = read(SRC / "pagina.html")
     for place, name in (("COMUNIDADE", "comunidade.html"), ("CONCLUIR", "concluir.html"), ("BIBLIOTECA", "biblioteca.html")):
@@ -62,14 +85,17 @@ def main():
         if set(given) - set(CONFIG): sys.exit("config.json tem campos desconhecidos: " + ", ".join(sorted(set(given) - set(CONFIG))))
         config = dict(config, **given)
         if a.para.resolve().is_relative_to(HERE): sys.exit("Uma cópia privada nunca é escrita dentro deste repositório")
-    files = {"index.html": page(config, a.privado), "sw.js": (SRC / "sw.js").read_text(encoding="utf-8").replace("{{VERSAO}}", VERSION)}
+    files = {"index.html": page(config, a.privado), "sw.js": (SRC / "sw.js").read_text(encoding="utf-8").replace("{{VERSAO}}", VERSION),
+        "feeds/uk-pt.json": json.dumps(information(), ensure_ascii=False, indent=1) + "\n"}
     if a.verificar:
-        old = [n for n, text in files.items() if (APP / n).read_text(encoding="utf-8") != text]
+        old = [n for n, text in files.items() if not (APP / n).is_file() or (APP / n).read_text(encoding="utf-8") != text]
         sys.exit("Desatualizado: " + ", ".join(old) + ". Corre python3 construir.py" if old else print("app/ corresponde a src/"))
     target = a.para or APP
     if a.para: shutil.copytree(APP, target, dirs_exist_ok=True)
     if a.privado and (a.privado / "ficheiros").is_dir(): shutil.copytree(a.privado / "ficheiros", target, dirs_exist_ok=True)
-    for name, text in files.items(): (target / name).write_text(text, encoding="utf-8")
+    for name, text in files.items():
+        (target / name).parent.mkdir(exist_ok=True)
+        (target / name).write_text(text, encoding="utf-8")
     print("App pronta em " + str(target))
 
 main()

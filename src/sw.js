@@ -153,6 +153,7 @@ self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin || u.pathname.startsWith("/v1/")) return;
   if (!u.pathname.startsWith(SHELL_PATH)) return;
+  if (u.pathname.startsWith(SHELL_PATH + "feeds/")) return;   // news: straight from the network; the page checks it and keeps the last good one
   const world = worldSection(u);
   if (world) { e.respondWith(worldPictureBundle(e.request, world)); return; }
   // Invalid paths in the image bundle directory must not enter the general file cache.

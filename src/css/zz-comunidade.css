@@ -127,3 +127,9 @@ body.community-is-open { overflow: hidden }
   #community .community-count-row { align-items: flex-start }
 }
 @media (prefers-reduced-motion:reduce) { #community * { scroll-behavior: auto } }
+
+#community .community-states { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; padding: 0 }
+#community .community-states li { margin: 0; border: 1px solid var(--line); border-radius: 14px; padding: 3px 10px; font-size: .85rem; color: var(--soft) }
+#community .community-states li.done { border-color: #4cc38a; background: #e9f7ef; color: #14532d }
+#community .community-filters + .community-grid { margin-top: 16px }
+#community .community-subtitle { margin: 26px 0 12px }

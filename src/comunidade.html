@@ -33,7 +33,13 @@
     </section>
     <section id="community-releases" class="community-page" aria-labelledby="community-releases-title" hidden>
       <div class="community-heading"><div><h3 id="community-releases-title" data-ci18n="releasesTitle">Coleções e lançamentos</h3><p data-ci18n="releasesIntro">Confirma o país e a edição antes de começar uma coleção.</p></div><span class="community-tag light" data-ci18n="sourceTag">Fontes de consulta</span></div>
-      <p class="community-notice" data-ci18n="releasesNotice">Ainda não há novos catálogos aprovados para juntar nesta pré-visualização. Estas fontes ajudam a descobrir o que vem a seguir.</p>
+      <div class="community-filters"><div class="community-country" role="group" aria-label="País dos lançamentos" data-ci18n-label="releaseCountryFilter">
+        <button type="button" data-release-market="all" aria-pressed="true" data-ci18n="countryAll">Todos</button>
+        <button type="button" data-release-market="GB" aria-pressed="false" data-ci18n="countryUK">Reino Unido</button>
+        <button type="button" data-release-market="PT" aria-pressed="false" data-ci18n="countryPortugal">Portugal</button>
+      </div></div>
+      <div id="community-release-list" class="community-grid"></div>
+      <h4 class="community-subtitle" data-ci18n="releaseSources">Onde consultar as editoras</h4>
       <div id="community-source-list" class="community-source-grid"></div>
       <div class="community-explainer"><h4 data-ci18n="releaseExplainerTitle">Do anúncio ao teu álbum</h4><dl><div><dt data-ci18n="statusAnnounced">Anunciada</dt><dd data-ci18n="statusAnnouncedHelp">A editora apresentou a coleção. A data pode ainda estar por confirmar.</dd></div><div><dt data-ci18n="statusReleased">Já lançada</dt><dd data-ci18n="statusReleasedHelp">Há evidência do lançamento para esse país e edição.</dd></div><div><dt data-ci18n="statusChecklist">Lista pronta</dt><dd data-ci18n="statusChecklistHelp">Os códigos e o total da coleção foram confirmados.</dd></div><div><dt data-ci18n="statusImages">Imagens disponíveis</dt><dd data-ci18n="statusImagesHelp">As fotografias dessa edição estão prontas para aparecer no álbum.</dd></div></dl><p data-ci18n="editionNote">A disponibilidade varia entre países e edições. Uma coleção encontrada hoje pode ser antiga.</p></div>
     </section>

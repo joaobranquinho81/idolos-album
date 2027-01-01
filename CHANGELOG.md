@@ -1,5 +1,11 @@
 # Alterações
 
+## 3.2 · em revisão · app `20270101-v14`
+
+- **Encontros de 2027:** 25 datas confirmadas nas páginas de quem organiza, no Reino Unido e em Portugal.
+- **Lançamentos:** cada coleção mostra em que ponto está, com filtro por país.
+- **Informação atualizada sem nova versão:** a app procura novidades ao abrir a Comunidade e mostra a data da última consulta. Sem ligação, fica a última informação boa ([detalhes](docs/INFORMACAO-2027.md)).
+
 ## 3.1 · em revisão · app `20261231-v13`
 
 - **Cromos duplos:** um cromo que serve dois clubes conta uma vez, e qualquer das metades (`678a` ou `746a`) o encontra.

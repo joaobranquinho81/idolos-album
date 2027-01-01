@@ -8,7 +8,7 @@
 //    so a changed file arrives without having to remember to rename a cache; an HTML answer is never stored as a file.
 // GitHub Pages projects share an origin. Cache names and cleanup belong only to this app's scope.
 const CACHE_PREFIX = "idolos:" + new URL(self.registration.scope).pathname + ":";
-const CACHE = CACHE_PREFIX + "shell-20261231-v13";
+const CACHE = CACHE_PREFIX + "shell-20270101-v14";
 const FRONTS = CACHE_PREFIX + "fronts-20261230-v2";   // kept between shell releases
 const READER = CACHE_PREFIX + "reader-7";
 const WORLD_FRONTS = CACHE_PREFIX + "world-fronts-20261231-v1";
@@ -153,6 +153,7 @@ self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin || u.pathname.startsWith("/v1/")) return;
   if (!u.pathname.startsWith(SHELL_PATH)) return;
+  if (u.pathname.startsWith(SHELL_PATH + "feeds/")) return;   // news: straight from the network; the page checks it and keeps the last good one
   const world = worldSection(u);
   if (world) { e.respondWith(worldPictureBundle(e.request, world)); return; }
   // Invalid paths in the image bundle directory must not enter the general file cache.
