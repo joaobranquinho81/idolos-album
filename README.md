@@ -1,17 +1,17 @@
-# Álbum Ídolos 2026–27
+# Coleções 2027
 
 **Todas as tuas coleções no telemóvel. A próxima troca à vista.** Em português e em inglês.
 
-Uma app gratuita para colecionadores: regista o que tens, vê o que te falta e combina trocas cara a cara com um código QR. Sem conta, sem anúncios e sem instalar nada de uma loja. Inclui a coleção portuguesa Ídolos 2026–27 e o Mundial 2026, e podes juntar as tuas.
+Uma app gratuita para colecionadores: regista o que tens, vê o que te falta e combina trocas cara a cara com um código QR. Sem conta, sem anúncios e sem instalar nada de uma loja. Inclui a coleção portuguesa Ídolos 2026–27, o Mundial 2026 e uma biblioteca com 96 coleções de Portugal e do Reino Unido, e podes criar as tuas.
 
 **[Abrir a app →](https://joaobranquinho81.github.io/idolos-album/app/)** · [Conhecer o projeto](https://joaobranquinho81.github.io/idolos-album/) · [Guia de utilização](docs/USAGE.md) · [Colaborar com marcas](#colaborar-com-marcas) · [English](#in-english)
 
 > **Projeto independente, não oficial.** Sem ligação à Panini, à FIFA, à Liga Portugal, ao Sindicato dos Jogadores, a clubes ou a jogadores. A versão pública usa números, nomes e cores; não distribui imagens das cartas, fotografias, emblemas ou logótipos oficiais.
 
 <p>
-  <img src="imagens/01-album.png" width="24%" alt="Álbum com 91 de 314 cartas, cartas desenhadas com número, nome e cores do clube">
+  <img src="imagens/01-album.png" width="24%" alt="Abertura da app: 91 de 314 cartas, as últimas em leque e a estante com os álbuns">
   <img src="imagens/05-trocar.png" width="24%" alt="Modo de troca: repetidas a destacar, com duas cartas a dar e duas a receber">
-  <img src="imagens/06-colecoes.png" width="24%" alt="Escolha de coleção: Ídolos 2026-27, Mundial 2026 e juntar outra">
+  <img src="imagens/10-biblioteca.png" width="24%" alt="Biblioteca com 96 coleções, por país e por ano">
   <img src="imagens/09-copia.png" width="24%" alt="Cópia de segurança de todas as coleções num ficheiro">
 </p>
 
@@ -32,7 +32,7 @@ O objetivo é simples: **ser a melhor app gratuita para quem coleciona e troca c
 | **Privacidade por construção:** a coleção fica no telemóvel. Sem contas, sem publicidade e sem ferramentas de análise. | O código está todo aqui. |
 | **Funciona sem internet** depois da primeira visita. | [Registo de verificação](docs/VERIFICATION-3.0.md) |
 | **96 coleções do Reino Unido e de Portugal para procurar**, 39 já prontas para colecionar. | [Coleções 2027](docs/COLECOES-2027.md) |
-| **54 percursos automáticos** no navegador, além do teste do modo sem internet. | [`tests/`](tests/) |
+| **55 percursos automáticos** no navegador, além do teste do modo sem internet. | [`tests/`](tests/) |
 | **Sem custos de servidor** nesta edição: são só ficheiros estáticos. | [Arquitetura](docs/ARCHITECTURE.md) |
 
 Os limites também estão escritos: a [verificação](docs/VERIFICATION-3.0.md) diz o que ainda não foi testado em telemóveis físicos.
@@ -170,7 +170,7 @@ O código original do projeto está disponível sob a [licença MIT](LICENSE). E
 
 ## In English
 
-**A free companion for people who collect and swap football cards and stickers.** Track what you own, see what is missing and complete a face-to-face swap between two phones using only QR codes. No account, no advertising, no app store. It includes Portugal’s Ídolos 2026–27 (314 cards) and World Cup 2026 (980 stickers), and you can add your own collections.
+**A free companion for people who collect and swap football cards and stickers.** Track what you own, see what is missing and complete a face-to-face swap between two phones using only QR codes. No account, no advertising, no app store. It includes Portugal’s Ídolos 2026–27 (314 cards), World Cup 2026 (980 stickers) and a library of 96 collections from Portugal and the UK, and you can create your own.
 
 **What has been achieved**
 
@@ -184,7 +184,7 @@ O código original do projeto está disponível sob a [licença MIT](LICENSE). E
 - Your own photo on any card, kept on the phone and included in the full backup.
 - A plan for finishing an album, a library of releases with official sources, and checked swap events.
 - A library of 96 UK and Portuguese collections to search, 39 of them ready to collect.
-- 54 automated browser journeys, open source under the MIT licence.
+- 55 automated browser journeys, open source under the MIT licence.
 
 The goal is to be the best free app for collectors. The [verification record](docs/VERIFICATION-3.0.md) shows what has been tested and what has not.
 

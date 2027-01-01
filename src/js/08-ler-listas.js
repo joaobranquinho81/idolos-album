@@ -120,13 +120,13 @@ function receiptText(add, remove) {
 }
 // Your own list to send: what you have to swap and what you miss.
 function swapText() {
-  const pt = state.lang === "pt", none = pt ? W("nenhuma") : "none";
+  const pt = state.lang === "pt", none = pt ? inPortuguese("nenhuma") : "none";   // the language of the list, not of the page
   const unknown = typeof promiseReadProblem !== "undefined" && !!promiseReadProblem;
   const spares = ALL.filter((c) => freeSpares(c) > 0), missing = ALL.filter((c) => held(c) === 0);
   const line = (codes) => spell(Object.fromEntries(codes.map((c) => [c, freeSpares(c)])));
   const autos = unknown ? "" : line(spares.filter(isAuto));
   return [COL.title,
-    (pt ? W("Repetidas: ") : "Spares: ") + (unknown ? (pt ? "por confirmar" : "to be confirmed") : line(spares.filter((c) => !isAuto(c))) || none),
+    (pt ? inPortuguese("Repetidas: ") : "Spares: ") + (unknown ? (pt ? "por confirmar" : "to be confirmed") : line(spares.filter((c) => !isAuto(c))) || none),
     autos && (pt ? "Autógrafos repetidos (só troco por autógrafo): " : "Spare autographs (swapped only for an autograph): ") + autos,
     (pt ? "Faltam (" : "Missing (") + missing.length + (pt ? " de " : " of ") + ALL.length + "): " + (SET.ranges(missing, "-") || none),
     COL.catalogue || COL.own ? LIST_MARK : ""

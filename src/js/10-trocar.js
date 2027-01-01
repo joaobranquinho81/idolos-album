@@ -177,5 +177,5 @@ $("swapout").addEventListener("click", async (e) => {
   else if (undo) { await undoMove(undo); if (MOVES.some((m) => m.id === undo && m.undone)) $("swapout").innerHTML = ""; }
 });
 // Your list to send.
-$("lang").addEventListener("change", () => { state.lang = $("lang").value; save(); render(); });
+$("lang").addEventListener("change", () => { state.lang = state.listLang = $("lang").value; save(); render(); });
 $("copy").addEventListener("click", () => copyText($("swap").value, $("copied")));

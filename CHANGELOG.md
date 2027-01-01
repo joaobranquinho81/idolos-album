@@ -1,5 +1,11 @@
 # Alterações
 
+## 3.7 · janeiro de 2027 · app `20270101-v21`
+
+- **A lista para enviar sai toda na mesma língua.** Num telemóvel em inglês que já usava as primeiras versões, saía metade em português. A escolha feita na própria lista continua a valer.
+- Nas coleções da biblioteca, os exemplos dentro das caixas também aparecem em inglês, e o botão diz sempre «Nova coleção».
+- A apresentação e o README mostram a app atual e o nome **Coleções 2027**.
+
 ## 3.6 · janeiro de 2027 · app `20270101-v20`
 
 - **Biblioteca por ano e por país.** A lista pendente desapareceu: o país (Todos, Portugal, Reino Unido) e o ano escolhem-se em botões no topo, e as coleções aparecem arrumadas por ano, do mais recente para o mais antigo. Os anos ficam numa fila que desliza para o lado; o ano escolhido fica sempre à vista e o título de cada ano acompanha a lista.

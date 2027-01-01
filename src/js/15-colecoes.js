@@ -22,11 +22,12 @@ function dressPage() {
   dressTexts();
   document.title = $("coltitle").textContent = titleOf(COL);
   $("colbtn").setAttribute("aria-label", titleOf(COL) + L(": mudar ou juntar coleção"));
-  $("quickadd").placeholder = $("addtype").placeholder = W(COL.ask); $("q").placeholder = L("Escreve números: ") + COL.example;
-  $("dget").placeholder = $("dgive").placeholder = W(COL.ask); $("friend").placeholder = W(COL.lists); $("rsttext").placeholder = COL.title + " · cópia: " + COL.copy;
+  const ask = COL.catalogue ? L("Códigos: ") + COL.example : W(COL.ask), lists = COL.catalogue ? L("Repetidas: ") + COL.example + "\n" + L("Faltam: ") + COL.example : W(COL.lists);
+  $("quickadd").placeholder = $("addtype").placeholder = ask; $("q").placeholder = L("Escreve números: ") + COL.example;
+  $("dget").placeholder = $("dgive").placeholder = ask; $("friend").placeholder = lists; $("rsttext").placeholder = COL.title + " · cópia: " + COL.copy;
   if (COL.catalogue) {
     $("q").placeholder = L("Código ou nome: ") + COL.example;
-    $("pcodes").placeholder = L(COL.ask);
+    $("pcodes").placeholder = ask;
     $("rsttext").placeholder = COL.title + " · " + COL.mark.replace(/TROCA$/, "COPIA") + " · cópia: " + COL.copy;
   }
   $("catalogue-info").hidden = !COL.catalogue && !catalogueLinkRequested;
@@ -48,7 +49,7 @@ document.addEventListener("collectibles-language-change", (e) => {
   if (next === LANGUAGE) return;
   LANGUAGE = next;
   if (!pageOpened) return;
-  state.lang = next; if (!VIEW) save();
+  state.lang = next; delete state.listLang; if (!VIEW) save();
   dressPage(); dressSend(); showState(savedState); say(said);
   gridKey = ""; render(); renderQr(); quickPreview(); renderFound(); renderShare(); renderFollows(); remindCopy();
   if (VIEW) { VIEW.shown = false; $("who").textContent = $("viewname").value; pullView(); }

@@ -31,6 +31,7 @@ async function openPage() {
   dressPage();
   const kept = readJson(COL.store, {});
   if (kept && typeof kept === "object") state = { ...state, ...kept };
+  state.lang = ["pt", "en"].includes(state.listLang) ? state.listLang : LANGUAGE;      // the first releases saved "pt" without anybody choosing it
   for (const k of ["q", "friend", "dget", "dgive", "addtype"]) $(k).value = state[k] || "";
   $("pastebox").open = !!state.friend;
   const asked = SYNC && location.hash.startsWith("#ver=") ? location.hash.slice(5).split("&")[0] : "", linked = /^[a-f0-9]{24}$/.test(asked);

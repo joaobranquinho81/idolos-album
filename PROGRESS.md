@@ -1,6 +1,6 @@
 # Progresso: Coleções 2027
 
-**Atualizado:** 1 de janeiro de 2027 · **App:** `20270101-v20` · **Estado:** versão 3.6, a do ramo principal
+**Atualizado:** 1 de janeiro de 2027 · **App:** `20270101-v21` · **Estado:** versão 3.7, a do ramo principal
 
 ## Resultados
 
@@ -30,7 +30,7 @@
 | iPhone e Android físicos | Por testar | |
 | Listas contra uma caderneta na mão | Por testar | |
 
-Percursos no navegador: 52 passam e 2 não se aplicam à edição pública, porque só existem na cópia com partilha. Nessa cópia passam os 54.
+Percursos no navegador: 53 passam e 2 não se aplicam à edição pública, porque só existem na cópia com partilha. Nessa cópia passam os 55.
 
 ## Falta
 

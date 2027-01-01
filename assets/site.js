@@ -15,8 +15,8 @@
   );
   const buttons = Array.from(document.querySelectorAll('[data-language]'));
   const titles = {
-    pt: 'Álbum Ídolos 2026–27 — organiza a coleção, prepara a troca',
-    en: 'Álbum Ídolos 2026–27 — organise your collection, prepare your next swap'
+    pt: 'Coleções 2027 — organiza a coleção, prepara a troca',
+    en: 'Coleções 2027 — organise your collection, prepare your next swap'
   };
   const descriptions = {
     pt: 'O teu álbum de cartas no telemóvel. Regista o que tens, encontra o que falta e prepara trocas por código QR. Grátis, sem conta e sem anúncios. Projeto não oficial.',

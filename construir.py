@@ -12,7 +12,7 @@ import argparse, datetime, hashlib, json, pathlib, re, shutil, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 SRC, APP = HERE / "src", HERE / "app"
-VERSION = "20270101-v20"       # muda em cada versão: é o que diz aos telemóveis que há uma página nova
+VERSION = "20270101-v21"       # muda em cada versão: é o que diz aos telemóveis que há uma página nova
 GENERATED = ("diretorio", "catalogos")
 WORLD_PICTURES = "2026-12-31"     # a versão dos ficheiros de assets/wc26-bundles/ que uma cópia privada pode trazer
 CONFIG = {"storeKey": "idolos-album", "sync": False, "language": "auto", "photos": True}
