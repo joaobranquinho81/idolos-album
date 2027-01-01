@@ -1,5 +1,7 @@
 # Completion-plan verification — 31 December 2026
 
+Historical record: this work has been part of the app since version 3.0. Current results are in [PROGRESS.md](../PROGRESS.md).
+
 The current candidate passes the local build, service-worker and Node checks below. **Browser acceptance for this amended source is pending.** This record does not certify a production deployment or a physical phone.
 
 ## Current source and locally executed checks
@@ -67,7 +69,7 @@ Run journeys 02, 33, 35, 37 and 38 against the final amended commit and the curr
 
 No automated browser was available where this increment was written, so no automated browser pass is claimed from there.
 
-Physical Android/Chrome and iPhone/Safari remain unverified, including immediate close/reload, offline use and upgrade over existing holdings. Photo-reader acceptance needs an appropriate test fixture. Any deployment to an existing private installation requires its current source/configuration and a separate preservation and rollback check.
+Physical Android/Chrome and iPhone/Safari remain unverified, including immediate close/reload, offline use and upgrade over existing holdings. Photo-reader acceptance needs an appropriate test fixture.
 
 ## Runtime scope
 

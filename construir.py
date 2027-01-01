@@ -8,7 +8,7 @@
 
 É entregue um único index.html de propósito: o telemóvel nunca fica com metade de uma versão e metade de outra.
 """
-import argparse, hashlib, json, pathlib, re, shutil, sys
+import argparse, datetime, hashlib, json, pathlib, re, shutil, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 SRC, APP = HERE / "src", HERE / "app"
@@ -87,6 +87,19 @@ def fill(text, place, content):
     assert text.count(place) == 1, place
     return text.replace(place, content)
 
+def own_news(path):
+    """As novidades de uma cópia privada. Uma entrada errada parava a Comunidade inteira, por isso para aqui."""
+    news = json.loads(read(path))
+    if not isinstance(news, list): sys.exit("novidades.json: tem de ser uma lista de novidades")
+    for n, x in enumerate(news, 1):
+        if not isinstance(x, dict) or not all(isinstance(x.get(k), str) and x[k].strip() for k in ("id", "date", "label", "title", "body")):
+            sys.exit(f"novidades.json: a novidade {n} precisa de id, date, label, title e body")
+        try: good = datetime.date.fromisoformat(x["date"]).isoformat() == x["date"]
+        except ValueError: good = False
+        if not good: sys.exit(f"novidades.json: a data da novidade {n} tem de ser um dia que existe, como 2027-01-01")
+    return news
+
+
 def page(config, short, facts, private=None):
     script = "\n\n".join(read(p) for p in sorted((SRC / "js").glob("*.js")))
     written = "const CONFIG = { %s };" % ", ".join(k + ": " + json.dumps(config[k]) for k in CONFIG)
@@ -104,7 +117,7 @@ def page(config, short, facts, private=None):
     world = private and (private / "ficheiros" / "assets" / "wc26-bundles").is_dir()
     script = fill(script, "{/*IMAGENS_MUNDIAL*/}", safe({"version": WORLD_PICTURES} if world else {}))
     community = {k: json.loads(read(data_folder / "comunidade.json"))[k] for k in ("sources", "updates")}
-    if own("novidades.json"): community["updates"] = community["updates"] + json.loads(read(own("novidades.json")))   # o que só é verdade nessa cópia
+    if own("novidades.json"): community["updates"] = community["updates"] + own_news(own("novidades.json"))   # o que só é verdade nessa cópia
     script = fill(script, "{/*COMUNIDADE*/}", safe(community))
     script = fill(script, "{/*NOMES*/}", data(own("nomes.json")) if own("nomes.json") else "{}")
     body = read(SRC / "pagina.html")

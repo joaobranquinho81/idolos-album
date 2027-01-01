@@ -4,7 +4,7 @@
 
 **A edição pública não inclui fotografias do Mundial.** A coleção `mundial26` mostra os códigos impressos com as cores de cada seleção e não pede ficheiros de imagem ao site.
 
-Uma [cópia feita com fotografias](COPIA-PRIVADA.md) mostra-as como na coleção Ídolos: a imagem esbatida quando o cromo falta, a mesma imagem a cores quando o tens e a quantidade nas repetidas. O código mantém os identificadores impressos, o total de 980 cromos, as chaves de armazenamento e os movimentos. Uma fotografia não cria nem altera uma posse, uma promessa ou um nome de jogador.
+Uma [cópia feita com fotografias](COPIA-PRIVADA.md) mostra-as assim: a imagem esbatida quando o cromo falta, a mesma imagem a cores quando o tens e a quantidade nas repetidas. O código mantém os identificadores impressos, o total de 980 cromos, as chaves de armazenamento e os movimentos. Uma fotografia não cria nem altera uma posse, uma promessa ou um nome de jogador.
 
 ## Condições para usar fotografias
 

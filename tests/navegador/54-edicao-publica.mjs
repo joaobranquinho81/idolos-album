@@ -4,7 +4,8 @@ import fs from 'node:fs'; import path from 'node:path';
 export default { title: 'Edição sem imagens: não pede ficheiros que não tem nem anuncia fotografias', async run(t) {
   const has = (folder) => fs.existsSync(path.join(t.siteDir, 'assets', folder));
   const p = await t.open({ width: 390 }); p.setDefaultTimeout(8000);
-  const asked = [], missing = []; p.context().on('response', (r) => { const u = new URL(r.url()).pathname; if (u.includes('/assets/')) asked.push(u); if (r.status() === 404) missing.push(u); });
+  // The test server answers a missing file with the page itself, so a page under /assets/ also counts as missing.
+  const asked = [], missing = []; p.context().on('response', (r) => { const u = new URL(r.url()).pathname; if (u.includes('/assets/')) asked.push(u); if (r.status() === 404 || (u.includes('/assets/') && /text\/html/.test(r.headers()['content-type'] || ''))) missing.push(u); });
   const updates = async () => { await p.click('#community-open'); await p.waitForSelector('#community[open]'); await p.click('[data-community-page="updates"]'); return p.textContent('#community-update-list'); };
   const told = await updates();
   t.ok(/Preparar a troca|Prepare the swap|Encontros/.test(told), 'as novidades da app aparecem');

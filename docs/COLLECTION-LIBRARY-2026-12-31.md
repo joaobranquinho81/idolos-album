@@ -1,6 +1,6 @@
 # Optional collection library — 31 December 2026
 
-This increment is based on PR2 commit `538a8b7b1a212ab7d2639d940af0f420031091cb`. It adds a curated directory separate from the collector's saved albums. It does not deploy to any private installation or publish new albums automatically.
+This increment is based on PR2 commit `538a8b7b1a212ab7d2639d940af0f420031091cb`. It adds a curated directory separate from the collector's saved albums. It does not publish new albums automatically.
 
 ## Behaviour
 
@@ -42,4 +42,4 @@ Public generated index SHA256: `ebb49e0324200aa99d6bd8da5355e4697b930fe2799e528c
 
 Independent review at f1539d33287740e3b601ba613edc22575f900b77 passed journey39 once, all 12/123/147 Node checks at that head, and browser probes for PT/EN review/cancel/add/update, preservation, pending-state refusal, damaged registry, 320/360/390px widths and QR failures. The review found two low-severity issues. This increment reports suspicious skipped edited headings through the existing warning path and refreshes the header/copy/share/reservation status on a late QR read failure, without another QR redraw or storage write. Its 15 added Node checks pass. A bounded final L1/L2 browser check is pending; the earlier browser result is not transferred to this changed source. The local automated browser executable remains unavailable. Real-image, physical-phone and offline-upgrade coverage is not claimed.
 
-Physical Android/iPhone, photo-reader fixture, final full public/sharing suites and offline upgrade remain production gates. Main and existing private deployments are outside this draft change. Capacity for millions of users has not been demonstrated or load-tested.
+Physical Android/iPhone, photo-reader fixture, final full public/sharing suites and offline upgrade remain production gates. Capacity for millions of users has not been demonstrated or load-tested.
