@@ -1,6 +1,6 @@
 # Progresso: Coleções 2027
 
-**Atualizado:** 1 de janeiro de 2027 · **App:** `20270101-v19` · **Estado:** em revisão, nada publicado
+**Atualizado:** 1 de janeiro de 2027 · **App:** `20270101-v20` · **Estado:** versão 3.6, a do ramo principal
 
 ## Resultados
 
@@ -19,6 +19,7 @@
 | Entre amigos: tabela, trocas possíveis e proposta, sem escrever no álbum nem no serviço | Passa na cópia com partilha | Percurso 51 |
 | Biblioteca por ano e por país, sem lista pendente; consultar não grava nada | Passa | Percurso 52 e `catalogue-library-model.cjs` |
 | Abertura afinada depois da revisão independente: nada cortado, bolsa à vista, porta do administrador de ponta a ponta | Passa | Percurso 53 |
+| A edição pública não pede imagens que não tem nem anuncia fotografias; uma cópia com fotografias traz as suas | Passa | Percursos 54 e 43, `imagens-interface.cjs` |
 | Código errado ou lista trocada: nada muda | Passa | `catalogue-library-ui.cjs` |
 | Dois toques, dois separadores, página antiga | Passa | Percurso 47 |
 | 2 012 coleções: desenha 24 e procura depressa | Passa | Percurso 47 |
@@ -29,7 +30,7 @@
 | iPhone e Android físicos | Por testar | |
 | Listas contra uma caderneta na mão | Por testar | |
 
-Percursos no navegador: 51 passam e 2 não se aplicam à edição pública, porque só existem na cópia com partilha. Nessa cópia passam os 53.
+Percursos no navegador: 52 passam e 2 não se aplicam à edição pública, porque só existem na cópia com partilha. Nessa cópia passam os 54.
 
 ## Falta
 

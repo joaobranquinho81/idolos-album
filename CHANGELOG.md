@@ -1,6 +1,6 @@
 # Alterações
 
-## 3.6 · em revisão · app `20270101-v19`
+## 3.6 · janeiro de 2027 · app `20270101-v20`
 
 - **Biblioteca por ano e por país.** A lista pendente desapareceu: o país (Todos, Portugal, Reino Unido) e o ano escolhem-se em botões no topo, e as coleções aparecem arrumadas por ano, do mais recente para o mais antigo. Os anos ficam numa fila que desliza para o lado; o ano escolhido fica sempre à vista e o título de cada ano acompanha a lista.
 - Uma época como 2026/27 fica no ano em que acaba, 2027. As coleções sem ano indicado ficam no fim.
@@ -8,8 +8,9 @@
 - Deixou de haver as escolhas Anunciadas, Lançadas e À espera da lista; cada cartão continua a dizer o estado.
 - Cada cartão começa pelo país, ocupa menos espaço e, nas cópias com capas, mostra a capa ao lado.
 - Consultar, procurar e escolher continua a não gravar nada.
+- A edição pública deixou de pedir ao site imagens do Mundial que não tem, e as novidades da app só falam do que esta edição traz. Uma cópia feita com fotografias liga-as pelos seus próprios dados ([como](docs/COPIA-PRIVADA.md)).
 
-## 3.5 · em revisão · app `20270101-v17`
+## 3.5 · publicada com a 3.6 · app `20270101-v17`
 
 - **A abertura passa a ser de colecionador:** as últimas três cartas em leque, ao lado da contagem, e uma estante com a capa de cada álbum. Num álbum vazio aparecem, esbatidas, as primeiras a procurar.
 - **A estante** substitui a lista de coleções: capas, progresso e um lugar vazio para a próxima.
@@ -20,7 +21,7 @@
 - **Depois de uma revisão independente da abertura:** o estado da gravação lê-se sempre inteiro; a bolsa **Nova coleção** fica sempre à vista e a estante mostra o álbum aberto; tocar em EN/PT nunca abre uma carta; o leque fala de cromos nos álbuns de cromos e não diz "teus" na coleção de outra pessoa; uma recusa ao juntar uma coleção devolve a estante e explica-se sem falar de ficheiros; com o telemóvel deitado vê-se a caixa dos números.
 - **Entre amigos:** a tabela atualiza-se cada vez que abres a Comunidade; um autógrafo só entra numa proposta contra outro autógrafo; quem tem as mesmas cartas fica no mesmo lugar; um amigo sem cópia guardada aparece com a razão; toques repetidos não repetem pedidos.
 
-## 3.4 · em revisão · app `20270101-v16`
+## 3.4 · publicada com a 3.6 · app `20270101-v16`
 
 - **Começar mais cedo:** uma coleção abre assim que a lista principal está confirmada. Os extras por confirmar ficam nos detalhes e não a prendem.
 - **39 coleções prontas, em vez de 9.** Entram, entre outras, Mundial 2026 Adrenalyn XL (630 cartas principais), Panini EFL 2026/27, Match Attax, FIFA 365 Adrenalyn XL e Futebol 2024/25 ([lista e provas](docs/COLECOES-2027.md)).
@@ -32,7 +33,7 @@
 - **Partilha familiar:** só os pedidos de partilha passam pela função do servidor.
 - **Hello Kitty & Friends** aparecia duas vezes, com o nome inglês e o português. Passa a uma só entrada.
 
-## 3.3 · em revisão · app `20270101-v15`
+## 3.3 · publicada com a 3.6 · app `20270101-v15`
 
 - **Coleções 2027:** a app passa a ter este nome. Os álbuns guardados e o endereço são os mesmos.
 - **96 coleções do Reino Unido e de Portugal** numa biblioteca com procura e filtro por país. Os cartões são todos iguais; o que está por confirmar fica nos detalhes.
@@ -41,13 +42,13 @@
 - **Listas à parte:** a página continua leve e cada lista só é pedida ao tocar em **Adicionar**. Sem internet, fica a última lista boa.
 - **Cópia privada:** pode ter fotografias nos álbuns novos e capas na biblioteca ([detalhes](docs/COLECOES-2027.md)).
 
-## 3.2 · em revisão · app `20270101-v14`
+## 3.2 · publicada com a 3.6 · app `20270101-v14`
 
 - **Encontros de 2027:** 25 datas confirmadas nas páginas de quem organiza, no Reino Unido e em Portugal.
 - **Lançamentos:** cada coleção mostra em que ponto está, com filtro por país.
 - **Informação atualizada sem nova versão:** a app procura novidades ao abrir a Comunidade e mostra a data da última consulta. Sem ligação, fica a última informação boa ([detalhes](docs/INFORMACAO-2027.md)).
 
-## 3.1 · em revisão · app `20261231-v13`
+## 3.1 · publicada com a 3.6 · app `20261231-v13`
 
 - **Cromos duplos:** um cromo que serve dois clubes conta uma vez, e qualquer das metades (`678a` ou `746a`) o encontra.
 - **Álbuns com muitos clubes:** as secções começam fechadas, e escrever o nome de um clube abre-o.
@@ -55,7 +56,7 @@
 - **Biblioteca:** entraram Topps Premier League 2026/27 e Panini EFL 2026/27, ainda por confirmar e sem botão para adicionar ([detalhes](docs/COLECOES-INGLESAS-2026-27.md)).
 - **Cópia privada:** pode levar a sua própria `biblioteca.json`.
 
-## 3.0 · em revisão · app `20261231-v12`
+## 3.0 · publicada com a 3.6 · app `20261231-v12`
 
 Junta num só ramo a revisão das cópias e das prometidas, o plano para concluir o álbum, a Comunidade, a biblioteca de coleções e o que se segue. Os álbuns já guardados abrem tal como estavam.
 
@@ -70,15 +71,15 @@ Junta num só ramo a revisão das cópias e das prometidas, o plano para conclui
 
 Resultados e limites: [verificação da versão 3.0](docs/VERIFICATION-3.0.md).
 
-## Collection library (review increment, 31 December 2026)
+## Collection library (31 December 2026, included in 3.0)
 
 Adds an optional PT/EN release directory, reviewed catalogue installation, separate editorial release metadata, and safe unknown-availability handling in shared lists/QR. Current new release entries remain checklist-pending; no automatic installation or deployment.
 
 Final review corrections: edited list-like headings that cannot be parsed now produce a warning instead of silently hiding their codes. A fresh reservation failure during QR generation clears both QR displays and refreshes all visible availability text without a recursive draw or storage write. Final Node checks: 12 service-worker, 123 regressions and 162 feature checks. Exact-commit browser scope is recorded in docs/COLLECTION-LIBRARY-2026-12-31.md.
 
-## Em revisão · candidato `20261231-v10-finish-plan`
+## Candidato `20261231-v10-finish-plan` · incluído na 3.0
 
-Este incremento parte do ramo de revisão da versão 2, no commit `1d5530bfd1b8ab48360774ec4f39cc0d5421fcb8`. Não atualiza o `main` nem a página familiar.
+Este incremento partiu do ramo de revisão da versão 2.
 
 - Plano **Concluir este álbum / Finish this album**, com códigos em falta, objetivo completo ou base quando o catálogo o permite, repetidas livres depois das promessas e secções com menos códigos em falta.
 - Listas copiadas com o formato e a identidade da coleção existentes. O plano abre o modo de troca e não altera o inventário.
@@ -90,9 +91,9 @@ Este incremento parte do ramo de revisão da versão 2, no commit `1d5530bfd1b8a
 
 Resultados e limites: [verificação do plano](docs/VERIFICATION-FINISH-PLAN-2026-12-31.md) e [plano de colaboração](docs/COLLECTIBLES-COLLABORATION.md).
 
-## Em revisão · candidato `20261231-v7-pr`
+## Candidato `20261231-v7-pr` · incluído na 3.0
 
-Base: commit `0a2d7594d60f78cb8a308aef700594579d8e8730`. Estas alterações estão num ramo de revisão; não representam uma atualização dos sites publicados.
+Base: a versão 2.0.
 
 - As cópias completas param quando há toques que não conseguiram ficar guardados. Se o álbum mudar depois da pré-visualização, mostram de novo as diferenças antes de repor.
 - As cópias recusam saldos negativos e promessas superiores às repetidas disponíveis.

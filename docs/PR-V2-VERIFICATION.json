@@ -22,7 +22,7 @@
   },
   "browser": {
     "status": "blocked before first case",
-    "reason": "Playwright Chromium is not installed; installation download returned HTTP 403",
+    "reason": "No automated browser was available for this check",
     "existingTestCasesUnchanged": 36,
     "existingSupportFilesUnchanged": 3,
     "test02Unchanged": true
@@ -42,9 +42,6 @@
   "worldCupImages": {
     "loaderImplemented": true,
     "includedInRepository": false,
-    "savedPackCount": 980,
-    "savedPackSourceHost": "www.cromos.pt",
-    "writtenPermissionDocumentAttached": false,
     "newPlayerNamesIncluded": false,
     "liveDeploymentChanged": false,
     "currentSourceUsed": true

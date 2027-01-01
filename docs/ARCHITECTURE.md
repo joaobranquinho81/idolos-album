@@ -21,7 +21,7 @@ A versão pública é servida a partir de `app/`. [`app/index.html`](../app/inde
 
 Cada tipo de coleção responde às mesmas perguntas: que secções e códigos tem, como se lê o que a pessoa escreve e como se escreve uma lista. O resto da app usa só essas respostas. Uma coleção nova com números simples não precisa de código.
 
-O candidato em revisão acrescenta catálogos JSON pela mesma interface `SET`. A definição inclui códigos impressos, secções, edição, mercado e a precisão original da data de lançamento. O modelo usa apenas dados inventados. Referências a imagens são metadados; a app não as descarrega nem as apresenta nesta implementação.
+Desde a versão 3.0 há catálogos JSON pela mesma interface `SET`. A definição inclui códigos impressos, secções, edição, mercado e a precisão original da data de lançamento. O modelo usa apenas dados inventados. Referências a imagens são metadados; a app não as descarrega nem as apresenta nesta implementação.
 
 A página é entregue num só ficheiro de propósito: o telemóvel nunca fica com partes de versões diferentes.
 
@@ -42,7 +42,7 @@ O inventário resulta dos movimentos guardados no navegador. Cada coleção tem 
 
 O armazenamento do navegador não substitui uma cópia de segurança. A **cópia completa** é um ficheiro com todas as coleções, histórico e prometidas. Antes de repor, o ficheiro é verificado por inteiro; a reposição grava tudo ou nada, junta os históricos sem os duplicar e guarda o estado anterior para se poder desfazer. A chave secreta da partilha familiar nunca vai no ficheiro. A cópia numa mensagem tem só códigos e quantidades de uma coleção.
 
-No candidato em revisão, `05-transacoes.js` coordena as operações avançadas com Web Locks. Guarda temporariamente os valores anteriores das entradas que vai alterar e recupera-os se uma gravação falhar. Se nem a recuperação puder concluir, conserva o registo, bloqueia novas alterações nesta página e mostra «recuperação pendente». Nunca afirma que a operação ficou completa nesse caso. Navegadores sem Web Locks mantêm os toques normais; as operações avançadas explicam que é necessário atualizar o navegador.
+Desde a versão 3.0, `05-transacoes.js` coordena as operações avançadas com Web Locks. Guarda temporariamente os valores anteriores das entradas que vai alterar e recupera-os se uma gravação falhar. Se nem a recuperação puder concluir, conserva o registo, bloqueia novas alterações nesta página e mostra «recuperação pendente». Nunca afirma que a operação ficou completa nesse caso. Navegadores sem Web Locks mantêm os toques normais; as operações avançadas explicam que é necessário atualizar o navegador.
 
 Este mecanismo não transforma todos os escritores antigos de `localStorage` numa transação única. Em particular, os toques ao sair continuam síncronos e não esperam pelo bloqueio. Uma reposição completa deve ser feita sem editar simultaneamente o mesmo álbum noutros separadores. Esse cenário ainda requer validação no navegador.
 
@@ -58,9 +58,9 @@ Os ficheiros pequenos são preparados durante a instalação. Os ficheiros maior
 
 ### Fotografias do Mundial
 
-O tipo de coleção Mundial declara uma origem opcional de fotografias locais, separada dos nomes e dos movimentos. `07-bundles.js` pede apenas a seleção aberta e valida os vinte códigos exatos antes de apresentar qualquer imagem. A janela de uma carta atualiza a fotografia que está aberta nesse momento, mesmo se outro pedido terminar depois. Os estilos existentes mostram fotografias esbatidas nos cromos em falta e a cores nos adquiridos.
+Numa cópia feita com fotografias, o tipo de coleção Mundial declara uma origem de fotografias locais, separada dos nomes e dos movimentos; a edição pública não a declara e não pede estes ficheiros. `07-bundles.js` pede apenas a seleção aberta e valida os vinte códigos exatos antes de apresentar qualquer imagem. A janela de uma carta atualiza a fotografia que está aberta nesse momento, mesmo se outro pedido terminar depois. Os estilos existentes mostram fotografias esbatidas nos cromos em falta e a cores nos adquiridos.
 
-O service worker guarda estes ficheiros numa cache própria, mantida entre versões da página. Só as seleções já descarregadas ficam disponíveis sem internet; uma resposta inválida ou uma página de erro não é guardada como fotografia. Os ficheiros de imagem não fazem parte deste repositório. O formato, a origem do pacote guardado e a condição ainda pendente para o incluir estão em [MUNDIAL-IMAGES.md](MUNDIAL-IMAGES.md).
+O service worker guarda estes ficheiros numa cache própria, mantida entre versões da página. Só as seleções já descarregadas ficam disponíveis sem internet; uma resposta inválida ou uma página de erro não é guardada como fotografia. Os ficheiros de imagem não fazem parte deste repositório. O formato e as condições para usar fotografias numa cópia estão em [MUNDIAL-IMAGES.md](MUNDIAL-IMAGES.md).
 
 ### Leitura por fotografia
 
@@ -102,4 +102,4 @@ Os percursos de partilha familiar são saltados na app publicada. Para os correr
 
 O teste da leitura por fotografia precisa de uma fotografia tua de um verso com o número 5 em `tests/navegador/fixtures/back-5.jpg`. O repositório não inclui nenhuma, para não distribuir imagens de cartas.
 
-Os testes não certificam todos os navegadores ou dispositivos. O que foi e não foi verificado em cada publicação está no [registo](VERIFICATION.md).
+Os testes não certificam todos os navegadores ou dispositivos. O que foi e não foi verificado na versão atual está em [PROGRESS.md](../PROGRESS.md); os registos das versões anteriores são [2.0](VERIFICATION.md) e [3.0](VERIFICATION-3.0.md).

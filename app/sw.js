@@ -10,7 +10,7 @@
 //    so a changed file arrives without having to remember to rename a cache; an HTML answer is never stored as a file.
 // GitHub Pages projects share an origin. Cache names and cleanup belong only to this app's scope.
 const CACHE_PREFIX = "idolos:" + new URL(self.registration.scope).pathname + ":";
-const CACHE = CACHE_PREFIX + "shell-20270101-v19";
+const CACHE = CACHE_PREFIX + "shell-20270101-v20";
 const FRONTS = CACHE_PREFIX + "fronts-20261230-v2";   // kept between shell releases
 const READER = CACHE_PREFIX + "reader-7";
 const WORLD_FRONTS = CACHE_PREFIX + "world-fronts-20261231-v1";

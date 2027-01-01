@@ -1,6 +1,6 @@
 # Verificação da versão 2.0
 
-Este é o registo histórico da versão publicada. O candidato do ramo de revisão tem [resultados e limites próprios](PR-V2-VERIFICATION.md).
+Este é o registo histórico da versão 2.0. Os resultados da versão atual estão em [PROGRESS.md](../PROGRESS.md).
 
 **Data:** 31 de dezembro de 2026  
 **Versão verificada:** [`6daf770`](https://github.com/joaobranquinho81/idolos-album/commit/6daf770) · app `20261231-v6`

@@ -1,6 +1,6 @@
 # Coleções inglesas 2026/27: Premier League e EFL
 
-**Data:** 31 de dezembro de 2026 · **Estado:** em preparação. Nenhuma das duas se pode adicionar na edição pública.
+**Data:** 31 de dezembro de 2026 · **Estado nessa data:** em preparação, sem botão para adicionar. **Desde a versão 3.4 as duas estão prontas para colecionar:** ver [Coleções 2027](COLECOES-2027.md).
 
 ## O que está confirmado
 

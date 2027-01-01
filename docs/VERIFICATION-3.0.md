@@ -1,4 +1,6 @@
-# Verificação da versão 3.0 (candidata)
+# Verificação da versão 3.0
+
+Registo histórico: os resultados da versão atual estão em [PROGRESS.md](../PROGRESS.md).
 
 **Data:** 31 de dezembro de 2026 · app `20261231-v12`  
 **SHA-256 de `app/index.html`:** `48f6a5254a7aeca84a75b3de770f4fe1457ebf11f812dee309eaecb52364ee38`

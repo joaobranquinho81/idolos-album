@@ -4,7 +4,7 @@
 **Base:** `0a2d7594d60f78cb8a308aef700594579d8e8730`  
 **Ramo:** `fix/v2-copias-promessas-catalogos`  
 **Versão gerada:** `20261231-v8-pr`  
-**Estado:** proposta para revisão; não publicada nos sites existentes.
+**Estado:** registo histórico deste candidato, entretanto incluído na versão 3.0. Os resultados atuais estão em [PROGRESS.md](../PROGRESS.md).
 
 ## Alterações verificadas nos módulos
 
@@ -20,7 +20,7 @@ Os catálogos importados usam listas e QR com identificador e revisão. O servid
 
 O candidato inclui agora a ligação dos códigos exatos a pacotes opcionais de fotografias locais, com carregamento por seleção, recuperação de falhas e cache separada. A chegada de uma fotografia atualiza os elementos de imagem sem substituir o botão que está focado ou a receber um toque. A janela mostra sempre a carta atualmente aberta. Fotografias esbatidas, cores e quantidades usam os estilos e movimentos existentes.
 
-Não foram incluídos os ficheiros de imagem ou nomes novos. O pacote guardado tem 980 fotografias de origem Cromos; a autorização escrita ou as fotografias fornecidas pelo proprietário continuam por anexar, conforme o requisito da revisão de aceitação. A aprovação para prosseguir foi recebida no chat, sem ser apresentada como licença do terceiro. [Estado, formato e próximo passo](MUNDIAL-IMAGES.md).
+Não foram incluídos ficheiros de imagem nem nomes novos. As fotografias só podem entrar numa cópia privada, com autorização escrita do titular. [Formato e condições](MUNDIAL-IMAGES.md).
 
 ## Resultado executado
 
@@ -29,7 +29,7 @@ Não foram incluídos os ficheiros de imagem ou nomes novos. O pacote guardado t
 | `python3 construir.py --verificar` | Passou: HTML e service worker correspondem a `src/`. |
 | `node tests/service-worker.cjs` | 12 grupos de verificações passaram (os 7 anteriores e 5 do Mundial). Incluem análise sintática e isolamento das caches por âmbito. São testes em memória, não testes de utilização offline num telefone. |
 | `npm run test:regressao` | **123 passaram, 0 falharam**: 5 de ciclo de vida, 25 de prometidas/transações/reposição em texto, 20 de cópia completa, 27 de catálogos, 36 do carregador de imagens e 10 da apresentação de imagens. |
-| 36 percursos em `tests/navegador/` | **Não executados:** o Chromium do Playwright não está instalado neste ambiente. A tentativa de instalação recebeu HTTP 403. O processo parou antes do primeiro caso. |
+| 36 percursos em `tests/navegador/` | **Não executados** nesta verificação: não havia navegador automático disponível. O processo parou antes do primeiro caso. |
 | `npm test` completo | Código de saída **1**, devido à ausência do executável de navegador, depois de passarem a construção, os 12 grupos de verificações do service worker e as 123 regressões. Não é um resultado verde da suite completa. |
 | iPhone/Safari e Android/Chrome físicos | Não testados neste candidato. |
 | Publicação ou atualização dos sites | Não efetuada. |

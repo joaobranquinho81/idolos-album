@@ -1,26 +1,20 @@
-# Fotografias do Mundial — candidato de 31/12/2026
+# Fotografias do Mundial: ficheiros opcionais
 
-## Estado da entrega
+## O que a edição pública faz
 
-O candidato acrescenta o carregamento de fotografias à coleção `mundial26`. O código mantém os identificadores impressos, o total de 980 cromos, as chaves de armazenamento e os movimentos existentes. Uma fotografia não cria nem altera uma posse, uma promessa ou um nome de jogador.
+**A edição pública não inclui fotografias do Mundial.** A coleção `mundial26` mostra os códigos impressos com as cores de cada seleção e não pede ficheiros de imagem ao site.
 
-**Este PR não inclui fotografias do Mundial.** Sem o pacote de imagens, a coleção continua a mostrar códigos. A substituição da página familiar continua pendente; este código não constitui, por si só, a aprovação visual dos rostos dos jogadores.
+Uma [cópia feita com fotografias](COPIA-PRIVADA.md) mostra-as como na coleção Ídolos: a imagem esbatida quando o cromo falta, a mesma imagem a cores quando o tens e a quantidade nas repetidas. O código mantém os identificadores impressos, o total de 980 cromos, as chaves de armazenamento e os movimentos. Uma fotografia não cria nem altera uma posse, uma promessa ou um nome de jogador.
 
-O comportamento pretendido é o mesmo da coleção Ídolos com fotografias: rosto visível e esbatido quando falta, a mesma fotografia a cores quando adquirido e quantidade nas repetidas. O carregamento usa os estilos existentes, sem reconstruir o HTML a partir de uma página guardada no navegador.
+## Condições para usar fotografias
 
-## Origem e condição para incluir as fotografias
+As fotografias têm donos. Só entram numa cópia com autorização escrita do titular, ou quando são tiradas por quem monta a cópia, e nunca neste repositório. Antes de as usar, confirma a correspondência entre cada imagem e o código impresso.
 
-A auditoria do pacote anteriormente guardado encontrou 980 entradas e 49 ficheiros JSON, cada um com vinte imagens JPEG. Todos os códigos e hashes das imagens correspondem ao manifesto desse pacote. As 980 referências de origem apontam para `www.cromos.pt`. Esta verificação confirma a integridade dos ficheiros; não confirma a identidade de cada jogador, a edição ou a autorização para reutilizar as fotografias.
-
-A revisão de aceitação fornecida pelo proprietário exigiu a fonte e a autorização escrita, ou a remoção das imagens e nomes. O proprietário confirmou no chat que quer prosseguir. Até esta entrega não foi anexado um documento de autorização para reutilizar as imagens do terceiro, nem um conjunto de fotografias da caderneta fornecido por ele. A confirmação para continuar o trabalho não foi apresentada como licença do titular das imagens.
-
-O próximo passo é receber esse documento ou as fotografias da caderneta. Depois, verificar a correspondência entre imagem e código, incluir apenas o material autorizado numa cópia da fonte atual e testar os rostos no navegador antes de propor a atualização da página familiar. Não se deve publicar uma página histórica reconstruída, nem substituir a configuração familiar ou os ficheiros existentes por este export público.
-
-Os nomes dos jogadores continuam ausentes do Mundial. Qualquer transcrição futura deve usar exclusivamente as fotografias fornecidas, conservar os números impressos e marcar texto ilegível com `?`; não completar nomes de memória ou de listas online.
+Os nomes dos jogadores do Mundial também não fazem parte da edição pública. Uma transcrição usa só material autorizado, conserva os números impressos e marca o texto ilegível com `?`; não se completam nomes de memória nem de listas online.
 
 ## Contrato dos ficheiros opcionais
 
-Os ficheiros ficam no mesmo site, em `assets/wc26-bundles/`. Cada seleção usa o seu código como nome de ficheiro; os especiais usam `FWC.json`. Não há pedidos a Cromos ou a outro domínio feitos pela app.
+Numa cópia com fotografias, os ficheiros ficam no mesmo site, em `assets/wc26-bundles/`; é a existência dessa pasta nos dados da cópia que liga o carregamento. Cada seleção usa o seu código como nome de ficheiro; os especiais usam `FWC.json`. A app não pede imagens a outros sites.
 
 | Campo | Valor exigido |
 | --- | --- |
@@ -36,7 +30,7 @@ Cada resposta tem um limite de 4 MiB; cada imagem tem no máximo 262 144 caracte
 
 ## Pedidos, recuperação e utilização sem internet
 
-Abrir uma seleção pede um só ficheiro partilhado pelos vinte cromos. Não se descarregam os 49 ficheiros na instalação. Falhas transitórias permitem até três tentativas por ciclo; um ficheiro inexistente ou inválido espera por uma recuperação explícita, sem repetir pedidos a cada desenho da página. Um pedido que termine tarde não abre uma seleção fechada nem troca a fotografia da carta que entretanto foi aberta.
+Numa cópia com fotografias, abrir uma seleção pede um só ficheiro partilhado pelos vinte cromos. Não se descarregam os 49 ficheiros na instalação. Falhas transitórias permitem até três tentativas por ciclo; um ficheiro inexistente ou inválido espera por uma recuperação explícita, sem repetir pedidos a cada desenho da página. Um pedido que termine tarde não abre uma seleção fechada nem troca a fotografia da carta que entretanto foi aberta.
 
 As secções válidas já visitadas ficam na cache própria do Mundial. A cache mantém-se entre versões da página e não apaga as fotografias de Ídolos ou as caches de outros projetos. O navegador pode remover dados locais por falta de espaço; este mecanismo não é uma cópia permanente de fotografias pessoais.
 
@@ -44,4 +38,4 @@ As secções válidas já visitadas ficam na cache própria do Mundial. A cache 
 
 Os testes de módulos usam os ficheiros reais da aplicação, armazenamento descartável e bytes JPEG inventados para testar o transporte. Verificam a ligação ao código exato, a chegada tardia, a janela atual, a recuperação de duas imagens iguais que falham, a ausência de alterações às quantidades e a preservação do caminho das imagens Ídolos. Os testes do service worker verificam pedidos e cache em memória.
 
-Não são testes de identificação de jogadores, de qualidade visual dos rostos ou de telemóveis reais. A suite de navegador continua bloqueada pela ausência do Chromium neste ambiente; a tentativa de o instalar recebeu HTTP 403. Os resultados concretos estão em [PR-V2-VERIFICATION.md](PR-V2-VERIFICATION.md).
+Não são testes de identificação de jogadores, de qualidade visual dos rostos ou de telemóveis reais. No navegador, o percurso [`43-copia-privada`](../tests/navegador/43-copia-privada.mjs) confirma com imagens inventadas o que uma cópia com fotografias mostra, e o [`54-edicao-publica`](../tests/navegador/54-edicao-publica.mjs) confirma que a edição pública não pede estes ficheiros.

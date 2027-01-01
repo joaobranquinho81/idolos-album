@@ -21,7 +21,8 @@ Só o `config.json` é obrigatório.
 | `catalogos/` | Listas completas desta cópia, com o mesmo nome das públicas (`cat_….json`) e, se for o caso, com nomes. Têm de corresponder à entrada da biblioteca. |
 | `imagens.json` | Que álbuns têm fotografias e que coleções têm capa: `{"albums": {"cat_…": "2027-01-01"}, "covers": {"lib_…": "lib_….jpg"}}`. |
 | `ingles.json` | Traduções extra para os textos que só existem nesses dados. |
-| `ficheiros/` | Tudo o que se junta ao lado da página, por exemplo `assets/idolos-fronts/1.jpg` e `assets/wc26-bundles/POR.json` ([formato](MUNDIAL-IMAGES.md)). As dos álbuns da biblioteca ficam em `assets/catalogos/<álbum>/<versão>/<secção>.json` e as capas em `assets/capas/`. |
+| `novidades.json` | Novidades que só são verdade nessa cópia, por exemplo quantas fotografias traz. Aparecem a seguir às da app, em **Comunidade › Novidades da app**: `[{"id": "…", "date": "2027-01-01", "label": "Álbuns", "title": "…", "body": "…"}]`, com `label_en`, `title_en` e `body_en` para o inglês. |
+| `ficheiros/` | Tudo o que se junta ao lado da página, por exemplo `assets/idolos-fronts/1.jpg` e `assets/wc26-bundles/POR.json` ([formato](MUNDIAL-IMAGES.md)). O Mundial só pede fotografias quando a pasta `assets/wc26-bundles/` existe aqui. As dos álbuns da biblioteca ficam em `assets/catalogos/<álbum>/<versão>/<secção>.json` e as capas em `assets/capas/`. |
 
 ## `config.json`
 

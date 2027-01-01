@@ -24,7 +24,7 @@ The source baseline is draft PR 1 at `1d5530bfd1b8ab48360774ec4f39cc0d5421fcb8`,
 
 Use a separate branch and draft pull request. Do not merge to main, replace a private deployment, or use a browser-saved page as source. The generated HTML must be rebuilt with `construir.py`.
 
-Public source contains no new official sticker photograph pack. The authorised private preview uses a separate saved asset pack and mapping. Its source, image provenance and deployment configuration remain distinct. Preserve collection IDs, storage keys, ledger history, quantities, promises, personal photographs and exact code-to-image mappings.
+Public source contains no sticker photograph pack. A private copy brings its own pictures and mapping, with written permission from their owner, and keeps its own configuration. Preserve collection IDs, storage keys, ledger history, quantities, promises, personal photographs and exact code-to-image mappings.
 
 A private deployment needs its actual current source, configuration and bindings checked before integration. The private development configuration is not a ready-made replacement for that deployment.
 

@@ -12,8 +12,9 @@ import argparse, hashlib, json, pathlib, re, shutil, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 SRC, APP = HERE / "src", HERE / "app"
-VERSION = "20270101-v19"       # muda em cada versão: é o que diz aos telemóveis que há uma página nova
+VERSION = "20270101-v20"       # muda em cada versão: é o que diz aos telemóveis que há uma página nova
 GENERATED = ("diretorio", "catalogos")
+WORLD_PICTURES = "2026-12-31"     # a versão dos ficheiros de assets/wc26-bundles/ que uma cópia privada pode trazer
 CONFIG = {"storeKey": "idolos-album", "sync": False, "language": "auto", "photos": True}
 
 def read(path):
@@ -100,7 +101,11 @@ def page(config, short, facts, private=None):
     script = fill(script, "{/*ALBUNS*/}", safe(facts))
     script = fill(script, "{/*IMAGENS*/}", data(own("imagens.json")) if own("imagens.json") else "{}")
     script = fill(script, "{/*INFORMACAO*/}", safe(information()))
-    script = fill(script, "{/*COMUNIDADE*/}", safe({k: json.loads(read(data_folder / "comunidade.json"))[k] for k in ("sources", "updates")}))
+    world = private and (private / "ficheiros" / "assets" / "wc26-bundles").is_dir()
+    script = fill(script, "{/*IMAGENS_MUNDIAL*/}", safe({"version": WORLD_PICTURES} if world else {}))
+    community = {k: json.loads(read(data_folder / "comunidade.json"))[k] for k in ("sources", "updates")}
+    if own("novidades.json"): community["updates"] = community["updates"] + json.loads(read(own("novidades.json")))   # o que só é verdade nessa cópia
+    script = fill(script, "{/*COMUNIDADE*/}", safe(community))
     script = fill(script, "{/*NOMES*/}", data(own("nomes.json")) if own("nomes.json") else "{}")
     body = read(SRC / "pagina.html")
     for place, name in (("COMUNIDADE", "comunidade.html"), ("CONCLUIR", "concluir.html"), ("BIBLIOTECA", "biblioteca.html")):

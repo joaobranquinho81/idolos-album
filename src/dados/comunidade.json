@@ -592,19 +592,6 @@
       "actionText_en": "Explore events"
     },
     {
-      "id": "both-photos",
-      "date": "2026-12-31",
-      "label": "Álbuns",
-      "title": "Fotografias em Ídolos e Mundial",
-      "body": "As imagens em falta ficam esbatidas; as que já tens aparecem a cores. Ídolos tem 313 fotografias, com AU-9 ainda sem imagem. Mundial tem 980.",
-      "action": "albums",
-      "actionText": "Ver os meus álbuns",
-      "label_en": "Albums",
-      "title_en": "Photographs in Ídolos and Mundial",
-      "body_en": "Missing stickers appear faded; the ones you own appear in full colour. Ídolos has 313 photographs, with AU-9 still missing. Mundial has 980.",
-      "actionText_en": "View my albums"
-    },
-    {
       "id": "collection-tools",
       "date": "2026-12-31",
       "label": "Ferramentas",

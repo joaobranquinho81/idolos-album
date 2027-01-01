@@ -65,7 +65,7 @@ That review confirmed the earlier D1–D4 corrections and identified R1–R6 dur
 
 Run journeys 02, 33, 35, 37 and 38 against the final amended commit and the current public index hash above. Include the affected swap handover/confirmation, text restore, both removal controls, malformed reservations in an unopened collection, full-backup refusal, good-backup recovery and decorated-title parsing. Record the exact tested commit, generated hash, environment, failures and skipped coverage with the result. Repeat the relevant sharing cases in a sharing-enabled build.
 
-The implementation workspace has no usable automated Chromium executable. Its single normal official Playwright download attempt returned HTTP 403. No current automated browser pass is claimed from that environment.
+No automated browser was available where this increment was written, so no automated browser pass is claimed from there.
 
 Physical Android/Chrome and iPhone/Safari remain unverified, including immediate close/reload, offline use and upgrade over existing holdings. Photo-reader acceptance needs an appropriate test fixture. Any deployment to an existing private installation requires its current source/configuration and a separate preservation and rollback check.
 

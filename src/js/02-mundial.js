@@ -2,6 +2,8 @@
 // Gives the same things as numberSet (see there), and also: grouped (a list of teams that open one by one) and teams.
 // Team -> the names on its stickers, in order. Empty here: a private copy can bring its own list (see construir.py).
 const WORLD_CUP_NAMES = Object.freeze({/*NOMES*/});
+// Photographs exist only in a copy made with them (docs/COPIA-PRIVADA.md): { version }. The published edition has none and never asks the site for them.
+const WORLD_CUP_PICTURES = Object.freeze({/*IMAGENS_MUNDIAL*/});
 function worldCupSet() {
   // code, name, group, colours, flag, other ways people write it
   const TEAMS = [
@@ -108,10 +110,9 @@ function worldCupSet() {
   }
 
   // Optional local photographs, independent of names, quantities and the printed codes.
-  // The public repository does not distribute the photograph pack.
-  const frontBundles = { collection: "mundial26", version: "2026-12-31", base: "assets/wc26-bundles/" };
+  const frontBundles = WORLD_CUP_PICTURES.version ? { collection: "mundial26", version: WORLD_CUP_PICTURES.version, base: "assets/wc26-bundles/" } : undefined;
   const named = SECTIONS.flatMap((s) => (WORLD_CUP_NAMES[s.id] || []).map((name, i) => [s.codes[i], { name }]));
-  return { sections: SECTIONS, grouped: true, cards: named.length ? Object.fromEntries(named) : undefined, teams: Object.fromEntries(TEAMS.map((t) => [t.code, t])), frontBundles, readCodes, text, ranges, readCopyBody, codeLike: /^[A-Z]{2,} \d+(-\d+)?$/ };
+  return { sections: SECTIONS, grouped: true, cards: named.length ? Object.fromEntries(named) : undefined, teams: Object.fromEntries(TEAMS.map((t) => [t.code, t])), frontBundles, captions: true, readCodes, text, ranges, readCopyBody, codeLike: /^[A-Z]{2,} \d+(-\d+)?$/ };
 }
 // A text that starts with a team and a number: only this collection writes codes that way.
 const WORLD_CUP_CODE = new RegExp("^\\s*(" + worldCupSet().sections.map((s) => s.id).join("|") + ")[ .:-]*\\d");

@@ -107,7 +107,7 @@ function cardMarkup(c, n) {
   return '<span class="front-media">' +
     (pic ? '<img data-card-front="' + esc(c) + '" src="' + esc(pic) + '" alt="" loading="lazy" decoding="async" width="143" height="200">' : "") +
     '<span class="front-fallback front-drawn"' + (pic ? " hidden" : "") + ' style="' + cardColours(c) + '" aria-hidden="true">' + drawnCard(c) + "</span></span>" +
-    (SET.cards || SET.frontBundles ? '<span class="front-caption"><span class="front-code">' + esc(c) + "</span>" +
+    (SET.cards || SET.frontBundles || SET.captions ? '<span class="front-caption"><span class="front-code">' + esc(c) + "</span>" +
       (f ? '<strong class="front-player" style="--len:' + longestWord(nameOf(f)) + '">' + esc(nameOf(f)) + "</strong>" + (f.club ? '<span class="front-club">' + esc(f.club) + "</span>" : "") : "") + "</span>" : "") +
     '<span class="front-state" aria-hidden="true">' + (n ? L("Tenho") : L("Falta")) + "</span>";
 }

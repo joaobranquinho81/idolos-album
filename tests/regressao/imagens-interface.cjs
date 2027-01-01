@@ -11,7 +11,7 @@ const source = name => fs.readFileSync(path.join(root, 'src/js', name), 'utf8');
 const jpeg = n => Buffer.from([255, 216, 255, 224, 0, 8, 84, 69, 83, 84, n, 0, 255, 217]).toString('base64');
 const ticks = async () => { for (let i = 0; i < 30; i++) await Promise.resolve(); };
 
-function fixture({ idolos = false, pictureOff = false } = {}) {
+function fixture({ idolos = false, pictureOff = false, pictures = true } = {}) {   // pictures: a copy made with World Cup photographs
   const nodes = new Map(), pending = [], requests = [], writes = [], reads = [], historyCalls = [], focusCalls = [];
   let created = 0;
   const visible = new Set(['POR']), counts = { 'POR 15': 0, 'POR 16': 1, 'POR 17': 3 };
@@ -71,7 +71,7 @@ function fixture({ idolos = false, pictureOff = false } = {}) {
   });
   const run = text => vm.runInContext(text, context);
   const load = name => run(source(name));
-  load('00-base.js'); load('02-mundial.js');
+  load('00-base.js'); run(source('02-mundial.js').replace('{/*IMAGENS_MUNDIAL*/}', pictures ? '{version:"2026-12-31"}' : '{}'));   // as construir.py fills it
   run(`const SET = ${idolos ? "{sections:[{id:'cards',codes:['1']}],cards:{'1':{name:'Jogador de teste',club:'Clube inventado',file:'1.jpg'}}}" : 'worldCupSet()'};
     const COL={id:${JSON.stringify(idolos ? 'idolos' : 'mundial26')}};
     const ALL=SET.sections.flatMap(s=>s.codes), ORDER=new Map(ALL.map((c,i)=>[c,i]));
@@ -108,6 +108,16 @@ test('opening Portugal requests one local bundle and paints the exact printed co
   assert.match(html, /class="front-code">POR 15<\/span>/);
   assert.doesNotMatch(html, /front-player/);
   assert.deepEqual(f.writes, []);
+});
+
+test('the published edition, made without photographs, asks the site for nothing and still prints the code', async () => {
+  const f = fixture({ pictures: false });
+  for (let n = 1; n <= 20; n++) assert.equal(f.run('pictureOf(' + JSON.stringify('POR ' + n) + ')'), '');
+  await ticks();
+  assert.deepEqual(f.requests, []);
+  const html = f.run('cardMarkup("POR 15",0)');
+  assert.match(html, /class="front-code">POR 15<\/span>/);
+  assert.doesNotMatch(html, /<img/);
 });
 
 test('a late Portugal response refreshes only the current viewer and never its counts or history', async () => {
