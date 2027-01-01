@@ -197,8 +197,8 @@ test('PT/EN follows the existing preference and language event without changing 
 test('Add opens the real review without writes; explicit confirmation adds one exact catalogue and preserves holdings and photos', async () => {
   const f = fixture({ data: withReady(), language: 'en', seed: inventorySeed() }), before = f.snapshot();
   await f.open(); await readyButton(f).click();
-  assert.equal(f.node('library').open, false); assert.equal(f.node('cols').open, true); assert.equal(f.node('catimport').open, true);
-  assert.match(f.node('catreview').innerHTML, /id="catconfirm"/); assert.match(f.node('catreview').innerHTML, /Add album/);
+  assert.equal(f.node('library').open, false); assert.equal(f.node('cols').open, true); assert.equal(f.node('cols').dataset.reviewing, '1'); assert.equal(f.node('catimport').open, false);
+  assert.match(f.node('catreview').innerHTML, /id="catconfirm"/); assert.match(f.node('catreview').innerHTML, /Add to my shelf/);
   assert.match(f.node('catreview').innerHTML, /2 base \+ 1 optional/); assert.match(f.node('catreview').innerHTML, /Stated month: 2027-02/);
   assert.deepEqual(f.json('catalogueReview.definition.cards.map(card=>card.code)'), ['00', 'POR 15', 'AU-1']);
   assert.deepEqual(f.snapshot(), before); assert.deepEqual(f.writes, []);
@@ -310,7 +310,7 @@ test('Add reads the list only then, checks it against its entry and opens the sa
   const { file, definition, data } = separateList(), f = fixture({ data, language: 'en', seed: inventorySeed(), files: { [file]: definition } }), before = f.snapshot();
   await f.open(); await f.settle(); assert.equal(f.asked.includes(file), false);
   await readyButton(f).click();
-  assert.match(f.node('catreview').innerHTML, /Add album/); assert.deepEqual(f.snapshot(), before); assert.deepEqual(f.writes, []);
+  assert.match(f.node('catreview').innerHTML, /Add to my shelf/); assert.deepEqual(f.snapshot(), before); assert.deepEqual(f.writes, []);
   await f.confirm();
   assert.deepEqual(JSON.parse(f.values.get(CATS)).map((c) => c.id), ['cat_libraryfixture']);
   for (const [key, value] of Object.entries(before)) assert.equal(f.values.get(key), value);

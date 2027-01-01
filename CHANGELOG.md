@@ -1,5 +1,14 @@
 # Alterações
 
+## 3.5 · em revisão · app `20270101-v17`
+
+- **A abertura passa a ser de colecionador:** as últimas três cartas em leque, ao lado da contagem, e uma estante com a capa de cada álbum. Num álbum vazio aparecem, esbatidas, as primeiras a procurar.
+- **A estante** substitui a lista de coleções: capas, progresso e um lugar vazio para a próxima.
+- **Juntar uma coleção** mostra a capa, quantas cartas tem e o que acontece aos outros álbuns. A ficha da lista fica recolhida, e **Agora não** volta à biblioteca.
+- **Importar ficheiros de catálogo** é uma ferramenta de administração: abre com o endereço terminado em `#administrador` e fecha num botão. Fica só nesse telemóvel.
+- **Lista oficial em PDF:** quando a editora publica uma, há uma ligação nos detalhes da coleção e no álbum. Os cromos continuam organizados por secções e códigos.
+- **Comunidade** tem o seu próprio botão e uma página nova, **Entre amigos**: uma tabela do álbum com as coleções de quem te deu o link, o que cada um pode dar ao outro e uma proposta de troca para enviar pelo WhatsApp. Só existe nas cópias com partilha; nada de novo sai do telemóvel.
+
 ## 3.4 · em revisão · app `20270101-v16`
 
 - **Começar mais cedo:** uma coleção abre assim que a lista principal está confirmada. Os extras por confirmar ficam nos detalhes e não a prendem.

@@ -1,6 +1,6 @@
 # Progresso: Coleções 2027
 
-**Atualizado:** 1 de janeiro de 2027 · **App:** `20270101-v16` · **Estado:** em revisão, nada publicado
+**Atualizado:** 1 de janeiro de 2027 · **App:** `20270101-v17` · **Estado:** em revisão, nada publicado
 
 ## Resultados
 
@@ -15,6 +15,8 @@
 | Lista completa sem fotografias: junta-se logo | Passa | Percurso 47 |
 | Lista principal confirmada com extras por confirmar: junta-se; os extras chegam depois e nada muda | Passa | Percurso 48 e `listas.cjs` |
 | Botão Voltar fecha o que está aberto e nunca cancela a mudança de álbum | Passa | Percurso 49 |
+| Abertura com as últimas cartas e a estante; importar só para administração; lista oficial como ligação | Passa | Percurso 50 |
+| Entre amigos: tabela, trocas possíveis e proposta, sem escrever no álbum nem no serviço | Passa na cópia com partilha | Percurso 51 |
 | Código errado ou lista trocada: nada muda | Passa | `catalogue-library-ui.cjs` |
 | Dois toques, dois separadores, página antiga | Passa | Percurso 47 |
 | 2 012 coleções: desenha 24 e procura depressa | Passa, 19 ms em computador | Percurso 47 |
@@ -25,7 +27,7 @@
 | iPhone e Android físicos | Por testar | |
 | Listas contra uma caderneta na mão | Por testar | |
 
-Percursos no navegador: 47 passam e 2 não se aplicam à edição pública, porque só existem na cópia com partilha. Nessa cópia passam os 49.
+Percursos no navegador: 49 passam e 2 não se aplicam à edição pública, porque só existem na cópia com partilha. Nessa cópia passam os 51.
 
 ## Falta
 

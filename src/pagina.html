@@ -3,18 +3,19 @@
   <div class="wrap">
     <button type="button" id="langbtn" class="lang" lang="en" aria-label="Change to English">EN</button>
     <div class="top">
-      <div>
+      <div class="topmain">
         <h1><button type="button" id="colbtn" aria-haspopup="dialog" aria-controls="cols"><span id="coltitle">Ídolos 2026-27</span><i aria-hidden="true"></i></button></h1>
-        <p><span id="who">A minha coleção</span> · <span id="updated">atualizado</span></p>
+        <div class="big" id="count"><span>0</span> <small>de 314</small></div>
+        <p class="state"><span id="who">A minha coleção</span> · <span id="updated">atualizado</span></p>
       </div>
-      <div class="big" id="count"><span>0</span> <small>de 314</small></div>
+      <button type="button" id="hand" class="hand" aria-label="As tuas últimas cartas"></button>
     </div>
     <div class="bar" aria-hidden="true"><i id="fill" style="width:0"></i></div>
     <p class="subline" id="subline"></p>
   </div>
 </header>
 
-<nav class="community-entry" aria-label="Explorar a comunidade"><div class="wrap"><span>O teu álbum. A próxima troca.</span><button type="button" id="library-open" class="library-entry" aria-haspopup="dialog" aria-controls="library">Biblioteca de coleções</button><button type="button" id="community-open" aria-haspopup="dialog" aria-controls="community">Comunidade e eventos</button></div></nav>
+<nav class="shelf-row" aria-label="Os teus álbuns e a comunidade"><div class="wrap"><div class="shelf"><div id="shelf"></div><button type="button" id="library-open" class="pocket" aria-haspopup="dialog" aria-controls="library">Nova coleção</button></div><button type="button" id="community-open" aria-haspopup="dialog" aria-controls="community">Comunidade</button></div></nav>
 
 <main class="band">
   <div class="wrap">
@@ -162,19 +163,21 @@
 <!--BIBLIOTECA-->
 
 <dialog id="cols" aria-labelledby="cols-h">
-  <div class="colhead"><h2 id="cols-h">As tuas coleções</h2><button type="button" id="colclose" class="alt">Fechar</button></div>
-  <div id="collist"></div>
-  <button type="button" id="library-from-cols" class="library-secondary" aria-haspopup="dialog" aria-controls="library">Explorar outras coleções</button>
-  <button type="button" id="community-from-cols" class="community-secondary" aria-haspopup="dialog" aria-controls="community">Explorar eventos e novidades</button>
+  <div class="colhead"><h2 id="cols-h">A tua estante</h2><button type="button" id="colclose" class="alt">Fechar</button></div>
+  <div id="catreview" aria-live="polite"></div>
+  <div class="colgrid"><div id="collist"></div><button type="button" id="library-from-cols" class="pocket" aria-haspopup="dialog" aria-controls="library">Explorar outras coleções</button></div>
+  <div id="adminbox" hidden>
+  <p class="muted">Modo de administrador, só neste telemóvel.</p>
   <details id="catimport"><summary>Importar catálogo</summary>
     <p>Códigos impressos, nomes e secções de uma coleção num ficheiro JSON. As quantidades continuam guardadas no teu álbum.</p>
     <p><a href="catalogue-template.json" download="catalogue-template.json">Descarregar modelo fictício</a></p>
     <label class="catfile">Escolher catálogo JSON<input id="catfile" type="file" accept="application/json,.json"></label>
     <p class="muted">Na caixa de códigos, espaços e vírgulas separam quando não há dúvida. Para códigos com separadores, usa aspas e ponto e vírgula como no exemplo da coleção.</p>
     <p id="catstatus" class="err" aria-live="polite"></p>
-    <div id="catreview" aria-live="polite"></div>
   </details>
-  <details id="colnew"><summary>Juntar outra coleção</summary>
+  <button type="button" id="adminoff" class="alt">Sair do modo de administrador</button>
+  </div>
+  <details id="colnew"><summary>Criar uma coleção minha</summary>
     <form id="colform">
       <label>Nome da coleção<input id="colname" type="text" maxlength="40" required autocomplete="off" placeholder="Liga 2025-26"></label>
       <label>Último número<input id="colsize" type="number" min="1" max="999" required inputmode="numeric" placeholder="300"></label>

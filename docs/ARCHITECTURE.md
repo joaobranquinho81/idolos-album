@@ -16,6 +16,8 @@ A versão pública é servida a partir de `app/`. [`app/index.html`](../app/inde
 | `08` a `11` | Ler listas, prometidas, trocas e códigos QR |
 | `12`, `13` | Leitura por fotografia; partilha familiar (opcional) |
 | `14` a `22` | Desenho da página, coleções, cópias, escrita, toques, janela da carta, instalação e arranque |
+| `16-inicio` | Abertura: as últimas cartas e a estante de álbuns. Só lê, e acompanha cada redesenho |
+| `30-amigos` | Entre amigos: compara este álbum com as cópias partilhadas que o telemóvel segue. Só lê; não envia nada de novo |
 
 Cada tipo de coleção responde às mesmas perguntas: que secções e códigos tem, como se lê o que a pessoa escreve e como se escreve uma lista. O resto da app usa só essas respostas. Uma coleção nova com números simples não precisa de código.
 

@@ -412,6 +412,10 @@ const Catalogues = (() => {
 // quantities; existing movement, promise and photo keys retain their identity.
 // Photographs of imported albums exist only in copies made with them (docs/COPIA-PRIVADA.md): { albums: { id: version }, covers: { entry: file } }.
 const CATALOGUE_PICTURES = {/*IMAGENS*/};
+// What the build knows about each album: its entry in the library (for the cover) and, when the publisher has one, its own list to open.
+const ALBUM_FACTS = {/*ALBUNS*/};
+const coverOf = (album) => { const file = CATALOGUE_PICTURES.covers?.[ALBUM_FACTS.entry?.[album]]; return file ? "assets/capas/" + file : ""; };
+const officialListOf = (album) => ALBUM_FACTS.list?.[ALBUM_FACTS.entry?.[album]] || "";
 function catalogueSet(c) {
   const cleanInput = (input) => {
     const raw = String(input || "");

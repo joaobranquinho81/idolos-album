@@ -68,7 +68,10 @@
     "languageScopeNote": "Esta escolha de idioma aplica-se a toda a app.",
     "communitySections": "Secções da comunidade",
     "countryFilter": "País dos encontros",
-    "searchPlaceholder": "Cidade, local ou nome"
+    "searchPlaceholder": "Cidade, local ou nome",
+    "navFriends": "Amigos",
+    "friendsTitle": "Entre amigos",
+    "friendsIntro": "Quem te deu o link da sua coleção aparece aqui. Só este telemóvel vê a tabela, com os nomes que tu escreveste."
   },
   "en": {
     "eyebrow": "COLLECTING, TOGETHER",
@@ -139,6 +142,9 @@
     "backupReminder": "Save a complete backup of your collections.",
     "openBackup": "Open backup tools",
     "footerSource": "Information with sources · no collector accounts",
-    "languageScopeNote": "This language choice applies to the whole app."
+    "languageScopeNote": "This language choice applies to the whole app.",
+    "navFriends": "Friends",
+    "friendsTitle": "Among friends",
+    "friendsIntro": "Whoever gave you the link to their collection appears here. Only this phone sees the table, with the names you typed."
   }
 }

@@ -24,7 +24,7 @@ async function closeLibrary(page, escape = false) {
 async function language(page, value) {
   await page.click('#community-open');
   await page.selectOption('#community-language', value);
-  await page.waitForFunction((expected) => document.querySelector('#library-open').textContent === expected, value === 'en' ? 'Collection library' : 'Biblioteca de coleções');
+  await page.waitForFunction((expected) => document.querySelector('#library-open').textContent === expected, value === 'en' ? 'New collection' : 'Nova coleção');
   await page.click('#community-close');
   await page.waitForFunction(() => !document.querySelector('#community').open);
 }

@@ -56,6 +56,7 @@ Os limites também estão escritos: a [verificação](docs/VERIFICATION-3.0.md) 
 | Concluir este álbum | Ver o que falta, por secção, e copiar a lista para pedir. |
 | Biblioteca de coleções | Procurar entre 96 coleções e juntar as que têm a lista principal confirmada. Consultar nunca junta uma coleção. |
 | Comunidade | Encontros de trocas verificados, com calendário e favoritos guardados no telemóvel. |
+| Entre amigos | Nas cópias com partilha: uma tabela do álbum com quem te deu o link, as trocas possíveis e uma proposta para enviar. |
 | As tuas fotografias | Pôr a tua fotografia em cada carta. Fica só no telemóvel e vai na cópia completa. |
 | Cópias de segurança | Todas as coleções num ficheiro, ou uma só numa mensagem de texto. |
 | Histórico | Consultar e desfazer movimentos. |

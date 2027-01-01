@@ -158,7 +158,7 @@ const INFORMATION_INSIDE = {/*INFORMACAO*/};   // the news of this version; a ne
     byId("community-result-count").textContent = visible.length + (visible.length === 1 ? tx(" encontro nesta lista", " event in this list") : tx(" encontros nesta lista", " events in this list"));
   }
   function changePage(page) {
-    if (!["events", "releases", "updates", "guide"].includes(page)) return;
+    if (!["friends", "events", "releases", "updates", "guide"].includes(page)) return;
     for (const b of dialog.querySelectorAll("[data-community-page]")) b.setAttribute("aria-pressed", String(b.dataset.communityPage === page));
     for (const p of dialog.querySelectorAll(".community-page")) p.hidden = p.id !== "community-" + page;
     tell("");
@@ -228,11 +228,8 @@ const INFORMATION_INSIDE = {/*INFORMACAO*/};   // the news of this version; a ne
     language = CommunityI18n.resolve(preference, phoneLanguages());
     CommunityI18n.apply(dialog, language);
     byId("community-language").value = preference;
-    byId("community-open").textContent = tx("Comunidade e eventos", "Community and events");
-    byId("community-from-cols").textContent = tx("Explorar eventos e novidades", "Explore events and updates");
-    byId("community-open").lang = byId("community-from-cols").lang = language;
-    const entry = document.querySelector(".community-entry .wrap>span");
-    entry.textContent = tx("O teu álbum. A próxima troca.", "Your album. Your next swap."); entry.lang = language;
+    byId("community-open").textContent = tx("Comunidade", "Community");
+    byId("community-open").lang = language;
     renderSources(); renderUpdates(); renderEvents(); renderReleases(); connectionLabel();
     document.dispatchEvent(new CustomEvent("collectibles-language-change", { detail: { language } }));
   }
@@ -255,11 +252,10 @@ const INFORMATION_INSIDE = {/*INFORMACAO*/};   // the news of this version; a ne
     byId("community-language").addEventListener("change", changeLanguage);
     addEventListener("languagechange", () => { if (preference === "auto") renderLanguage(); });
     byId("community-open").addEventListener("click", open);
-    byId("community-from-cols").addEventListener("click", open);
     byId("community-close").addEventListener("click", close);
     dialog.addEventListener("close", () => {
       document.body.classList.remove("community-is-open");
-      const returnTo = opener?.id === "community-from-cols" ? byId("colbtn") : opener;
+      const returnTo = opener;
       if (restoreFocus) returnTo?.focus({ preventScroll: true });
       restoreFocus = true;
     });
@@ -281,6 +277,5 @@ const INFORMATION_INSIDE = {/*INFORMACAO*/};   // the news of this version; a ne
     // Keep an optional information view from interrupting the album startup.
     byId("community-open").textContent = tx("Comunidade indisponível nesta versão", "Community unavailable in this version");
     byId("community-open").disabled = true;
-    byId("community-from-cols").hidden = true;
   }
 })();

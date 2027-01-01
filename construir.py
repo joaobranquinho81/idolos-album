@@ -12,7 +12,7 @@ import argparse, hashlib, json, pathlib, re, shutil, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 SRC, APP = HERE / "src", HERE / "app"
-VERSION = "20270101-v16"       # muda em cada versão: é o que diz aos telemóveis que há uma página nova
+VERSION = "20270101-v17"       # muda em cada versão: é o que diz aos telemóveis que há uma página nova
 GENERATED = ("diretorio", "catalogos")
 CONFIG = {"storeKey": "idolos-album", "sync": False, "language": "auto", "photos": True}
 
@@ -77,13 +77,16 @@ def library(private=None):
         pages.append("pagina-%d-%s.json" % (i // PAGE + 1, hashlib.sha256(text.encode()).hexdigest()[:12]))
         files["diretorio/" + pages[-1]] = text
     files["diretorio/indice.json"] = json.dumps({"schemaVersion": 1, "updatedOn": rest["updatedOn"], "total": len(rest["entries"]), "pages": pages}) + "\n"
-    return short, files
+    facts = {"entry": {e.get("builtInId") or e["catalogue"]["id"]: e["id"] for e in entries if e.get("builtInId") or e["catalogue"]}, "list": json.loads(read(SRC / "dados" / "listas-oficiais.json"))}
+    for entry, link in facts["list"].items():
+        if entry not in facts["entry"].values() or not re.fullmatch(r"https://[a-z0-9.-]+/[^\s\"<>]+", link): sys.exit("Lista oficial sem coleção pronta ou com endereço inválido: " + entry)
+    return short, files, facts
 
 def fill(text, place, content):
     assert text.count(place) == 1, place
     return text.replace(place, content)
 
-def page(config, short, private=None):
+def page(config, short, facts, private=None):
     script = "\n\n".join(read(p) for p in sorted((SRC / "js").glob("*.js")))
     written = "const CONFIG = { %s };" % ", ".join(k + ": " + json.dumps(config[k]) for k in CONFIG)
     script, n = re.subn(r"const CONFIG = \{[^}]*\};", lambda m: written, script)
@@ -94,6 +97,7 @@ def page(config, short, private=None):
                         ("COMUNIDADE_IDIOMAS", data_folder / "comunidade-traducoes.json")):
         script = fill(script, "{/*" + place + "*/}", data(*path) if isinstance(path, tuple) else data(path))
     script = fill(script, "{/*BIBLIOTECA*/}", safe(short))
+    script = fill(script, "{/*ALBUNS*/}", safe(facts))
     script = fill(script, "{/*IMAGENS*/}", data(own("imagens.json")) if own("imagens.json") else "{}")
     script = fill(script, "{/*INFORMACAO*/}", safe(information()))
     script = fill(script, "{/*COMUNIDADE*/}", safe({k: json.loads(read(data_folder / "comunidade.json"))[k] for k in ("sources", "updates")}))
@@ -120,9 +124,9 @@ def main():
         if set(given) - set(CONFIG): sys.exit("config.json tem campos desconhecidos: " + ", ".join(sorted(set(given) - set(CONFIG))))
         config = dict(config, **given)
         if a.para.resolve().is_relative_to(HERE): sys.exit("Uma cópia privada nunca é escrita dentro deste repositório")
-    short, beside = library(a.privado)
+    short, beside, facts = library(a.privado)
     worker = fill((SRC / "sw.js").read_text(encoding="utf-8").replace("{{VERSAO}}", VERSION), "/*BIBLIOTECA*/", ", ".join(json.dumps(n) for n in sorted(beside)))
-    files = {"index.html": page(config, short, a.privado), "sw.js": worker, **beside,
+    files = {"index.html": page(config, short, facts, a.privado), "sw.js": worker, **beside,
         "feeds/uk-pt.json": json.dumps(information(), ensure_ascii=False, indent=1) + "\n"}
     if a.verificar:
         old = [n for n, text in files.items() if not (APP / n).is_file() or (APP / n).read_text(encoding="utf-8") != text]

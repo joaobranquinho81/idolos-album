@@ -1,0 +1,73 @@
+/* ---- The opening: a hand of the latest cards, and a shelf of albums ---- */
+.top { align-items: stretch }
+.topmain { flex: 1 1 auto; min-width: 0 }
+.topmain .big { margin-top: 2px; font-size: clamp(34px,7vw,56px) }
+#count span { min-width: 0; text-align: left }
+header .state { margin: 4px 0 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; line-height: 18px; min-height: 18px; color: #c3dacf }
+.hand { all: unset; box-sizing: border-box; position: relative; flex: none; align-self: flex-end; width: 112px; height: 84px; margin: 26px 2px 0 0; cursor: pointer; -webkit-tap-highlight-color: transparent }
+.hand:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 8px }
+.hand-card { position: absolute; left: 12px; bottom: 5px; z-index: calc(3 - var(--i)); width: 54px; aspect-ratio: .716; border-radius: 5px; overflow: hidden; background: #dfe5df;
+  box-shadow: 0 0 0 1.5px #fff,0 5px 12px rgba(0,0,0,.45); transform-origin: 50% 130%; transform: translateX(calc(var(--i) * 15px)) rotate(calc(var(--i) * 10deg - 8deg)); transition: transform .18s ease-out }
+.hand-card.have:first-child { box-shadow: 0 0 0 2px var(--gold),0 6px 14px rgba(0,0,0,.5) }
+.hand-card img { display: block; width: 100%; height: 100%; object-fit: cover }
+.hand-card:not(.have) { box-shadow: 0 0 0 1.5px #ffffff55; background: #ffffff1f }
+.hand-card:not(.have) img { filter: grayscale(1); opacity: .4 }
+.hand-card:not(.have) .front-drawn { opacity: .4 }
+.hand-card .front-drawn { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; border-radius: 0 }
+.hand-card .front-drawn i,.hand-card .front-drawn i[data-long] { font-size: 19px!important; font-style: normal; padding-bottom: 12% }
+.hand-card .front-drawn i[data-long="2"] { font-size: 11px!important }
+.hand-card .front-drawn small { font-size: 8px; margin-bottom: 1px }
+.hand:active .hand-card { transform: translateX(calc(var(--i) * 17px)) rotate(calc(var(--i) * 12deg - 9deg)) }
+@media (prefers-reduced-motion: reduce) { .hand-card { transition: none } }
+@media (max-width: 340px) { .hand { width: 98px; height: 80px } .hand-card { width: 48px; left: 8px } }
+
+.shelf-row { padding: 8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px)); background: var(--panel); border-bottom: 1px solid var(--line) }
+.shelf-row .wrap { display: flex; align-items: center; gap: 8px }
+.shelf { flex: 1 1 auto; min-width: 0; display: flex; gap: 8px; padding: 2px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain }
+.shelf::-webkit-scrollbar { display: none }
+#shelf { display: contents }
+.shelf-album { flex: none; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 3px 10px 3px 3px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); color: var(--ink); font: inherit; text-align: left; cursor: pointer }
+.shelf-album strong { display: block; max-width: 92px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 700 13px/1.2 Barlow,system-ui,sans-serif }
+.shelf-album small { display: block; color: var(--soft); font: 500 12px/1.2 Barlow,system-ui,sans-serif }
+.shelf-album[aria-current=true] { padding: 3px; border: 2px solid var(--have2); background: light-dark(#e9f7ee,#1b2c22); cursor: default }
+.shelf-album[aria-current=true]>span:last-child { display: none }       /* the header above already says its name and count */
+.cover { position: relative; flex: none; display: grid; place-items: center; width: 31px; aspect-ratio: .76; overflow: hidden; border-radius: 4px; background: var(--band); color: var(--gold); box-shadow: inset 0 0 0 1px rgba(0,0,0,.18) }
+.cover img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover }
+.cover i { font: 800 13px/1 "Barlow Condensed",Barlow,system-ui,sans-serif; font-style: normal }
+.pocket { flex: none; min-height: 48px; padding: 4px 14px; border: 1.5px dashed var(--soft); border-radius: 9px; background: none; color: var(--ink); font: 700 13px/1.2 Barlow,system-ui,sans-serif; cursor: pointer }
+.pocket::before { content: "+"; margin-right: 6px; color: var(--ok); font-weight: 800 }
+.shelf .pocket { width: 48px; padding: 0; font-size: 0 }
+.shelf .pocket::before { margin: 0; font-size: 24px; line-height: 1 }
+#community-open { flex: none; min-height: 44px; padding: 6px 13px; border: 0; border-radius: 22px; background: var(--band); color: var(--bandink); font: 700 14px/1.2 Barlow,system-ui,sans-serif; cursor: pointer }
+#community-open:disabled { background: var(--line); color: var(--soft) }
+.shelf-album:focus-visible,.pocket:focus-visible,#community-open:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+
+/* ---- The shelf window: covers, and an empty pocket for the next album ---- */
+.colgrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-top: 10px }
+#collist { display: contents }
+.colrow { position: relative; display: block; border: 0 }
+.colrow .pick { display: flex; flex-direction: column; align-items: stretch; gap: 6px; width: 100%; height: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font: 700 15px/1.2 Barlow,system-ui,sans-serif; text-align: left }
+.colrow .pick .cover { width: 100%; aspect-ratio: 1.25; border-radius: 8px }
+.colrow .pick .cover i { font-size: 34px }
+.colrow .pick small { text-align: left; font-size: 13px }
+.colrow .pick span.meter { margin-top: auto }
+.colrow .pick[aria-current=true] { border-color: var(--have2) }
+.colrow [data-edit] { position: absolute; top: 14px; right: 14px; min-height: 32px!important; padding: 0 10px!important; font-size: 13px!important }
+.colgrid .pocket { min-height: 120px; font-size: 15px }
+#cols[data-reviewing] .colgrid,#cols[data-reviewing] #adminbox,#cols[data-reviewing] #colnew { display: none }
+#adminbox { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--line) }
+#adminbox>.muted { margin: 0; font-size: 13px; color: var(--soft) }
+#adminbox #catimport { margin: 8px 0; padding-top: 0; border-top: 0 }
+#colnew { margin-top: 14px }
+.newalbum { display: grid; grid-template-columns: 84px minmax(0,1fr); gap: 4px 14px; align-items: center; border: 0; padding: 4px 0 0; margin-top: 4px }
+.newalbum .cover { width: 84px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.25) }
+.newalbum .cover i { font-size: 30px }
+.newalbum h4 { margin: 0; font: 700 22px/1.1 "Barlow Condensed",Barlow,system-ui,sans-serif }
+.newalbum p { margin: 4px 0 0 }
+.newalbum .sum { font-weight: 700 }
+.newalbum .wide { grid-column: 1/-1; margin-top: 10px }
+.newalbum .catdetails summary { color: var(--soft); font-size: 14px; cursor: pointer }
+.newalbum .catdetails p { margin: 8px 0; font-size: 14px }
+#catalogue-info a { color: inherit; font-weight: 600 }
+/* Someone looking at a shared collection sees that collection only: the shelf belongs to the owner of the phone's own albums. */
+body.viewing .shelf { visibility: hidden }

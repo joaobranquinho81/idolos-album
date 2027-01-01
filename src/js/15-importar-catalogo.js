@@ -1,10 +1,10 @@
 // ---- Review a catalogue file, then register it without writing any inventory ----
-let catalogueReview = null, catalogueFileGeneration = 0, catalogueReviewLanguage = LANGUAGE;
+let catalogueReview = null, catalogueFileGeneration = 0, catalogueReviewLanguage = LANGUAGE, catalogueFromLibrary = null;   // the library gives a way back
 const catalogueReviewText = (pt, en) => catalogueReviewLanguage === "en" ? en : pt;
 function clearCatalogueReview() {
   catalogueReview = null; catalogueFileGeneration++;
   catalogueReviewLanguage = LANGUAGE;
-  $("catfile").value = ""; $("catreview").innerHTML = ""; $("catreview").lang = LANGUAGE;
+  $("catfile").value = ""; $("catreview").innerHTML = ""; $("catreview").lang = LANGUAGE; delete $("cols").dataset.reviewing; catalogueFromLibrary = null;
 }
 function catalogueReviewError(message) {
   catalogueReview = null;
@@ -41,24 +41,33 @@ function reviewCatalogue(text, language = LANGUAGE) {
       "O ficheiro contém uma declaração de verificação. Essa declaração não foi verificada pela aplicação.": "The file contains a verification claim. The app has not verified that claim.",
       "Há outra coleção com a mesma editora, época, edição e mercado. Confirma que este título é uma coleção diferente.": "Another collection has the same publisher, season, edition and market. Check that this title is a different collection."
     };
-    $("catreview").innerHTML = '<div class="confirm"><h4>' + esc(d.title) + '</h4><p class="sum">' + c.baseTotal + tx(' de base', ' base') +
-      (c.optionalTotal ? " + " + c.optionalTotal + tx(" opcionais", " optional") : "") + " · " + c.total + tx(" códigos", " codes") + "</p>" +
-      '<dl class="catmeta">' + rows.map(([label, value]) => "<dt>" + esc(label) + "</dt><dd>" + esc(value) + "</dd>").join("") +
+    // From the library it reads like a collection: the cover, how many there are, what is kept. The file's own details stay folded.
+    const units = c.word === "carta" ? [tx(" cartas", " cards"), tx(" carta", " card")] : [tx(" cromos", " stickers"), tx(" cromo", " sticker")], count = (n, many) => n + (n === 1 ? many[1] : many[0]);
+    const official = officialListOf(d.id), file = coverOf(d.id), pictures = !!CATALOGUE_PICTURES.albums?.[d.id];
+    const details = '<dl class="catmeta">' + rows.map(([label, value]) => "<dt>" + esc(label) + "</dt><dd>" + esc(value) + "</dd>").join("") +
       "<dt>" + tx("Fonte indicada", "Listed source") + "</dt><dd>" + source + "</dd></dl>" +
-      "<p>" + (CATALOGUE_PICTURES.albums?.[d.id] ? named + tx(" com nome · com as fotografias dos cromos.", " named · with the sticker photographs.") : named + tx(" com nome · ", " named · ") + images + tx(" referências de imagem. Nesta versão, os catálogos importados mostram códigos e nomes; não carregam essas imagens.", " image references. Imported catalogues currently display codes and names; they do not load those images.")) + "</p>" +
-      '<p class="muted">' + tx("Fonte, edição, lançamento e imagens são informações do ficheiro. A aplicação ainda não as verificou.", "Source, edition, release and image details come from the catalogue. The app has not independently verified them.") + '</p>' +
-      (plan.action === "update" ? "<p>" + tx("Revisão ", "Revision ") + plan.old.revision + " → " + d.revision + ": " + plan.diff.addedCodes.length + tx(" códigos novos, ", " new codes, ") + plan.diff.changedNames.length + tx(" nomes ou assuntos alterados.", " changed names or subjects.") + "</p>" : "") +
-      (warnings.length ? '<p class="muted">' + warnings.map((warning) => esc(tx(warning, warningEnglish[warning] || warning))).join(" ") + "</p>" : "") +
-      "<p>" + tx("As quantidades e as prometidas que já tens são preservadas.", "Your existing quantities and promised copies are preserved.") + "</p>" +
-      '<div class="row"><button type="button" class="btn gold" id="catconfirm">' + (plan.action === "update" ? tx("Atualizar catálogo", "Update catalogue") : tx("Adicionar coleção", "Add album")) +
-      '</button><button type="button" class="alt" id="catcancel">' + tx("Cancelar", "Cancel") + '</button></div></div>';
+      "<p>" + c.baseTotal + tx(" de base", " base") + (c.optionalTotal ? " + " + c.optionalTotal + tx(" opcionais", " optional") : "") + " · " + c.total + tx(" códigos", " codes") + " · " +
+      (pictures ? named + tx(" com nome · com as fotografias dos cromos.", " named · with the sticker photographs.") : named + tx(" com nome · ", " named · ") + images + tx(" referências de imagem. Nesta versão, os catálogos importados mostram códigos e nomes; não carregam essas imagens.", " image references. Imported catalogues currently display codes and names; they do not load those images.")) + "</p>" +
+      '<p class="muted">' + tx("Fonte, edição, lançamento e imagens são informações do ficheiro. A aplicação ainda não as verificou.", "Source, edition, release and image details come from the catalogue. The app has not independently verified them.") + "</p>" +
+      (warnings.length ? '<p class="muted">' + warnings.map((warning) => esc(tx(warning, warningEnglish[warning] || warning))).join(" ") + "</p>" : "");
+    $("catreview").innerHTML = '<div class="confirm newalbum">' +
+      '<span class="cover" aria-hidden="true">' + "<i>" + esc(initials(d.title)) + "</i>" + (file ? '<img src="' + esc(file) + '" alt="" decoding="async">' : "") + "</span>" +
+      "<div><h4>" + esc(d.title) + '</h4><p class="muted">' + esc([d.publisher, d.season].filter(Boolean).join(" · ")) + '</p><p class="sum">' + count(c.baseTotal, units) +
+      (c.optionalTotal ? " · " + c.optionalTotal + (c.optionalTotal === 1 ? tx(" extra", " extra") : tx(" extras", " extras")) : "") + "</p></div>" +
+      (plan.action === "update" ? '<p class="wide">' + tx("Revisão ", "Revision ") + plan.old.revision + " → " + d.revision + ": " + plan.diff.addedCodes.length + tx(" códigos novos, ", " new codes, ") + plan.diff.changedNames.length + tx(" nomes ou assuntos alterados.", " changed names or subjects.") + "</p>" : "") +
+      '<p class="wide">' + (plan.action === "update" ? tx("As quantidades e as prometidas que já tens são preservadas.", "Your existing quantities and promised copies are preserved.") : tx("Entra vazio na tua estante. Os outros álbuns ficam como estão.", "It joins your shelf empty. Your other albums stay as they are.")) +
+      (official ? ' <a href="' + esc(official) + '" target="_blank" rel="noopener noreferrer">' + tx("Lista oficial (PDF)", "Official list (PDF)") + "</a>" : "") + "</p>" +
+      '<div class="row wide"><button type="button" class="btn gold" id="catconfirm">' + (plan.action === "update" ? tx("Atualizar catálogo", "Update catalogue") : tx("Juntar à estante", "Add to my shelf")) +
+      '</button><button type="button" class="alt" id="catcancel">' + (catalogueFromLibrary ? tx("Agora não", "Not now") : tx("Cancelar", "Cancel")) + "</button></div>" +
+      '<details class="wide catdetails"' + (catalogueFromLibrary ? "" : " open") + "><summary>" + tx("Ver a ficha da lista", "See the list details") + "</summary>" + details + "</details></div>";
+    $("cols").dataset.reviewing = "1";
     catalogueReview = { definition: plan.value, action: plan.action, snapshot: catalogueSnapshot(c), generation: catalogueFileGeneration };
   } catch (e) { catalogueReviewError(tx(e.message || "Não consegui preparar este catálogo. Nenhuma coleção foi alterada.", "This catalogue could not be prepared. No albums were changed.")); }
 }
 // The directory supplies an embedded, validated definition to the same review.
 // This stage reads only; the existing confirmation remains the sole installer.
-function reviewCatalogueDefinition(definition, { language = "pt" } = {}) {
-  clearCatalogueReview();
+function reviewCatalogueDefinition(definition, { language = "pt", back = null } = {}) {
+  clearCatalogueReview(); catalogueFromLibrary = back;
   try { reviewCatalogue(JSON.stringify(definition), language); }
   catch (_) { catalogueReviewError(language === "en" ? "This catalogue could not be prepared. No albums were changed." : "Não consegui preparar este catálogo. Nenhuma coleção foi alterada."); }
   return !!catalogueReview;
@@ -68,7 +77,7 @@ async function readCatalogueFile() {
   $("catreview").lang = LANGUAGE;
   const generation = ++catalogueFileGeneration, file = $("catfile").files?.[0];
   // Capture the File, then clear the chooser on every attempt (even bad files).
-  $("catfile").value = ""; catalogueReview = null; $("catreview").innerHTML = "";
+  $("catfile").value = ""; catalogueReview = null; $("catreview").innerHTML = ""; delete $("cols").dataset.reviewing; catalogueFromLibrary = null;
   if (!file) return;
   if (file.size > Catalogues.MAX_BYTES) { catalogueReviewError(L("Escolhe um catálogo JSON até 2 MB.")); return; }
   try {
@@ -113,6 +122,6 @@ async function confirmCatalogue(button) {
 }
 $("catfile").addEventListener("change", readCatalogueFile);
 $("catreview").addEventListener("click", (e) => {
-  if (e.target.id === "catcancel") clearCatalogueReview();
+  if (e.target.id === "catcancel") { const back = catalogueFromLibrary; clearCatalogueReview(); if (back) { $("cols").close(); back(); } }
   if (e.target.id === "catconfirm") confirmCatalogue(e.target);
 });

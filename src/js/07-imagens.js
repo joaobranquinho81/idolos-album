@@ -36,7 +36,7 @@ function refreshPicturePresentation() {
     } else { image?.remove(); fallback.hidden = false; }
     updateTile(tile);
   }
-  refreshViewerPicture();
+  refreshViewerPicture(); if (typeof renderHand === "function") renderHand();
 }
 let ownPicture = () => "";                 // the collector's own photograph, when there is one, comes first
 function pictureOf(c) {

@@ -10,15 +10,15 @@ Se preferires um atalho no ecrã principal, segue as instruções em **Instalar 
 
 ## Escolher ou juntar uma coleção
 
-Toca no título, no topo da app, para ver **As tuas coleções**. Escolhe Ídolos 2026-27 ou Mundial 2026, ou abre **Juntar outra coleção** e indica o nome e o total. Cada coleção tem o seu álbum, histórico, trocas e cópias; mudar de uma para outra não apaga nada.
+Toca no título, no topo da app, para ver **A tua estante**. Escolhe Ídolos 2026-27 ou Mundial 2026, ou abre **Criar uma coleção minha** e indica o nome e o total. Cada coleção tem o seu álbum, histórico, trocas e cópias; mudar de uma para outra não apaga nada.
 
 No Mundial 2026 os cromos estão por seleção. Toca numa seleção para a abrir, ou escreve o nome dela no campo do topo.
 
 ### Importar uma coleção com os códigos impressos
 
-No candidato em revisão, a janela **As tuas coleções** inclui **Importar catálogo**. O link **Descarregar modelo fictício** dá um JSON de exemplo, com os códigos `00`, `AU-1` e `POR 15`. Preenche uma coleção a partir de uma lista verificada, mantendo cada código exatamente como está impresso. Não adivinhes nomes ou numeração.
+Importar um ficheiro de catálogo é uma ferramenta de administração. Abre a app com o endereço terminado em `#administrador`: a janela **A tua estante** passa a mostrar **Importar catálogo** nesse telemóvel, até tocares em **Sair do modo de administrador**. O link **Descarregar modelo fictício** dá um JSON de exemplo, com os códigos `00`, `AU-1` e `POR 15`. Preenche uma coleção a partir de uma lista verificada, mantendo cada código exatamente como está impresso. Não adivinhes nomes ou numeração.
 
-O ficheiro indica a edição, o mercado, a fonte, a data com a precisão disponível e as secções base e opcionais. Depois de o escolheres, revê o resumo e só então confirma em **Adicionar coleção**. Uma atualização usa o mesmo identificador e uma revisão superior; não pode retirar códigos existentes nem mudar a edição dessa coleção. Podes corrigir e escolher novamente o mesmo ficheiro.
+O ficheiro indica a edição, o mercado, a fonte, a data com a precisão disponível e as secções base e opcionais. Depois de o escolheres, revê o resumo e só então confirma em **Juntar à estante**. Uma atualização usa o mesmo identificador e uma revisão superior; não pode retirar códigos existentes nem mudar a edição dessa coleção. Podes corrigir e escolher novamente o mesmo ficheiro.
 
 Nesta coleção, tanto `00, AU-1, POR 15` como `00 AU-1 POR 15` funcionam quando há uma única interpretação. Se os próprios códigos tornarem a separação ambígua, a app pede ponto e vírgula ou aspas. Os exemplos da caixa passam a usar os códigos dessa coleção. Nomes de cartas servem para procurar; escrever um nome não adiciona uma carta.
 

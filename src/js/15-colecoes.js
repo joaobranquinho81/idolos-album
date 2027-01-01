@@ -31,8 +31,9 @@ function dressPage() {
   }
   $("catalogue-info").hidden = !COL.catalogue && !catalogueLinkRequested;
   $("catalogue-info").textContent = COL.catalogue
-    ? COL.baseTotal + L(" de base") + (COL.optionalTotal ? " + " + COL.optionalTotal + L(" opcionais") : "") + " · " + COL.total + L(" códigos no total. Troca por texto ou QR com a mesma revisão do catálogo nos dois telemóveis. Os catálogos importados ainda não usam o link familiar em direto.")
+    ? COL.baseTotal + L(" de base") + (COL.optionalTotal ? " + " + COL.optionalTotal + L(" opcionais") : "")
     : catalogueLinkRequested ? L("Este link refere-se a um catálogo importado. Estes catálogos usam listas e QR dentro da app; ainda não têm link familiar em direto. O teu álbum local continua aberto.") : "";
+  if (COL.catalogue && officialListOf(COL.id)) $("catalogue-info").insertAdjacentHTML("beforeend", ' · <a href="' + esc(officialListOf(COL.id)) + '" target="_blank" rel="noopener noreferrer">' + L("Lista oficial (PDF)") + "</a>");
   if (COL.id !== "idolos") {                                            // the photo reader only knows the Ídolos cards
     $("photos").closest(".row").hidden = true;
     $("add-how").textContent = W("Escreve os números das cartas novas e confirma antes de as juntar.");
@@ -63,9 +64,18 @@ function progressOf(c) {
   return have.length;
 }
 let editing = "";
+// The cover of an album: its picture in copies made with pictures, otherwise drawn from its name.
+const initials = (title) => title.split(/[^\p{L}\p{N}]+/u).filter(Boolean).slice(0, 2).map((w) => (/^\d/.test(w) ? w.slice(-2) : w[0])).join("").toUpperCase();
+const coverMarkup = (c) => '<span class="cover" aria-hidden="true">' + "<i>" + esc(initials(titleOf(c))) + "</i>" + (coverOf(c.id) ? '<img src="' + esc(coverOf(c.id)) + '" alt="" loading="lazy" decoding="async">' : "") + "</span>";
+// Catalogue files are a tool for whoever looks after the app. That door opens with an address and stays open on this phone only.
+const ADMIN_KEY = "colecoes-administrador";
+if (location.hash === "#administrador") { try { localStorage.setItem(ADMIN_KEY, "1"); } catch (e) {} history.replaceState(null, "", location.pathname); }
+const isAdmin = () => { try { return localStorage.getItem(ADMIN_KEY) === "1"; } catch (e) { return false; } };
+$("adminoff").addEventListener("click", () => { try { localStorage.removeItem(ADMIN_KEY); } catch (e) {} clearCatalogueReview(); $("adminbox").hidden = true; });
 function drawCollections() {
+  $("adminbox").hidden = !isAdmin();
   $("collist").innerHTML = collections().map((c) => { const n = progressOf(c);
-    return '<div class="colrow"><button type="button" class="pick" data-pick="' + esc(c.id) + '"' + (c.id === COL.id ? ' aria-current="true"' : "") + "><span>" + esc(titleOf(c)) + "</span><small>" + (n ? n + L(" de ") + c.total : L("começar · ") + c.total) + '</small><span class="meter" aria-hidden="true"><i style="width:' + (100 * n / c.total) + '%"></i></span></button>' +
+    return '<div class="colrow"><button type="button" class="pick" data-pick="' + esc(c.id) + '"' + (c.id === COL.id ? ' aria-current="true"' : "") + ">" + coverMarkup(c) + "<span>" + esc(titleOf(c)) + "</span><small>" + (n ? n + L(" de ") + c.total : L("começar · ") + c.total) + '</small><span class="meter" aria-hidden="true"><i style="width:' + (100 * n / c.total) + '%"></i></span></button>' +
       (c.own ? '<button type="button" class="alt" data-edit="' + esc(c.id) + L('" aria-label="Mudar ') + esc(c.title) + L('">Mudar</button>') : "") + "</div>"; }).join("");
   $("catstatus").textContent = catalogueReadError;
   $("catfile").disabled = !!catalogueReadError;
@@ -73,7 +83,7 @@ function drawCollections() {
 function editCollection(id) {
   const o = ownList().find((x) => x.id === id); editing = o ? id : "";
   $("colname").value = o ? o.title : ""; $("colsize").value = o ? o.total : ""; $(o && o.word === "cromo" ? "colw-s" : "colw-c").checked = true;
-  $("colnew").querySelector("summary").textContent = o ? L("Mudar ") + o.title : L("Juntar outra coleção");
+  $("colnew").querySelector("summary").textContent = o ? L("Mudar ") + o.title : L("Criar uma coleção minha");
   $("colform").querySelector("[type=submit]").textContent = o ? L("Guardar") : L("Juntar"); $("colcancel").hidden = !o; $("colmsg").textContent = "";
   $("colnew").open = !!o; if (o) $("colname").focus();
 }

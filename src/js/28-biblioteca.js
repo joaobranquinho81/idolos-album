@@ -32,9 +32,9 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
   function labels() {
     language = resolveLanguage(); dialog.lang = language;
     const texts = {
-      "library-eyebrow": tx("ESCOLHE A TUA PRÓXIMA COLEÇÃO", "CHOOSE YOUR NEXT COLLECTION"),
+      "library-eyebrow": tx("Escolhe a tua próxima coleção", "Choose your next collection"),
       "library-title": tx("Biblioteca de coleções", "Collection library"),
-      "library-open": tx("Biblioteca de coleções", "Collection library"),
+      "library-open": tx("Nova coleção", "New collection"),
       "library-from-cols": tx("Explorar outras coleções", "Explore other collections"),
       "library-close": tx("Fechar", "Close"),
       "library-intro": tx("Descobre coleções e escolhe quais queres acompanhar. Só entram nos teus álbuns depois de confirmares.", "Discover collections and choose which ones to follow. They enter your albums only after you confirm."),
@@ -140,8 +140,8 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
     }
     if (!definition) { render(); return; }
     // Opening this review does not write registry, selection, holdings or photos.
-    showMyAlbums(); byId("catimport").open = true;
-    reviewCatalogueDefinition(definition, { language });
+    showMyAlbums();
+    reviewCatalogueDefinition(definition, { language, back: () => reopen(id) });
     byId("catreview").scrollIntoView({ block: "nearest" });
     byId("catconfirm")?.focus({ preventScroll: true });
   }
@@ -192,6 +192,7 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
     if (text.note) details.append(element("p", "", text.note));
     const evidence = element("div", "library-actions");
     if (entry.source.url) evidence.append(sourceLink(tx("Consultar fonte", "Visit source"), entry.source.url));
+    if (ALBUM_FACTS.list?.[entry.id]) evidence.append(sourceLink(tx("Lista oficial (PDF)", "Official list (PDF)"), ALBUM_FACTS.list[entry.id]));
     if (entry.checklist.sourceURL && entry.checklist.sourceURL !== entry.source.url) evidence.append(sourceLink(tx("Fonte da lista de códigos", "Checklist source"), entry.checklist.sourceURL));
     if (evidence.children.length) details.append(evidence);
     if (CATALOGUE_PICTURES.covers) result.append(cover(entry));
@@ -228,6 +229,13 @@ const CATALOGUE_LIBRARY_CONTENT = {/*BIBLIOTECA*/};
   function more() {
     const first = limit; limit += SHOWN; render();
     byId("library-list").children[first]?.querySelector("summary")?.focus({ preventScroll: true });
+  }
+  // "Not now" on the review comes back to the same card.
+  function reopen(id) {
+    opener = byId("library-open"); returnFocus = true;
+    dialog.showModal(); document.body.classList.add("library-is-open"); render();
+    const card = [...byId("library-list").children].find((x) => x.dataset.libraryEntry === id);
+    card?.scrollIntoView({ block: "center" }); (card?.querySelector("[data-library-action]") || byId("library-close")).focus({ preventScroll: true });
   }
   function open(event) {
     opener = event.currentTarget; returnFocus = true;
